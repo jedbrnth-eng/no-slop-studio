@@ -1,0 +1,6 @@
+house/HOUSE.md
+refs/
+qa/
+__pycache__/
+*.pyc
+.DS_Store

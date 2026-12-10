@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01.jpg",
+    "url": "https://example.com/original-case-study",
+    "creator": "Original Studio Name",
+    "source": "Behance",
+    "group": "Steal: type",
+    "score": 9,
+    "lesson": "Condensed display face carries all the hierarchy; body stays one size",
+    "licence": "inspiration only"
+  },
+  {
+    "file": "02.jpg",
+    "url": "https://example.com/median-saas-hero",
+    "creator": "Template site",
+    "source": "Land-book",
+    "group": "Avoid: median",
+    "score": 3,
+    "lesson": "Violet gradient + floating mockup + two pill buttons: the default every AI tool makes",
+    "licence": "inspiration only"
+  }
+]
