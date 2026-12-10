@@ -1,6 +1,6 @@
 # Discipline playbooks
 
-Each playbook gives the deliverables a real studio ships for that discipline, the specs, and the checks. Pick the ones the brief needs.
+Each playbook gives the deliverables a real studio ships for that discipline, the specs, and the checks. Pick the ones the brief needs. The deep craft lives in the dedicated files: identity in `brand-craft.md`, UI in `ui-craft.md`, type in `type-library.md`, social and motion in `motion-and-reels.md` and `sound.md`, imagery in `generators.md`, 3D in `3d-pipeline.md` and `free-assets.md`, and the visual languages in `aesthetics-atlas.md`.
 
 ## Identity
 

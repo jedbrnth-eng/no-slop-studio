@@ -26,6 +26,11 @@ QA gate: PASS (or the FAIL lines)
 ## Rules
 
 - Never score your own work from memory of what you meant to make. Score the rendered pixels.
+- Motion is scored on frames: `scripts/sheet.py <video> --fps 8` (or the frame step its help shows), plus the
+  first frame at full size. A still of a video proves nothing about timing.
+- 3D is scored on a clay render (form), then the lit render (material and light), then a 100% crop of any face,
+  hand or label. Plastic CG, floating objects with no contact shadow and default grey studio light score 2 on craft.
+- Type is scored at the real display size on the target device, not zoomed in.
 - Run at least two make-crit-fix rounds on M and L work.
 - Use a cross-family reviewer (a different model family from the maker) on L work and on anything public.
 - Before passing on a worker's claims, check them: open the files they name and rerun the gate yourself.

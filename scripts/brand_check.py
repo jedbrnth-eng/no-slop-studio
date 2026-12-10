@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pillow"]
+# ///
 """No-Slop Studio brand checks. Pure Python + Pillow.
 
   contrast  python3 brand_check.py contrast --tokens tokens.json [--pairs text:bg,muted:bg]

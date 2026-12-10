@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pillow"]
+# ///
 """Build an inspo board from a folder of reference images.
 
 Usage:
@@ -64,6 +68,9 @@ def load(refs_dir):
             for m in json.load(fh):
                 meta[m["file"]] = m
     files = sorted(f for f in os.listdir(refs_dir) if os.path.splitext(f)[1].lower() in EXTS)
+    # entries in refs.json that live in subfolders (e.g. synthetic/) are boarded too
+    files += sorted(f for f in meta if os.sep in f or "/" in f
+                    if os.path.splitext(f)[1].lower() in EXTS and os.path.exists(os.path.join(refs_dir, f)))
     items = []
     for f in files:
         try:
@@ -167,7 +174,7 @@ def main():
         for m in items:
             fh.write("%s: %s\n" % (m["file"], " ".join(h for h, _ in m["_pal"])))
     no_lesson = sum(1 for m in items if not m.get("lesson"))
-    no_url = sum(1 for m in items if not m.get("url"))
+    no_url = sum(1 for m in items if not m.get("url") and m.get("kind") != "synthetic")  # synthetic refs have prompts, not URLs
     print("refs=%d missing_lesson=%d missing_url=%d html=%s png=%s" % (
         len(items), no_lesson, no_url, os.path.join(out, "board.html"), os.path.join(out, "board.png")))
 

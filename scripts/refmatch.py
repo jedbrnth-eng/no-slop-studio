@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pillow", "numpy", "playwright"]
+# ///
 """refmatch: score how closely a build matches a reference, per screen width.
 
 Idea taken from Craft Anything's "Check" step (storytold/craft-anything, MIT/Apache-2.0):
