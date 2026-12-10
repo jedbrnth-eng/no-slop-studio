@@ -9,7 +9,18 @@ A real studio's first day on a job is research. Here you find the best existing 
 - Trace reposts back to the original maker (Pinterest, Instagram repost accounts, "inspo" pages). Credit the maker, not the reposter.
 - A ref only counts if it loaded and you viewed it. Write "blocked" for a site that didn't load, and never pretend.
 - Search our own past work first: approved boards, the brand's `docs/brand/`, the taste log. Extending what the owner already approved beats starting over.
-- Real-world refs (photographed objects, packaging, signage, print, places) beat screen refs for anything that has to feel human. A generated image is never a reference.
+- Real-world refs (photographed objects, packaging, signage, print, places) beat screen refs for anything that has to feel human. A generated image is never a real reference: if you use one, label it synthetic (see below).
+
+## Fast start: open-licence refs by script
+
+`uv run scripts/ref_search.py --query "risograph poster" --source openverse,met,aic,wikimedia --out <job>/refs`
+pulls images from open APIs (museum open access, Openverse, Wikimedia Commons, app-store screenshots) with
+creator, source URL and licence filled in, and appends them to `refs.json`. You still view each one, score it and
+write its lesson. These sources are strongest for real-world material (print, packaging, signage, posters, type
+specimens, objects); for current UI and brand work you still need the inspo sites below.
+
+When real refs are thin for a niche (a fictional product, a material nobody has shot), extend the board with
+self-made references: `synthetic-refs.md`. They are labelled `kind: synthetic` and never count toward the minimum.
 
 ## Where to look, by discipline
 

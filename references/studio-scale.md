@@ -9,7 +9,7 @@ Some jobs would take a 20-person team in real life: a rebrand across 15 products
 | Strategy | the brief, audience, positioning | `BRIEF.md`, competitor teardown |
 | Research | refs, boards, trend notes | `refs/`, `refs.json`, `board.png` |
 | Identity | logo, colour, type, brand book | `brand-book.md`, token file, system board |
-| Product design | UI screens, components | screens at 3 widths, states |
+| Product design | UI screens, components | screens at 360, 390, 768 and 1440 widths, states |
 | Content and motion | social, reels, video | beat sheets, edits, covers |
 | Packaging and print | physical items | dielines, print PDFs, mockups |
 | Production | generation, renders, exports | assets plus `provenance.json` |

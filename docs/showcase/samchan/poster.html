@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Kanit"; src: url("fonts/Kanit-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Kanit"; src: url("fonts/Kanit-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Chonburi"; src: url("fonts/Chonburi-Regular.ttf"); }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+:root {
+  --paper: #EFE8D8; --ink: #1B1F1A; --green: #1E5A3C; --red: #C23B22; --rule: rgba(30, 90, 60, .55);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; background: var(--paper); overflow: hidden; }
+body { position: relative; color: var(--ink); font-family: "Plex Mono", monospace; }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .08  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+.product { position: absolute; left: 150px; top: 118px; width: 960px; height: 1200px;
+  background: url("product_bg.jpg") 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 62% 54% at 50% 50%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 54% at 50% 50%, #000 62%, transparent 100%); }
+.head { position: absolute; left: 64px; top: 56px; right: 64px; }
+.rimrule { height: 7px; border-top: 2px solid var(--green); border-bottom: 2px solid var(--green); }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 0;
+  font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 600; }
+.th { font-family: "Kanit"; font-weight: 900; font-size: 200px; line-height: .98; color: var(--green);
+  letter-spacing: -.01em; margin-top: 44px; }
+.latin { font-size: 22px; letter-spacing: .5em; font-weight: 600; margin-top: 2px; color: var(--ink); }
+.num { position: absolute; left: 52px; top: 520px; font-family: "Chonburi"; font-size: 330px; line-height: .8;
+  color: var(--red); }
+.numcap { position: absolute; left: 66px; top: 800px; width: 190px; font-size: 14px; line-height: 1.45;
+  letter-spacing: .06em; text-transform: uppercase; }
+.numcap b { display: block; font-family: "Kanit"; font-weight: 500; font-size: 20px; letter-spacing: 0;
+  text-transform: none; color: var(--green); margin-bottom: 6px; }
+.spec { position: absolute; left: 64px; right: 64px; bottom: 56px; font-size: 14px; letter-spacing: .08em;
+  text-transform: uppercase; }
+.spec .row { display: grid; grid-template-columns: 120px 1fr 1fr 1fr; gap: 0 18px; padding: 10px 0;
+  border-top: 1px solid var(--rule); }
+.spec .row:last-child { border-bottom: 1px solid var(--rule); }
+.spec .k { color: var(--green); font-weight: 600; }
+.foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; letter-spacing: .1em;
+  text-transform: uppercase; opacity: .7; }
+</style>
+</head>
+<body>
+<div class="product"></div>
+<div class="head">
+  <div class="rimrule"></div>
+  <div class="top"><span>Stack · Seal · Carry</span><span>Bangkok workshop</span></div>
+  <div class="th">สามชั้น</div>
+  <div class="latin">SAMCHAN</div>
+</div>
+<div class="num">3</div>
+<div class="numcap"><b>เก็บ ซ้อน พกพา</b>Three tiers, one clip each. Made like the carriers we used to fix.</div>
+<div class="spec">
+  <div class="row"><span class="k">Part</span><span>SC-03 Pinto</span><span>3 × 850 ml</span><span>Ø 150 mm</span></div>
+  <div class="row"><span class="k">Body</span><span>Enamel on steel</span><span>Cream / rim green</span><span>18/8 stainless rails</span></div>
+  <div class="foot"><span>Fictional brand · No-Slop Studio showcase</span><span>Rendered, set in Kanit · Chonburi · Plex Mono</span></div>
+</div>
+<div class="grain"></div>
+</body>
+</html>

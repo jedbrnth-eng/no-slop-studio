@@ -1,6 +1,6 @@
 # Discipline playbooks
 
-Each playbook gives the deliverables a real studio ships for that discipline, the specs, and the checks. Pick the ones the brief needs.
+Each playbook gives the deliverables a real studio ships for that discipline, the specs, and the checks. Pick the ones the brief needs. The deep craft lives in the dedicated files: identity in `brand-craft.md`, UI in `ui-craft.md`, type in `type-library.md`, social and motion in `motion-and-reels.md` and `sound.md`, imagery in `generators.md`, 3D in `3d-pipeline.md` and `free-assets.md`, and the visual languages in `aesthetics-atlas.md`.
 
 ## Identity
 
@@ -10,7 +10,7 @@ Each playbook gives the deliverables a real studio ships for that discipline, th
 
 ## UI and web
 
-- **Deliverables:** tokens first, then the key screens at 390, 768 and 1440 widths, every component state, empty/loading/error states, motion specs, and dark mode if the brand has it.
+- **Deliverables:** tokens first, then the key screens at 360, 390, 768 and 1440 widths, every component state, empty/loading/error states, motion specs, and dark mode if the brand has it.
 - **Process:** derive the tokens from the brand book. Build in code (HTML/CSS or the app's framework), not as a picture of a UI. Compare screenshots against the board side by side. Use `refmatch.py` when matching an approved mockup.
 - **Checks:** WCAG contrast (`brand_check.py contrast`); nothing clipped at 360 px; Lighthouse/axe for web; one primary action per screen.
 
@@ -42,7 +42,7 @@ Each playbook gives the deliverables a real studio ships for that discipline, th
 
 - **Pairing:** one family with real weight contrast, or a display face plus a text face whose x-heights and stroke contrast relate. Say why they pair.
 - **Scale:** a ratio (1.25 or 1.333) with at least 3 steps used; a line length of 45-75 characters for body text; leading of 1.3-1.6 for body and tighter for display.
-- **Licensing:** OFL or system fonts for anything shipped, unless the owner holds a licence. Bundle fonts locally for offline apps.
+- **Licensing:** OFL, Apache-2.0, UFL or MIT (or a system font, or a licence the owner holds) for anything shipped. Bundle fonts locally for offline apps.
 
 ## Copy (inside designs)
 

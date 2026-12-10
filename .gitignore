@@ -4,3 +4,6 @@ qa/
 __pycache__/
 *.pyc
 .DS_Store
+.work/
+jobs/
+.pytest_cache/

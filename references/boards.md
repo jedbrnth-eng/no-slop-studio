@@ -11,6 +11,12 @@ A board is how the studio and the owner agree on taste before anyone builds. Eve
 5. View `board.png` yourself. Check the tile count with `grep -o '<figure>' board.html | wc -l`. The HTML is one line, so `grep -c` always prints 1.
 6. Store boards in the project's `docs/brand/boards/` or in scratch. Keep them out of public repos unless every ref's licence allows it.
 
+## Synthetic refs on the board
+
+Self-made references (`synthetic-refs.md`) go in their own `Synthetic` group with the model and prompt in the
+caption, so nobody mistakes them for found work. They show a direction's material, light or colour script; they
+never stand in for the real refs a direction cites, and the beat-the-ref line always names a real ref.
+
 ## The avoid group is half the value
 
 Put 3-6 "median" refs in it: the look every competitor and every AI default produces. Give each one a named failure ("violet-to-blue glass gradient", "Inter at one weight everywhere", "floating 3D blob"). On a redesign, frames of the current live work go here too, which makes the board an honest audit the owner can see.

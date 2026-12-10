@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pillow", "numpy"]
+# ///
 """No-Slop Studio QA gate. Nothing gets shown until this passes.
 
 Usage:
@@ -8,17 +12,38 @@ Usage:
 Checks per image (PNG/JPG/WEBP):
   resolution   FAIL when the long edge is below --min-long (default 1440) or, with --display WxH,
                below min-scale x the display size (default 2x; use 1 for exact-size exports)
-  upscale      FAIL when the image looks upscaled (rescale round-trip is near lossless at >=1.3x),
-               WARN at 1.15-1.3x
+  upscale      FAIL when the image looks upscaled: the radial FFT power spectrum (centre crop, up to 1024 px)
+               drops 0.6 log10 below its fitted power-law slope at frequency fc; estimate = 0.5/fc.
+               FAIL at >=1.3x, WARN at 1.15-1.3x (heavy blur or soft focus reads as upscaled too)
   violet/neon  WARN when >12% of pixels are AI-default violet/blue-violet, or >8% are neon
                (very high saturation and value); skip with --allow-violet when the brand really uses it
   pure-black   WARN when >25% of pixels are #000-ish (use a tinted near-black)
-  palette      with --tokens: WARN when any of the 4 dominant colours is more than 18 CIEDE2000 from every brand token
-  alpha        PNG with alpha: WARN on visible fringe (semi-transparent pixels > 3% of the edge band)
+  palette      with --tokens: WARN when any of the 4 dominant colours (5%+ of the frame) is more than
+               18 CIEDE2000 (0-100 scale, same as brand_check.py) from every brand token
+  alpha        PNG with alpha: WARN when semi-transparent pixels (alpha 9-246) exceed 3% of the count of
+               solid pixels (alpha 247+); a cheap proxy for soft or haloed cut-out edges
   text         if tesseract is installed: WARN when generated art contains OCR-readable text
   provenance   with --sold: FAIL unless provenance.json next to the file lists this file's sha256
   filename     WARN on spaces or characters outside [A-Za-z0-9._-]
 
+Extra flags: [--generated] [--ui] [--no-slop] [--no-ocr] [--json-only]
+
+Slop signals (scripts/slop_signals.py; WARN unless noted, each with a reason and the anti-slop fix; --no-slop skips):
+  gradient-bg  smooth violet/blue/pink ramp over 30%+ of the frame (skipped with --allow-violet)
+  glow         soft orb/bloom with a wide smooth falloff in an otherwise textureless frame
+  grain        'AI plastic': almost no fine texture in mid-tone shading; the grain score is in the report
+               (INFO with --ui, where smooth surfaces are expected)
+  banding      stepped gradient with long flat runs and no dither
+  centre       subject centroid within 2% of centre AND left-right mirror similarity 0.85+
+  card-grid    three equal cards in a row (the median feature grid), from vertical edge lines
+  pure-white   30%+ of the frame is #fff
+  jpeg-blocks  visible 8x8 compression grid
+  sharpen-halo rings on both sides of clean edges (over-sharpened)
+  gibberish    tesseract finds confident letter strings that are not words: fake lettering.
+               FAIL with --generated, else WARN
+
+stdout ends with one JSON line: {"qa_gate": {"files": n, "PASS": n, "WARN": n, "FAIL": n, "status": ...}, ...}
+(counts are per file, by worst level). --json-only prints just that line.
 Writes <out>/qa_report.json and qa_report.md. Exit code 1 if any FAIL.
 """
 import argparse
@@ -26,8 +51,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,8 +58,15 @@ import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
 from colorlib import de, rgb_to_hex, load_tokens  # noqa: E402
+import slop_signals  # noqa: E402
+
+Image.MAX_IMAGE_PIXELS = 200_000_000  # big scans are fine; still guards against decompression bombs
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+# CIEDE2000 on colorlib's 0-100 scale; matches brand_check.py's off-brand threshold.
+PALETTE_DE_MAX = 18.0
 
 
 def sha256(path):
@@ -130,23 +160,9 @@ def alpha_fringe(img):
 
 
 def ocr_text(path):
-    if not shutil.which("tesseract"):
-        return None
-    try:
-        out = subprocess.run(["tesseract", path, "-", "--psm", "11", "tsv"], capture_output=True, text=True, timeout=60)
-        words = []
-        for row in out.stdout.splitlines()[1:]:
-            cols = row.split("\t")
-            if len(cols) == 12 and cols[11].strip():
-                try:
-                    conf = float(cols[10])
-                except ValueError:
-                    continue
-                if conf >= 85 and re.fullmatch(r"[A-Za-z]{4,}", cols[11].strip()):
-                    words.append(cols[11].strip())
-        return words
-    except Exception:
-        return None
+    """Readable words (conf 85+, 4+ letters), or None without tesseract. Kept for callers of the old API."""
+    words = slop_signals.ocr_words(path)
+    return None if words is None else slop_signals.readable_words(words)
 
 
 def check(path, args, tokens):
@@ -204,7 +220,7 @@ def check(path, args, tokens):
             if share < 0.05:
                 continue
             d = min(de(hx, t) for t in tokens.values())
-            if d > 0.6:
+            if d > PALETTE_DE_MAX:
                 off.append(f"{hx} ({share:.0%}, dE {d:.0f})")
         if off:
             add("palette", "WARN", "off-brand dominant colours: " + ", ".join(off))
@@ -218,12 +234,35 @@ def check(path, args, tokens):
         else:
             add("alpha", "PASS", "clean alpha")
 
+    ocr = slop_signals.ocr_words(path) if args.ocr else None
     if args.ocr:
-        words = ocr_text(path)
+        words = None if ocr is None else slop_signals.readable_words(ocr)
         if words is None:
             add("text", "INFO", "tesseract not installed; check lettering by eye at 100% crop")
         elif len(words) >= 2:
-            add("text", "WARN", f"readable text found ({' '.join(words[:8])}); generated lettering must be replaced with real type")
+            add("text", "WARN", f"readable text found ({' '.join(words[:8])}); fine if this is typeset type; if a generator drew it, replace it with real type")
+
+    if args.slop:
+        try:
+            sigs = slop_signals.analyse(img, generated=args.generated, ui=args.ui,
+                                        ocr=ocr if (args.ocr and ocr is not None) else False)
+        except Exception as e:  # a broken signal must never block the gate
+            sigs = [{"signal": "slop-signals", "level": "INFO", "score": None, "msg": f"skipped: {e}"}]
+        fired = 0
+        for sg in sigs:
+            if sg["signal"] == "gradient-bg" and args.allow_violet:
+                continue
+            if sg["signal"] == "grain":
+                res["grain"] = sg["score"]
+            entry = {"check": sg["signal"], "level": sg["level"],
+                     "msg": sg["msg"] + (f". Fix: {sg['fix']}" if sg.get("fix") else ""), "score": sg["score"]}
+            if sg.get("fix"):
+                entry["fix"] = sg["fix"]
+            if sg["level"] == "INFO":
+                entry["quiet"] = True  # kept in the JSON, left out of the markdown
+            res["checks"].append(entry)
+            fired += sg["level"] in ("WARN", "FAIL")
+        res["slop_signals_fired"] = fired
 
     if args.sold:
         prov = os.path.join(os.path.dirname(path) or ".", "provenance.json")
@@ -256,6 +295,10 @@ def main():
     ap.add_argument("--sold", action="store_true", help="asset is sold (merch, store): require provenance")
     ap.add_argument("--allow-violet", action="store_true")
     ap.add_argument("--no-ocr", dest="ocr", action="store_false")
+    ap.add_argument("--generated", action="store_true", help="image came from a generator: fake lettering is a FAIL")
+    ap.add_argument("--ui", action="store_true", help="UI screenshots: smooth surfaces are expected (grain is INFO)")
+    ap.add_argument("--no-slop", dest="slop", action="store_false", help="skip the slop signals")
+    ap.add_argument("--json-only", action="store_true", help="print only the one-line JSON summary")
     ap.add_argument("--out", default="qa")
     args = ap.parse_args()
 
@@ -274,7 +317,7 @@ def main():
     results = [check(f, args, tokens) for f in files]
     os.makedirs(args.out, exist_ok=True)
     json.dump(results, open(os.path.join(args.out, "qa_report.json"), "w"), indent=2)
-    fails = warns = 0
+    fails = warns = passes = 0
     lines = ["# QA gate", ""]
     for r in results:
         worst = "PASS"
@@ -285,15 +328,23 @@ def main():
                 worst = "WARN"
         fails += worst == "FAIL"
         warns += worst == "WARN"
+        passes += worst == "PASS"
         lines.append(f"## {worst} {r['file']} {r.get('size', '')}")
         for c in r["checks"]:
-            if c["level"] != "PASS":
+            if c["level"] != "PASS" and not c.get("quiet"):
                 lines.append(f"- {c['level']} {c['check']}: {c['msg']}")
+        if r.get("grain") is not None and not any(c["check"] == "grain" and c["level"] == "WARN" for c in r["checks"]):
+            lines.append(f"- grain score {r['grain']} DN (photo/print 0.8+; under "
+                         f"{slop_signals.THRESH['grain_min']} reads airbrushed)")
         lines.append("")
     summary = f"files={len(results)} fail={fails} warn={warns} -> {'FAIL' if fails else 'PASS'}"
     lines.append(summary)
     open(os.path.join(args.out, "qa_report.md"), "w").write("\n".join(lines))
-    print("\n".join(lines))
+    if not args.json_only:
+        print("\n".join(lines))
+    print(json.dumps({"qa_gate": {"files": len(results), "PASS": passes, "WARN": warns, "FAIL": fails,
+                                  "status": "FAIL" if fails else "WARN" if warns else "PASS"},
+                      "report": os.path.join(args.out, "qa_report.json")}))
     return 1 if fails else 0
 
 

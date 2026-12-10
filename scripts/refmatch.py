@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["pillow", "numpy", "playwright"]
+# ///
 """refmatch: score how closely a build matches a reference, per screen width.
 
 Idea taken from Craft Anything's "Check" step (storytold/craft-anything, MIT/Apache-2.0):
@@ -7,7 +11,7 @@ and let the builder loop until it's close. Our own code; no code copied.
 
 Usage (run with uv so deps resolve):
   uv run -q --with playwright --with pillow --with numpy python refmatch.py REF BUILD \
-      [--widths 390,768,1440] [--height 2400] [--min 0] [--out DIR]
+      [--widths 360,390,768,1440] [--height 2400] [--min 0] [--out DIR]
 
 REF / BUILD: http(s) URL, local file:// URL, or an image path (PNG/JPG mockup or board).
 Output: DIR/report.json, DIR/report.md, and per width: ref/build/heatmap/side-by-side PNGs.
@@ -120,7 +124,7 @@ def compare(ref, build, width, outdir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ref"); ap.add_argument("build")
-    ap.add_argument("--widths", default="390,768,1440")
+    ap.add_argument("--widths", default="360,390,768,1440")
     ap.add_argument("--height", type=int, default=2400, help="max px compared from the top")
     ap.add_argument("--min", type=float, default=0, help="fail (exit 1) if any width scores below this")
     ap.add_argument("--out", default="refmatch-out")

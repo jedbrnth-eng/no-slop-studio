@@ -1,0 +1,3605 @@
+{
+ "version": 1,
+ "verified": "2026-12-11",
+ "notes": "Every google-fonts entry was checked against google/fonts METADATA.pb; fontshare entries against api.fontshare.com/v2/fonts license_type; others against their repo licence file. verified=false means the licence file was not fetched.",
+ "licences": {
+  "OFL-1.1": "SIL Open Font License 1.1: use, embed, modify (rename if Reserved Font Name), redistribute with the licence; cannot sell the font alone.",
+  "Apache-2.0": "Apache 2.0: use, modify, redistribute with notice.",
+  "UFL-1.0": "Ubuntu Font Licence 1.0: like OFL; modified versions must be renamed.",
+  "ITF-FFL": "ITF Free Font License v2.0 (fontshare.com/licenses/itf-ffl, checked 2026-12-11): free personal + commercial use in any media, self-hosting and app embedding allowed. NOT allowed: modifying, subsetting or converting formats; redistributing the files (no public repos, no handing files to contractors); offering the font as a selectable font in a SaaS, template editor or design tool."
+ },
+ "sources": {
+  "google-fonts": "https://fonts.google.com (files: https://github.com/google/fonts)",
+  "fontshare": "https://www.fontshare.com (licences: https://www.fontshare.com/licenses)",
+  "velvetyne": "https://velvetyne.fr (sources: https://gitlab.com/velvetyne)",
+  "collletttivo": "https://www.collletttivo.it (sources: https://github.com/collletttivo)",
+  "league-of-moveable-type": "https://www.theleagueofmoveabletype.com (sources: https://github.com/theleagueof)",
+  "open-foundry": "https://open-foundry.com (curated free fonts; licence per font)",
+  "github": "the designer repository named in url"
+ },
+ "moods": {
+  "editorial-serif": "display serifs for headlines, covers, luxury and culture",
+  "text-serif": "serifs for long reading",
+  "grotesk": "sans for UI, body and neutral headlines",
+  "condensed-caps": "tall narrow display caps",
+  "mono": "code, figures, measurements",
+  "wide-y2k": "wide, futurist and Y2K display",
+  "display": "expressive one-job display faces (slab, blackletter, fat, graffiti)",
+  "handwritten": "marker, brush and pen",
+  "pixel": "bitmap and pixel",
+  "thai": "Thai + Latin",
+  "cjk": "Japanese, Chinese, Korean"
+ },
+ "aliases": {
+  "serif": "editorial-serif",
+  "luxury": "editorial-serif",
+  "editorial": "editorial-serif",
+  "reading": "text-serif",
+  "body": "text-serif",
+  "sans": "grotesk",
+  "ui": "grotesk",
+  "neutral": "grotesk",
+  "condensed": "condensed-caps",
+  "poster": "condensed-caps",
+  "code": "mono",
+  "monospace": "mono",
+  "y2k": "wide-y2k",
+  "wide": "wide-y2k",
+  "futurist": "wide-y2k",
+  "expressive": "display",
+  "brutalist": "display",
+  "retro": "display",
+  "handwriting": "handwritten",
+  "script": "handwritten",
+  "marker": "handwritten",
+  "8bit": "pixel",
+  "bitmap": "pixel",
+  "japanese": "cjk",
+  "chinese": "cjk",
+  "korean": "cjk"
+ },
+ "slop": [
+  {
+   "family": "Inter",
+   "level": "slop",
+   "why": "Default of Figma, Tailwind UI, shadcn demos and every model. Fine as an existing product system font; as a brand or display voice it reads as no decision.",
+   "instead": [
+    "Hanken Grotesk",
+    "Albert Sans",
+    "Switzer",
+    "IBM Plex Sans",
+    "Schibsted Grotesk"
+   ]
+  },
+  {
+   "family": "Roboto",
+   "level": "slop",
+   "why": "Android/Material system face; reads as un-styled Google product.",
+   "instead": [
+    "Golos Text",
+    "Public Sans",
+    "Reddit Sans"
+   ]
+  },
+  {
+   "family": "Open Sans",
+   "level": "slop",
+   "why": "2011-2016 web default; neutral to the point of absence.",
+   "instead": [
+    "Public Sans",
+    "Figtree"
+   ]
+  },
+  {
+   "family": "Lato",
+   "level": "slop",
+   "why": "2014 WordPress theme default.",
+   "instead": [
+    "Hanken Grotesk",
+    "Albert Sans"
+   ]
+  },
+  {
+   "family": "Poppins",
+   "level": "slop",
+   "why": "Perfect-circle geometric, the Canva/Fiverr startup default. Wide letters waste line length and the single-storey forms flatten tone.",
+   "instead": [
+    "Supreme",
+    "Albert Sans",
+    "Onest"
+   ]
+  },
+  {
+   "family": "Montserrat",
+   "level": "slop",
+   "why": "The 2015-2020 template heading; tracked uppercase Montserrat is the wedding/real-estate template look.",
+   "instead": [
+    "Archivo",
+    "Switzer",
+    "Krona One"
+   ]
+  },
+  {
+   "family": "Raleway",
+   "level": "slop",
+   "why": "Thin-weight hero type from 2016 ThemeForest; the swash W is a tell.",
+   "instead": [
+    "Albert Sans",
+    "Fragment Mono"
+   ]
+  },
+  {
+   "family": "Nunito",
+   "level": "slop",
+   "why": "Rounded friendliness default for kids, health and fintech-for-teens apps.",
+   "instead": [
+    "Onest",
+    "Shantell Sans",
+    "Chillax"
+   ]
+  },
+  {
+   "family": "Quicksand",
+   "level": "slop",
+   "why": "Rounded thin default for wellness brands.",
+   "instead": [
+    "Chillax",
+    "Onest"
+   ]
+  },
+  {
+   "family": "Work Sans",
+   "level": "slop",
+   "why": "2018-2022 SaaS landing default.",
+   "instead": [
+    "Hanken Grotesk",
+    "Rethink Sans"
+   ]
+  },
+  {
+   "family": "DM Sans",
+   "level": "slop",
+   "why": "Ubiquitous 2021-25 SaaS body face; acceptable as text, never as display.",
+   "instead": [
+    "Hanken Grotesk",
+    "Familjen Grotesk"
+   ]
+  },
+  {
+   "family": "Plus Jakarta Sans",
+   "level": "slop",
+   "why": "2022-25 AI-startup landing default.",
+   "instead": [
+    "Rethink Sans",
+    "Supreme"
+   ]
+  },
+  {
+   "family": "Manrope",
+   "level": "slop",
+   "why": "Crypto/fintech dashboard default.",
+   "instead": [
+    "Onest",
+    "Albert Sans"
+   ]
+  },
+  {
+   "family": "Outfit",
+   "level": "slop",
+   "why": "Pushed by taste prompts as an Inter replacement, now the same default.",
+   "instead": [
+    "Supreme",
+    "Albert Sans"
+   ]
+  },
+  {
+   "family": "Sora",
+   "level": "slop",
+   "why": "Web3 landing default.",
+   "instead": [
+    "Krona One",
+    "Archivo"
+   ]
+  },
+  {
+   "family": "Urbanist",
+   "level": "slop",
+   "why": "Template geometric for app landing pages.",
+   "instead": [
+    "Albert Sans"
+   ]
+  },
+  {
+   "family": "Lexend",
+   "level": "slop",
+   "why": "Readability-pitched geometric used as a generic SaaS face.",
+   "instead": [
+    "Figtree",
+    "Reddit Sans"
+   ]
+  },
+  {
+   "family": "Space Grotesk",
+   "level": "slop",
+   "why": "The \"technical/crypto/dev tool\" default since 2020; quirky Space Mono glyphs (a, G, y) are a fingerprint when every dev tool uses them as display.",
+   "instead": [
+    "Martian Mono",
+    "Rethink Sans",
+    "Schibsted Grotesk"
+   ]
+  },
+  {
+   "family": "Playfair Display",
+   "level": "slop",
+   "why": "Shorthand for \"luxury\" on every spa, wedding and real-estate template; extreme contrast breaks below ~24px.",
+   "instead": [
+    "Zodiak",
+    "Boska",
+    "Gloock",
+    "Bodoni Moda (48px+)"
+   ]
+  },
+  {
+   "family": "Cormorant Garamond",
+   "level": "saturated",
+   "why": "The 2020-25 \"elegant\" default; very low x-height and thin hairlines fail on screens under 20px.",
+   "instead": [
+    "Newsreader",
+    "EB Garamond",
+    "Gambetta"
+   ]
+  },
+  {
+   "family": "DM Serif Display",
+   "level": "saturated",
+   "why": "Common \"editorial\" pick from AI and template kits.",
+   "instead": [
+    "Gloock",
+    "Young Serif"
+   ]
+  },
+  {
+   "family": "Instrument Serif",
+   "level": "saturated",
+   "why": "The 2024-26 AI-landing headline serif, often with one italic word.",
+   "instead": [
+    "Newsreader",
+    "Hedvig Letters Serif",
+    "Erode"
+   ]
+  },
+  {
+   "family": "Fraunces",
+   "level": "saturated",
+   "why": "Excellent face, but the first serif models reach for; argue for it (opsz/SOFT/WONK) or pick another.",
+   "instead": [
+    "Young Serif",
+    "Bespoke Serif"
+   ]
+  },
+  {
+   "family": "Libre Baskerville",
+   "level": "saturated",
+   "why": "Template \"classic\" serif.",
+   "instead": [
+    "Libre Caslon Display",
+    "Source Serif 4"
+   ]
+  },
+  {
+   "family": "Lora",
+   "level": "saturated",
+   "why": "Default blog body serif.",
+   "instead": [
+    "Literata",
+    "Source Serif 4"
+   ]
+  },
+  {
+   "family": "Merriweather",
+   "level": "saturated",
+   "why": "Default blog serif.",
+   "instead": [
+    "Literata",
+    "Piazzolla"
+   ]
+  },
+  {
+   "family": "Bebas Neue",
+   "level": "saturated",
+   "why": "Default YouTube/poster caps.",
+   "instead": [
+    "Big Shoulders",
+    "Antonio",
+    "League Gothic"
+   ]
+  },
+  {
+   "family": "Anton",
+   "level": "slop",
+   "why": "The AI thumbnail face.",
+   "instead": [
+    "Antonio",
+    "Big Shoulders",
+    "Tanker"
+   ]
+  },
+  {
+   "family": "Oswald",
+   "level": "slop",
+   "why": "2014 web poster caps.",
+   "instead": [
+    "Antonio",
+    "Barlow Condensed"
+   ]
+  },
+  {
+   "family": "Geist",
+   "level": "saturated",
+   "why": "Vercel system face; the second-wave anti-Inter default.",
+   "instead": [
+    "Hanken Grotesk",
+    "Schibsted Grotesk"
+   ]
+  },
+  {
+   "family": "Geist Mono",
+   "level": "saturated",
+   "why": "Paired with Geist on every AI dev landing.",
+   "instead": [
+    "JetBrains Mono",
+    "Fragment Mono",
+    "Departure Mono"
+   ]
+  },
+  {
+   "family": "Satoshi",
+   "level": "saturated",
+   "why": "Fontshare favourite pushed by taste prompts; now everywhere.",
+   "instead": [
+    "Supreme",
+    "Switzer",
+    "Author"
+   ]
+  },
+  {
+   "family": "Cabinet Grotesk",
+   "level": "saturated",
+   "why": "Taste-prompt pick, now common.",
+   "instead": [
+    "Clash Grotesk",
+    "Apfel Grotezk"
+   ]
+  },
+  {
+   "family": "Clash Display",
+   "level": "saturated",
+   "why": "The Fontshare drop/launch default.",
+   "instead": [
+    "Tanker",
+    "Panchang",
+    "Bagnard"
+   ]
+  },
+  {
+   "family": "General Sans",
+   "level": "saturated",
+   "why": "Common Fontshare startup sans.",
+   "instead": [
+    "Switzer",
+    "Author"
+   ]
+  },
+  {
+   "family": "Syne",
+   "level": "saturated",
+   "why": "Art-centre wide face now on many portfolio templates.",
+   "instead": [
+    "Krona One",
+    "Lexend Zetta"
+   ]
+  },
+  {
+   "family": "Unbounded",
+   "level": "saturated",
+   "why": "Web3/techwear default wide face.",
+   "instead": [
+    "Panchang",
+    "Climate Crisis"
+   ]
+  },
+  {
+   "family": "Space Mono",
+   "level": "saturated",
+   "why": "Mono-as-costume default.",
+   "instead": [
+    "Departure Mono",
+    "Fragment Mono"
+   ]
+  },
+  {
+   "family": "Orbitron",
+   "level": "slop",
+   "why": "Sci-fi cliche since 2011.",
+   "instead": [
+    "Tektur",
+    "Michroma"
+   ]
+  },
+  {
+   "family": "Audiowide",
+   "level": "slop",
+   "why": "Gaming cliche.",
+   "instead": [
+    "Tektur",
+    "Zen Dots"
+   ],
+   "scope": "Allowed only as a display face for Y2K chrome (aesthetics-atlas entry 27); WARN everywhere else."
+  },
+  {
+   "family": "Lobster",
+   "level": "slop",
+   "why": "2010 script default.",
+   "instead": [
+    "Shrikhand",
+    "Telma"
+   ]
+  },
+  {
+   "family": "Pacifico",
+   "level": "slop",
+   "why": "Surf-shop script default.",
+   "instead": [
+    "Shrikhand",
+    "Knewave"
+   ]
+  },
+  {
+   "family": "Dancing Script",
+   "level": "slop",
+   "why": "Template script for invitations.",
+   "instead": [
+    "Interlope",
+    "Beth Ellen"
+   ]
+  },
+  {
+   "family": "Great Vibes",
+   "level": "slop",
+   "why": "Wedding-template script.",
+   "instead": [
+    "Interlope"
+   ]
+  },
+  {
+   "family": "Sacramento",
+   "level": "slop",
+   "why": "Wedding-template script.",
+   "instead": [
+    "Interlope"
+   ]
+  },
+  {
+   "family": "Comic Sans MS",
+   "level": "slop",
+   "why": "Joke font; use Comico or Shantell Sans if you need casual.",
+   "instead": [
+    "Comico",
+    "Shantell Sans"
+   ]
+  },
+  {
+   "family": "Papyrus",
+   "level": "slop",
+   "why": "Joke font.",
+   "instead": [
+    "Basteleur"
+   ]
+  },
+  {
+   "family": "Impact",
+   "level": "slop",
+   "why": "Meme-generator default; system display face.",
+   "instead": [
+    "Tanker",
+    "Big Shoulders"
+   ]
+  },
+  {
+   "family": "Arial Black",
+   "level": "slop",
+   "why": "System display face.",
+   "instead": [
+    "Archivo",
+    "Dela Gothic One"
+   ]
+  },
+  {
+   "family": "Abril Fatface",
+   "level": "saturated",
+   "why": "2012 blog-header fat didone.",
+   "instead": [
+    "Gloock",
+    "Bodoni Moda"
+   ]
+  },
+  {
+   "family": "Righteous",
+   "level": "slop",
+   "why": "Retro default.",
+   "instead": [
+    "Chunk",
+    "Bagel Fat One"
+   ]
+  }
+ ],
+ "system": [
+  "Arial",
+  "Helvetica",
+  "Helvetica Neue",
+  "Times New Roman",
+  "Times",
+  "Georgia",
+  "Verdana",
+  "Tahoma",
+  "Trebuchet MS",
+  "Courier New",
+  "Courier",
+  "Segoe UI",
+  "SF Pro",
+  "SF Pro Display",
+  "SF Pro Text",
+  "San Francisco",
+  "-apple-system",
+  "BlinkMacSystemFont",
+  "system-ui",
+  "ui-sans-serif",
+  "ui-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "sans-serif",
+  "serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "emoji",
+  "math",
+  "fangsong",
+  "inherit",
+  "initial",
+  "unset",
+  "revert",
+  "Menlo",
+  "Monaco",
+  "Consolas",
+  "Noto Color Emoji",
+  "Apple Color Emoji",
+  "Segoe UI Emoji",
+  "Segoe UI Symbol",
+  "Roboto Mono"
+ ],
+ "families": [
+  {
+   "family": "Fraunces",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Undercase Type, Phaedra Charles, Flavia Zimbardi",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Fraunces",
+   "google_path": "ofl/fraunces",
+   "note": "Soft old-style with opsz, SOFT and WONK axes; set opsz 144 for display, the wonky italics carry voice. Saturated in 2024-26, argue for it.",
+   "verified": true
+  },
+  {
+   "family": "Newsreader",
+   "mood": "editorial-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Production Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Newsreader",
+   "google_path": "ofl/newsreader",
+   "note": "Production Type news serif with optical sizes and a true italic; quiet authority for long reads and headlines.",
+   "verified": true
+  },
+  {
+   "family": "Gloock",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Duarte Pinto",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Gloock",
+   "google_path": "ofl/gloock",
+   "note": "Chunky high-contrast display serif; magazine-cover energy, no italic.",
+   "verified": true
+  },
+  {
+   "family": "Young Serif",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Bastien Sozeau",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Young+Serif",
+   "google_path": "ofl/youngserif",
+   "note": "Heavy old-style with sturdy wedge serifs; warm, bookish, food and craft brands.",
+   "verified": true
+  },
+  {
+   "family": "Bodoni Moda",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Owen Earl",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bodoni+Moda",
+   "google_path": "ofl/bodonimoda",
+   "note": "Didone with optical sizes and italics; fashion and film titles. Needs 48px+ or hairlines vanish.",
+   "verified": true
+  },
+  {
+   "family": "Libre Caslon Display",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Impallari Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Libre+Caslon+Display",
+   "google_path": "ofl/librecaslondisplay",
+   "note": "Caslon drawn for large sizes; classic publishing without Playfair's cliche.",
+   "verified": true
+  },
+  {
+   "family": "Hedvig Letters Serif",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Kanon Foundry, Alexander Örn, Tor Weibull, Hedvig",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Hedvig+Letters+Serif",
+   "google_path": "ofl/hedviglettersserif",
+   "note": "Sharp, slightly odd Scandinavian serif; pairs with condensed or mono.",
+   "verified": true
+  },
+  {
+   "family": "Kalnia",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Frida Medrano",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Kalnia",
+   "google_path": "ofl/kalnia",
+   "note": "Variable didone with width axis; cinematic one-sheet titles.",
+   "verified": true
+  },
+  {
+   "family": "Italiana",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Santiago Orozco",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Italiana",
+   "google_path": "ofl/italiana",
+   "note": "Hairline didone caps; perfume and title cards at 60px+.",
+   "verified": true
+  },
+  {
+   "family": "Redaction",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "MCKL",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Redaction",
+   "google_path": "ofl/redaction",
+   "note": "From the Redaction project (Forensic Architecture); clean high-contrast serif with degraded siblings.",
+   "verified": true
+  },
+  {
+   "family": "Instrument Serif",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Rodrigo Fuenzalida, Jordan Egstad",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Instrument+Serif",
+   "google_path": "ofl/instrumentserif",
+   "note": "Condensed display serif. SATURATED: the 2024-26 AI-landing headline face.",
+   "verified": true
+  },
+  {
+   "family": "Source Serif 4",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Frank Grießhammer",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Source+Serif+4",
+   "google_path": "ofl/sourceserif4",
+   "note": "Adobe transitional with optical sizes; the safest long-form serif.",
+   "verified": true
+  },
+  {
+   "family": "Literata",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "TypeTogether",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Literata",
+   "google_path": "ofl/literata",
+   "note": "Designed for e-reading (Google Play Books); sturdy at small sizes, opsz axis.",
+   "verified": true
+  },
+  {
+   "family": "Spectral",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Production Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Spectral",
+   "google_path": "ofl/spectral",
+   "note": "Production Type screen-first serif; light, elegant body text.",
+   "verified": true
+  },
+  {
+   "family": "Crimson Pro",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Jacques Le Bailly",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Crimson+Pro",
+   "google_path": "ofl/crimsonpro",
+   "note": "Old-style book face; literary body copy, slightly small x-height so go 18px+.",
+   "verified": true
+  },
+  {
+   "family": "EB Garamond",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Georg Duffner, Octavio Pardo",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/EB+Garamond",
+   "google_path": "ofl/ebgaramond",
+   "note": "Faithful Garamond revival; long-form and academic. Use the 12pt-optimised cut feel: 18-20px on screen.",
+   "verified": true
+  },
+  {
+   "family": "Piazzolla",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Juan Pablo del Peral, HT Fonts",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Piazzolla",
+   "google_path": "ofl/piazzolla",
+   "note": "Compact, high-x-height serif built for small sizes and dense columns.",
+   "verified": true
+  },
+  {
+   "family": "Besley",
+   "mood": "text-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Owen Earl",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Besley",
+   "google_path": "ofl/besley",
+   "note": "Clarendon-style with real character; headlines and body for heritage brands.",
+   "verified": true
+  },
+  {
+   "family": "Hanken Grotesk",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Alfredo Marco Pradil, Hanken Design Co.",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Hanken+Grotesk",
+   "google_path": "ofl/hankengrotesk",
+   "note": "Neutral grotesk with Sequel-like proportions; UI and body.",
+   "verified": true
+  },
+  {
+   "family": "Schibsted Grotesk",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Bakken & Bæck, Henrik Kongsvoll",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Schibsted+Grotesk",
+   "google_path": "ofl/schibstedgrotesk",
+   "note": "Newsroom grotesk built for a media group; serious and dense.",
+   "verified": true
+  },
+  {
+   "family": "Familjen Grotesk",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Familjen STHLM AB",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Familjen+Grotesk",
+   "google_path": "ofl/familjengrotesk",
+   "note": "Swedish grotesk with tight curves; editorial body.",
+   "verified": true
+  },
+  {
+   "family": "Bricolage Grotesque",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Mathieu Triay",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+   "google_path": "ofl/bricolagegrotesque",
+   "note": "Ink-trapped grotesk with opsz; display cuts turn quirky, text cuts stay calm.",
+   "verified": true
+  },
+  {
+   "family": "Albert Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Andreas Rasmussen",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Albert+Sans",
+   "google_path": "ofl/albertsans",
+   "note": "Geometric-leaning Scandinavian grotesk; clean UI without Inter's fingerprint.",
+   "verified": true
+  },
+  {
+   "family": "Onest",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Dmitri Voloshin, Andrey Kudryavtsev",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Onest",
+   "google_path": "ofl/onest",
+   "note": "Rounded-terminal grotesk with good Cyrillic; friendly product UI.",
+   "verified": true
+  },
+  {
+   "family": "Golos Text",
+   "mood": "grotesk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Alexandra Korolkova, Vitaly Kuzmin",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Golos+Text",
+   "google_path": "ofl/golostext",
+   "note": "Paratype UI grotesk for small sizes; dense app text.",
+   "verified": true
+  },
+  {
+   "family": "Public Sans",
+   "mood": "grotesk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Public+Sans",
+   "google_path": "ofl/publicsans",
+   "note": "USWDS neutral grotesk; government-grade legibility.",
+   "verified": true
+  },
+  {
+   "family": "IBM Plex Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Mike Abbink, Bold Monday",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+   "google_path": "ofl/ibmplexsans",
+   "note": "Engineered grotesk with distinctive details; technical products. Huge script coverage.",
+   "verified": true
+  },
+  {
+   "family": "Figtree",
+   "mood": "grotesk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Erik Kennedy",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Figtree",
+   "google_path": "ofl/figtree",
+   "note": "Friendly geometric; consumer app body text.",
+   "verified": true
+  },
+  {
+   "family": "Archivo",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Archivo",
+   "google_path": "ofl/archivo",
+   "note": "Grotesk with width axis (62-125); one family covers condensed heads and body.",
+   "verified": true
+  },
+  {
+   "family": "Rethink Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Hans Thiessen",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rethink+Sans",
+   "google_path": "ofl/rethinksans",
+   "note": "Updated grotesk with sharp details; product marketing.",
+   "verified": true
+  },
+  {
+   "family": "Reddit Sans",
+   "mood": "grotesk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Stephen Hutchings, OrangeRed",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Reddit+Sans",
+   "google_path": "ofl/redditsans",
+   "note": "Humanist-grotesk built for a high-density product; legible at 13px.",
+   "verified": true
+  },
+  {
+   "family": "Instrument Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Rodrigo Fuenzalida, Jordan Egstad",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Instrument+Sans",
+   "google_path": "ofl/instrumentsans",
+   "note": "Neo-grotesk with width axis. SATURATED as a whole-page face.",
+   "verified": true
+  },
+  {
+   "family": "Big Shoulders",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Patric King",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Big+Shoulders",
+   "google_path": "ofl/bigshoulders",
+   "note": "Chicago signage condensed with opsz; industrial, sport.",
+   "verified": true
+  },
+  {
+   "family": "Antonio",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Antonio",
+   "google_path": "ofl/antonio",
+   "note": "Tall condensed grotesk; cleaner and less shouty than Anton.",
+   "verified": true
+  },
+  {
+   "family": "League Gothic",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Tyler Finck, Caroline Hadilaksono, Micah Rich",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/League+Gothic",
+   "google_path": "ofl/leaguegothic",
+   "note": "Revived Alternate Gothic (League of Moveable Type); newspaper headline caps.",
+   "verified": true
+  },
+  {
+   "family": "Six Caps",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Six+Caps",
+   "google_path": "ofl/sixcaps",
+   "note": "Ultra-compressed caps; movie credit blocks at 140px+ only.",
+   "verified": true
+  },
+  {
+   "family": "Teko",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Indian Type Foundry",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Teko",
+   "google_path": "ofl/teko",
+   "note": "Squarish condensed; sports scoreboards, needs tracking +0.01em.",
+   "verified": true
+  },
+  {
+   "family": "Saira Extra Condensed",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Saira+Extra+Condensed",
+   "google_path": "ofl/sairaextracondensed",
+   "note": "Techy condensed with a full weight range; motorsport.",
+   "verified": true
+  },
+  {
+   "family": "Barlow Condensed",
+   "mood": "condensed-caps",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Jeremy Tribby",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Barlow+Condensed",
+   "google_path": "ofl/barlowcondensed",
+   "note": "Californian-highway grotesk condensed; labels that stay readable small.",
+   "verified": true
+  },
+  {
+   "family": "Fjalla One",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Sorkin Type, Irina Smirnova",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Fjalla+One",
+   "google_path": "ofl/fjallaone",
+   "note": "Medium-contrast condensed; editorial deck heads.",
+   "verified": true
+  },
+  {
+   "family": "Bebas Neue",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Ryoichi Tsunekawa",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bebas+Neue",
+   "google_path": "ofl/bebasneue",
+   "note": "SATURATED: the default YouTube/poster caps. Use only with an argument.",
+   "verified": true
+  },
+  {
+   "family": "Anton",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Anton",
+   "google_path": "ofl/anton",
+   "note": "SLOP as default: the AI thumbnail face. Antonio or Big Shoulders instead.",
+   "verified": true
+  },
+  {
+   "family": "Oswald",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams, Kalapi Gajjar, Cyreal",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Oswald",
+   "google_path": "ofl/oswald",
+   "note": "SLOP as default: 2014 web poster caps.",
+   "verified": true
+  },
+  {
+   "family": "JetBrains Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/JetBrains+Mono",
+   "google_path": "ofl/jetbrainsmono",
+   "note": "Code mono with tall x-height; IDE-grade code blocks.",
+   "verified": true
+  },
+  {
+   "family": "IBM Plex Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Mike Abbink, Bold Monday",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+   "google_path": "ofl/ibmplexmono",
+   "note": "Corporate-engineer mono with an italic; data labels, timestamps.",
+   "verified": true
+  },
+  {
+   "family": "Martian Mono",
+   "mood": "mono",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Roman Shamin, Evil Martians",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Martian+Mono",
+   "google_path": "ofl/martianmono",
+   "note": "Variable width mono; dashboard numerals and display.",
+   "verified": true
+  },
+  {
+   "family": "Fragment Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Wei Huang, URW Design Studio",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Fragment+Mono",
+   "google_path": "ofl/fragmentmono",
+   "note": "Helvetica-flavoured mono; quiet labels on editorial pages.",
+   "verified": true
+  },
+  {
+   "family": "Spline Sans Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Eben Sorkin, Mirko Velimirović",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Spline+Sans+Mono",
+   "google_path": "ofl/splinesansmono",
+   "note": "Rounded grotesk mono; friendly technical.",
+   "verified": true
+  },
+  {
+   "family": "Azeret Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Displaay, Martin Vácha",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Azeret+Mono",
+   "google_path": "ofl/azeretmono",
+   "note": "Wide-range mono with 9 weights; data-dense UI.",
+   "verified": true
+  },
+  {
+   "family": "Red Hat Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "MCKL",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Red+Hat+Mono",
+   "google_path": "ofl/redhatmono",
+   "note": "Low-contrast mono; pairs with Red Hat Display.",
+   "verified": true
+  },
+  {
+   "family": "DM Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Colophon Foundry",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/DM+Mono",
+   "google_path": "ofl/dmmono",
+   "note": "Light, airy mono; captions and figures.",
+   "verified": true
+  },
+  {
+   "family": "Space Mono",
+   "mood": "mono",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Colophon Foundry",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Space+Mono",
+   "google_path": "ofl/spacemono",
+   "note": "Retro grotesque mono; display only, it reads costume in body.",
+   "verified": true
+  },
+  {
+   "family": "Sometype Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Ryoichi Tsunekawa",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sometype+Mono",
+   "google_path": "ofl/sometypemono",
+   "note": "Typewriter-ish mono; zines and notes.",
+   "verified": true
+  },
+  {
+   "family": "Unbounded",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "NaN",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Unbounded",
+   "google_path": "ofl/unbounded",
+   "note": "Wide rounded-square display; techwear. SATURATED for crypto/web3.",
+   "verified": true
+  },
+  {
+   "family": "Syne",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Bonjour Monde, Lucas Descroix, George Triantafyllakos",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Syne",
+   "google_path": "ofl/syne",
+   "note": "Art-centre display that goes very wide at ExtraBold; gallery Y2K.",
+   "verified": true
+  },
+  {
+   "family": "Michroma",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Michroma",
+   "google_path": "ofl/michroma",
+   "note": "Eurostile-like wide square; car, hardware, 2000s chrome.",
+   "verified": true
+  },
+  {
+   "family": "Zen Dots",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Yoshimichi Ohira",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Zen+Dots",
+   "google_path": "ofl/zendots",
+   "note": "Rounded futurist caps; Frutiger Aero, PS2 menus.",
+   "verified": true
+  },
+  {
+   "family": "Climate Crisis",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Daniel Coull, Eino Korkala",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Climate+Crisis",
+   "google_path": "ofl/climatecrisis",
+   "note": "Wide black sans whose variable axis melts; climate, music.",
+   "verified": true
+  },
+  {
+   "family": "Krona One",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Yvonne Schüttler",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Krona+One",
+   "google_path": "ofl/kronaone",
+   "note": "Wide low-contrast grotesk; Swedish-poster calm.",
+   "verified": true
+  },
+  {
+   "family": "Tektur",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Adam Jagosz",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Tektur",
+   "google_path": "ofl/tektur",
+   "note": "Wide angular variable; sci-fi HUD with restraint.",
+   "verified": true
+  },
+  {
+   "family": "Monoton",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Monoton",
+   "google_path": "ofl/monoton",
+   "note": "Multi-line neon tube caps; 120px+ only.",
+   "verified": true
+  },
+  {
+   "family": "Bungee Shade",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "David Jonathan Ross",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bungee+Shade",
+   "google_path": "ofl/bungeeshade",
+   "note": "Vertical signage with drop shade; arcade marquee.",
+   "verified": true
+  },
+  {
+   "family": "Dela Gothic One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "artakana",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Dela+Gothic+One",
+   "google_path": "ofl/delagothicone",
+   "note": "Ultra-heavy Japanese-style gothic with Latin; loud merch tags.",
+   "verified": true
+  },
+  {
+   "family": "Rubik Mono One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Hubert and Fischer",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rubik+Mono+One",
+   "google_path": "ofl/rubikmonoone",
+   "note": "Heavy geometric caps; stickers, game UI.",
+   "verified": true
+  },
+  {
+   "family": "Alfa Slab One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "JM Solé",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Alfa+Slab+One",
+   "google_path": "ofl/alfaslabone",
+   "note": "Heavy slab; posters, wood-type feel.",
+   "verified": true
+  },
+  {
+   "family": "Abril Fatface",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "TypeTogether",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Abril+Fatface",
+   "google_path": "ofl/abrilfatface",
+   "note": "Fat didone; 2012 blog-header cliche, use with an argument.",
+   "verified": true
+  },
+  {
+   "family": "Shrikhand",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Jonny Pinhorn",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Shrikhand",
+   "google_path": "ofl/shrikhand",
+   "note": "Bouncy italic display; Indian sign-painter disco.",
+   "verified": true
+  },
+  {
+   "family": "Bagel Fat One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Kyungwon Kim, JAMO",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bagel+Fat+One",
+   "google_path": "ofl/bagelfatone",
+   "note": "Fat round display; groovy snack packaging.",
+   "verified": true
+  },
+  {
+   "family": "Gluten",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Tyler Finck, ETC",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Gluten",
+   "google_path": "ofl/gluten",
+   "note": "Soft rubbery variable display; playful 70s.",
+   "verified": true
+  },
+  {
+   "family": "Grenze Gotisch",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Grenze+Gotisch",
+   "google_path": "ofl/grenzegotisch",
+   "note": "Variable blackletter thin to black; tattoo, metal.",
+   "verified": true
+  },
+  {
+   "family": "Pirata One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Rodrigo Fuenzalida, Nicolas Massi",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Pirata+One",
+   "google_path": "ofl/pirataone",
+   "note": "Compact blackletter; rap merch, gothic menus.",
+   "verified": true
+  },
+  {
+   "family": "Sedgwick Ave Display",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Pedro Vergani, Kevin Burke",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sedgwick+Ave+Display",
+   "google_path": "ofl/sedgwickavedisplay",
+   "note": "Bronx handstyle by a real graffiti writer.",
+   "verified": true
+  },
+  {
+   "family": "Rubik Spray Paint",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "NaN, Luke Prowse",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rubik+Spray+Paint",
+   "google_path": "ofl/rubikspraypaint",
+   "note": "Rubik with overspray; street stencil.",
+   "verified": true
+  },
+  {
+   "family": "Lexend Zetta",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Lexend+Zetta",
+   "google_path": "ofl/lexendzetta",
+   "note": "Ultra-wide Lexend width; tracked display caps.",
+   "verified": true
+  },
+  {
+   "family": "Permanent Marker",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Font Diner",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Permanent+Marker",
+   "google_path": "apache/permanentmarker",
+   "note": "Real marker caps; the honest handwritten note.",
+   "verified": true
+  },
+  {
+   "family": "Rock Salt",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Sideshow",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rock+Salt",
+   "google_path": "apache/rocksalt",
+   "note": "Scratchy felt pen; DIY and punk.",
+   "verified": true
+  },
+  {
+   "family": "Caveat Brush",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Impallari Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Caveat+Brush",
+   "google_path": "ofl/caveatbrush",
+   "note": "Brush pen notes; annotation arrows.",
+   "verified": true
+  },
+  {
+   "family": "Beth Ellen",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Rob Jelinski, Alyson Fraser Diaz",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Beth+Ellen",
+   "google_path": "ofl/bethellen",
+   "note": "Messy signature handwriting.",
+   "verified": true
+  },
+  {
+   "family": "Shantell Sans",
+   "mood": "handwritten",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Shantell Martin, Arrow Type, Anya Danilova",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Shantell+Sans",
+   "google_path": "ofl/shantellsans",
+   "note": "Variable marker-ish sans with bounce axis; readable handwriting for UI.",
+   "verified": true
+  },
+  {
+   "family": "Reenie Beanie",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "James Grieshaber",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Reenie+Beanie",
+   "google_path": "ofl/reeniebeanie",
+   "note": "Fast ballpoint scrawl; notebook margins.",
+   "verified": true
+  },
+  {
+   "family": "Gochi Hand",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "HT Fonts",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Gochi+Hand",
+   "google_path": "ofl/gochihand",
+   "note": "Rounded schoolkid hand; casual labels.",
+   "verified": true
+  },
+  {
+   "family": "VT323",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Peter Hull",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/VT323",
+   "google_path": "ofl/vt323",
+   "note": "DEC terminal bitmap; CRT text.",
+   "verified": true
+  },
+  {
+   "family": "Silkscreen",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Jason Kottke",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Silkscreen",
+   "google_path": "ofl/silkscreen",
+   "note": "Tiny pixel caps; game-UI labels at multiples of 8px.",
+   "verified": true
+  },
+  {
+   "family": "Pixelify Sans",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Stefie Justprince",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Pixelify+Sans",
+   "google_path": "ofl/pixelifysans",
+   "note": "Weighted pixel sans; 8-bit headlines.",
+   "verified": true
+  },
+  {
+   "family": "Press Start 2P",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "CodeMan38",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Press+Start+2P",
+   "google_path": "ofl/pressstart2p",
+   "note": "Namco arcade bitmap; the obvious pick, so the costume risk is high.",
+   "verified": true
+  },
+  {
+   "family": "DotGothic16",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Fontworks Inc.",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/DotGothic16",
+   "google_path": "ofl/dotgothic16",
+   "note": "Japanese dot-matrix gothic with Latin; LCD and receipt.",
+   "verified": true
+  },
+  {
+   "family": "Workbench",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Jens Kutílek",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Workbench",
+   "google_path": "ofl/workbench",
+   "note": "Amiga-style bitmap with a scanline axis.",
+   "verified": true
+  },
+  {
+   "family": "IBM Plex Sans Thai",
+   "mood": "thai",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Mike Abbink, Bold Monday",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Sans+Thai",
+   "google_path": "ofl/ibmplexsansthai",
+   "note": "Loopless modern Thai with engineered Latin; best bilingual text default. Basic Latin only.",
+   "verified": true
+  },
+  {
+   "family": "IBM Plex Sans Thai Looped",
+   "mood": "thai",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Mike Abbink, Bold Monday",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Sans+Thai+Looped",
+   "google_path": "ofl/ibmplexsansthailooped",
+   "note": "Traditional looped Thai matched to Plex; formal long text.",
+   "verified": true
+  },
+  {
+   "family": "Anuphan",
+   "mood": "thai",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Anuphan",
+   "google_path": "ofl/anuphan",
+   "note": "Cadson Demak loopless Thai+Latin; clean contemporary.",
+   "verified": true
+  },
+  {
+   "family": "Kanit",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Kanit",
+   "google_path": "ofl/kanit",
+   "note": "Heavy loopless Thai; the Bangkok billboard standard (so it is the default, argue for it).",
+   "verified": true
+  },
+  {
+   "family": "Bai Jamjuree",
+   "mood": "thai",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bai+Jamjuree",
+   "google_path": "ofl/baijamjuree",
+   "note": "Squarish techy Thai; street-tech, motorbike.",
+   "verified": true
+  },
+  {
+   "family": "Chakra Petch",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Chakra+Petch",
+   "google_path": "ofl/chakrapetch",
+   "note": "Angular cut-corner Thai; gaming, streetwear.",
+   "verified": true
+  },
+  {
+   "family": "Mitr",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Mitr",
+   "google_path": "ofl/mitr",
+   "note": "Rounded bold loopless Thai; friendly headlines.",
+   "verified": true
+  },
+  {
+   "family": "Trirong",
+   "mood": "thai",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Trirong",
+   "google_path": "ofl/trirong",
+   "note": "Thai serif with a Latin serif; editorial Thai.",
+   "verified": true
+  },
+  {
+   "family": "Taviraj",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Taviraj",
+   "google_path": "ofl/taviraj",
+   "note": "High-contrast Thai serif; luxury.",
+   "verified": true
+  },
+  {
+   "family": "Chonburi",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Chonburi",
+   "google_path": "ofl/chonburi",
+   "note": "High-contrast Thai display; old cinema poster.",
+   "verified": true
+  },
+  {
+   "family": "Sriracha",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sriracha",
+   "google_path": "ofl/sriracha",
+   "note": "Thai handwriting script; market signs.",
+   "verified": true
+  },
+  {
+   "family": "Noto Sans Thai",
+   "mood": "thai",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Google",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Noto+Sans+Thai",
+   "google_path": "ofl/notosansthai",
+   "note": "Fallback coverage only; reads as the system default.",
+   "verified": true
+  },
+  {
+   "family": "Zen Kaku Gothic New",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Yoshimichi Ohira",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Zen+Kaku+Gothic+New",
+   "google_path": "ofl/zenkakugothicnew",
+   "note": "Japanese gothic with a softer, humanist feel than Noto; UI and body.",
+   "verified": true
+  },
+  {
+   "family": "Zen Old Mincho",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Yoshimichi Ohira",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Zen+Old+Mincho",
+   "google_path": "ofl/zenoldmincho",
+   "note": "Japanese mincho with old-style warmth; editorial JP.",
+   "verified": true
+  },
+  {
+   "family": "Shippori Mincho",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "FONTDASU",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Shippori+Mincho",
+   "google_path": "ofl/shipporimincho",
+   "note": "Book mincho with ink-trap feel; literary Japanese.",
+   "verified": true
+  },
+  {
+   "family": "M PLUS 1p",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Coji Morishita, M+ Fonts Project",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/M+PLUS+1p",
+   "google_path": "ofl/mplus1p",
+   "note": "Clean Japanese gothic with a wide weight range.",
+   "verified": true
+  },
+  {
+   "family": "Klee One",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Fontworks Inc.",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Klee+One",
+   "google_path": "ofl/kleeone",
+   "note": "Pencil-written kyokasho style; warm, handwritten-but-legible JP.",
+   "verified": true
+  },
+  {
+   "family": "BIZ UDPGothic",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Type Bank Co., Morisawa Inc.",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/BIZ+UDPGothic",
+   "google_path": "ofl/bizudpgothic",
+   "note": "Morisawa universal-design gothic; accessibility-first JP UI.",
+   "verified": true
+  },
+  {
+   "family": "Kosugi Maru",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "Apache-2.0",
+   "foundry": "MOTOYA",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Kosugi+Maru",
+   "google_path": "apache/kosugimaru",
+   "note": "Rounded Japanese gothic; friendly apps.",
+   "verified": true
+  },
+  {
+   "family": "Noto Serif SC",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Google",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Noto+Serif+SC",
+   "google_path": "ofl/notoserifsc",
+   "note": "Simplified Chinese song/serif; fine default for long text, plain.",
+   "verified": true
+  },
+  {
+   "family": "ZCOOL XiaoWei",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Li Dawei",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/ZCOOL+XiaoWei",
+   "google_path": "ofl/zcoolxiaowei",
+   "note": "Chinese display serif with character; titles.",
+   "verified": true
+  },
+  {
+   "family": "ZCOOL KuaiLe",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Liu Bingke, Yang Kang, Wu Shaojie",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/ZCOOL+KuaiLe",
+   "google_path": "ofl/zcoolkuaile",
+   "note": "Playful Chinese display; youth brands.",
+   "verified": true
+  },
+  {
+   "family": "Ma Shan Zheng",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Ma ShanZheng",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Ma+Shan+Zheng",
+   "google_path": "ofl/mashanzheng",
+   "note": "Chinese brush calligraphy; titles only.",
+   "verified": true
+  },
+  {
+   "family": "LXGW WenKai TC",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "LXGW",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/LXGW+WenKai+TC",
+   "google_path": "ofl/lxgwwenkaitc",
+   "note": "Traditional Chinese kai-style (Klee-derived); warm readable body.",
+   "verified": true
+  },
+  {
+   "family": "Gowun Batang",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Yanghee Ryu",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Gowun+Batang",
+   "google_path": "ofl/gowunbatang",
+   "note": "Korean batang with gentle forms; editorial Korean.",
+   "verified": true
+  },
+  {
+   "family": "IBM Plex Sans KR",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Mike Abbink, Bold Monday",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+   "google_path": "ofl/ibmplexsanskr",
+   "note": "Korean Plex; technical bilingual.",
+   "verified": true
+  },
+  {
+   "family": "Black Han Sans",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Zess Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Black+Han+Sans",
+   "google_path": "ofl/blackhansans",
+   "note": "Heavy Korean display; posters.",
+   "verified": true
+  },
+  {
+   "family": "Noto Sans JP",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Google",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Noto+Sans+JP",
+   "google_path": "ofl/notosansjp",
+   "note": "Coverage fallback; reads as the system default.",
+   "verified": true
+  },
+  {
+   "family": "Zodiak",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/zodiak",
+   "fontshare_slug": "zodiak",
+   "note": "Sharp didone-leaning serif with a real italic; luxe editorial without Playfair.",
+   "verified": true
+  },
+  {
+   "family": "Gambetta",
+   "mood": "editorial-serif",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/gambetta",
+   "fontshare_slug": "gambetta",
+   "note": "Warm transitional serif with a lively italic; long captions and heads.",
+   "verified": true
+  },
+  {
+   "family": "Erode",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/erode",
+   "fontshare_slug": "erode",
+   "note": "Wedgy contemporary serif, slightly brutal; indie magazine.",
+   "verified": true
+  },
+  {
+   "family": "Boska",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/boska",
+   "fontshare_slug": "boska",
+   "note": "Calligraphic high-contrast serif with a dramatic italic; fashion headlines.",
+   "verified": true
+  },
+  {
+   "family": "Melodrama",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/melodrama",
+   "fontshare_slug": "melodrama",
+   "note": "Tall compressed high-contrast display; drama one-sheets.",
+   "verified": true
+  },
+  {
+   "family": "Bespoke Serif",
+   "mood": "editorial-serif",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/bespoke-serif",
+   "fontshare_slug": "bespoke-serif",
+   "note": "Sturdy contemporary serif with italics; documentary titles.",
+   "verified": true
+  },
+  {
+   "family": "Recia",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/recia",
+   "fontshare_slug": "recia",
+   "note": "Sharp wedge serif; bold editorial heads.",
+   "verified": true
+  },
+  {
+   "family": "Sentient",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/sentient",
+   "fontshare_slug": "sentient",
+   "note": "Calm text serif with an italic; voice-over subtitle elegance.",
+   "verified": true
+  },
+  {
+   "family": "General Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/general-sans",
+   "fontshare_slug": "general-sans",
+   "note": "Neutral grotesk with character in a and t; startup without SaaS cliche. SATURATED-ish.",
+   "verified": true
+  },
+  {
+   "family": "Switzer",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/switzer",
+   "fontshare_slug": "switzer",
+   "note": "Swiss neo-grotesk, Helvetica-adjacent; captions and UI labels.",
+   "verified": true
+  },
+  {
+   "family": "Supreme",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/supreme",
+   "fontshare_slug": "supreme",
+   "note": "Geometric grotesk with warm details; product marketing.",
+   "verified": true
+  },
+  {
+   "family": "Author",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/author",
+   "fontshare_slug": "author",
+   "note": "Humanist-leaning sans with calligraphic hints; publishing UI.",
+   "verified": true
+  },
+  {
+   "family": "Clash Grotesk",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/clash-grotesk",
+   "fontshare_slug": "clash-grotesk",
+   "note": "Grotesk sibling of Clash Display; tighter, more usable at text sizes.",
+   "verified": true
+  },
+  {
+   "family": "Satoshi",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/satoshi",
+   "fontshare_slug": "satoshi",
+   "note": "Modernist geometric grotesk. SATURATED: the go-to anti-Inter pick since 2023.",
+   "verified": true
+  },
+  {
+   "family": "Cabinet Grotesk",
+   "mood": "grotesk",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/cabinet-grotesk",
+   "fontshare_slug": "cabinet-grotesk",
+   "note": "Quirky grotesk with tight heavy weights. SATURATED in AI-taste prompts.",
+   "verified": true
+  },
+  {
+   "family": "Tanker",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/tanker",
+   "fontshare_slug": "tanker",
+   "note": "Heavy squared condensed caps with chiselled corners; streetwear tags. No currency glyphs beyond basics, check.",
+   "verified": true
+  },
+  {
+   "family": "Khand",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "via Fontshare",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/khand",
+   "fontshare_slug": "khand",
+   "note": "Condensed Latin + Devanagari; sports and Indian market.",
+   "verified": true
+  },
+  {
+   "family": "Panchang",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/panchang",
+   "fontshare_slug": "panchang",
+   "note": "Super-wide geometric caps; luxury streetwear.",
+   "verified": true
+  },
+  {
+   "family": "Nippo",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/nippo",
+   "fontshare_slug": "nippo",
+   "note": "Rounded square display; arcade, Y2K hardware.",
+   "verified": true
+  },
+  {
+   "family": "Clash Display",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/clash-display",
+   "fontshare_slug": "clash-display",
+   "note": "Fashion grotesk with ink traps. SATURATED for drops and launches.",
+   "verified": true
+  },
+  {
+   "family": "Chillax",
+   "mood": "display",
+   "use": "both",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/chillax",
+   "fontshare_slug": "chillax",
+   "note": "Rounded soft grotesk with 70s curves; relaxed product copy.",
+   "verified": true
+  },
+  {
+   "family": "Stardom",
+   "mood": "display",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/stardom",
+   "fontshare_slug": "stardom",
+   "note": "Swashy 70s glam serif; disco poster.",
+   "verified": true
+  },
+  {
+   "family": "Telma",
+   "mood": "display",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/telma",
+   "fontshare_slug": "telma",
+   "note": "Upright retro script with weights; 60s-70s signage.",
+   "verified": true
+  },
+  {
+   "family": "Array",
+   "mood": "display",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/array",
+   "fontshare_slug": "array",
+   "note": "Modular geometric display; tech posters.",
+   "verified": true
+  },
+  {
+   "family": "Technor",
+   "mood": "display",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/technor",
+   "fontshare_slug": "technor",
+   "note": "Squared techno sans; hardware and motorsport.",
+   "verified": true
+  },
+  {
+   "family": "Excon",
+   "mood": "display",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/excon",
+   "fontshare_slug": "excon",
+   "note": "Geometric with cut terminals; sport and gaming.",
+   "verified": true
+  },
+  {
+   "family": "Comico",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/comico",
+   "fontshare_slug": "comico",
+   "note": "Comic hand-lettering; meme captions.",
+   "verified": true
+  },
+  {
+   "family": "Sharpie",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "ITF-FFL",
+   "foundry": "Indian Type Foundry",
+   "source": "fontshare",
+   "url": "https://www.fontshare.com/fonts/sharpie",
+   "fontshare_slug": "sharpie",
+   "note": "Marker-like sans with weights; casual notes that stay readable.",
+   "verified": true
+  },
+  {
+   "family": "Lineal",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Frank Adebiaye, Anton Moglia, Ariel Martín Pérez)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/lineal/",
+   "note": "Single-line stroked geometry; techno flyers, thin and odd.",
+   "verified": true,
+   "licence_url": "https://gitlab.com/velvetyne/lineal"
+  },
+  {
+   "family": "Ouroboros",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Ariel Martín Pérez)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/ouroboros/",
+   "note": "Bulbous ligature-heavy display; acid graphic merch.",
+   "verified": true,
+   "licence_url": "https://gitlab.com/velvetyne/ouroboros"
+  },
+  {
+   "family": "Sporting Grotesque",
+   "mood": "grotesk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Lucas Le Bihan)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/sporting-grotesque/",
+   "note": "Squashed weird grotesk; club flyers. Licence file not fetched (Velvetyne publishes under OFL; check the zip).",
+   "verified": false
+  },
+  {
+   "family": "Basteleur",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Keussel)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/basteleur/",
+   "note": "Woodcut-ish quirky serif; bookshop, handmade.",
+   "verified": true,
+   "licence_url": "https://gitlab.com/velvetyne/basteleur"
+  },
+  {
+   "family": "VG5000",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Justin Bihan)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/vg5000/",
+   "note": "Pixel-ish face after a 1984 Philips computer; retro tech with a queer edge.",
+   "verified": true,
+   "licence_url": "https://gitlab.com/velvetyne/vg5000"
+  },
+  {
+   "family": "Interlope",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/interlope/",
+   "note": "Interlaced vintage cursive; perfume labels, display only.",
+   "verified": true,
+   "licence_url": "https://gitlab.com/velvetyne/interlope"
+  },
+  {
+   "family": "Avara",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Velvetyne (Raphaël Bastide)",
+   "source": "velvetyne",
+   "url": "https://velvetyne.fr/fonts/avara/",
+   "note": "Pointed serif with heavy wedges; experimental editorial. Licence file not fetched (Velvetyne publishes under OFL; check the zip).",
+   "verified": false
+  },
+  {
+   "family": "Mazius Display",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo (Alessio Mazzarotto)",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/mazius-display",
+   "note": "Ornamental hairline display serif; perfume, luxury.",
+   "verified": true
+  },
+  {
+   "family": "Sneaky Times",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/sneaky-times",
+   "note": "Times-ish serif with mischievous cuts; ironic editorial.",
+   "verified": true
+  },
+  {
+   "family": "Apfel Grotezk",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo (Luigi Gorlero)",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/apfel-grotezk",
+   "note": "Off-kilter grotesk with odd details; Italian indie studio look.",
+   "verified": true
+  },
+  {
+   "family": "Mattone",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo (Jules Durand)",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/mattone",
+   "note": "Brick-like wide geometric; brutalist labels.",
+   "verified": true
+  },
+  {
+   "family": "Ronzino",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/ronzino",
+   "note": "Compact grotesk with a hint of the 70s; readable captions.",
+   "verified": true
+  },
+  {
+   "family": "Necto Mono",
+   "mood": "mono",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Collletttivo",
+   "source": "collletttivo",
+   "url": "https://github.com/collletttivo/necto-mono",
+   "note": "Mono with odd geometric cuts; designer terminal.",
+   "verified": true
+  },
+  {
+   "family": "Chunk",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "League of Moveable Type (Meredith Mandel)",
+   "source": "league-of-moveable-type",
+   "url": "https://github.com/theleagueof/chunk",
+   "note": "Ultra-bold slab (ChunkFive); 70s Americana, record store.",
+   "verified": true
+  },
+  {
+   "family": "Knewave",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "League of Moveable Type (Tyler Finck)",
+   "source": "league-of-moveable-type",
+   "url": "https://github.com/theleagueof/knewave",
+   "note": "Fat brush caps; skate, surf, mixtape.",
+   "verified": true
+  },
+  {
+   "family": "Ostrich Sans",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "League of Moveable Type (Tyler Finck)",
+   "source": "league-of-moveable-type",
+   "url": "https://github.com/theleagueof/ostrich-sans",
+   "note": "Long-legged condensed caps with inline and dashed cuts; gig posters.",
+   "verified": true
+  },
+  {
+   "family": "Blackout",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "League of Moveable Type (Tyler Finck)",
+   "source": "league-of-moveable-type",
+   "url": "https://github.com/theleagueof/blackout",
+   "note": "Ultra-black condensed with filled counters; loud posters.",
+   "verified": true
+  },
+  {
+   "family": "Departure Mono",
+   "mood": "mono",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Helena Zhang",
+   "source": "github",
+   "url": "https://github.com/rektdeckard/departure-mono",
+   "note": "Pixel-grid monospace; terminal and retro computing with taste.",
+   "verified": true
+  },
+  {
+   "family": "Bagnard",
+   "mood": "editorial-serif",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Sebastien Sanfilippo",
+   "source": "github",
+   "url": "https://github.com/sebsan/bagnard",
+   "note": "Napoleonic-graffiti serif, wide and stiff; poster heads.",
+   "verified": true
+  },
+  {
+   "family": "Chomsky",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Fredrick Brennan",
+   "source": "github",
+   "url": "https://github.com/ctrlcctrlv/chomsky",
+   "note": "NYT-masthead blackletter; mastheads, rap merch.",
+   "verified": true
+  },
+  {
+   "family": "Pretendard",
+   "mood": "cjk",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Kil Hyung-jin (orioncactus)",
+   "source": "github",
+   "url": "https://github.com/orioncactus/pretendard",
+   "note": "Korean + Latin UI sans (Inter-derived Latin, Source Han Korean); the Korean UI standard.",
+   "verified": true
+  },
+  {
+   "family": "LXGW WenKai",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "LXGW",
+   "source": "github",
+   "url": "https://github.com/lxgw/LxgwWenKai",
+   "note": "Chinese kai-style based on Klee One; warm, readable body and titles.",
+   "verified": true
+  },
+  {
+   "family": "Josefin Sans",
+   "mood": "grotesk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Santiago Orozco",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Josefin+Sans",
+   "google_path": "ofl/josefinsans",
+   "note": "Geometric sans with 1920s proportions (low x-height); Bauhaus, Deco and city-pop Latin.",
+   "verified": true
+  },
+  {
+   "family": "Jost",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Owen Earl",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Jost",
+   "google_path": "ofl/jost",
+   "note": "Futura-style geometric with Cyrillic; the honest free stand-in for Futura.",
+   "verified": true
+  },
+  {
+   "family": "League Spartan",
+   "mood": "grotesk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Matt Bailey, Tyler Finck",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/League+Spartan",
+   "google_path": "ofl/leaguespartan",
+   "note": "Bold geometric caps from the League of Moveable Type; Bauhaus and streetwear headlines.",
+   "verified": true
+  },
+  {
+   "family": "Poiret One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Denis Masharov",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Poiret+One",
+   "google_path": "ofl/poiretone",
+   "note": "Thin Deco geometric display with Cyrillic; headlines only, it breaks at small sizes.",
+   "verified": true
+  },
+  {
+   "family": "Russo One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Jovanny Lemonad",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Russo+One",
+   "google_path": "ofl/russoone",
+   "note": "Heavy squared sans with Cyrillic; Constructivist and sport headlines.",
+   "verified": true
+  },
+  {
+   "family": "PT Sans Narrow",
+   "mood": "condensed-caps",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "ParaType",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/PT+Sans+Narrow",
+   "google_path": "ofl/ptsansnarrow",
+   "note": "ParaType narrow humanist with full Cyrillic; captions and secondary lines on Constructivist work.",
+   "verified": true
+  },
+  {
+   "family": "Ruslan Display",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Oleg Snarsky, Denis Masharov, Vladimir Rabdu",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Ruslan+Display",
+   "google_path": "ofl/ruslandisplay",
+   "note": "Cyrillic-first display caps; poster titles that need real Russian letterforms.",
+   "verified": true
+  },
+  {
+   "family": "Limelight",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Nicole Fally, Sorkin Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Limelight",
+   "google_path": "ofl/limelight",
+   "note": "High-contrast Art Deco display; cinema and casino signage.",
+   "verified": true
+  },
+  {
+   "family": "Cinzel Decorative",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Natanael Gama",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Cinzel+Decorative",
+   "google_path": "ofl/cinzeldecorative",
+   "note": "Roman inscriptional caps with swash flourishes; Nouveau and label small caps, sparingly.",
+   "verified": true
+  },
+  {
+   "family": "Federant",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cyreal",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Federant",
+   "google_path": "ofl/federant",
+   "note": "Display with Nouveau-era curves; one word at a time.",
+   "verified": true
+  },
+  {
+   "family": "IM Fell English",
+   "mood": "text-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Igino Marini",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IM+Fell+English",
+   "google_path": "ofl/imfellenglish",
+   "note": "Igino Marini digitisation of the 17th-century Fell types; real old-press texture.",
+   "verified": true
+  },
+  {
+   "family": "IM Fell DW Pica",
+   "mood": "text-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Igino Marini",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/IM+Fell+DW+Pica",
+   "google_path": "ofl/imfelldwpica",
+   "note": "Fell type in the DW Pica cut; apothecary and archival body text.",
+   "verified": true
+  },
+  {
+   "family": "Rye",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Nicole Fally",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rye",
+   "google_path": "ofl/rye",
+   "note": "Western wood-type decorative display; Victorian labels, roadside and casino.",
+   "verified": true
+  },
+  {
+   "family": "Sancreek",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sancreek",
+   "google_path": "ofl/sancreek",
+   "note": "Wild-West wood-type display; one headline per piece.",
+   "verified": true
+  },
+  {
+   "family": "Ultra",
+   "mood": "display",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Astigmatic",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Ultra",
+   "google_path": "apache/ultra",
+   "note": "Fat-face slab display (Apache); bold labels and chrome titles.",
+   "verified": true
+  },
+  {
+   "family": "Holtwood One SC",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Holtwood+One+SC",
+   "google_path": "ofl/holtwoodonesc",
+   "note": "Wide wood-type slab small caps; varsity and Victorian labels.",
+   "verified": true
+  },
+  {
+   "family": "Old Standard TT",
+   "mood": "text-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Alexey Kryukov",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Old+Standard+TT",
+   "google_path": "ofl/oldstandardtt",
+   "note": "Revival of late-19th-century modern serif, with Cyrillic; period text and captions.",
+   "verified": true
+  },
+  {
+   "family": "Archivo Black",
+   "mood": "grotesk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Archivo+Black",
+   "google_path": "ofl/archivoblack",
+   "note": "Heaviest Archivo cut; neo-brutalist and streetwear headlines.",
+   "verified": true
+  },
+  {
+   "family": "Barlow",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Jeremy Tribby",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Barlow",
+   "google_path": "ofl/barlow",
+   "note": "Slightly rounded grotesk modelled on California road signs; spec sheets and labels.",
+   "verified": true
+  },
+  {
+   "family": "Libre Caslon Text",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Pablo Impallari",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Libre+Caslon+Text",
+   "google_path": "ofl/librecaslontext",
+   "note": "Caslon revival tuned for screen body text; archival and scientific copy.",
+   "verified": true
+  },
+  {
+   "family": "Sorts Mill Goudy",
+   "mood": "text-serif",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Barry Schwartz",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sorts+Mill+Goudy",
+   "google_path": "ofl/sortsmillgoudy",
+   "note": "Goudy Oldstyle revival; warm book text for archival work.",
+   "verified": true
+  },
+  {
+   "family": "Barlow Semi Condensed",
+   "mood": "condensed-caps",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Jeremy Tribby",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Barlow+Semi+Condensed",
+   "google_path": "ofl/barlowsemicondensed",
+   "note": "Barlow at semi-condensed width; map labels and dense tables.",
+   "verified": true
+  },
+  {
+   "family": "Overpass Mono",
+   "mood": "mono",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Delve Withrington, Dave Bailey, Thomas Jockin",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Overpass+Mono",
+   "google_path": "ofl/overpassmono",
+   "note": "Mono companion to Overpass (Highway Gothic roots); map and spec labels.",
+   "verified": true
+  },
+  {
+   "family": "Commit Mono",
+   "mood": "mono",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Eigil Nikolajsen",
+   "source": "github",
+   "url": "https://github.com/eigilnikolajsen/commit-mono",
+   "licence_url": "https://raw.githubusercontent.com/eigilnikolajsen/commit-mono/main/LICENSE-FONT",
+   "note": "Neutral coding mono with smart kerning; terminal UIs and data.",
+   "verified": true
+  },
+  {
+   "family": "D-DIN",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Datto",
+   "source": "github",
+   "url": "https://github.com/amcchord/datto-d-din",
+   "licence_url": "https://raw.githubusercontent.com/amcchord/datto-d-din/master/OFL-1.1.txt",
+   "note": "Datto DIN-style family with Condensed and Expanded widths; spec sheets, gear labels, data. Reserved Font Names D-DIN, D-DIN Condensed, D-DIN Expanded: rename if you modify.",
+   "verified": true
+  },
+  {
+   "family": "Special Elite",
+   "mood": "display",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Astigmatic",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Special+Elite",
+   "google_path": "apache/specialelite",
+   "note": "Worn typewriter face (Apache); zines and Xerox punk, short lines only.",
+   "verified": true
+  },
+  {
+   "family": "Corben",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Corben",
+   "google_path": "ofl/corben",
+   "note": "Soft round serif display with a Cooper-like warmth; 70s headlines.",
+   "verified": true
+  },
+  {
+   "family": "Rammetto One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Rammetto+One",
+   "google_path": "ofl/rammettoone",
+   "note": "Heavy rounded display; funk and kids-show headlines.",
+   "verified": true
+  },
+  {
+   "family": "Bungee",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "David Jonathan Ross",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bungee",
+   "google_path": "ofl/bungee",
+   "note": "David Jonathan Ross signage family, horizontal and vertical; Memphis, rave, skate.",
+   "verified": true
+  },
+  {
+   "family": "Bungee Inline",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "David Jonathan Ross",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bungee+Inline",
+   "google_path": "ofl/bungeeinline",
+   "note": "Bungee with an inline cut; neon and casino signs.",
+   "verified": true
+  },
+  {
+   "family": "Zen Maru Gothic",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Yoshimichi Ohira",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Zen+Maru+Gothic",
+   "google_path": "ofl/zenmarugothic",
+   "note": "Rounded Japanese gothic with Latin; city pop and friendly product copy.",
+   "verified": true
+  },
+  {
+   "family": "M PLUS Rounded 1c",
+   "mood": "cjk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Coji Morishita, M+ Fonts Project",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+   "google_path": "ofl/mplusrounded1c",
+   "note": "Rounded Japanese sans from the M+ project; 80s Japanese pop moments.",
+   "verified": true
+  },
+  {
+   "family": "Kaisei Decol",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Font-Kai",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Kaisei+Decol",
+   "google_path": "ofl/kaiseidecol",
+   "note": "Decorative Japanese mincho; city pop titles.",
+   "verified": true
+  },
+  {
+   "family": "Yellowtail",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Astigmatic",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Yellowtail",
+   "google_path": "apache/yellowtail",
+   "note": "Sign-painter brush script (Apache); roadside signs, casino and city pop accents.",
+   "verified": true
+  },
+  {
+   "family": "Tilt Warp",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Andy Clymer",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Tilt+Warp",
+   "google_path": "ofl/tiltwarp",
+   "note": "Variable display with a perspective-warp axis; acid and rave titles.",
+   "verified": true
+  },
+  {
+   "family": "Tilt Neon",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Andy Clymer",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Tilt+Neon",
+   "google_path": "ofl/tiltneon",
+   "note": "Monoline neon-tube display; sign moments at night.",
+   "verified": true
+  },
+  {
+   "family": "Black Ops One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "James Grieshaber, Eben Sorkin",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Black+Ops+One",
+   "google_path": "ofl/blackopsone",
+   "note": "Stencil-cut heavy display; mixtape and military-surplus titles.",
+   "verified": true
+  },
+  {
+   "family": "Bowlby One SC",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bowlby+One+SC",
+   "google_path": "ofl/bowlbyonesc",
+   "note": "Fat poster small caps; skate decks and bling titles.",
+   "verified": true
+  },
+  {
+   "family": "Libre Franklin",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Impallari Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Libre+Franklin",
+   "google_path": "ofl/librefranklin",
+   "note": "Franklin Gothic revival with Cyrillic; 90s cover type and newspaper heads.",
+   "verified": true
+  },
+  {
+   "family": "Archivo Narrow",
+   "mood": "condensed-caps",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Archivo+Narrow",
+   "google_path": "ofl/archivonarrow",
+   "note": "Archivo at narrow width; logos and cover type where a condensed grotesk is period-correct.",
+   "verified": true
+  },
+  {
+   "family": "Audiowide",
+   "mood": "wide-y2k",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Astigmatic",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Audiowide",
+   "google_path": "ofl/audiowide",
+   "note": "Rounded-square tech display. Scoped: Y2K chrome display lines only; elsewhere it is the stock sci-fi face.",
+   "verified": true
+  },
+  {
+   "family": "Source Sans 3",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Paul D. Hunt",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Source+Sans+3",
+   "google_path": "ofl/sourcesans3",
+   "note": "Adobe humanist sans with Cyrillic; a free stand-in for Frutiger/Myriad-era UI.",
+   "verified": true
+  },
+  {
+   "family": "Fira Sans",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Carrois Apostrophe",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Fira+Sans",
+   "google_path": "ofl/firasans",
+   "note": "Humanist sans from Carrois for Mozilla, with Cyrillic; Frutiger Aero UI text.",
+   "verified": true
+  },
+  {
+   "family": "Commissioner",
+   "mood": "grotesk",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Kostas Bartsokas",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Commissioner",
+   "google_path": "ofl/commissioner",
+   "note": "Variable sans with a flare axis toward humanist forms; soft product UI.",
+   "verified": true
+  },
+  {
+   "family": "Tiny5",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Stefan Schmidt",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Tiny5",
+   "google_path": "ofl/tiny5",
+   "note": "5px pixel font with Cyrillic; game UI at integer scales.",
+   "verified": true
+  },
+  {
+   "family": "Micro 5",
+   "mood": "pixel",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Sarah Cadigan-Fried",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Micro+5",
+   "google_path": "ofl/micro5",
+   "note": "Tiny 5px bitmap face; HUD labels at integer scales.",
+   "verified": true
+  },
+  {
+   "family": "Fredoka",
+   "mood": "display",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Milena Brandão, Hafontia",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Fredoka",
+   "google_path": "ofl/fredoka",
+   "note": "Rounded variable sans; toys and kids product, kept to one or two weights.",
+   "verified": true
+  },
+  {
+   "family": "Baloo 2",
+   "mood": "display",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Ek Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Baloo+2",
+   "google_path": "ofl/baloo2",
+   "note": "Ek Type rounded display with Devanagari siblings; kidcore and friendly signage.",
+   "verified": true
+  },
+  {
+   "family": "Chewy",
+   "mood": "display",
+   "use": "display",
+   "licence": "Apache-2.0",
+   "foundry": "Sideshow",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Chewy",
+   "google_path": "apache/chewy",
+   "note": "Bouncy cartoon display (Apache); toy packaging headlines.",
+   "verified": true
+  },
+  {
+   "family": "Mochiy Pop One",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "FONTDASU",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Mochiy+Pop+One",
+   "google_path": "ofl/mochiypopone",
+   "note": "Chunky Japanese pop display; kidcore and toy titles.",
+   "verified": true
+  },
+  {
+   "family": "Big Shoulders Stencil",
+   "mood": "condensed-caps",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Patric King",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Big+Shoulders+Stencil",
+   "google_path": "ofl/bigshouldersstencil",
+   "note": "Stencil cut of Big Shoulders with opsz; workwear and crate labels.",
+   "verified": true
+  },
+  {
+   "family": "Saira Stencil One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Hector Gatti, Omnibus-Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Saira+Stencil+One",
+   "google_path": "ofl/sairastencilone",
+   "note": "Wide stencil display; workwear and equipment marks.",
+   "verified": true
+  },
+  {
+   "family": "Stardos Stencil",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Stardos+Stencil",
+   "google_path": "ofl/stardosstencil",
+   "note": "Classic military-style stencil; gear and crate labels.",
+   "verified": true
+  },
+  {
+   "family": "Graduate",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Eduardo Tunni",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Graduate",
+   "google_path": "ofl/graduate",
+   "note": "Collegiate block slab; varsity lettering.",
+   "verified": true
+  },
+  {
+   "family": "Bevan",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Vernon Adams",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Bevan",
+   "google_path": "ofl/bevan",
+   "note": "Heavy slab display; varsity and roadside signs.",
+   "verified": true
+  },
+  {
+   "family": "Racing Sans One",
+   "mood": "display",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Impallari Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Racing+Sans+One",
+   "google_path": "ofl/racingsansone",
+   "note": "Italic speed display; roadside and racing signage.",
+   "verified": true
+  },
+  {
+   "family": "Prompt",
+   "mood": "thai",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Prompt",
+   "google_path": "ofl/prompt",
+   "note": "Cadson Demak loopless Thai + Latin sans; street signage and UI.",
+   "verified": true
+  },
+  {
+   "family": "Pridi",
+   "mood": "thai",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Pridi",
+   "google_path": "ofl/pridi",
+   "note": "Cadson Demak Thai + Latin slab serif; warm text and headings.",
+   "verified": true
+  },
+  {
+   "family": "Sarabun",
+   "mood": "thai",
+   "use": "text",
+   "licence": "OFL-1.1",
+   "foundry": "Suppakit Chalermlarp",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Sarabun",
+   "google_path": "ofl/sarabun",
+   "note": "Thai + Latin text face; official documents and long copy.",
+   "verified": true
+  },
+  {
+   "family": "Itim",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Itim",
+   "google_path": "ofl/itim",
+   "note": "Cadson Demak marker-hand Thai + Latin; menus and casual signs.",
+   "verified": true
+  },
+  {
+   "family": "Pattaya",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Pattaya",
+   "google_path": "ofl/pattaya",
+   "note": "Cadson Demak brush display for Thai, Latin and Cyrillic; film-poster credits.",
+   "verified": true
+  },
+  {
+   "family": "Srisakdi",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Srisakdi",
+   "google_path": "ofl/srisakdi",
+   "note": "Traditional decorative Thai display; ornament moments with care.",
+   "verified": true
+  },
+  {
+   "family": "Charmonman",
+   "mood": "thai",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Cadson Demak",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Charmonman",
+   "google_path": "ofl/charmonman",
+   "note": "Thai + Latin calligraphic hand; elegant invitations and craft labels.",
+   "verified": true
+  },
+  {
+   "family": "Yuji Syuku",
+   "mood": "cjk",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Kinuta Font Factory",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Yuji+Syuku",
+   "google_path": "ofl/yujisyuku",
+   "note": "Brush-shaped Japanese mincho; ukiyo-e and traditional titles.",
+   "verified": true
+  },
+  {
+   "family": "Caveat",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Impallari Type",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Caveat",
+   "google_path": "ofl/caveat",
+   "note": "Casual handwriting with Cyrillic; short notes only, letters repeat in long copy.",
+   "verified": true
+  },
+  {
+   "family": "Patrick Hand",
+   "mood": "handwritten",
+   "use": "display",
+   "licence": "OFL-1.1",
+   "foundry": "Patrick Wagesreiter",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Patrick+Hand",
+   "google_path": "ofl/patrickhand",
+   "note": "Neat print handwriting; sketchbook labels.",
+   "verified": true
+  },
+  {
+   "family": "Lora",
+   "mood": "text-serif",
+   "use": "both",
+   "licence": "OFL-1.1",
+   "foundry": "Cyreal",
+   "source": "google-fonts",
+   "url": "https://fonts.google.com/specimen/Lora",
+   "google_path": "ofl/lora",
+   "note": "Calligraphic contemporary serif with Cyrillic; organic and editorial body. Saturated as the \"warm serif\" default, argue for it.",
+   "verified": true
+  }
+ ],
+ "pairings": [
+  {
+   "name": "Newsroom",
+   "moods": [
+    "editorial-serif",
+    "grotesk"
+   ],
+   "display": "Newsreader",
+   "text": "Hanken Grotesk",
+   "accent": null,
+   "use": "editorial product, blog, long-read app",
+   "why": "Newsreader drawn for news with optical sizes; Hanken is a neutral grotesk for UI chrome, so the serif carries voice and the sans carries controls."
+  },
+  {
+   "name": "Grower's Journal",
+   "moods": [
+    "editorial-serif",
+    "grotesk",
+    "mono"
+   ],
+   "display": "Fraunces",
+   "text": "Familjen Grotesk",
+   "accent": "IBM Plex Mono",
+   "use": "food, craft, agriculture documentary",
+   "why": "Fraunces at opsz 144 + SOFT 100 reads soft and handmade; Familjen has tight curves that echo it; Plex Mono only for dates and measurements."
+  },
+  {
+   "name": "Cover Line",
+   "moods": [
+    "editorial-serif",
+    "grotesk"
+   ],
+   "display": "Gloock",
+   "text": "Switzer",
+   "accent": null,
+   "use": "magazine cover, culture newsletter",
+   "why": "Contrast on two axes at once: high-contrast chunky serif vs. monoline Swiss grotesk. Gloock has no italic, so emphasis lives in Switzer weight."
+  },
+  {
+   "name": "Reserve",
+   "moods": [
+    "editorial-serif",
+    "grotesk"
+   ],
+   "display": "Boska",
+   "text": "Switzer",
+   "accent": null,
+   "use": "luxury product, fashion, hospitality",
+   "why": "Replaces Playfair + Montserrat: Boska italic gives the calligraphic stress, Switzer light with +0.08em caps tracking gives quiet labels."
+  },
+  {
+   "name": "Drop Day",
+   "moods": [
+    "condensed-caps",
+    "grotesk",
+    "mono"
+   ],
+   "display": "Tanker",
+   "text": "Switzer",
+   "accent": "Departure Mono",
+   "use": "streetwear drop, merch, event",
+   "why": "Squared condensed caps carry the shout in little width; Switzer stays invisible; Departure Mono for sizes, prices and drop times."
+  },
+  {
+   "name": "One-Sheet",
+   "moods": [
+    "editorial-serif",
+    "text-serif"
+   ],
+   "display": "Melodrama",
+   "text": "Sentient",
+   "accent": null,
+   "use": "film, documentary, cinematic story",
+   "why": "Tall compressed high-contrast display vs. calm text serif with a true italic for credits and voice-over lines."
+  },
+  {
+   "name": "Edit House",
+   "moods": [
+    "editorial-serif",
+    "grotesk"
+   ],
+   "display": "Redaction",
+   "text": "Hanken Grotesk",
+   "accent": null,
+   "use": "investigative, studio explainer, zine",
+   "why": "Redaction comes with degraded siblings (Redaction 10-100) so the same voice can decay on purpose; Hanken keeps captions neutral."
+  },
+  {
+   "name": "Scoreboard",
+   "moods": [
+    "condensed-caps",
+    "grotesk",
+    "mono"
+   ],
+   "display": "Big Shoulders",
+   "text": "IBM Plex Sans",
+   "accent": "IBM Plex Mono",
+   "use": "sports, industrial, data-heavy marketing",
+   "why": "Both are engineered faces; condensed heads save width for long names, Plex Mono gives tabular stats."
+  },
+  {
+   "name": "One Family, Two Sizes",
+   "moods": [
+    "grotesk"
+   ],
+   "display": "Bricolage Grotesque",
+   "text": "Bricolage Grotesque",
+   "accent": null,
+   "use": "product brand where the voice is quirky but the UI must be calm",
+   "why": "opsz axis does the pairing: display cut (opsz 96, wght 800) gets ink traps and quirks, text cut (opsz 12) stays plain. One file, zero mismatch."
+  },
+  {
+   "name": "Docs",
+   "moods": [
+    "text-serif",
+    "mono"
+   ],
+   "display": "Source Serif 4",
+   "text": "Source Serif 4",
+   "accent": "JetBrains Mono",
+   "use": "documentation, knowledge base, long technical reads",
+   "why": "Source Serif display opsz for heads, text opsz for body; JetBrains Mono has a tall x-height that sits level with the serif in inline code."
+  },
+  {
+   "name": "News App",
+   "moods": [
+    "grotesk",
+    "text-serif"
+   ],
+   "display": "Schibsted Grotesk",
+   "text": "Literata",
+   "accent": null,
+   "use": "reading app, newsletter archive",
+   "why": "Grotesk for chrome, headlines and navigation; Literata was built for e-reading so articles stay comfortable at 18px."
+  },
+  {
+   "name": "Bakery",
+   "moods": [
+    "editorial-serif",
+    "grotesk"
+   ],
+   "display": "Young Serif",
+   "text": "Albert Sans",
+   "accent": null,
+   "use": "food, bakery, cafe, craft shop",
+   "why": "Heavy warm old-style serif looks printed on a paper bag; Albert Sans is clean Scandinavian so menus and prices stay legible."
+  },
+  {
+   "name": "Gallery",
+   "moods": [
+    "wide-y2k",
+    "mono"
+   ],
+   "display": "Syne",
+   "text": "Fragment Mono",
+   "accent": null,
+   "use": "art centre, portfolio, gallery",
+   "why": "Syne ExtraBold goes very wide for one-word heads; Fragment Mono is Helvetica-flavoured so captions read as wall labels, not code."
+  },
+  {
+   "name": "Two Tongues",
+   "moods": [
+    "thai",
+    "editorial-serif"
+   ],
+   "display": "Chonburi",
+   "text": "Anuphan",
+   "accent": "IBM Plex Mono",
+   "use": "Thai + English bilingual brand",
+   "why": "Chonburi is high-contrast Thai display with matching Latin; Anuphan is loopless Thai + Latin from the same foundry (Cadson Demak) so both scripts share metrics."
+  },
+  {
+   "name": "Night Market",
+   "moods": [
+    "thai",
+    "grotesk"
+   ],
+   "display": "Kanit",
+   "text": "IBM Plex Sans Thai",
+   "accent": "Chakra Petch",
+   "use": "Thai street promo, food stall, nightlife",
+   "why": "Kanit Black Italic is the Bangkok billboard voice; Plex Sans Thai keeps body text calm; Chakra Petch only for prices and tags."
+  },
+  {
+   "name": "Mincho Editorial",
+   "moods": [
+    "cjk"
+   ],
+   "display": "Shippori Mincho",
+   "text": "Zen Kaku Gothic New",
+   "accent": null,
+   "use": "Japanese editorial, culture site",
+   "why": "Book mincho for heads and pull quotes, a softer gothic than Noto for UI and body; both avoid the default system look."
+  },
+  {
+   "name": "Width Axis",
+   "moods": [
+    "grotesk"
+   ],
+   "display": "Archivo",
+   "text": "Archivo",
+   "accent": "Azeret Mono",
+   "use": "dashboard, data product, fintech",
+   "why": "Archivo wdth 62 for dense table headers and wdth 100 for body: one family, real contrast, consistent metrics; Azeret Mono for figures."
+  },
+  {
+   "name": "Group Chat",
+   "moods": [
+    "display",
+    "grotesk",
+    "handwritten"
+   ],
+   "display": "Dela Gothic One",
+   "text": "Schibsted Grotesk",
+   "accent": "Permanent Marker",
+   "use": "meme, internet culture, youth brand",
+   "why": "Ultra-heavy gothic for the shout, newsroom grotesk for the joke setup, marker only for one annotation."
+  },
+  {
+   "name": "Edit Bay",
+   "moods": [
+    "editorial-serif",
+    "condensed-caps"
+   ],
+   "display": "Hedvig Letters Serif",
+   "text": "Antonio",
+   "accent": null,
+   "use": "video channel, creator brand, music",
+   "why": "Sharp quirky serif for titles against tall condensed caps for labels; contrast in width and stroke at once."
+  },
+  {
+   "name": "Dev Tool",
+   "moods": [
+    "mono",
+    "grotesk"
+   ],
+   "display": "Martian Mono",
+   "text": "Rethink Sans",
+   "accent": null,
+   "use": "developer tool landing (instead of Space Grotesk + JetBrains)",
+   "why": "Martian Mono has a width axis so the headline can go wide; Rethink Sans is a crisp grotesk for prose. Mono earns its place because the product is code."
+  },
+  {
+   "name": "Heritage",
+   "moods": [
+    "text-serif",
+    "grotesk"
+   ],
+   "display": "Besley",
+   "text": "Public Sans",
+   "accent": null,
+   "use": "institution, heritage brand, civic",
+   "why": "Clarendon-style serif carries 19th-century confidence; Public Sans is the US government neutral, so the pair reads trustworthy without being stuffy."
+  }
+ ]
+}

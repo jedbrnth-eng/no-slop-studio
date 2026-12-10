@@ -1,6 +1,6 @@
 # Prompt craft: from a vague ask to a shot list
 
-This is the art half of the old better-prompt skill. Use it for two things: turning a rough ask ("make a sick banner", "less AI", "/better prompt" on an image idea) into a brief, and writing prompts for image, video and 3D generators.
+Use this file for two things: turning a rough ask ("make a sick banner", "less AI", "make this prompt better" on an image idea) into a brief, and writing prompts for image, video and 3D generators.
 
 ## 1. Rewrite the ask (show it, then run it)
 
@@ -54,7 +54,10 @@ Rules:
 
 ## 5. Model routing
 
-The house file lists the generators the owner actually has, with their quotas and costs. General defaults:
+Full atlas with current model ids, strengths, reference-image support and consistency tricks: `generators.md`.
+Run `scripts/studio.py doctor` to see which routes this machine really has, and `scripts/gen_image.py` to call
+them with provenance written automatically. The house file lists the generators the owner actually has, with their
+quotas and costs. General defaults:
 - Clean text, UI and style matching from a reference image: a GPT-image-class model.
 - A free or quota alternative: a Gemini-image-class model (small text often garbles).
 - Photoreal people, motion and ads: a video and ads platform (Higgsfield-class), within budget.
