@@ -347,10 +347,10 @@ Run this on every reel and video ad before calling it ready. Report the results 
 
 ## Sources
 
-- `social-reel-production` skill (Hermes): reach playbook, 5-beat story arc (after Mino Lee's framework), editorial explainer study, AI video generator lessons, duality beat-flash notes. Paraphrased.
-- `huashu-motion` (Claude skill, huashu-art-motion): rhythm, energy curve, density per bar, montage bursts, grammar templates.
+- A local companion skill for reels (not public): reach playbook, 5-beat story arc (after Mino Lee's framework), editorial explainer study, AI video generator lessons, duality beat-flash notes. Paraphrased.
+- `huashu-motion` (github.com/alchaincyf/huashu-motion): rhythm, energy curve, density per bar, montage bursts, grammar templates.
 - `rossark-motion-skill` (MOTION.md): calm illustration motion principles, curves, durations.
-- `colab-video-factory`, `claude-animated-shorts` (from mromidev/claude-animated-shorts, MIT), `cartoon-3d-short`, `browser-game-promo-capture`: AI-clip workflow, 3D short pipeline, deterministic capture.
+- `claude-animated-shorts` (github.com/mromidev/claude-animated-shorts, MIT) and local companion skills (not public) for free AI video, 3D shorts and game capture: AI-clip workflow, 3D short pipeline, deterministic capture.
 - Instagram Help Center: Reels size and aspect ratios (help.instagram.com/1038071743007909), carousels up to 20 items (help.instagram.com/269314186824048). Read 2026-12-11.
 - Meta Ads Guide, Instagram Reels (facebook.com/business/ads-guide/update/video/instagram-reels): 1440x2560, 15 min, safe zone 14/35/6%. Read 2026-12-11.
 - YouTube Help: three-minute Shorts (support.google.com/youtube/answer/15424877), custom thumbnails (answer/72431), Shorts (answer/10059070). Read 2026-12-11.

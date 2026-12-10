@@ -12,13 +12,16 @@ Usage:
 Checks per image (PNG/JPG/WEBP):
   resolution   FAIL when the long edge is below --min-long (default 1440) or, with --display WxH,
                below min-scale x the display size (default 2x; use 1 for exact-size exports)
-  upscale      FAIL when the image looks upscaled (rescale round-trip is near lossless at >=1.3x),
-               WARN at 1.15-1.3x
+  upscale      FAIL when the image looks upscaled: the radial FFT power spectrum (centre crop, up to 1024 px)
+               drops 0.6 log10 below its fitted power-law slope at frequency fc; estimate = 0.5/fc.
+               FAIL at >=1.3x, WARN at 1.15-1.3x (heavy blur or soft focus reads as upscaled too)
   violet/neon  WARN when >12% of pixels are AI-default violet/blue-violet, or >8% are neon
                (very high saturation and value); skip with --allow-violet when the brand really uses it
   pure-black   WARN when >25% of pixels are #000-ish (use a tinted near-black)
-  palette      with --tokens: WARN when any of the 4 dominant colours is more than 18 CIEDE2000 from every brand token
-  alpha        PNG with alpha: WARN on visible fringe (semi-transparent pixels > 3% of the edge band)
+  palette      with --tokens: WARN when any of the 4 dominant colours (5%+ of the frame) is more than
+               18 CIEDE2000 (0-100 scale, same as brand_check.py) from every brand token
+  alpha        PNG with alpha: WARN when semi-transparent pixels (alpha 9-246) exceed 3% of the count of
+               solid pixels (alpha 247+); a cheap proxy for soft or haloed cut-out edges
   text         if tesseract is installed: WARN when generated art contains OCR-readable text
   provenance   with --sold: FAIL unless provenance.json next to the file lists this file's sha256
   filename     WARN on spaces or characters outside [A-Za-z0-9._-]
@@ -60,6 +63,10 @@ import slop_signals  # noqa: E402
 Image.MAX_IMAGE_PIXELS = 200_000_000  # big scans are fine; still guards against decompression bombs
 
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+# CIEDE2000 on colorlib's 0-100 scale; matches brand_check.py's off-brand threshold.
+PALETTE_DE_MAX = 18.0
 
 
 def sha256(path):
@@ -213,7 +220,7 @@ def check(path, args, tokens):
             if share < 0.05:
                 continue
             d = min(de(hx, t) for t in tokens.values())
-            if d > 0.6:
+            if d > PALETTE_DE_MAX:
                 off.append(f"{hx} ({share:.0%}, dE {d:.0f})")
         if off:
             add("palette", "WARN", "off-brand dominant colours: " + ", ".join(off))

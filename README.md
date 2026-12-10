@@ -9,7 +9,8 @@ Works with Claude Code, Claude.ai, Hermes Agent, Codex and any agent that reads 
 
 <sub>A fictional brand, start to finish in one session: open-licence refs pulled from museum and Commons APIs, a
 material study made with Nano Banana, a procedural Blender model, a Cycles render, Thai and Latin type set in a real
-layout engine, two crit rounds, and a QA gate. Every file is in [`docs/showcase/samchan`](docs/showcase/samchan).</sub>
+layout engine, two crit rounds, and a QA gate. The brief, directions, crit log, refs, provenance, QA report, Blender
+script and the poster's HTML (with its OFL fonts) are in [`docs/showcase/samchan`](docs/showcase/samchan).</sub>
 
 ## Why this exists
 
@@ -86,10 +87,11 @@ works without them.
 ```bash
 git clone https://github.com/jedbrnth-eng/no-slop-studio
 cd no-slop-studio
-./install.sh      # links it into ~/.claude/skills and ~/.hermes/skills when those exist
+./install.sh      # symlinks it into ~/.claude/skills and ~/.hermes/skills/creative (and ~/.hermes/team-skills) when they exist
 ```
 
-- **Claude.ai:** zip the folder and upload it under Settings → Capabilities → Skills, if your plan has skills.
+- **Claude.ai:** build a clean zip with `git archive --format=zip --prefix=no-slop-studio/ -o no-slop-studio.zip HEAD`
+  (it leaves out your private house file) and upload it under Settings → Capabilities → Skills, if your plan has skills.
 - **Any other agent:** point it at `SKILL.md`.
 - **Tools:** install [uv](https://docs.astral.sh/uv/) and every script runs with `uv run scripts/<name>.py`.
   Without uv, Python 3.9+ with Pillow and numpy covers the core. Playwright, Blender, ffmpeg and tesseract switch on
@@ -109,7 +111,7 @@ Ask for design work the way you'd brief a studio:
 - "Poster for my rave night, 4:5, Bangkok, no neon slop."
 - "Make a 3D hero of this product for the launch post."
 - "Reel cover and captions for this clip."
-- "/better prompt: a risograph poster for a coffee roaster."
+- "Rewrite this prompt so it doesn't come out as slop: a risograph poster for a coffee roaster."
 
 The agent sizes the job first. A bug fix gets no moodboard; a rebrand gets the full studio.
 
@@ -129,7 +131,7 @@ The agent sizes the job first. A bug fix gets no moodboard; a rebrand gets the f
 uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg python -m pytest tests -q
 ```
 
-141 tests, all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
+177 tests, all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
 
 ## Credits
 

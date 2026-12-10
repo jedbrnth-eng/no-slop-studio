@@ -22,7 +22,10 @@ Video mode:
 Image mode:
   every PNG/JPG/WEBP in the folder (sorted by name) or the files given, labelled "#index  filename".
 
-Needs ffmpeg + ffprobe on PATH for video. Writes one PNG. Caps at --max-tiles (default 240).
+Needs ffmpeg + ffprobe on PATH for video. Writes one PNG of at most --max-tiles tiles (default 240). When more
+tiles are asked for (say --fps 8 on a 60 s reel = 480), it writes several sheets instead of dropping frames:
+--out sheet.png becomes sheet_01.png, sheet_02.png ... each titled "part i/n". --no-chunk keeps the old
+behaviour (first --max-tiles only, with a warning).
 """
 import argparse
 import json
@@ -106,11 +109,26 @@ def video_times(info, args):
         n = max(1, args.frames)
         sl = (end - start) / n
         times = [start + sl * (i + 0.5) for i in range(n)]
-    if len(times) > args.max_tiles:
-        print("sheet.py: %d frames requested, capped at %d (raise --max-tiles or narrow --start/--end)"
-              % (len(times), args.max_tiles), file=sys.stderr)
-        times = times[: args.max_tiles]
     return times
+
+
+def chunk_paths(out, n):
+    """sheet.png -> [sheet.png] for one part, [sheet_01.png, sheet_02.png, ...] for several."""
+    if n <= 1:
+        return [out]
+    stem, ext = os.path.splitext(out)
+    return ["%s_%02d%s" % (stem, i + 1, ext or ".png") for i in range(n)]
+
+
+def plan_parts(n_items, max_tiles, no_chunk):
+    """-> (index ranges per sheet, warning or None). Pure; tested offline."""
+    if n_items <= max_tiles:
+        return [(0, n_items)], None
+    if no_chunk:
+        return [(0, max_tiles)], ("sheet.py: %d tiles requested, kept the first %d (--no-chunk). Drop --no-chunk "
+                                  "to get every frame on several sheets." % (n_items, max_tiles))
+    parts = [(i, min(i + max_tiles, n_items)) for i in range(0, n_items, max_tiles)]
+    return parts, ("sheet.py: %d tiles > --max-tiles %d: writing %d sheets" % (n_items, max_tiles, len(parts)))
 
 
 def grab_frames(path, times, width, tmp):
@@ -180,7 +198,8 @@ def main():
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--cols", type=int, default=None, help="default: 4 for vertical, 3 for wide frames")
     ap.add_argument("--width", type=int, default=360, help="tile width in px (default 360)")
-    ap.add_argument("--max-tiles", type=int, default=240)
+    ap.add_argument("--max-tiles", type=int, default=240, help="tiles per sheet; more become extra sheets")
+    ap.add_argument("--no-chunk", action="store_true", help="never split: keep only the first --max-tiles")
     args = ap.parse_args()
 
     first = args.inputs[0]
@@ -189,6 +208,10 @@ def main():
         if is_video:
             info = probe(first)
             times = video_times(info, args)
+            parts, warn = plan_parts(len(times), args.max_tiles, args.no_chunk)
+            if warn:
+                print(warn, file=sys.stderr)
+            times = times[parts[0][0]:parts[-1][1]]
             tiles = grab_frames(first, times, args.width, tmp)
             labels = ["#%d  %s  f%d" % (i + 1, fmt_t(t), int(round(t * info["fps"]))) for i, t in enumerate(times)]
             mode = ("every %s fps" % args.fps) if args.fps else ("%d frames" % len(times))
@@ -207,7 +230,10 @@ def main():
                     print("sheet.py: skipping %s (not an image; pass one video on its own)" % p, file=sys.stderr)
             if not files:
                 sys.exit("sheet.py: no images found")
-            files = files[: args.max_tiles]
+            parts, warn = plan_parts(len(files), args.max_tiles, args.no_chunk)
+            if warn:
+                print(warn, file=sys.stderr)
+            files = files[parts[0][0]:parts[-1][1]]
             tiles = files
             labels = ["#%d  %s" % (i + 1, os.path.basename(f)[:40]) for i, f in enumerate(files)]
             title = "%d images  |  %s" % (len(files), os.path.abspath(args.inputs[0]) if len(args.inputs) == 1
@@ -217,8 +243,11 @@ def main():
                     cols = args.cols or (4 if im0.height >= im0.width else 3)
             except Exception:
                 cols = args.cols or 4
-        size = build(tiles, labels, title, cols, args.width, args.out)
-    print("sheet: %s  (%d tiles, %dx%d)" % (args.out, len(tiles), size[0], size[1]))
+        outs = chunk_paths(args.out, len(parts))
+        for k, ((a, b), out) in enumerate(zip(parts, outs)):
+            t = title if len(parts) == 1 else "%s  |  part %d/%d" % (title, k + 1, len(parts))
+            size = build(tiles[a:b], labels[a:b], t, cols, args.width, out)
+            print("sheet: %s  (%d tiles, %dx%d)" % (out, b - a, size[0], size[1]))
 
 
 if __name__ == "__main__":

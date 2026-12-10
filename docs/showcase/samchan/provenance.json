@@ -1,0 +1,14 @@
+[
+  {
+    "file": "samchan-poster.png",
+    "sha256": "17b81f2265d826fcfe8be30e11f29a97b7316fbbafa2e4ac6a5730a5ddaacf8e",
+    "model": "html+css via playwright chromium",
+    "provider": "manual",
+    "date": "2026-12-10T11:29:09-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "manual",
+    "derived_from": "make/lit3/hero.png",
+    "notes": "Kanit, Chonburi, IBM Plex Mono (OFL); product = procedural Blender model make/build_pinto.py, Cycles render"
+  }
+]

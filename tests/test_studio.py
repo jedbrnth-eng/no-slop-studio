@@ -2,7 +2,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["pytest", "pillow", "numpy"]
 # ///
-"""Offline tests for scripts/studio.py: job scaffolding and the loop checker."""
+"""Offline tests for scripts/studio.py: job scaffolding, the loop checker and the qa router."""
 import json
 import os
 import sys
@@ -10,11 +10,34 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import studio  # noqa: E402
 
+CRIT_ROUND = ("\n## Round {n} · 2026-12-11 · out/hero.png\n"
+              "Scores: concept 4 · hierarchy 5 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · "
+              "scroll-stop 4 · reach n/a\nBeat-the-ref: better than ref 2 at contrast\n")
+
 
 def _fill(path):
     text = open(path).read()
-    import re
-    open(path, "w").write(re.sub(r"<[^<>\n]{2,80}>", "x", text))
+    open(path, "w").write(studio.FILL_RE.sub("x" * 12, text))
+
+
+def _steps(d):
+    rows, ok = studio.job_status(str(d))
+    return {r[0]: (r[1], r[2]) for r in rows}, ok
+
+
+def _ready_job(tmp_path, size="S", n_refs=5):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", size])
+    _fill(d / "BRIEF.md")
+    _fill(d / "DIRECTIONS.md")
+    refs = []
+    for i in range(n_refs):
+        (d / "refs" / f"{i}.jpg").write_bytes(b"x")
+        refs.append({"file": f"{i}.jpg", "source": ["Met", "Openverse", "Smithsonian", "Wikimedia"][i % 4],
+                     "lesson": "grid", "group": "Avoid" if i == 0 else "Steal"})
+    (d / "refs" / "refs.json").write_text(json.dumps(refs))
+    (d / "board.png").write_bytes(b"x")
+    return d
 
 
 def test_init_creates_job(tmp_path):
@@ -22,9 +45,27 @@ def test_init_creates_job(tmp_path):
     assert studio.cmd_init([str(d), "--size", "S"]) == 0
     for rel in ("BRIEF.md", "DIRECTIONS.md", "CRIT.md", "refs/refs.json", "provenance.json", "job.json", "out", "qa"):
         assert (d / rel).exists(), rel
-    rows, ok = studio.job_status(str(d))
+    steps, ok = _steps(d)
     assert not ok
-    assert dict((r[0], r[1]) for r in rows)["1 brief"] == "FAIL"
+    assert steps["1 brief"][0] == "FAIL"
+
+
+def test_init_print_keys_land_in_job_json(tmp_path):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "S", "--print-size", "210x297 mm", "--bleed", "3", "--process", "riso"])
+    job = json.loads((d / "job.json").read_text())
+    assert job["print_size"] == "210x297 mm" and job["bleed"] == 3 and job["process"] == "riso"
+
+
+def test_placeholders_only_match_the_template_marker():
+    text = ("Viewer: <model-viewer> in a <div>, docs at <https://example.com/a>, contact Sam <sam@x.co>.\n"
+            "<!-- <<fill: in a comment>> -->\n")
+    assert studio._placeholders(text) == []
+    assert studio._placeholders("- **Audience:** <<fill: who exactly>>") == ["<<fill: who exactly>>"]
+    assert studio._placeholders("- Palette tokens: <<fill>>") == ["<<fill>>"]
+    total, filled = studio.count_directions(studio.DIRECTION_BLOCK.format(n=1).replace("<<fill: name>>", "Ink"))
+    assert (total, filled) == (1, 0)  # bare <<fill>> fields still unfilled
+    assert studio._placeholders(studio.BRIEF.format(name="n", size="S", brand="b"))  # template is unfilled
 
 
 def test_synthetic_refs_do_not_count(tmp_path):
@@ -36,37 +77,106 @@ def test_synthetic_refs_do_not_count(tmp_path):
         f.write_bytes(b"x")
         refs.append({"file": f.name, "source": "Openverse", "lesson": "l", "kind": "synthetic"})
     (d / "refs" / "refs.json").write_text(json.dumps(refs))
-    rows, _ = studio.job_status(str(d))
-    assert dict((r[0], r[1]) for r in rows)["3 refs"] == "FAIL"
+    assert _steps(d)[0]["3 refs"][0] == "FAIL"
     for r in refs:
         r["kind"] = "real"
     (d / "refs" / "refs.json").write_text(json.dumps(refs))
-    rows, _ = studio.job_status(str(d))
-    assert dict((r[0], r[1]) for r in rows)["3 refs"] == "PASS"
+    assert _steps(d)[0]["3 refs"][0] == "PASS"
 
 
 def test_full_pass_and_stale_report(tmp_path):
-    d = tmp_path / "job"
-    studio.cmd_init([str(d), "--size", "S"])
-    _fill(d / "BRIEF.md")
-    refs = []
-    for i in range(5):
-        (d / "refs" / f"{i}.jpg").write_bytes(b"x")
-        refs.append({"file": f"{i}.jpg", "source": "Met", "lesson": "grid"})
-    (d / "refs" / "refs.json").write_text(json.dumps(refs))
-    (d / "board.png").write_bytes(b"x")
+    d = _ready_job(tmp_path)
     out = d / "out" / "hero.png"
     out.write_bytes(b"x")
     os.utime(out, (1000, 1000))
-    (d / "qa" / "qa_report.json").write_text(json.dumps([{"file": "hero.png", "checks": [{"status": "PASS"}]}]))
+    (d / "qa" / "qa_report.json").write_text(json.dumps([{"file": "hero.png", "checks": [{"level": "PASS"}]}]))
     with open(d / "CRIT.md", "a") as f:
-        f.write("\nScores: concept 4 · hierarchy 5 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a\n"
-                "Beat-the-ref: better than ref 2 at contrast\n")
-    rows, ok = studio.job_status(str(d))
-    assert ok, rows
+        f.write(CRIT_ROUND.format(n=1))
+    steps, ok = _steps(d)
+    assert ok, steps
     os.utime(out, None)  # output newer than report -> stale
-    rows, ok = studio.job_status(str(d))
-    assert not ok and dict((r[0], r[1]) for r in rows)["8 QA gate"] == "FAIL"
+    steps, ok = _steps(d)
+    assert not ok and steps["8 QA gate"][0] == "FAIL"
+
+
+def test_passing_video_report_is_not_a_fail(tmp_path):
+    """video_qa.json always has a "FAIL" key in counts; only the overall verdict may fail the gate."""
+    d = _ready_job(tmp_path)
+    vid = d / "out" / "reel.mp4"
+    vid.write_bytes(b"x")
+    os.utime(vid, (1000, 1000))
+    single = {"file": str(vid), "overall": "PASS", "counts": {"PASS": 9, "WARN": 1, "FAIL": 0},
+              "checks": [{"id": "loudness", "status": "PASS"}]}
+    (d / "qa" / "video_qa.json").write_text(json.dumps(single))
+    with open(d / "CRIT.md", "a") as f:
+        f.write(CRIT_ROUND.format(n=1))
+    steps, ok = _steps(d)
+    assert steps["8 QA gate"][0] == "PASS", steps["8 QA gate"]
+    assert ok
+    # aggregated multi-video report: one failing video fails the gate
+    agg = studio.aggregate_video([dict(single), dict(single, overall="FAIL")], str(d / "qa"))
+    assert agg["overall"] == "FAIL" and agg["counts"]["FAIL"] == 1
+    os.utime(vid, (1000, 1000))
+    steps, _ = _steps(d)
+    assert steps["8 QA gate"][0] == "FAIL" and "video: 1 FAIL" in steps["8 QA gate"][1]
+
+
+def test_image_report_counts_fail_levels_not_text(tmp_path):
+    d = _ready_job(tmp_path)
+    (d / "out" / "hero.png").write_bytes(b"x")
+    os.utime(d / "out" / "hero.png", (1000, 1000))
+    rep = [{"file": "hero.png", "checks": [{"check": "upscale", "level": "PASS", "msg": "no FAIL here"},
+                                           {"check": "violet", "level": "WARN", "msg": "\"FAIL\" in a message"}]}]
+    (d / "qa" / "qa_report.json").write_text(json.dumps(rep))
+    assert _steps(d)[0]["8 QA gate"][0] == "PASS"
+    rep[0]["checks"].append({"check": "resolution", "level": "FAIL", "msg": "small"})
+    (d / "qa" / "qa_report.json").write_text(json.dumps(rep))
+    assert _steps(d)[0]["8 QA gate"][0] == "FAIL"
+
+
+def test_uncovered_media_fails_and_svg_pdf_html_count(tmp_path):
+    d = _ready_job(tmp_path)
+    for n in ("logo.svg", "poster.pdf", "page.html"):
+        (d / "out" / n).write_text("x")
+        os.utime(d / "out" / n, (1000, 1000))
+    steps, _ = _steps(d)
+    assert steps["7 make"] == ("PASS", "3 deliverables in out/")
+    (d / "qa" / "type_audit.json").write_text(json.dumps({"status": "WARN", "warn": 1, "findings": []}))
+    assert _steps(d)[0]["8 QA gate"][0] == "PASS"
+    (d / "out" / "reel.mp4").write_bytes(b"x")
+    os.utime(d / "out" / "reel.mp4", (1000, 1000))
+    steps, _ = _steps(d)
+    assert steps["8 QA gate"][0] == "FAIL" and "no report for videos" in steps["8 QA gate"][1]
+
+
+def test_print_report_verdict_is_read(tmp_path):
+    d = _ready_job(tmp_path)
+    (d / "out" / "poster.pdf").write_text("x")
+    os.utime(d / "out" / "poster.pdf", (1000, 1000))
+    (d / "qa" / "print_check_poster.json").write_text(json.dumps({"verdict": "FAIL", "checks": []}))
+    assert _steps(d)[0]["8 QA gate"][0] == "FAIL"
+    (d / "qa" / "print_check_poster.json").write_text(json.dumps({"verdict": "WARN", "checks": []}))
+    assert _steps(d)[0]["8 QA gate"][0] == "PASS"
+
+
+def test_crit_rules():
+    good = CRIT_ROUND.format(n=1) + CRIT_ROUND.format(n=2)
+    assert studio.check_crit(good, 2)[0] == "PASS"
+    # Beat-the-ref must be in every round, not once anywhere
+    no_beat = CRIT_ROUND.format(n=1) + CRIT_ROUND.format(n=2).replace("Beat-the-ref: better than ref 2 at contrast", "")
+    st, detail = studio.check_crit(no_beat, 2)
+    assert st == "FAIL" and "round 2" in detail
+    # an aside digit is not a score; real low score and out-of-range scores fail
+    assert studio.parse_scores(" concept 4 · type 5 (see fig 2) · reach n/a") == ([("concept", 4), ("type", 5)], [])
+    pairs, bad = studio.parse_scores(" concept 4 · type 6 · craft 0")
+    assert pairs == [("concept", 4)] and len(bad) == 2
+    low = CRIT_ROUND.format(n=1).replace("type 4", "type 3")
+    st, detail = studio.check_crit(low, 1)
+    assert st == "FAIL" and "lowest score 3" in detail and "type 3" in detail
+    # rounds without '## Round' headings: each Scores line starts a round
+    flat = "Scores: concept 4 · type 4\nBeat-the-ref: x\nScores: concept 5 · type 4\n"
+    st, detail = studio.check_crit(flat, 2)
+    assert st == "FAIL" and "round 2" in detail
 
 
 def test_low_crit_score_blocks(tmp_path):
@@ -74,6 +184,119 @@ def test_low_crit_score_blocks(tmp_path):
     studio.cmd_init([str(d), "--size", "M"])
     with open(d / "CRIT.md", "a") as f:
         f.write("\nScores: concept 5 · type 3\nBeat-the-ref: x\n")
-    rows, _ = studio.job_status(str(d))
-    detail = dict((r[0], r[2]) for r in rows)["9 crit"]
+    detail = _steps(d)[0]["9 crit"][1]
     assert "lowest score 3" in detail and "1/2 rounds" in detail
+
+
+def test_direction_counts_by_size(tmp_path):
+    d = tmp_path / "s"
+    studio.cmd_init([str(d), "--size", "S"])
+    assert _steps(d)[0]["6 directions"][0] == "FAIL"  # S needs one filled direction
+    _fill(d / "DIRECTIONS.md")
+    assert _steps(d)[0]["6 directions"][0] == "PASS"
+    xs = tmp_path / "xs"
+    studio.cmd_init([str(xs), "--size", "XS"])
+    assert _steps(xs)[0]["6 directions"][0] == "SKIP"
+
+
+def test_l_needs_three_directions_and_a_teardown(tmp_path):
+    d = tmp_path / "l"
+    studio.cmd_init([str(d), "--size", "L"])
+    assert (d / "TEARDOWN.md").exists()
+    two = "# Directions\n\n" + "\n".join(
+        studio.DIRECTION_BLOCK.format(n=i + 1) for i in range(2))
+    (d / "DIRECTIONS.md").write_text(two)
+    _fill(d / "DIRECTIONS.md")
+    st, detail = _steps(d)[0]["6 directions"]
+    assert st == "FAIL" and "2/3" in detail and "teardown" in detail
+    (d / "DIRECTIONS.md").write_text(two + "\n" + studio.DIRECTION_BLOCK.format(n=3))
+    _fill(d / "DIRECTIONS.md")
+    st, detail = _steps(d)[0]["6 directions"]
+    assert st == "FAIL" and "teardown" in detail
+    _fill(d / "TEARDOWN.md")
+    assert _steps(d)[0]["6 directions"][0] == "PASS"
+    # or: the brief names competitors and there is no TEARDOWN.md
+    os.remove(d / "TEARDOWN.md")
+    assert _steps(d)[0]["6 directions"][0] == "FAIL"
+    with open(d / "BRIEF.md", "a") as f:
+        f.write("- Competitors: Blue Bottle, Onyx (teardown in board notes)\n")
+    assert _steps(d)[0]["6 directions"][0] == "PASS"
+
+
+def test_provenance_entries_counted_in_both_shapes(tmp_path):
+    d = _ready_job(tmp_path)
+    (d / "make" / "a.png").write_bytes(b"x")
+    (d / "provenance.json").write_text(json.dumps([{"file": "a.png", "sha256": "0"}] * 2))
+    os.makedirs(d / "assets" / "oak")
+    (d / "assets" / "oak" / "provenance.json").write_text(json.dumps(
+        {"schema": "no-slop-provenance/1", "items": [{"path": f"t{i}.jpg"} for i in range(3)]}))
+    st, detail = _steps(d)[0]["prov"]
+    assert st == "PASS" and detail.startswith("5 provenance entries in 2 ledger")
+
+
+def test_split_qa_args_routes_flags():
+    paths, opts, gate, vqa, prn = studio.split_qa_args(
+        ["jobs/x/out", "--out", "jobs/x/qa", "--target", "tiktok", "--lufs", "-16", "--max-duration", "60",
+         "--freeze-warn", "3", "--allow-silent", "--display", "1080x1350", "--sold", "--no-ocr",
+         "--min-ppi=150", "--vqa-arg", "--tp-max=-2", "--strict-fonts"])
+    assert paths == ["jobs/x/out"]
+    assert opts == {"--out": "jobs/x/qa", "--strict-fonts": True}
+    assert gate == ["--display", "1080x1350", "--sold", "--no-ocr"]
+    assert vqa == ["--target", "tiktok", "--lufs", "-16", "--max-duration", "60", "--freeze-warn", "3",
+                   "--allow-silent", "--no-ocr", "--tp-max=-2"]
+    assert prn == ["--min-ppi", "150"]
+    try:
+        studio.split_qa_args(["out", "--bogus"])
+        raise AssertionError("unknown flag accepted")
+    except ValueError as e:
+        assert "--bogus" in str(e)
+
+
+def test_cmd_qa_routes_files_and_merges_videos(tmp_path, monkeypatch):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "S", "--print-size", "210x297 mm", "--bleed", "3"])
+    for n in ("hero.png", "a.mp4", "b.mp4", "poster.pdf", "logo.svg"):
+        (d / "out" / n).write_bytes(b"x")
+    calls = []
+
+    def fake_tool(name, args):
+        calls.append((name, args))
+        if name == "vqa":
+            vdir = args[args.index("--out") + 1]
+            os.makedirs(vdir, exist_ok=True)
+            verdict = "FAIL" if args[0].endswith("a.mp4") else "PASS"
+            json.dump({"file": args[0], "overall": verdict, "counts": {"PASS": 1, "WARN": 0, "FAIL": 0}},
+                      open(os.path.join(vdir, "video_qa.json"), "w"))
+            return int(verdict == "FAIL")
+        return 0
+
+    monkeypatch.setattr(studio, "run_tool", fake_tool)
+    monkeypatch.setattr(studio, "run_capture", lambda name, args: (0, json.dumps({"findings": [], "warn": 0}), ""))
+    qa = str(d / "qa")
+    rc = studio.cmd_qa([str(d / "out"), "--out", qa, "--target", "tiktok", "--allow-silent", "--display", "1080x1350"])
+    assert rc == 1  # a.mp4 failed
+    by = {}
+    for name, args in calls:
+        by.setdefault(name, []).append(args)
+    assert by["gate"][0][-2:] == ["--display", "1080x1350"] and "--target" not in by["gate"][0]
+    assert len(by["vqa"]) == 2 and all("--target" in a and "--allow-silent" in a for a in by["vqa"])
+    assert by["print"][0][:1] == [str(d / "out" / "poster.pdf")]
+    assert "--size" in by["print"][0] and "210x297 mm" in by["print"][0] and "--bleed" in by["print"][0]
+    merged = json.load(open(os.path.join(qa, "video_qa.json")))
+    assert merged["overall"] == "FAIL" and len(merged["videos"]) == 2
+    assert json.load(open(os.path.join(qa, "type_audit.json")))["status"] == "PASS"
+
+
+def test_cmd_qa_skips_print_without_print_size(tmp_path, monkeypatch, capsys):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "S"])
+    (d / "out" / "poster.pdf").write_bytes(b"x")
+    monkeypatch.setattr(studio, "run_tool", lambda *a: (_ for _ in ()).throw(AssertionError("no tool expected")))
+    assert studio.cmd_qa([str(d / "out"), "--out", str(d / "qa")]) == 2
+    assert "print_size" in capsys.readouterr().out
+
+
+def test_render_cmd_is_headless_factory_startup():
+    cmd = studio.render_cmd("/x/blender", ["--", "--model", "m.glb", "--out", "o"])
+    assert cmd[:4] == ["/x/blender", "-b", "--factory-startup", "-P"]
+    assert cmd[-4:] == ["--model", "m.glb", "--out", "o"] and cmd.count("--") == 1

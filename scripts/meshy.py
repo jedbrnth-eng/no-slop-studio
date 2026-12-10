@@ -43,6 +43,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import provenance as provlib  # noqa: E402  (same folder; one ledger format for every script)
+
 API = "https://api.meshy.ai/openapi/v2"
 UA = "no-slop-studio-meshy/1.0"
 PRICING_CHECKED = "2026-12-10"
@@ -316,21 +319,17 @@ def fetch(task, out, fmt, a=None):
                 if not c:
                     break
                 f.write(c)
-        entries.append({"path": name, "sha256": sha256(dest), "bytes": os.path.getsize(dest),
-                        "source": "meshy-api", "task_id": tid, "task_type": task.get("type"),
+        entries.append({"file": name, "sha256": sha256(dest), "bytes": os.path.getsize(dest),
+                        "kind": "generated", "provider": "meshy", "source": "meshy-api", "task_id": tid, "task_type": task.get("type"),
                         "model": inp.get("ai_model"), "texture_model": inp.get("texture_model"),
                         "prompt": inp.get("prompt") or inp.get("texture_prompt"),
                         "licence": "owned",
                         "notes": "Meshy paid-plan generation: owned by the account holder while unpublished "
                                  "(free-plan output is CC-BY-4.0 credit Meshy). Signed URL expired 3 days after finish.",
+                        "date": provlib.now_iso(),
                         "retrieved": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
         print(f"  {dest}  {entries[-1]['bytes']:,} B")
-    prov = os.path.join(folder, "provenance.json")
-    data = {"schema": "no-slop-provenance/1", "items": []}
-    if os.path.exists(prov):
-        data = json.load(open(prov))
-    data["items"] = [i for i in data.get("items", []) if i.get("path") not in {e["path"] for e in entries}] + entries
-    json.dump(data, open(prov, "w"), indent=2)
+    prov = provlib.upsert(folder, entries)  # shared list format (provenance.py)
     fc = output.get("face_count")
     print(f"OK {tid}: {len(entries)} files, face_count={fc}; provenance {prov}")
     print("Next: blender -b --factory-startup -P scripts/blender_render.py -- --model "
@@ -379,7 +378,7 @@ Never    decrypt the in-page preview (model.meshy), read or copy the session tok
          the account, or drive a browser profile that is not the user's own. Cloudflare blocks shell
          access to the web API; that is a signal to use the browser, not to work around it.
 Log      For each model, append to <slot>/provenance.json:
-         {"path": "model.glb", "source": "meshy-community", "source_url": "https://www.meshy.ai/posts/<postId>",
+         {"file": "model.glb", "sha256": "<sha256 of the file>", "kind": "asset", "source": "meshy-community", "source_url": "https://www.meshy.ai/posts/<postId>",
           "author": "<nickname>", "licence": "CC0-1.0", "title": "<post title>", "notes": "faces=<n>"}
          then run: assets.py manifest <dir> && assets.py verify <dir>
 Then     raw community GLBs run 0.1-3M faces and 20-90 MB: render a --clay check, decimate to budget

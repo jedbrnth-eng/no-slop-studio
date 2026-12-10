@@ -14,14 +14,17 @@ Usage:
   assets.py verify <dir> [--allow LIC,...] [--strict]
 
 Every `get` writes the files to <out>/<slug>/ and appends one entry per file to
-<out>/<slug>/provenance.json: path, sha256, bytes, source, source_url, download_url,
-author, licence (SPDX-style), title, retrieved (UTC ISO date).
+<out>/<slug>/provenance.json (the shared list format, see provenance.py): file (relative path), sha256,
+bytes, kind="asset", source, source_url, download_url, author, licence (SPDX-style), title, retrieved.
 `manifest` hashes every file under <dir>, joins it to the provenance entries and writes
 <dir>/manifest.json + <dir>/LICENSES.md (CC-BY credits first). Files with no provenance are
 listed as orphans.
-`verify` exits 1 when any file has no provenance, a licence outside the allow list, a missing or
-search-page source URL, a CC-BY entry with no author, a sha256 that no longer matches, or bytes
-that don't match the extension (HTML error page saved as .zip, PNG saved as .jpg).
+`verify` exits 1 when any file has no provenance, a sha256 that no longer matches, or bytes that don't
+match the extension (HTML error page saved as .zip, PNG saved as .jpg). Third-party downloads
+(kind=asset, or legacy entries with a source and no model) must also have a licence on the allow list,
+a real asset-page source_url and, for CC-BY, an author. Entries for things you made (gen_image.py,
+meshy.py, blender_render.py renders) need a model/provider or owner instead; a licence on them is
+checked only when present.
 
 Default allow list: CC0-1.0, PDM-1.0, CC-BY-4.0, OFL-1.1, MIT, Apache-2.0, ISC, plus
 "owned" (the user's own work or a paid-plan generation; needs a `model` or `owner` field).
@@ -40,12 +43,15 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import provenance as provlib  # noqa: E402  (same folder; stdlib only; one ledger format for every script)
+
 UA = "no-slop-studio-assets/1.0 (+https://github.com/jedbrnth-eng/no-slop-studio)"
 PH_API = "https://api.polyhaven.com"
 ACG_API = "https://ambientcg.com/api/v3/assets"
 
 DEFAULT_ALLOW = ["CC0-1.0", "PDM-1.0", "CC-BY-4.0", "OFL-1.1", "MIT", "Apache-2.0", "ISC", "owned"]
-META_FILES = {"provenance.json", "manifest.json", "LICENSES.md", ".DS_Store"}
+META_FILES = {"provenance.json", "manifest.json", "LICENSES.md", ".DS_Store", "render_report.json"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -91,23 +97,13 @@ def today():
 
 
 def add_provenance(folder, entries):
-    """Append entries to folder/provenance.json, replacing any entry with the same path."""
-    prov = os.path.join(folder, "provenance.json")
-    data = {"schema": "no-slop-provenance/1", "items": []}
-    if os.path.exists(prov):
-        with open(prov) as f:
-            old = json.load(f)
-        data["items"] = old if isinstance(old, list) else old.get("items", [])
-    paths = {e["path"] for e in entries}
-    data["items"] = [i for i in data["items"] if i.get("path") not in paths] + entries
-    with open(prov, "w") as f:
-        json.dump(data, f, indent=2)
-    return prov
+    """Append entries to folder/provenance.json (shared list format), replacing any entry for the same file."""
+    return provlib.upsert(folder, entries)
 
 
 def entry_for(folder, path, **meta):
     full = os.path.join(folder, path)
-    e = {"path": path, "sha256": sha256(full), "bytes": os.path.getsize(full)}
+    e = {"file": path, "sha256": sha256(full), "bytes": os.path.getsize(full), "kind": "asset"}
     e.update(meta)
     e.setdefault("retrieved", today())
     return e
@@ -395,7 +391,7 @@ def acg_get(args):
                 entries.append(entry_for(out, n, **meta))
         os.remove(zpath)
     for e in entries:
-        print(f"  {e['path']}  {e['bytes']:,} B")
+        print(f"  {e['file']}  {e['bytes']:,} B")
     prov = add_provenance(out, entries)
     print(f"OK {a['id']}: {len(entries)} files in {out}  (provenance: {prov})")
     return 0
@@ -410,14 +406,12 @@ def load_provenance(root):
             continue
         p = os.path.join(dirpath, "provenance.json")
         try:
-            with open(p) as f:
-                data = json.load(f)
+            items = provlib.load(p)
         except Exception as e:
             errors.append(f"{p}: unreadable ({e})")
             continue
-        items = data if isinstance(data, list) else data.get("items", [])
         for it in items:
-            rel = it.get("path") or it.get("file")
+            rel = it.get("file")
             if not rel:
                 errors.append(f"{p}: entry without path")
                 continue
@@ -444,6 +438,20 @@ def check_file(path, entry, allow, strict=False):
         probs.append("no provenance entry")
         return probs
     lic = norm_licence(entry.get("licence") or entry.get("license"))
+    if not provlib.is_asset(entry):
+        # Something we made: no source page to cite. Needs a maker; a stated licence must still be allowed.
+        if not (entry.get("model") or entry.get("provider") or entry.get("owner")):
+            probs.append(f"{entry.get('kind') or 'generated'} entry needs a model, provider or owner field")
+        if lic and lic != "owned":
+            lp = licence_problem(lic, allow)
+            if lp:
+                probs.append(lp)
+        rec = entry.get("sha256")
+        if rec and rec != sha256(path):
+            probs.append("sha256 changed since it was recorded")
+        elif not rec and strict:
+            probs.append("no sha256 recorded")
+        return probs
     lp = licence_problem(lic, allow)
     if lp:
         probs.append(lp)
@@ -478,9 +486,14 @@ def build_manifest(root, allow):
         if e:
             lic = norm_licence(e.get("licence") or e.get("license"))
             row.update({k: e.get(k) for k in ("source", "title", "source_url", "download_url", "author",
-                                               "retrieved", "notes", "model", "prompt", "owner") if e.get(k)})
-            row["licence"] = lic
-            row["licence_ok"] = licence_problem(lic, allow) is None
+                                               "retrieved", "notes", "model", "provider", "prompt", "owner",
+                                               "kind") if e.get(k)})
+            if provlib.is_asset(e):
+                row["licence"] = lic
+                row["licence_ok"] = licence_problem(lic, allow) is None
+            else:
+                row["licence"] = lic or "made (see model)"
+                row["licence_ok"] = not lic or lic == "owned" or licence_problem(lic, allow) is None
         else:
             orphans.append(rel)
         if digest in seen:

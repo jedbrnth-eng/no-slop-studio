@@ -268,6 +268,19 @@ class AgyTest(unittest.TestCase):
         self.assertIn("--dangerously-skip-permissions", r["cmd"])
         self.assertEqual(g.estimate_cost("agy", "m", r, 2, None)[0], 0.0)
 
+    def test_no_pinned_driver_model(self):
+        self.assertIsNone(g.PROVIDERS["agy"]["default"])
+        with mock.patch.object(g, "agy_bin", lambda: "/x/agy"):
+            r = g.build_request("agy", None, "a lime", [], None, None, 1, None, None, None)
+        self.assertNotIn("--model", r["cmd"])
+        self.assertEqual(g.agy_driver(r["cmd"]), "agy default")
+
+    def test_flash_image_price_is_60_per_million(self):
+        # ai.google.dev/gemini-api/docs/pricing (checked 2026-12-11): $60/1M image tokens = $0.067 per 1K image
+        self.assertEqual(g.GEMINI_COST["gemini-3.1-flash-image"]["1K"], 0.067)
+        self.assertEqual(g.GEMINI_COST["gemini-3.1-flash-image"]["4K"], 0.151)
+        self.assertEqual(g.GEMINI_COST["gemini-nano-banana-3"]["1K"], 0.0336)
+
     def test_parse_takes_last_json_line(self):
         out = 'noise\n{"status":"SUCCESS","conversation_id":"c1","response":"image_01.png"}\n'
         self.assertEqual(g.agy_parse(out)["conversation_id"], "c1")
@@ -286,7 +299,7 @@ class AgyTest(unittest.TestCase):
         it = items[0]
         self.assertEqual(it["provider"], "agy")
         self.assertEqual(it["model"], "gemini-image via agy (unverified id)")
-        self.assertEqual(it["agy_driver"], "Gemini 4 Neon (High)")
+        self.assertEqual(it["agy_driver"], "agy default")  # no --model: agy picks its own default
         self.assertEqual(it["agy_conversation"], "cid-1")
         self.assertEqual(it["refs"], [self.ref])
         self.assertTrue(it["file"].startswith("lime_agy_") and it["file"].endswith(".png"))

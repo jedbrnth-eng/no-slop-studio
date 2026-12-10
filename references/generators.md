@@ -40,7 +40,7 @@ Ids (from ai.google.dev, 2026-12-11):
 | `gemini-nano-banana-2.1` | Nano Banana 2.1 | fast workhorse, multi-turn character consistency, text rendering, 1K-4K | same as above to 4K |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | fastest, cheapest; NOT for multi-ref or multi-turn edits | $0.0336 (1K) |
 | `gemini-3-pro-image` | Nano Banana Pro | "thinking" model: complex instructions, brand consistency, best text | $0.134 1K/2K, $0.24 4K |
-| `gemini-3.1-flash-image` | Nano Banana 2 | previous gen; use 3 for new work | as 2.1 |
+| `gemini-3.1-flash-image` | Nano Banana 2 | previous gen; use 3 for new work | $0.045 0.5K, $0.067 1K, $0.101 2K, $0.151 4K ($60 per 1M image tokens, twice the 3 / 2.1 rate; checked 2026-12-11) |
 | `gemini-2.5-flash-image` | Nano Banana (original) | deprecated, shuts down 2027-03-15 | $0.039 |
 
 - **Free tier: none.** Every image model shows "Not available" on the free tier, and a free key returns 429 `limit: 0`. Treat Gemini as paid. The Gemini consumer app (a Google AI Pro subscription) is a separate quota the owner can drive by hand.
@@ -109,7 +109,7 @@ Shut down in the Gemini API. The docs redirect to Nano Banana (`gemini-nano-bana
 
 ### Midjourney
 
-No public API (unverified; it has never offered one, and automating the Discord or web app breaks its terms). Route: write the prompt, the owner pastes it in and sends back the image. MJ dialect is terse, comma-separated and parameter-driven (`--ar 4:5 --style raw --sref <url> --cref <url> --seed`). Record the output with `provenance.py add ... --provider midjourney --kind manual`. Use it for mood and style exploration when the owner already pays for it.
+No public API (unverified; it has never offered one, and automating the Discord or web app breaks its terms). Route: write the prompt, the owner pastes it in and sends back the image. MJ dialect is terse, comma-separated and parameter-driven (`--ar 4:5 --style raw --sref <url> --cref <url> --seed`). Record the output with `provenance.py add <file> --provider midjourney --model "midjourney <version shown in the app>" --prompt "<the prompt you gave>" --kind manual` (`--model` and a prompt are required). Use it for mood and style exploration when the owner already pays for it.
 
 ### Hugging Face Spaces (free GPU)
 
@@ -117,7 +117,7 @@ Free ZeroGPU Spaces cover FLUX.1-schnell and dev, FLUX.1-Kontext (edits), Z-Imag
 
 ### Local
 
-- **mflux** (Apple Silicon, MLX): `uv tool install --upgrade mflux`. It ships CLIs per model: `mflux-generate-z-image-turbo` (Z-Image, 6B, fast and realistic), `mflux-generate-flux2` / `-flux2-edit`, `mflux-generate-flux3` / `-flux3-edit` (FLUX 3 Image Klein, up to 10 reference images), `mflux-generate-kontext`, Krea 2 and more. Flags include `--prompt --width --height --seed --steps -q 8 --output`. The first run downloads the weights (several GB). Free, private and unmetered. Check each model's licence before using its output on anything sold: some are non-commercial.
+- **mflux** (Apple Silicon, MLX): `uv tool install --upgrade mflux`. It ships CLIs per model: `mflux-generate-z-image-turbo` (Z-Image, 6B, fast and realistic), `mflux-generate-flux2` / `-flux2-edit`, `mflux-generate-flux3` / `-flux3-edit` (FLUX 3 Image Klein, up to 10 reference images), `mflux-generate-kontext`, Krea 2 and more. Flags include `--prompt --width --height --seed --steps -q 8 --output`. The first run downloads the weights (several GB). Free, private and unmetered. Check each model's licence before using its output on anything sold: some are non-commercial. `gen_image.py --provider mflux` runs text-to-image only (default `z-image-turbo`, called as `mflux-generate-<model>`); it does not pass `--ref`, so it is never picked by `auto`. For edits or reference images, run the `-edit` CLIs by hand and log them with `provenance.py add`.
 - **ComfyUI:** node graphs on a local or rented GPU. Use the official templates exported to API format, and validate the graph before paying for GPU time. It's the only route to ControlNet, LoRA stacks and exact repeatability across a batch.
 
 ## 3. Video
@@ -130,7 +130,7 @@ Free ZeroGPU Spaces cover FLUX.1-schnell and dev, FLUX.1-Kontext (edits), Z-Imag
 | LTX image-to-video | HF ZeroGPU Space | free daily quota | real still -> moving clip with audio, about 22 s per clip | width and height must divide by 64; artefacts in the last 0.5-1 s, so trim the tail |
 | Wan 2.2, HunyuanVideo, LTX open weights | local or rented GPU via ComfyUI | GPU hourly | no per-second cost, full control | 16-24 GB of VRAM quantized; destroy the instance when done |
 
-Rules: image-to-video from a real frame beats text-to-video for anything that must look like the real product. Text-to-video is for atmosphere and B-roll only, never an app screen or a real person's face. One action per clip, and every prop must already be in the start frame. Review at 2-8 fps contact sheets before cutting. Prompt rules live in `prompt-craft.md` section 3. If installed, `social-reel-production` and `colab-video-factory` carry the full playbooks.
+Rules: image-to-video from a real frame beats text-to-video for anything that must look like the real product. Text-to-video is for atmosphere and B-roll only, never an app screen or a real person's face. One action per clip, and every prop must already be in the start frame. Review contact sheets before cutting: `sheet.py --fps 8` for a single AI clip or any range of 30 s or less, `--fps 1` for a whole reel. Prompt rules live in `prompt-craft.md` section 3. If installed, `social-reel-production` and `colab-video-factory` carry the full playbooks.
 
 ## 4. 3D
 
@@ -227,22 +227,19 @@ A Google AI plan (Pro/Ultra) has no Gemini API image quota, but the **Google Ant
 
 **How the route works** (what `gen_image.py` does, so you can do it by hand if needed):
 1. Makes an empty temp workspace, copies each `--ref` into it as `ref_01.<ext>`, `ref_02.<ext>`...
-2. Runs `agy -p "<instruction>" --model "<driver>" --dangerously-skip-permissions --output-format json --print-timeout <N>s` with stdin from `/dev/null`, in its own process group. The instruction asks for exactly N images at an aspect from the tool's list, names the ref files in order, wraps your prompt in `<<< >>>`, and says: copy each output in here without re-encoding, touch nothing outside this folder, no Python imports, no URLs, no browser (a stuck run once ran `import antigravity`, which opens a web page).
+2. Runs `agy -p "<instruction>" [--model "<driver>"] --dangerously-skip-permissions --output-format json --print-timeout <N>s` with stdin from `/dev/null`, in its own process group. The instruction asks for exactly N images at an aspect from the tool's list, names the ref files in order, wraps your prompt in `<<< >>>`, and says: copy each output in here without re-encoding, touch nothing outside this folder, no Python imports, no URLs, no browser (a stuck run once ran `import antigravity`, which opens a web page).
 3. Collects the images from the workspace; if the agent skipped the copy, takes the raw file from agy's per-conversation folder `~/.gemini/antigravity-cli/brain/<conversation_id>/` (override with `AGY_BRAIN_DIR`).
 4. No image + quota words (`429`, `RESOURCE_EXHAUSTED`, `exhausted your capacity`, `No capacity available`, `Too many requests`) in the reply or the conversation transcript = quota error, so `auto` moves to the next route at once. Timeout kills the whole process group (orphaned agy runs block later calls).
-5. Provenance: `provider: agy`, `model: "gemini-image via agy (unverified id)"`, plus `agy_driver` and `agy_conversation`. `--model` on this route picks the **driver chat model** (names from `agy models`), not the image model.
+5. Provenance: `provider: agy`, `model: "gemini-image via agy (unverified id)"`, plus `agy_driver` and `agy_conversation`. `--model` on this route picks the **driver chat model** (names from `agy models`), not the image model; leave it off and agy uses its own current default.
 
-**What was tested on 2026-12-10 (agy 1.5.28, macOS, signed in with a Google AI Pro account):**
+**What testing showed (December 2026, macOS, a Google AI Pro account):**
 
-| Command | Exit | Result |
-|---|---|---|
-| `agy --version` | 0 | `1.5.28` |
-| `agy --help` | 0 | print mode `-p`, `--output-format text|json|stream-json`, `--print-timeout`, `--model`, `--mode`, `--dangerously-skip-permissions`, `--add-dir`; subcommands `models`, `usage`, `login`... No image flag: images only happen through the agent's tool. |
-| `agy models` | 0 | driver ids such as `gemini-4-neon-high` / "Gemini 4 Neon (High)", Carbon, Hydrogen, Orchestrator, Claude Opus/Sonnet 5.5. No image model is listed. |
-| `agy usage` | 0 | tab-separated `Gemini Models  Weekly Limit Remaining  78%  <reset>` and a five-hour line. Spends nothing; `doctor.py` reads it. This is the chat quota; the image pool is separate and not shown. |
-| one-shot probe from an empty dir: "a 1:1 risograph study of a lime on newsprint, two-colour, no text", save as `lime.png` | 0 | 82 s, JSON `{"status":"SUCCESS","conversation_id":...}`. The tool wrote a 1024x1024 JPEG into the brain folder; the agent converted it to PNG with `sips` because the prompt said `.png`. Hence the "keep the tool's own format" line in the instruction. |
-| `gen_image.py --provider agy --aspect 4:5 --synthetic-ref ...` (text only) | 0 | ~90 s, 864x1152 JPEG. The agent reported: the tool's `AspectRatio` accepts only 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, so 4:5 became 3:4. The script now snaps to that list. |
-| same, with `--ref` (the first image as style ref) | 0 | ~90 s. Transcript shows `generate_image` called with `ImagePaths: [".../ref_01.jpg"]`, `AspectRatio: "3:4"`: refs reach the image model. |
+- `agy --help`: print mode `-p`, `--output-format text|json|stream-json`, `--print-timeout`, `--model`, `--mode`, `--dangerously-skip-permissions`, `--add-dir`; subcommands `models`, `usage`, `login`. There is no image flag: images only happen through the agent's tool.
+- `agy models` lists driver chat models only; no image model is listed. Names change between agy releases, which is why `gen_image.py` no longer pins one.
+- `agy usage` prints the chat quota as a weekly and a five-hour percentage remaining. It spends nothing and `doctor.py` reads it. The image pool is separate and not shown.
+- A one-shot text prompt from an empty folder took about 80-90 s and returned a 1024x1024 JPEG in the brain folder. When the prompt asked for `.png`, the agent re-encoded it, hence the "keep the tool's own format" line in the instruction.
+- The tool's `AspectRatio` accepts only 1:1, 2:3, 3:2, 3:4, 4:3, 9:16 and 16:9; a 4:5 request came back 3:4, so the script snaps to that list.
+- With `--ref`, the transcript shows `generate_image` called with the copied ref paths in `ImagePaths`: refs reach the image model.
 
 **Limits and failure modes:**
 - The image model id is never reported. The agent's own summary said "Nano Banana (`generate_image`)"; C2PA says only "Google Generative AI". Don't claim a version.
@@ -254,10 +251,10 @@ A Google AI plan (Pro/Ultra) has no Gemini API image quota, but the **Google Ant
 - Not signed in: only the owner can fix it (`agy` once, interactively, browser sign-in). Never script the sign-in.
 
 **Other subscription CLIs checked:**
-- `gemini` (Gemini CLI, npm): `which gemini` found nothing on the test machine (exit 1), so no route. Google stopped serving consumer-account sign-in there in 2026 (`IneligibleTierError: UNSUPPORTED_CLIENT`, per the owner's notes, unverified here), and with an API key it is the paid Gemini API anyway. Use `--provider gemini` with a key, or agy with a subscription.
-- The Gemini web app (`gemini.google.com`) on the same plan has a bigger image pool and shows the model name ("Creating your image with Nano Banana ..."), but it needs a logged-in browser. Only use it if the house file names a headless browser-automation script for it; never open a visible window.
+- `gemini` (Gemini CLI, npm): not a route for subscription images. Consumer-account sign-in is reported to fail with `IneligibleTierError: UNSUPPORTED_CLIENT` (unverified), and with an API key it is the paid Gemini API anyway. Use `--provider gemini` with a key, or agy with a subscription.
+- Consumer web apps (`gemini.google.com`, ChatGPT, Midjourney) on the same plans often have bigger image pools, but they need a logged-in browser. The owner uses them by hand: the agent writes the prompt, the owner pastes it and sends back the image, and the agent logs it with `provenance.py add --kind manual`. The agent's own routes are official CLIs and APIs (agy, the Gemini API). No scripted driving of logged-in web apps: it breaks most terms of service and puts the owner's account at risk.
 
-**What the two test refs looked like** (Gemini via agy, `.work` scratch, not shipped): a pear and, from it as style ref, a glass bottle; pink and teal on grey speckled paper with a halftone. The style ref carried over cleanly (same paper, same offset fringe, same violet), with no pear left in the bottle frame and no stray text. Two weaknesses a riso printer would spot: the "misregistration" is one uniform shift of the whole outline (pink left, teal right), which reads as a digital RGB split, not drifting drum registration; and the pink-over-teal overlap renders as a flat third violet ink instead of two halftones mixing (the prompt did ask for "a dark violet where they overlap", so ask for the halftone mix explicitly next time). Ink starvation showed only as faint streaks on the pear's left side. Lesson: good for palette and paper studies; for real riso texture use a scan.
+**What two test refs looked like** (Gemini via agy, not shipped): a pear and, from it as style ref, a glass bottle; pink and teal on grey speckled paper with a halftone. The style ref carried over cleanly (same paper, same offset fringe, same violet), with no pear left in the bottle frame and no stray text. Two weaknesses a riso printer would spot: the "misregistration" is one uniform shift of the whole outline (pink left, teal right), which reads as a digital RGB split, not drifting drum registration; and the pink-over-teal overlap renders as a flat third violet ink instead of two halftones mixing (the prompt did ask for "a dark violet where they overlap", so ask for the halftone mix explicitly next time). Ink starvation showed only as faint streaks on the pear's left side. Lesson: good for palette and paper studies; for real riso texture use a scan.
 
 ## Sources
 
@@ -268,5 +265,5 @@ A Google AI plan (Pro/Ultra) has no Gemini API image quota, but the **Google Ant
 - Ideogram API v2 docs, developer.ideogram.ai; Recraft API reference and pricing, recraft.ai/docs
 - Hugging Face Inference Providers pricing and ZeroGPU docs, huggingface.co/docs
 - Meshy API pricing, docs.meshy.ai; mflux README, github.com/filipstrand/mflux
-- Distilled from the owner's private skills: nvidia-image-gen (catalog probing), colab-video-factory, social-reel-production (ai-video-generators), photo-edit-renders, personal-brand-character-art, reference-hunt, art-director
-- Google Antigravity CLI (`agy` 1.5.28): `--help`, `models`, `usage` and three live image runs on 2026-12-10; the owner's private `antigravity-cli` skill (agy pitfalls: parallel hangs, quota reset text, the `import antigravity` browser trap)
+- Working notes from local companion skills (not public; see `companions.md`) on NVIDIA catalogue probing, free AI video, photo edit chains and character kits. Paraphrased.
+- Google Antigravity CLI (`agy`): `--help`, `models`, `usage` and three live image runs in December 2026; agy pitfalls (parallel hangs, quota reset text, the `import antigravity` browser trap) from a local companion skill.

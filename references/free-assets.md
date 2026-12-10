@@ -10,17 +10,17 @@ If the house file names a local library (fonts, SFX, LUTs, the owner's own photo
 |---|---|---|
 | CC0 1.0, Public Domain Mark | yes | none (credit anyway in LICENSES.md, it costs nothing) |
 | CC BY 4.0 | yes | credit line: title, author, licence, link; ship `LICENSES.md` |
-| SIL OFL 1.1 (fonts) | yes | keep the licence with the font files; don't sell the font alone; Reserved Font Names can't be reused on modified versions |
+| SIL OFL 1.1, Apache-2.0, UFL 1.0, MIT (fonts) | yes | keep the licence with the font files; don't sell the font alone; OFL Reserved Font Names and UFL names can't be reused on modified versions. `fonts.py audit` checks families against its catalogue |
 | MIT, ISC, Apache-2.0 (icons, code) | yes | keep the copyright and licence text |
 | "owned" (the user's own work, a paid-plan generation) | yes | record the model/owner, prompt and hash |
-| CC BY 3.0 and older | only after a manual check, then `--allow CC-BY-3.0` | older ports have different attribution wording |
+| CC BY 3.0, 2.5, 2.0 and older | as a ref or inspiration, yes, with credit; in shipped assets only after a manual check, because `assets.py verify` rejects it by default (pass `--allow CC-BY-3.0` etc.) | older versions and ports have different attribution wording |
 | Any NC (NonCommercial) | no | a brand's social post is commercial |
 | Any ND (NoDerivatives) | no | cropping, grading or compositing is a derivative |
 | Any SA (ShareAlike) | no | it would force your deliverable under the same licence |
 | "Editorial use only" | no | no ads, products, merch or brand content |
 | Custom site licences (Unsplash, Pexels, Pixabay, Mixkit, unDraw...) | case by case, logged by name | usually: no redistribution as-is, no reselling, no implied endorsement, trademarks and people need their own clearance |
 
-Inspiration can come from anything. Copying needs one of the rows marked "yes". Third-party logos, trade dress and real people's likenesses need clearance no matter the file licence.
+Inspiration can come from anything: SA, NC, ND and editorial items are fine on a board as inspiration, never in the deliverable. Copying needs one of the rows marked "yes". Third-party logos, trade dress and real people's likenesses need clearance no matter the file licence.
 
 ## Sources by type
 
@@ -168,5 +168,5 @@ Run this on every asset folder before anything ships.
 ## Sources
 
 - Licence pages and APIs fetched 2026-12-10: polyhaven.com/llms.txt and github.com/Poly-Haven/Public-API (ToS), docs.ambientcg.com (licence, API v3), meshy.ai/free-3d-models and help.meshy.ai, kenney.nl/support, quaternius.com, cgbookcase.com, sharetextures.com, 3dtextures.me, api.openverse.org, commons.wikimedia.org API, images-api.nasa.gov, collectionapi.metmuseum.org (v1.1), api.artic.edu, openaccess-api.clevelandart.org, data.rijksmuseum.nl, api.wellcomecollection.org, api.si.edu, api.sketchfab.com, api.fontsource.org, api.iconify.design, lucide.dev/license, GitHub licence metadata for Remix Icon, Phosphor, Tabler, Heroicons, Iconoir, Material Design Icons, NGA opendata and Smithsonian OpenAccess, openpeeps.com, humaaans.com, undraw.co/license, freesound.org/help/faq, bigsoundbank.com, incompetech.com, mixkit.co/license, coverr.co/license
-- game-asset-sourcing skill (Hermes skill library, private): allow/reject rules, per-source download mechanics, manifest and verify design
+- A local companion skill for game-asset sourcing (not public): allow/reject rules, per-source download mechanics, manifest and verify design
 - Creative Commons licence texts: https://creativecommons.org/licenses/ ; SIL OFL: https://openfontlicense.org

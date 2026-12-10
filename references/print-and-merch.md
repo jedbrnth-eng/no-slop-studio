@@ -325,5 +325,5 @@ layer. Get the press profile from the printer for a real gamut number; system ge
   equivalents). Impressions magazine: apparel sublimation basics.
 - Spot UV and emboss figures: vendor pages found by search (printpeppermint.com, nonstopprinting help), not
   independently confirmed; marked unverified above.
-- Local skills consulted for structure: brand-craft (this skill), social-reel-production and blender companions
-  (mockup routes). No text copied.
+- Consulted for structure: `brand-craft.md` (this skill), github.com/EL4CTEO/blender-skills and a local reels
+  companion skill (mockup routes). No text copied.

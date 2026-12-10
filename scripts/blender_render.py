@@ -12,7 +12,7 @@
         [--look "AgX - Medium High Contrast"] [--exposure 0] [--clay]
         [--lights auto|3point|none] [--shadow 0.7]
         [--height 0.12] [--max-tris 300000] [--max-tex 2048] [--export processed.glb]
-        [--closeup 0.16]
+        [--closeup 0.16] [--no-provenance]
 
 What it does
   1. Imports .glb/.gltf/.fbx/.obj/.usd(z) into an empty scene and parents everything to one root.
@@ -32,6 +32,10 @@ What it does
      optional turntable/tt_####.png (+ turntable.mp4 if ffmpeg is on PATH), optional closeup_front.png /
      closeup_back.png (top --closeup fraction of the height, the face check for characters), and
      render_report.json with dimensions, tris, materials, textures, timings and settings.
+  8. Provenance (on by default; --no-provenance skips): appends one entry per still and turntable.mp4 to
+     <out>/provenance.json in the shared list format (scripts/provenance.py): file, sha256, kind=render,
+     provider=blender, model ("blender <version> <engine>"), date, refs (source model + HDRI), source_model,
+     hdri, settings. qa_gate.py --sold finds the hash there. Turntable frames are not listed one by one.
   --clay overrides every material with matte grey for form review (silhouette, proportions, topology lumps).
 """
 import json
@@ -86,6 +90,9 @@ def parse():
     ap.add_argument("--closeup", type=float, default=0.0,
                     help="also render the top FRACTION of the height, front and back (face check)")
     ap.add_argument("--no-hero", action="store_true")
+    ap.add_argument("--provenance", dest="provenance", action="store_true", default=True,
+                    help="append render entries to <out>/provenance.json (default on)")
+    ap.add_argument("--no-provenance", dest="provenance", action="store_false")
     return ap.parse_args(argv)
 
 
@@ -578,6 +585,51 @@ def write_outputs(a, layers, name):
     return paths
 
 
+# ---------------------------------------------------------------- provenance
+def render_files(outputs):
+    """Every deliverable path in the outputs dict (stills + turntable mp4), frames excluded."""
+    files = []
+    for key, val in outputs.items():
+        if key == "turntable":
+            if val.get("mp4"):
+                files.append(val["mp4"])
+        elif isinstance(val, dict):
+            files += [p for p in val.values() if isinstance(p, str)]
+    return files
+
+
+def render_entries(out_dir, files, model, hdri, settings, version, engine, sha_fn, date):
+    """Provenance entries for rendered files, in the shared provenance.py list format (pure; tested offline)."""
+    # relative to the ledger folder, like `file`, so the ledger survives moving the job folder
+    refs = [os.path.relpath(os.path.abspath(x), out_dir) for x in [model] + ([hdri] if hdri else [])]
+    entries = []
+    for f in files:
+        entries.append({"file": os.path.relpath(f, out_dir), "sha256": sha_fn(f), "kind": "render",
+                        "provider": "blender", "model": f"blender {version} {engine}", "date": date,
+                        "prompt": None, "refs": refs, "source_model": refs[0],
+                        "hdri": os.path.basename(hdri) if hdri else None, "settings": settings})
+    return entries
+
+
+def write_provenance(a, outputs, settings):
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import provenance as provlib
+    except Exception as e:  # never lose a finished render over the ledger
+        log(f"provenance skipped: cannot import provenance.py ({e})")
+        return None
+    files = [f for f in render_files(outputs) if os.path.exists(f)]
+    if not files:
+        return None
+    entries = render_entries(a.out, files, a.model, a.hdri, settings, bpy.app.version_string, a.engine,
+                             provlib.sha256_file, provlib.now_iso())
+    try:
+        return provlib.upsert(a.out, entries)
+    except Exception as e:
+        log(f"provenance skipped: {e}")
+        return None
+
+
 # ---------------------------------------------------------------- main
 def main():
     a = parse()
@@ -684,6 +736,14 @@ def main():
     with open(os.path.join(a.out, "render_report.json"), "w") as f:
         json.dump(report, f, indent=2)
     log("report", os.path.join(a.out, "render_report.json"), f"total {report['total_s']} s")
+    if a.provenance:
+        settings = {k: report[k] for k in ("engine", "samples", "view_transform", "look", "lens_mm", "camera",
+                                           "lighting", "shadow", "bg", "clay", "scale", "processing")}
+        settings.update({"res": a.res, "aspect": a.aspect, "exposure": a.exposure,
+                         "hdri_strength": a.hdri_strength, "hdri_rot": a.hdri_rot})
+        lp = write_provenance(a, outputs, settings)
+        if lp:
+            log("provenance", lp)
 
 
 if __name__ == "__main__":

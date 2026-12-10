@@ -61,8 +61,10 @@ screen gives generic work and a redo round.
 
 Open a job folder first: `uv run scripts/studio.py init jobs/<name> --size M --brand "<brand>"`. It makes
 `BRIEF.md`, `refs/refs.json`, `DIRECTIONS.md`, `make/`, `out/`, `qa/`, `CRIT.md` and `provenance.json`. Write each
-artefact the moment it exists so a crash or quota stop loses nothing. `studio.py status jobs/<name>` names the
-next missing step at any time.
+artefact the moment it exists so a crash or quota stop loses nothing. Replace every `<<fill: ...>>` marker; the
+checker treats any left as unfinished. Print jobs add `--print-size 105x148mm --bleed 3 --process offset` so
+`qa` can preflight PDFs and TIFFs. `studio.py status jobs/<name>` names the next missing step at any time. It
+wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEARDOWN.md`) for L.
 
 1. **Brief (strategist).** Fill `BRIEF.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
    line and 4+ on every crit line; "less AI" = passes `references/anti-slop.md` and the gate). If the ask is a
@@ -75,7 +77,7 @@ next missing step at any time.
    licence data straight into `refs.json`. Scroll past page one: page one of any inspo site is the median.
 4. **Board (art director).** `references/boards.md`; `studio.py board jobs/<name>/refs --out jobs/<name>`. A Steal
    group (a named lesson per ref) and an Avoid / median group. Thin board? Make synthetic refs
-   (`references/synthetic-refs.md`, `studio.py gen ... --synthetic-ref`): style frames, material and light studies.
+   (`references/synthetic-refs.md`, `studio.py gen ... --synthetic-ref jobs/<name>/refs`): style frames, material and light studies.
    They are labelled and never count toward the minimum.
 5. **Principles.** 3-6 rules the best refs share: grid, type logic, palette logic, image treatment, motion feel.
 6. **Directions (creative director).** 2-3 named directions in `DIRECTIONS.md`, each a different idea: concept
@@ -89,12 +91,14 @@ next missing step at any time.
    can ship anywhere; Fontshare (ITF) fonts may be used but never committed to a public repo or handed off.
 8. **QA gate (QA desk).** `studio.py qa jobs/<name>/out --out jobs/<name>/qa [--display 1080x1350] [--tokens ...]`
    routes images to `qa_gate.py` (add `--generated` for generator output, `--ui` for screenshots), video to
-   `video_qa.py` and code to the type audit. Read the `Fix:` line of every slop WARN and fix the decision behind it. Add
+   `video_qa.py` (`--target reels|tiktok|shorts|...`, `--lufs`; all videos land in one `video_qa.json`), code and
+   SVG to the type audit (`type_audit.json`), and print PDFs/TIFFs to `print_check.py` when the job has a print
+   size. Flags it doesn't know go through `--gate-arg`, `--vqa-arg` or `--print-arg`. Read the `Fix:` line of every slop WARN and fix the decision behind it. Add
    `studio.py brand contrast|clash|palette|retired`, and `studio.py match` when matching a mockup. Any FAIL blocks;
    fix and rerun. A report older than the files is stale and does not count.
 9. **Crit (creative director).** Score `references/critique.md` on pixels you viewed (`studio.py sheet` makes
    contact sheets of image sets and of video frames, so you can see motion). Append rounds to `CRIT.md`: 4+ on
-   every line, no 1s, at least two rounds on M and L, a Beat-the-ref line every round. Fix the weakest line first.
+   every line (a 1 anywhere means rethink the direction, not polish it), at least two rounds on M and L, a Beat-the-ref line every round. Fix the weakest line first.
 10. **Present (account lead).** Only after `studio.py status` says SHIPPABLE. Lead with the hero image, the concept
     in one line, the refs and principle behind it, what you rejected and why, the scores, QA results and the one
     decision the owner needs to make. 2-3 strong options, not 8 weak ones. Write like a person, no hype words.
@@ -111,7 +115,7 @@ next missing step at any time.
 | Reel, short video, motion graphics, ad | `motion-and-reels.md`, `sound.md` | code-rendered motion, ffmpeg, AI clips as B-roll | `video_qa.py` (specs, loudness, borders, freezes), `sheet.py` frames |
 | Photo and generated imagery | `generators.md`, `prompt-craft.md` | `gen_image.py` (provenance always) | `qa_gate.py --generated` (fake lettering FAILs), 100% crop, native resolution |
 | 3D hero, mascot, props, scenes | `3d-pipeline.md`, `free-assets.md` | `assets.py`, Meshy community, `meshy.py` (spend-gated), `blender_render.py` | clay pass, face close-up, polycount, real light |
-| Packaging, print, merch | `print-and-merch.md`, `brand-craft.md` | `mockup.py` (real blank photo, then CC0 photo, then a Blender render), `typeset.py` | `print_check.py` (ppi at size, bleed, ink, gamut, thin lines), provenance (`--sold`), a physical proof |
+| Packaging, print, merch | `print-and-merch.md`, `brand-craft.md` | `mockup.py` (real blank photo, then CC0 photo, then a Blender render), `typeset.py` | `print_check.py` (ppi at size, bleed, ink, gamut, thin lines), `qa_gate.py --sold` (provenance), a physical proof |
 | Illustration, pixel, collage | `aesthetics-atlas.md` | generators as sketch, then redraw or composite | the image gate |
 
 **Asset ladder (3D and stock):** an existing free licence-clean asset (Poly Haven, ambientCG, museum open access;

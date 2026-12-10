@@ -51,10 +51,11 @@ Read the licence on the item's own page, every time, and record it (title, autho
 | Licence | Use in a commercial or branded video? |
 |---|---|
 | CC0, Public Domain | yes, no conditions |
-| CC BY | yes, with credit (title, author, source link, licence link, "edited") |
+| CC BY 4.0 | yes, with credit (title, author, source link, licence link, "edited") |
+| CC BY 3.0 and older | with the same credit, after reading that version's attribution terms; `assets.py verify` rejects it by default, so log the manual check with `--allow` |
 | CC BY-NC | no: branded and monetised posts are commercial |
 | CC BY-ND | no: trimming and syncing to picture is a derivative |
-| CC BY-SA | no for most work: the whole film would have to be CC BY-SA |
+| CC BY-SA | inspiration only: the whole film would have to be CC BY-SA |
 | "free for personal use", "free with credit on social", no licence text, rips | no |
 
 Where to look (checked 2026-12-11 unless marked):
@@ -122,7 +123,7 @@ Code-synthesised beeps and sweeps. One sample machine-gunned. A whoosh on every 
 - `real-sound` skill (Claude): sound-design rules, launch-film norms, licence table, Freesound and Mixkit notes. Paraphrased.
 - `earshot` skill and repo (MIT): listening workflow, realness, onset trims.
 - `huashu-motion` (sound.md): composer mode, sync points, levels.
-- `social-reel-production` (real SFX library, niche trending audio, reach playbook) and `fma-music-sourcing` (Hermes): sourcing and in-app music practice.
+- Local companion skills for reels and music sourcing (not public): SFX library practice, trending audio, in-app music.
 - Freesound FAQ (freesound.org/help/faq), Free Music Archive licence guide (freemusicarchive.org/License_Guide), ccMixter FAQ (dig.ccmixter.org/faq), YouTube Audio Library help (support.google.com/youtube/answer/3376882), Meta Ads Guide for Reels. Read 2026-12-11.
 - Pixabay licence and FAQ (pixabay.com/service/license): blocked to scripted reads; summary unverified.
 - EBU R128 / ITU-R BS.1770 loudness measurement as implemented in ffmpeg's `ebur128` and `loudnorm` filters.

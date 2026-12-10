@@ -53,7 +53,7 @@ CC0 clears copyright, not trademarks. The Poly Haven camera in the worked exampl
 Facts checked on meshy.ai on 2026-12-10: community models are CC0 per Meshy's Terms of Service, and CC0 there "does not grant any rights to third-party works, characters, or trademarks". Browsing is open; downloading needs a Meshy account. Free plans get a limited number of community downloads a month, Pro and above are unlimited. Downloads spend no generation credits. Formats on offer include GLB, FBX, OBJ, STL, USDZ, 3MF.
 
 How to use it without breaking anything:
-- **Use the user's own logged-in browser** for search and download. Shell access to Meshy's web API is behind Cloudflare; that is a signal to use the browser, not to work around it.
+- **The owner downloads by hand** in their own logged-in browser; the agent searches the open pages, proposes the models (URL, why, face count) and logs whatever comes back. No scripted driving of the logged-in site. Shell access to Meshy's web API is behind Cloudflare; that is a signal to ask the owner, not to work around it.
 - **Never** decrypt the in-page preview (`model.meshy`), read or copy session tokens or cookies, or bulk-scrape the account. A downloader that reads the token is a credential decision for the owner, not for the agent.
 - Pages: `https://www.meshy.ai/3d-models/<id>` redirects to `https://www.meshy.ai/posts/<postId>`. Tag pages: `https://www.meshy.ai/tags/<tag>`. Single lowercase tags (chair, lamp, bottle, robot) filter better than free text. `uv run scripts/meshy.py community <url>` prints the route and a provenance template.
 - The download panel remembers the account's last format. Set GLB every time, or you get an FBX zip.
@@ -74,7 +74,7 @@ How to use it without breaking anything:
 - Create: `POST /text-to-3d`, `/image-to-3d`, `/multi-image-to-3d` return `202` with the task object (`id`, `status: PENDING`) and a `Retry-After` header.
 - Read every task on `GET /tasks/{id}`; wait `Retry-After` seconds (5 if missing) between polls; stop on `SUCCEEDED`, `FAILED`, `CANCELED`. Results are in `output` (`output.model_urls.glb`, `output.thumbnail_url`, `output.face_count`). There are no per-endpoint read routes on v2.
 - Signed links expire 3 days after the task finishes, and Meshy deletes API outputs after 3 days on non-Enterprise plans. Download at once.
-- `GET /balance` is free. Rigging: `POST /rigging` (optional `/rigging/check` for 1 credit first), animation `POST /animations`. Remesh, retexture, convert, resize, UV unwrap are their own endpoints.
+- `GET /balance` is free. Rigging: `POST /rigging` (optional `/rigging/check` for 1 credit first), animation `POST /animations`. Remesh, retexture, convert, resize, UV unwrap are their own endpoints. `scripts/meshy.py` wraps only text-to-3D, image-to-3D, status, download and balance; rigging, animation, remesh and retexture need the Meshy MCP server or the REST API directly.
 - v1 is deprecated: v1 endpoints with a v2 version stop on 2027-03-15, and so do text-to-3d `mode: preview/refine` requests. Make new models in one call.
 - A create that timed out may still exist and be billed: list recent tasks (`GET /tasks?type=<type>`) before resending.
 
@@ -128,7 +128,7 @@ Leave out lighting, camera, background and adjectives like "beautiful". Ask for 
 
 **Topology and polycount.** Budget by use (section 1). Smart Topology lands near, not on, the target (15,000 requested came back 14,860 and 15,929 in the official skill's tests). For a hero close-up, use Standard and decimate a copy in Blender only for the turntable or web version.
 
-**Two-step to save credits:** mesh only first (`--no-texture`, 5-20 credits), render it in clay (`blender_render.py --clay`), approve the form, then retexture the approved task (10 credits). A bad silhouette never gets better with textures.
+**Two-step to save credits:** mesh only first (`--no-texture`, 5-20 credits), render it in clay (`blender_render.py --clay`), approve the form, then retexture the approved task (10 credits). `meshy.py` has no retexture command (it covers text3d, image3d, status, download and balance), so do the retexture step through the Meshy MCP server or a direct `POST` to the REST API. A bad silhouette never gets better with textures.
 
 ## 6. Processing in Blender, headless
 
@@ -235,20 +235,20 @@ Every model, texture and HDRI in a deliverable has a row in `provenance.json` ne
 - Downloads from `assets.py` log themselves (source page, author, licence, sha256).
 - Meshy community models: add a row by hand (post URL, author, `CC0-1.0`, face count, "community, no credits").
 - Meshy generations: `meshy.py download` writes the row with task id, model, texture model, prompt, `licence: owned` and sha256. Paid-plan users own their unpublished generations; free-plan output is CC BY 4.0 with credit to Meshy (Meshy help centre, checked 2026-12-10).
-- Renders: the final PNG gets its own row (model files used, HDRI, script version, settings), so `qa_gate.py --sold` can find its hash.
+- Renders: `blender_render.py` appends a provenance entry for every still and `turntable.mp4` it writes (file, sha256, `kind: render`, Blender version and engine, source model, HDRI, settings) unless you pass `--no-provenance`, so `qa_gate.py --sold` can find each hash. Turntable frames are not listed one by one.
 - `assets.py manifest <dir>` writes `manifest.json` and `LICENSES.md` (CC BY credits first). Ship `LICENSES.md` with anything that includes CC BY material.
 - Trademarks are separate from licences: CC0 does not clear a brand name engraved in a texture, a car's real badge, or a character's likeness.
 
-## 12. Worked example (this repo's test run, 2026-12-10)
+## 12. Worked example (test run, 2026-12-10)
 
 ```
-uv run scripts/assets.py polyhaven get Camera_01 --res 1k --out .work/slice-c/assets
-uv run scripts/assets.py polyhaven get studio_small_03 --res 1k --out .work/slice-c/assets
-uv run scripts/assets.py verify .work/slice-c/assets                       # PASS, 23 files CC0
+uv run scripts/assets.py polyhaven get Camera_01 --res 1k --out jobs/camera/assets
+uv run scripts/assets.py polyhaven get studio_small_03 --res 1k --out jobs/camera/assets
+uv run scripts/assets.py verify jobs/camera/assets                         # PASS, 23 files CC0
 blender -b --factory-startup -P scripts/blender_render.py -- \
-  --model .work/slice-c/assets/Camera_01/Camera_01_1k.gltf \
-  --hdri .work/slice-c/assets/studio_small_03/studio_small_03_1k.hdr --lights 3point \
-  --out .work/slice-c/render_final --res 2048 --turntable 8 --lens 85 --engine cycles
+  --model jobs/camera/assets/Camera_01/Camera_01_1k.gltf \
+  --hdri jobs/camera/assets/studio_small_03/studio_small_03_1k.hdr --lights 3point \
+  --out jobs/camera/out --res 2048 --turntable 8 --lens 85 --engine cycles
 ```
 Result: a 27k-tri camera, real size 21 x 26 x 8 cm, hero at 2048² in ~45 s on Metal, 8 turntable frames. What the crit found and what changed:
 - First pass framed on the bounding box: the strap made the subject small and off-centre. Fixed by solving framing and lens shift on the real vertices.
@@ -265,4 +265,4 @@ Result: a 27k-tri camera, real size 21 x 26 x 8 cm, hero at 2048² in ~45 s on M
 - Poly Haven API, licence and API terms: https://polyhaven.com/llms.txt, https://github.com/Poly-Haven/Public-API
 - ambientCG API v3 and licence: https://docs.ambientcg.com
 - Blender agent skills (blender-core, blender-asset-qa, blender-workflow-recipes; MIT): https://github.com/EL4CTEO/blender-skills
-- game-asset-sourcing, archviz-walkthrough, personal-brand-character-art and photo-edit-renders skills (Hermes skill library, private): community harvest, decimation budgets, face QA, Meshy input-image lessons
+- Local companion skills (not public) on game-asset sourcing, archviz walkthroughs, character art and photo edits: community harvest, decimation budgets, face QA, Meshy input-image lessons

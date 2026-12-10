@@ -14,7 +14,7 @@ When two layers disagree, the order is: live tokens, then the most recent dated 
 
 1. Merged design PRs: `gh pr list -R <owner>/<repo> --state all --json number,title,state,mergedAt`. Merged PRs are approved directions; closed ones are rejected directions. Read both.
 2. Tokens on main: `git show origin/main:<stylesheet>` and `grep -E '\-\-[a-z-]+:\s*#'`, plus the font imports in the layout file. Read stylesheets in load order, because a value a later file overrides isn't the brand.
-3. Screenshot the live site or app at 1440x900 and 390x844, in 6-8 scroll steps. Contact-sheet them, view the sheet and run `scripts/brand_check.py palette` on it. That confirms what actually renders.
+3. Screenshot the live site or app at 1440x900 and 390x844, in 6-8 scroll steps (two common real viewports are enough to read the brand; build QA still checks 360, 390, 768 and 1440). Contact-sheet them, view the sheet and run `scripts/brand_check.py palette` on it. That confirms what actually renders.
 4. Across many repos, sparse-clone only style files:
    `git clone -q --depth 1 --filter=blob:none --sparse <url> <dir> && git -C <dir> sparse-checkout set --no-cone '*.css' '*Theme*.swift' '*Color*.swift' '*tokens*' '*theme*' '/README.md' 'docs/brand/*'`
 
@@ -38,7 +38,7 @@ Template: `templates/brand-book.md`. Ship a token file (`tokens.css`, `tokens.js
 1. **Core:** the promise, the audience, 3 words, and what it is NOT
 2. **Name and logo:** construction, clear space, minimum size, misuse
 3. **Colour:** hex values, usage ratios, light and dark modes, and a contrast table from `brand_check.py contrast`
-4. **Type:** families with their licence (OFL or system fonts for anything shipped), the scale, and pairing rules
+4. **Type:** families with their licence (OFL, Apache-2.0, UFL or MIT (or a system font, or a licence the owner holds) for anything shipped), the scale, and pairing rules
 5. **Imagery:** photo, illustration and 3D treatment, with 3 reference images
 6. **Motion and sound:** easing curves, durations, signature moves, and what never moves
 7. **Voice:** 5 example lines, plus words to use and words to avoid

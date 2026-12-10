@@ -1,6 +1,6 @@
 # Prompt craft: from a vague ask to a shot list
 
-This is the art half of the old better-prompt skill. Use it for two things: turning a rough ask ("make a sick banner", "less AI", "/better prompt" on an image idea) into a brief, and writing prompts for image, video and 3D generators.
+Use this file for two things: turning a rough ask ("make a sick banner", "less AI", "make this prompt better" on an image idea) into a brief, and writing prompts for image, video and 3D generators.
 
 ## 1. Rewrite the ask (show it, then run it)
 

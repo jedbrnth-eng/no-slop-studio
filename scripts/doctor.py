@@ -38,19 +38,74 @@ KEYS = [  # (env names, provider, what it unlocks, paid?)
 CLIS = ["blender", "ffmpeg", "ffprobe", "tesseract", "node", "npx", "uv", "magick", "convert", "exiftool",
         "mflux-generate-z-image-turbo", "comfy", "ollama", "realesrgan-ncnn-vulkan", "gh", "agy", "gemini"]
 MODULES = ["PIL", "numpy", "playwright", "cv2", "fontTools", "gradio_client", "huggingface_hub"]
-COMPANIONS = {  # name -> what it adds (all optional)
-    "impeccable": "UI design craft + critique", "hallmark": "website/page design system",
-    "interface-design": "dashboards and app UI", "design-taste-frontend": "frontend taste rules",
-    "better-typography": "type scale, wrapping, rendering", "frontend-design": "distinctive frontend",
-    "social-reel-production": "reels, captions, video assembly", "huashu-motion": "motion graphics in code",
-    "rossark-motion-skill": "believable animation", "game-asset-sourcing": "licence-clean 3D/game assets",
-    "blender-core": "Blender 5 scripting", "blender-asset-qa": "mesh QA gate",
-    "blender-workflow-recipes": "Blender playbooks", "real-sound": "realistic soundtracks",
-    "earshot": "listening judge for audio", "nvidia-image-gen": "FLUX on the NVIDIA key",
-    "colab-video-factory": "AI video via ZeroGPU / Gemini / Colab", "photo-edit-renders": "edit real photos",
-    "fma-music-sourcing": "free music sourcing", "songwriting-and-ai-music": "Suno prompts",
-    "shadcn": "component library", "popular-web-designs": "real design systems",
-}
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+COMPANIONS_MD = os.path.join(ROOT, "references", "companions.md")
+# Fallback when references/companions.md is missing: the names its "By loop step" table lists.
+COMPANIONS_FALLBACK = [
+    "better-prompt", "human-writing", "hue", "extract-design-md", "design-md", "reference-hunt",
+    "frontend-design", "design-taste-frontend", "impeccable", "hallmark", "ui-ux-pro-max", "interface-design",
+    "shadcn", "better-typography", "popular-web-designs", "nvidia-image-gen", "photo-edit-renders",
+    "personal-brand-character-art", "social-reel-production", "huashu-motion", "rossark-motion-skill",
+    "colab-video-factory", "claude-animated-shorts", "cartoon-3d-short", "real-sound", "earshot",
+    "game-asset-sourcing", "blender-core", "blender-workflow-recipes", "blender-asset-qa", "archviz-walkthrough",
+    "baoyu-infographic", "claude-design", "powerpoint", "pixelfx", "godot-game-development", "dogfood",
+]
+# MCP servers companions.md recommends, matched by server NAME only (configs are never printed).
+MCP_SERVERS = {"meshy": ("meshy",), "blender": ("blender",), "playwright": ("playwright",),
+               "chrome-devtools": ("chrome-devtools", "chrome_devtools", "devtools"), "figma": ("figma",)}
+GENERATOR_HINTS = ("fal", "replicate", "image", "flux", "ideogram", "video")
+
+
+def load_companions(path=COMPANIONS_MD):
+    """Companion skill names from companions.md: backticked names in the 2nd column of its tables, so this list
+    and the doc never drift. Returns ({name: what it adds}, source). Falls back to a built-in list."""
+    import re
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return {n: "" for n in COMPANIONS_FALLBACK}, "built-in list (references/companions.md not found)"
+    names = {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else []
+        if len(cells) < 3 or set(cells[1]) <= set("-: "):
+            continue
+        what = re.sub(r"\s+", " ", cells[2])[:60]
+        for n in re.findall(r"`([^`]+)`", cells[1]):
+            n = n.strip()
+            if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", n) and n.lower() not in MCP_SERVERS:  # servers: MCP section
+                names.setdefault(n, what)
+    if not names:
+        return {n: "" for n in COMPANIONS_FALLBACK}, "built-in list (no names parsed from companions.md)"
+    return names, "references/companions.md"
+
+
+def house_status(env=None, root=ROOT):
+    """Which house file is active. Paths and existence only; contents are never read out."""
+    env = os.environ if env is None else env
+    p = env.get("NO_SLOP_HOUSE")
+    if p:
+        p = os.path.expanduser(p)
+        return {"active": "NO_SLOP_HOUSE" if os.path.isfile(p) else None, "path": p.replace(HOME, "~"),
+                "note": "set via NO_SLOP_HOUSE" + ("" if os.path.isfile(p) else " but the file does not exist")}
+    local = os.path.join(root, "house", "HOUSE.md")
+    if os.path.isfile(local):
+        return {"active": "house/HOUSE.md", "path": local.replace(HOME, "~"), "note": "private, git-ignored"}
+    ex = os.path.join(root, "house", "HOUSE.example.md")
+    return {"active": None, "path": ex.replace(HOME, "~") if os.path.isfile(ex) else None,
+            "note": "example only: copy house/HOUSE.example.md to house/HOUSE.md or set NO_SLOP_HOUSE"}
+
+
+def find_blender():
+    """PATH first, then the standard macOS app bundles (studio.py render uses the same order)."""
+    for cand in (shutil.which("blender"), "/Applications/Blender.app/Contents/MacOS/Blender",
+                 os.path.join(HOME, "Applications", "Blender.app", "Contents", "MacOS", "Blender")):
+        if cand and os.path.exists(cand):
+            return cand
+    return None
+
+
 SKILL_ROOTS = [os.path.join(HOME, ".claude", "skills"), os.path.join(HOME, ".hermes", "skills"),
                os.path.join(HOME, ".agents", "skills"), os.path.join(HOME, ".codex", "skills")]
 
@@ -68,7 +123,7 @@ def key_status():
 def cli_status():
     out = {}
     for c in CLIS:
-        p = shutil.which(c)
+        p = find_blender() if c == "blender" else shutil.which(c)
         ver = ""
         if p and c in ("blender", "ffmpeg", "tesseract", "node", "uv", "magick"):
             flag = "-v" if c == "node" else "--version"
@@ -145,46 +200,67 @@ def find_skills(names):
     return found
 
 
+def hermes_mcp_names(path):
+    """Server names under the top-level `mcp_servers:` key of a Hermes config.yaml (no YAML parser needed)."""
+    names, inside, indent = [], False, None
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            for line in fh:
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                lead = len(line) - len(line.lstrip(" "))
+                if lead == 0:
+                    inside = line.split(":", 1)[0].strip() == "mcp_servers"
+                    indent = None
+                    continue
+                if inside:
+                    if indent is None:
+                        indent = lead
+                    if lead == indent and line.rstrip().endswith(":"):
+                        names.append(line.strip()[:-1].strip("'\""))
+    except OSError:
+        pass
+    return names
+
+
 def mcp_status():
-    """Look for meshy (and other generator) MCP servers by NAME only."""
-    hits = {"meshy": [], "other_generators": []}
+    """Find MCP servers by NAME only (meshy, blender, playwright, chrome-devtools, figma, generators).
+    Sources: ~/.claude.json (global + per-project), ~/.hermes/config.yaml mcp_servers, ~/.hermes/plugins, ./.mcp.json."""
+    hits = {k: [] for k in MCP_SERVERS}
+    hits["other_generators"] = []
+    found = []  # (name, where)
     cj = os.path.join(HOME, ".claude.json")
     if os.path.exists(cj):
         try:
             with open(cj, encoding="utf-8") as fh:
                 data = json.load(fh)
-            names = list((data.get("mcpServers") or {}).keys())
+            found += [(n, "~/.claude.json:mcpServers." + n) for n in (data.get("mcpServers") or {})]
             for proj in (data.get("projects") or {}).values():
-                names += list((proj.get("mcpServers") or {}).keys())
-            for n in set(names):
-                if "meshy" in n.lower():
-                    hits["meshy"].append("~/.claude.json:mcpServers." + n)
-                elif any(k in n.lower() for k in ("fal", "replicate", "image", "flux", "ideogram", "video")):
-                    hits["other_generators"].append("~/.claude.json:" + n)
+                found += [(n, "~/.claude.json:project mcpServers." + n) for n in (proj.get("mcpServers") or {})]
         except Exception:
             pass
     hy = os.path.join(HOME, ".hermes", "config.yaml")
     if os.path.exists(hy):
-        try:
-            with open(hy, encoding="utf-8", errors="ignore") as fh:
-                for i, line in enumerate(fh, 1):
-                    if "meshy" in line.lower() and "key" not in line.lower():
-                        hits["meshy"].append("~/.hermes/config.yaml:%d" % i)
-        except Exception:
-            pass
+        found += [(n, "~/.hermes/config.yaml:mcp_servers." + n) for n in hermes_mcp_names(hy)]
     plug = os.path.join(HOME, ".hermes", "plugins")
     if os.path.isdir(plug):
-        for n in os.listdir(plug):
-            if "meshy" in n.lower():
-                hits["meshy"].append("~/.hermes/plugins/" + n)
+        found += [(n, "~/.hermes/plugins/" + n) for n in os.listdir(plug)]
     if os.path.exists(".mcp.json"):
         try:
             with open(".mcp.json", encoding="utf-8") as fh:
-                for n in (json.load(fh).get("mcpServers") or {}):
-                    if "meshy" in n.lower():
-                        hits["meshy"].append("./.mcp.json:" + n)
+                found += [(n, "./.mcp.json:" + n) for n in (json.load(fh).get("mcpServers") or {})]
         except Exception:
             pass
+    for name, where in found:
+        low = name.lower()
+        matched = False
+        for key, pats in MCP_SERVERS.items():
+            if any(p in low for p in pats):
+                if where not in hits[key]:
+                    hits[key].append(where)
+                matched = True
+        if not matched and not where.startswith("~/.hermes/plugins") and any(k in low for k in GENERATOR_HINTS):
+            hits["other_generators"].append(where)
     return hits
 
 
@@ -266,7 +342,8 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--skills", help="comma list of extra companion skill names to look for")
     a = ap.parse_args(argv)
-    names = dict(COMPANIONS)
+    comp, comp_src = load_companions()
+    names = dict(comp)
     for n in (a.skills or "").split(","):
         if n.strip():
             names.setdefault(n.strip(), "")
@@ -276,9 +353,10 @@ def main(argv=None):
     skills = find_skills(set(names))
     mcp = mcp_status()
     agy = agy_status(clis)
+    house = house_status()
     rts = routes(keys, hf_file, clis, mods, browsers, skills, mcp, agy)
     data = {"keys": keys, "hf_token_file": hf_file, "clis": clis, "agy": agy, "python": sys.version.split()[0],
-            "modules": mods, "playwright_browsers": browsers, "companion_skills": skills,
+            "modules": mods, "playwright_browsers": browsers, "companion_skills": skills, "companion_source": comp_src, "house": house,
             "companion_missing": sorted(set(names) - set(skills)), "mcp": mcp, "routes": rts}
     if a.json:
         print(json.dumps(data, indent=2))
@@ -299,11 +377,15 @@ def main(argv=None):
     for m, ok in mods.items():
         print("  %-8s %s" % ("ok" if ok else ("via uv" if uv and m in ("PIL", "numpy", "playwright") else "missing"), m))
     print("  %-8s playwright browsers cache" % ("ok" if browsers else "missing"))
-    print("== companion skills (optional boosters)")
+    print("== house file (private brand memory; contents never printed)")
+    print("  %-8s %s  %s" % ("active" if house["active"] else "none", house["active"] or house["path"] or "-",
+                             house["note"]))
+    print("== companion skills (optional boosters, from %s)" % comp_src)
     for n in sorted(names):
-        print("  %-8s %-26s %s" % ("found" if n in skills else "-", n, skills.get(n, names[n])))
+        print("  %-8s %-30s %s" % ("found" if n in skills else "-", n, skills.get(n, names[n])))
     print("== MCP / plugins")
-    print("  meshy: %s" % (", ".join(mcp["meshy"]) or "not configured"))
+    for key in MCP_SERVERS:
+        print("  %-16s %s" % (key + ":", ", ".join(mcp[key]) or "not configured"))
     if mcp["other_generators"]:
         print("  other generator servers: %s" % ", ".join(mcp["other_generators"]))
     print("== routes available")

@@ -176,7 +176,7 @@ Timing thresholds come from response-time research: ~100ms feels instant, ~1s ke
 
 ## 9. Responsive checks
 
-Render and look at **320, 375/390, 768, 1024, 1440 and 1920** CSS px. 320 is the WCAG 1.4.10 reflow width (and what 1280px at 400% zoom becomes); 1920 catches stretched rows.
+The gate widths are **360, 390, 768 and 1440** CSS px (the same four everywhere in this skill, and `refmatch.py`'s default). For layout-heavy work also look at 320 (the WCAG 1.4.10 reflow width, and what 1280px at 400% zoom becomes), 1024 and 1920 (catches stretched rows).
 
 - No horizontal scroll at any width. Buttons, nav links and CTAs never wrap: shorten the label, then `nowrap`, then collapse the row into a menu.
 - Asymmetric desktop layouts collapse to one clean column below ~768px; sticky panes unstick; sidebars and filter columns become a disclosure.
@@ -284,7 +284,7 @@ Run against the rendered result at real sizes, not the code you meant to write. 
 **Rendered checks**
 - [ ] Squint test: primary → secondary → groups read in order. One primary action per view.
 - [ ] Every text/surface pair ≥ 4.5:1 (large 3:1), input borders and focus ≥ 3:1, in both modes.
-- [ ] 320 / 390 / 768 / 1440 / 1920: no sideways scroll, no wrapped buttons, no clipped text.
+- [ ] 360 / 390 / 768 / 1440 (plus 320 and 1920 for layout-heavy pages): no sideways scroll, no wrapped buttons, no clipped text.
 - [ ] Hover, focus-visible, active, disabled, loading, empty, error, success all exist and were seen.
 - [ ] Keyboard-only pass works; focus visible and never covered by sticky UI.
 - [ ] `prefers-reduced-motion` path checked; no layout-property animation; nothing loops without a reason.
@@ -297,13 +297,13 @@ Run against the rendered result at real sizes, not the code you meant to write. 
 
 Distilled and paraphrased (no verbatim blocks) from:
 - impeccable (craft-floor, layout, typeset, animate, colorize): Paul Bakaus, https://github.com/pbakaus/impeccable (Apache-2.0)
-- hallmark (craft, macrostructures, dark-mode, data-viz, responsive): local skill `hallmark`
+- hallmark (craft, macrostructures, dark-mode, data-viz, responsive): https://github.com/Nutlope/hallmark
 - design-taste-frontend (dial system, bias corrections, pre-flight): Leonxlnx, https://github.com/Leonxlnx/taste-skill
-- interface-design (hierarchy levers, subtle layering, depth strategies, motion essentials): local skill `interface-design`
+- interface-design (hierarchy levers, subtle layering, depth strategies, motion essentials): https://github.com/Dammyjay93/interface-design
 - frontend-design (generated-design calibration traits, restraint): Anthropic, https://github.com/anthropics/skills
 - unslop / unslop-ui (signs and token tables): Damir Sokolovsky, CC BY 4.0, https://x.com/heydamir
 - ui-ux-pro-max (pro rules, pre-delivery checklist): https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- better-typography, shadcn, hue, claude-design, popular-web-designs, design-md: local skills, skimmed for overlap
+- Skimmed for overlap: shadcn (github.com/shadcn-ui/ui), hue (github.com/dominikmartn/hue), claude-design and popular-web-designs (github.com/NousResearch/hermes-agent), design-md (github.com/google-labs-code/stitch-skills), and a local typography skill (not public)
 - WCAG 2.2 success criteria 1.4.3, 1.4.10, 1.4.11, 2.2.2, 2.4.11, 2.5.8: https://www.w3.org/TR/WCAG22/
 - Response-time limits (0.1 s / 1 s / 10 s): Jakob Nielsen, https://www.nngroup.com/articles/response-times-3-important-limits/
 - OKLCH values in §5 converted and contrast-checked by script during this build (Björn Ottosson's OKLab matrices).

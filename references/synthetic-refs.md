@@ -43,7 +43,7 @@ Rules that apply to every study:
 | M | 4-12 | a style frame per direction plus 1-2 material studies |
 | L | 12-30, split by department | colour script, character turnarounds, packaging roughs, one remix loop per direction |
 
-More than the real-ref count is a warning sign: the job is drifting toward the model's taste. Free routes first (`gen_image.py` auto picks NVIDIA FLUX, then a keyless HF Space); paid ref-capable models only when the study needs a real ref as input, and only with `--yes-spend` after the owner agrees.
+More than the real-ref count is a warning sign: the job is drifting toward the model's taste. Free routes first: `gen_image.py --provider auto` tries Gemini only with `--yes-spend`, then agy (subscription, takes refs), NVIDIA FLUX, a keyless HF Space, and OpenAI or fal only with `--yes-spend`; mflux is local text-to-image only and never auto-picked; paid ref-capable models only when the study needs a real ref as input, and only with `--yes-spend` after the owner agrees.
 
 ## The remix loop
 
@@ -87,7 +87,7 @@ Stop rule: two rounds of 4 is the cap for one question. If nothing beats the rea
 }
 ```
 
-Real refs from `ref_search.py` carry `kind: "real"`. Older refs with no `kind` count as real. `file` is relative to the refs folder. `make_board.py` reads only the top level of `refs/`, so synthetic studies stay off the main board unless you build a separate board from `refs/synthetic/` (do that for the direction board, where the studies sit next to the real refs they came from).
+Real refs from `ref_search.py` carry `kind: "real"`. Older refs with no `kind` count as real. `file` is relative to the refs folder. `make_board.py` boards every entry in `refs.json`, including ones in subfolders such as `refs/synthetic/`; synthetic entries keep `group: "Synthetic"`, so they sort into their own group and never mix into Steal.
 
 ## Failure modes
 
@@ -109,6 +109,6 @@ Real refs from `ref_search.py` carry `kind: "real"`. Older refs with no `kind` c
 ## Sources
 
 - Concept-art and pre-viz practice: thumbnails, colour scripts and turnarounds as decision tools (general studio practice)
-- Distilled from the owner's private skills: reference-hunt ("generators as reference engines", innovate-don't-copy loop), art-director (image and prompt design, the bar), personal-brand-character-art (identity vs style labels, character kits), photo-edit-renders (edit chains, counts in words), colab-video-factory (no stand-in people in storyboard frames)
+- Distilled from local companion skills (not public) on reference hunting ("generators as reference engines", the innovate-don't-copy loop), art direction (image and prompt design, the bar), character kits (identity vs style labels) and photo edit chains. Paraphrased.
 - Model capabilities: see `references/generators.md` and its sources (Google Gemini API docs, NVIDIA NIM reference, Hugging Face ZeroGPU docs, checked 2026-12-11)
 - Live test: `gen_image.py --provider hf --synthetic-ref` run on 2026-12-11 (FLUX.1-schnell rendered a clean halftone but ignored the misregistration and ink-starvation words, which is the source of the last failure-mode row)

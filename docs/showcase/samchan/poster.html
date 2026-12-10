@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family: "Kanit"; src: url("../fonts/Kanit/Kanit-Black.ttf"); font-weight: 900; }
-@font-face { font-family: "Kanit"; src: url("../fonts/Kanit/Kanit-Medium.ttf"); font-weight: 500; }
-@font-face { font-family: "Chonburi"; src: url("../fonts/Chonburi/Chonburi-Regular.ttf"); }
-@font-face { font-family: "Plex Mono"; src: url("../fonts/IBM Plex Mono/IBMPlexMono-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: "Plex Mono"; src: url("../fonts/IBM Plex Mono/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Kanit"; src: url("fonts/Kanit-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Kanit"; src: url("fonts/Kanit-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Chonburi"; src: url("fonts/Chonburi-Regular.ttf"); }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
 :root {
   --paper: #EFE8D8; --ink: #1B1F1A; --green: #1E5A3C; --red: #C23B22; --rule: rgba(30, 90, 60, .55);
 }
@@ -17,7 +17,7 @@ body { position: relative; color: var(--ink); font-family: "Plex Mono", monospac
 .grain { position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .08  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
 .product { position: absolute; left: 150px; top: 118px; width: 960px; height: 1200px;
-  background: url("product_bg.png") 0 0 / 100% 100% no-repeat;
+  background: url("product_bg.jpg") 0 0 / 100% 100% no-repeat;
   -webkit-mask-image: radial-gradient(ellipse 62% 54% at 50% 50%, #000 62%, transparent 100%);
           mask-image: radial-gradient(ellipse 62% 54% at 50% 50%, #000 62%, transparent 100%); }
 .head { position: absolute; left: 64px; top: 56px; right: 64px; }

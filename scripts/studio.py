@@ -17,7 +17,9 @@
   uv run scripts/studio.py meshy ...                   Meshy 3D generation (dry-run by default)  (meshy.py)
   uv run scripts/studio.py render -- --model m.glb --out out/   Blender headless look-dev  (blender_render.py)
   uv run scripts/studio.py sheet ...                   contact sheet of images or video frames (sheet.py)
-  uv run scripts/studio.py qa <paths...>               routes images -> qa_gate, video -> video_qa, code -> fonts audit
+  uv run scripts/studio.py qa <paths...> [--out qa]    images -> qa_gate, video -> video_qa (one merged video_qa.json),
+                                                       code/svg -> fonts audit (qa/type_audit.json),
+                                                       pdf/tif -> print_check when job.json has print_size
   uv run scripts/studio.py brand ...                   contrast / clash / palette / retired    (brand_check.py)
   uv run scripts/studio.py match ...                   likeness to a reference per width       (refmatch.py)
   uv run scripts/studio.py prov  ...                   provenance ledger                       (provenance.py)
@@ -52,6 +54,8 @@ TOOLS = {
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
 VID = {".mp4", ".mov", ".webm", ".m4v", ".mkv"}
 CODE = {".css", ".scss", ".html", ".htm", ".jsx", ".tsx", ".js", ".ts", ".svg", ".vue", ".svelte"}
+# What counts as a made deliverable in out/ (step 7): rasters, video, vector, print, web, 3D.
+DELIVERABLE = IMG | VID | {".svg", ".pdf", ".html", ".htm", ".tif", ".tiff", ".gif", ".glb", ".gltf", ".usdz"}
 
 # Real-reference minimums per job size: (refs, source families). Synthetic refs never count.
 SIZE_RULES = {"XS": (0, 0), "S": (5, 1), "M": (15, 3), "L": (30, 4)}
@@ -69,58 +73,94 @@ def run_tool(name, args):
     return subprocess.call(cmd, env=env)
 
 
-def run_render(args):
-    blender = shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
-    if not os.path.exists(blender) and not shutil.which("blender"):
-        print("studio: Blender not found. Install it (blender.org, free) or put `blender` on PATH.", file=sys.stderr)
-        return 2
+def find_blender():
+    """Blender binary: PATH first, then the standard macOS app bundle. None when absent."""
+    for cand in (shutil.which("blender"), "/Applications/Blender.app/Contents/MacOS/Blender",
+                 os.path.expanduser("~/Applications/Blender.app/Contents/MacOS/Blender")):
+        if cand and os.path.exists(cand):
+            return cand
+    return None
+
+
+def render_cmd(blender, args):
+    """Headless, factory settings (user add-ons and startup files can break unattended renders)."""
     if args and args[0] == "--":
         args = args[1:]
-    return subprocess.call([blender, "-b", "-P", os.path.join(HERE, "blender_render.py"), "--", *args])
+    return [blender, "-b", "--factory-startup", "-P", os.path.join(HERE, "blender_render.py"), "--", *args]
+
+
+def run_render(args):
+    blender = find_blender()
+    if not blender:
+        print("studio: Blender not found. Install it (blender.org, free) or put `blender` on PATH.", file=sys.stderr)
+        return 2
+    return subprocess.call(render_cmd(blender, args))
 
 
 # ---------------------------------------------------------------- init
 
+# Unfilled template fields use one distinctive marker so ordinary <tags>, <https://...> and
+# Name <a@b.com> in a finished brief never read as placeholders.
+FILL = "<<fill: {}>>"
+FILL_RE = re.compile(r"<<fill(?::[^\n]*?)?>>")
+
 BRIEF = """# Creative brief: {name}
 
-- **Size:** {size} (why: <one line>)
-- **Brand:** {brand} · source of truth read: <path or repo@sha>
-- **Audience:** <who exactly, where they see it, on what device>
-- **The one thing:** <what they feel or do in the first second>
-- **Proposition:** <one sentence: the idea, not a description>
-- **Aesthetic direction(s):** <named, from references/aesthetics-atlas.md or your own, with the twist>
-- **Mandatories:** <logo, legal, product facts, assets to keep>
-- **Constraints:** <sizes, platform specs, budget and credits, deadline, print process>
-- **Must NOT look like:** <median looks, named competitors, AI defaults, retired tokens>
-- **Deliverables:** <file · size · format · path>
-- **Acceptance:** studio status PASS, QA gate PASS, crit 4+ on every line, beat-the-ref line
-- **Refs plan:** <families to search, what we're hunting for>
-- **Tools route:** <from `studio.py doctor`: image gen, 3D, motion, type>
-- **Owner decisions needed:** <each with a recommendation>
+- **Size:** {size} (why: <<fill: one line>>)
+- **Brand:** {brand} · source of truth read: <<fill: path or repo@sha>>
+- **Audience:** <<fill: who exactly, where they see it, on what device>>
+- **The one thing:** <<fill: what they feel or do in the first second>>
+- **Proposition:** <<fill: one sentence: the idea, not a description>>
+- **Aesthetic direction(s):** <<fill: named, from references/aesthetics-atlas.md or your own, with the twist>>
+- **Mandatories:** <<fill: logo, legal, product facts, assets to keep>>
+- **Constraints:** <<fill: sizes, platform specs, budget and credits, deadline, print process>>
+- **Must NOT look like:** <<fill: median looks, rivals by name, AI defaults, retired tokens>>
+- **Deliverables:** <<fill: file · size · format · path>>
+- **Acceptance:** studio status PASS, QA gate PASS, crit 4+ on every line, beat-the-ref line every round
+- **Refs plan:** <<fill: families to search, what we're hunting for>>
+- **Tools route:** <<fill: from `studio.py doctor`: image gen, 3D, motion, type>>
+- **Owner decisions needed:** <<fill: each with a recommendation>>
+"""
+
+DIRECTION_BLOCK = """## Direction {n}: <<fill: name>>
+- Concept (one line you could see in the work): <<fill>>
+- Aesthetic + twist: <<fill>>
+- Refs it takes from (numbers) and what it takes: <<fill>>
+- Palette tokens: <<fill>>
+- Type pairing (with licence): <<fill>>
+- Image / 3D / motion treatment: <<fill>>
+- Beats the best ref because: <<fill>>
+- Anti-slop check (references/anti-slop.md): <<fill: pass, or what you changed>>
 """
 
 DIRECTIONS = """# Directions: {name}
 
-Write 2-3 (M/L) before making anything. Each must be a different idea, not a colourway.
+Write {need} before making anything (S 1, M 2, L 3 then a system). Each must be a different idea,
+not a colourway. Replace every <<fill...>> marker; studio.py status counts only filled directions.
 
-## Direction 1: <name>
-- Concept (one line you could see in the work):
-- Aesthetic + twist:
-- Refs it takes from (numbers) and what it takes:
-- Palette tokens:
-- Type pairing (with licence):
-- Image / 3D / motion treatment:
-- Beats the best ref because:
-- Anti-slop check (references/anti-slop.md): <pass, or what you changed>
+"""
+
+TEARDOWN = """# Competitor teardown: {name}
+
+L jobs only. Three to five rivals or category leaders, what each does, and the gap we take.
+
+## <<fill: competitor name>>
+- What they look like (palette, type, image style): <<fill>>
+- What works and why: <<fill>>
+- The median move we refuse: <<fill>>
+
+## The gap we take
+<<fill: one paragraph>>
 """
 
 CRIT = """# Crit log: {name}
 
-Append one block per round. Score only rendered pixels you viewed. Ship at 4+ on every line, no 1s,
-and at least two rounds on M/L work.
+Append one block per round. Score only rendered pixels you viewed. Ship when every line scores 4+
+(a 1 anywhere means rethink the direction, not polish it), with a Beat-the-ref line in every round
+and at least two rounds on M/L work. Scores are `name N` pairs, 1-5, or `name n/a`.
 
-<!-- Example round (replace):
-## Round 1 · <date> · <file viewed>
+<!-- Example round (copy below this comment, do not edit here):
+## Round 1 · 2026-12-11 · out/hero.png
 Weakest: type (3) - headline tracking too loose at 9:16, crowds the safe zone
 Fix: -2% tracking, move to row 2 of the grid
 Scores: concept 4 · hierarchy 4 · type 3 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a
@@ -129,14 +169,19 @@ QA gate: PASS
 -->
 """
 
+DIRECTIONS_NEEDED = {"XS": 0, "S": 1, "M": 2, "L": 3}
+
 
 def cmd_init(argv):
     import argparse
     p = argparse.ArgumentParser(prog="studio init")
     p.add_argument("dir")
     p.add_argument("--size", default="M", choices=list(SIZE_RULES))
-    p.add_argument("--brand", default="<brand>")
+    p.add_argument("--brand", default=FILL.format("brand"))
     p.add_argument("--name")
+    p.add_argument("--print-size", help="trim size for print_check.py, e.g. '210x297 mm' (stored in job.json)")
+    p.add_argument("--bleed", type=float, help="bleed per side in mm (job.json)")
+    p.add_argument("--process", help="print process: offset, digital, riso, dtg, embroidery... (job.json)")
     a = p.parse_args(argv)
     name = a.name or os.path.basename(os.path.abspath(a.dir))
     for sub in ("refs", "refs/synthetic", "directions", "make", "out", "qa"):
@@ -148,14 +193,24 @@ def cmd_init(argv):
             with open(path, "w") as f:
                 f.write(text)
 
+    need = DIRECTIONS_NEEDED[a.size]
     put("BRIEF.md", BRIEF.format(name=name, size=a.size, brand=a.brand))
-    put("DIRECTIONS.md", DIRECTIONS.format(name=name))
+    put("DIRECTIONS.md", DIRECTIONS.format(name=name, need=f"{need} direction{'s' if need != 1 else ''}")
+        + "\n".join(DIRECTION_BLOCK.format(n=i + 1) for i in range(max(1, need))))
+    if a.size == "L":
+        put("TEARDOWN.md", TEARDOWN.format(name=name))
     put("CRIT.md", CRIT.format(name=name))
     put("refs/refs.json", "[]\n")
     put("provenance.json", "[]\n")
-    put("job.json", json.dumps({"name": name, "size": a.size, "brand": a.brand,
-                                "created": date.today().isoformat()}, indent=2) + "\n")
+    job = {"name": name, "size": a.size, "brand": a.brand, "created": date.today().isoformat()}
+    for k, v in (("print_size", a.print_size), ("bleed", a.bleed), ("process", a.process)):
+        if v is not None:
+            job[k] = v
+    put("job.json", json.dumps(job, indent=2) + "\n")
     print(f"studio: job folder ready at {a.dir} (size {a.size}). Next: fill BRIEF.md, then hunt refs.")
+    print("        replace every <<fill: ...>> marker; status counts any left as unfilled.")
+    print("        print jobs: add to job.json  \"print_size\": \"210x297 mm\", \"bleed\": 3, \"process\": \"offset\"")
+    print("        (or pass --print-size/--bleed/--process) so `studio.py qa` runs print_check.py on PDF/TIFF in out/.")
     print(f"        check progress any time: studio.py status {a.dir}")
     return 0
 
@@ -170,8 +225,143 @@ def _load_json(path, default):
         return default
 
 
+def _strip_comments(text):
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
 def _placeholders(text):
-    return re.findall(r"<[^<>\n]{2,80}>", re.sub(r"<!--.*?-->", "", text, flags=re.S))
+    """Unfilled template markers only (<<fill: ...>>). Normal <tags>, <urls> and <emails> are content."""
+    return FILL_RE.findall(_strip_comments(text))
+
+
+def _read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def count_directions(text):
+    """(total, filled): '## Direction' blocks, and how many have no <<fill>> marker left."""
+    text = _strip_comments(text)
+    blocks = re.split(r"(?m)^(?=## Direction)", text)
+    blocks = [b for b in blocks if b.startswith("## Direction")]
+    filled = [b for b in blocks if not FILL_RE.search(b) and len(re.sub(r"\s+", "", b)) > 40]
+    return len(blocks), len(filled)
+
+
+def has_teardown(d):
+    """L jobs: a filled TEARDOWN.md, or the brief names competitors / a teardown."""
+    td = _read(os.path.join(d, "TEARDOWN.md"))
+    if td.strip() and not _placeholders(td):
+        return True
+    brief = FILL_RE.sub("", _strip_comments(_read(os.path.join(d, "BRIEF.md"))))
+    return bool(re.search(r"competitor|teardown", brief, flags=re.I))
+
+
+def parse_scores(line):
+    """'concept 4 · type 3 · reach n/a' -> ([('concept', 4), ('type', 3)], [problems]). Scores must be 1-5."""
+    pairs, bad = [], []
+    line = re.sub(r"\([^)]*\)", "", line)  # asides like "(see fig 2)" are not scores
+    for part in re.split(r"[·•|,;]", line):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.fullmatch(r"([A-Za-z][\w /&+-]*?)\s*[:=]?\s+(n/a|-?\d+(?:\.\d+)?)(?:\s*/\s*5)?", part, flags=re.I)
+        if not m:
+            bad.append(f"unreadable score {part!r}")
+            continue
+        name, val = m.group(1).strip().lower(), m.group(2).lower()
+        if val == "n/a":
+            continue
+        if not re.fullmatch(r"[1-5]", val):
+            bad.append(f"{name} {val} is not 1-5")
+            continue
+        pairs.append((name, int(val)))
+    return pairs, bad
+
+
+def crit_rounds(text):
+    """Split CRIT.md into rounds: '## Round' blocks; without headings, each Scores line starts a round
+    (its Beat-the-ref line follows it)."""
+    text = _strip_comments(text)
+    if re.search(r"(?m)^## Round", text):
+        return [b for b in re.split(r"(?m)^(?=## Round)", text) if b.startswith("## Round")]
+    return [b for b in re.split(r"(?m)^(?=Scores:)", text) if b.startswith("Scores:")]
+
+
+def check_crit(text, need_rounds):
+    rounds = crit_rounds(text)
+    if not rounds:
+        return "FAIL", "no scored round in CRIT.md"
+    bad = []
+    no_beat = [i + 1 for i, r in enumerate(rounds) if not re.search(r"(?m)^Beat-the-ref:\s*\S", r)]
+    if no_beat:
+        bad.append("no Beat-the-ref line in round " + ", ".join(map(str, no_beat)))
+    no_scores = [i + 1 for i, r in enumerate(rounds) if not re.search(r"(?m)^Scores:", r)]
+    if no_scores:
+        bad.append("no Scores line in round " + ", ".join(map(str, no_scores)))
+    last = re.findall(r"(?m)^Scores:(.*)$", rounds[-1])
+    lo = None
+    if last:
+        pairs, probs = parse_scores(last[-1])
+        bad += probs
+        if not pairs:
+            bad.append("last Scores line has no `name N` pairs")
+        else:
+            lo = min(v for _, v in pairs)
+            low = [f"{n} {v}" for n, v in pairs if v < 4]
+            if low:
+                bad.append(f"lowest score {lo} (<4): " + ", ".join(low))
+    if len(rounds) < need_rounds:
+        bad.append(f"{len(rounds)}/{need_rounds} rounds")
+    if bad:
+        return "FAIL", "; ".join(bad)
+    return "PASS", f"{len(rounds)} rounds, min {lo}"
+
+
+def _qa_reports(qa_dir):
+    """Every QA report in qa/: [(label, path, status, fails)] from structured fields, never text counts."""
+    found = []
+    rep_p = os.path.join(qa_dir, "qa_report.json")
+    rep = _load_json(rep_p, None)
+    if rep is not None:
+        items = rep if isinstance(rep, list) else rep.get("files", []) if isinstance(rep, dict) else []
+        fails = 0
+        for it in items:
+            for c in (it.get("checks") or []) if isinstance(it, dict) else []:
+                if (c.get("level") or c.get("status")) == "FAIL":
+                    fails += 1
+        found.append(("image", rep_p, "FAIL" if fails else "PASS", fails))
+    vp = os.path.join(qa_dir, "video_qa.json")
+    vrep = _load_json(vp, None)
+    if isinstance(vrep, dict):
+        vids = vrep.get("videos") if isinstance(vrep.get("videos"), list) else [vrep]
+        fails = sum(1 for v in vids if isinstance(v, dict) and v.get("overall") == "FAIL")
+        if vrep.get("overall") == "FAIL" and not fails:
+            fails = 1
+        found.append(("video", vp, "FAIL" if fails else "PASS", fails))
+    tp = os.path.join(qa_dir, "type_audit.json")
+    trep = _load_json(tp, None)
+    if isinstance(trep, dict):
+        st = trep.get("status", "PASS")
+        found.append(("type", tp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL")))
+    if os.path.isdir(qa_dir):
+        for n in sorted(os.listdir(qa_dir)):
+            if n.startswith("print_check_") and n.endswith(".json"):
+                pp = os.path.join(qa_dir, n)
+                prep = _load_json(pp, {})
+                st = prep.get("verdict", "FAIL") if isinstance(prep, dict) else "FAIL"
+                found.append(("print", pp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL")))
+    return found
+
+
+def _count_provenance(path):
+    data = _load_json(path, [])
+    if isinstance(data, dict):
+        data = data.get("items", [])
+    return len([e for e in data if isinstance(e, dict)]) if isinstance(data, list) else 0
 
 
 def job_status(d):
@@ -183,7 +373,7 @@ def job_status(d):
 
     brief_p = os.path.join(d, "BRIEF.md")
     if os.path.exists(brief_p):
-        ph = _placeholders(open(brief_p).read())
+        ph = _placeholders(_read(brief_p))
         rows.append(("1 brief", "FAIL" if ph else "PASS",
                      f"{len(ph)} unfilled: {', '.join(ph[:3])}" if ph else "filled"))
     else:
@@ -221,67 +411,70 @@ def job_status(d):
         rows.append(("4 board", "PASS" if os.path.exists(board) else "FAIL",
                      "board.png" if os.path.exists(board) else "run: studio.py board <job>/refs --out <job>"))
 
-    dirs_p = os.path.join(d, "DIRECTIONS.md")
-    if size in ("M", "L"):
-        text = open(dirs_p).read() if os.path.exists(dirs_p) else ""
-        n = len(re.findall(r"^## Direction", text, flags=re.M))
-        ph = _placeholders(text)
-        ok = n >= 2 and not ph
-        rows.append(("6 directions", "PASS" if ok else "FAIL",
-                     f"{n} directions" + (f", {len(ph)} unfilled" if ph else "") if not ok else f"{n} directions"))
+    need_dirs = DIRECTIONS_NEEDED.get(size, 2)
+    if need_dirs == 0:
+        rows.append(("6 directions", "SKIP", f"size {size}: brand tokens decide"))
     else:
-        rows.append(("6 directions", "SKIP", f"size {size}: one direction is fine"))
+        text = _read(os.path.join(d, "DIRECTIONS.md"))
+        total, filled = count_directions(text)
+        ph = _placeholders(text)
+        bad = []
+        if filled < need_dirs:
+            bad.append(f"{filled}/{need_dirs} filled directions ({total} written)")
+        if ph:
+            bad.append(f"{len(ph)} unfilled markers")
+        if size == "L" and not has_teardown(d):
+            bad.append("no competitor teardown (fill TEARDOWN.md or name competitors in BRIEF.md)")
+        rows.append(("6 directions", "FAIL" if bad else "PASS",
+                     "; ".join(bad) if bad else f"{filled} directions" + (" + teardown" if size == "L" else "")))
 
     outs = []
     for root, _, files in os.walk(os.path.join(d, "out")):
-        outs += [os.path.join(root, f) for f in files if os.path.splitext(f)[1].lower() in IMG | VID]
+        outs += [os.path.join(root, f) for f in files if os.path.splitext(f)[1].lower() in DELIVERABLE]
     rows.append(("7 make", "PASS" if outs else "FAIL", f"{len(outs)} deliverables in out/" if outs else "out/ is empty"))
 
-    rep = _load_json(os.path.join(d, "qa", "qa_report.json"), None)
-    vrep = _load_json(os.path.join(d, "qa", "video_qa.json"), None)
-    if rep is None and vrep is None:
+    qa_dir = os.path.join(d, "qa")
+    reports = _qa_reports(qa_dir)
+    if not reports:
         rows.append(("8 QA gate", "FAIL", f"no report: studio.py qa {d}/out --out {d}/qa"))
     else:
-        txt = json.dumps([rep, vrep])
-        fails = txt.count('"FAIL"')
+        exts = {os.path.splitext(o)[1].lower() for o in outs}
+        kinds = {k for k, *_ in reports}
+        uncovered = []
+        if exts & IMG and "image" not in kinds:
+            uncovered.append("images")
+        if exts & VID and "video" not in kinds:
+            uncovered.append("videos")
+        failed = [(k, f) for k, _, st, f in reports if st == "FAIL"]
         newest_out = max((os.path.getmtime(o) for o in outs), default=0)
-        rep_t = max(os.path.getmtime(p) for p in (os.path.join(d, "qa", "qa_report.json"),
-                                                    os.path.join(d, "qa", "video_qa.json")) if os.path.exists(p))
+        rep_t = min(os.path.getmtime(pth) for _, pth, _, _ in reports)
         stale = newest_out > rep_t
-        status = "FAIL" if fails or stale else "PASS"
-        rows.append(("8 QA gate", status, ("stale: outputs changed after the report; rerun. " if stale else "")
-                     + (f"{fails} FAIL lines" if fails else "no FAIL")))
+        detail = []
+        if stale:
+            detail.append("stale: outputs changed after the report; rerun.")
+        if uncovered:
+            detail.append("no report for " + " and ".join(uncovered))
+        if failed:
+            detail.append(", ".join(f"{k}: {n} FAIL" for k, n in failed))
+        status = "FAIL" if (failed or stale or uncovered) else "PASS"
+        rows.append(("8 QA gate", status, " ".join(detail) if detail else
+                     "no FAIL (" + ", ".join(sorted(kinds)) + ")"))
 
     crit_p = os.path.join(d, "CRIT.md")
-    text = re.sub(r"<!--.*?-->", "", open(crit_p).read(), flags=re.S) if os.path.exists(crit_p) else ""
-    rounds = re.findall(r"^Scores:(.*)$", text, flags=re.M)
-    if not rounds:
-        rows.append(("9 crit", "FAIL", "no scored round in CRIT.md"))
-    else:
-        last = rounds[-1]
-        nums = [int(x) for x in re.findall(r"\b([1-5])\b", last)]
-        need_rounds = 2 if size in ("M", "L") else 1
-        bad = []
-        if not nums:
-            bad.append("last Scores line has no numbers")
-        elif min(nums) < 4:
-            bad.append(f"lowest score {min(nums)} (<4)")
-        if len(rounds) < need_rounds:
-            bad.append(f"{len(rounds)}/{need_rounds} rounds")
-        if not re.search(r"^Beat-the-ref:", text, flags=re.M):
-            bad.append("no Beat-the-ref line")
-        rows.append(("9 crit", "FAIL" if bad else "PASS", "; ".join(bad) if bad else f"{len(rounds)} rounds, min {min(nums)}"))
+    st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1)
+    rows.append(("9 crit", st, detail))
 
-    prov = []
+    n_prov, ledgers = 0, 0
     for root, _, files in os.walk(d):
         if "provenance.json" in files:
-            got = _load_json(os.path.join(root, "provenance.json"), [])
-            prov += got if isinstance(got, list) else [got]
+            ledgers += 1
+            n_prov += _count_provenance(os.path.join(root, "provenance.json"))
     gen_dir = os.path.join(d, "make")
     gens = [f for f in os.listdir(gen_dir)] if os.path.isdir(gen_dir) else []
-    if prov or gens:
-        rows.append(("prov", "PASS" if prov else "WARN",
-                     f"{len(prov)} provenance entries" if prov else "files in make/ but provenance.json is empty"))
+    if n_prov or gens:
+        rows.append(("prov", "PASS" if n_prov else "WARN",
+                     f"{n_prov} provenance entries in {ledgers} ledger(s)" if n_prov
+                     else "files in make/ but provenance.json is empty"))
 
     ok = not any(s == "FAIL" for _, s, _ in rows)
     return rows, ok
@@ -308,44 +501,184 @@ def cmd_status(argv):
 
 # ---------------------------------------------------------------- qa router
 
-def cmd_qa(argv):
-    valued = {"--display", "--min-scale", "--tokens", "--min-long"}  # qa_gate flags that take a value
-    paths, rest, out = [], [], None
+# Flags each checker understands. Valued flags take the next argument. --no-ocr goes to both.
+GATE_VALUED = {"--display", "--min-scale", "--tokens", "--min-long"}
+GATE_BOOL = {"--sold", "--allow-violet", "--no-ocr", "--generated", "--ui", "--no-slop", "--json-only"}
+VQA_VALUED = {"--target", "--lufs", "--lufs-tol", "--tp-max", "--max-duration", "--freeze-warn"}
+VQA_BOOL = {"--allow-silent", "--no-ocr"}
+PRINT_VALUED = {"--min-ppi", "--ink-limit", "--gamut-de", "--cmyk-profile", "--min-line-mm", "--max-threads"}
+STUDIO_VALUED = {"--out", "--job"}
+STUDIO_BOOL = {"--strict-fonts"}
+PRINT_EXT = {".pdf", ".tif", ".tiff"}
+
+
+def split_qa_args(argv):
+    """Route CLI flags to the checker that owns them. Returns (paths, opts, gate, vqa, prn) or raises ValueError.
+    `--gate-arg X`, `--vqa-arg X` and `--print-arg X` pass any other flag through verbatim."""
+    paths, opts, gate, vqa, prn = [], {}, [], [], []
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a == "--out" and i + 1 < len(argv):
-            out = argv[i + 1]
-            i += 2
-        elif a in valued and i + 1 < len(argv):
-            rest += [a, argv[i + 1]]
-            i += 2
-        elif a.startswith("-"):
-            rest.append(a)
+        flag, eq, inline = a.partition("=")
+        val_needed = flag in GATE_VALUED | VQA_VALUED | PRINT_VALUED | STUDIO_VALUED | {"--gate-arg", "--vqa-arg", "--print-arg"}
+        if val_needed:
+            if eq:
+                val, step = inline, 1
+            elif i + 1 < len(argv):
+                val, step = argv[i + 1], 2
+            else:
+                raise ValueError(f"{flag} needs a value")
+            if flag in STUDIO_VALUED:
+                opts[flag] = val
+            elif flag == "--gate-arg":
+                gate.append(val)
+            elif flag == "--vqa-arg":
+                vqa.append(val)
+            elif flag == "--print-arg":
+                prn.append(val)
+            else:
+                if flag in GATE_VALUED:
+                    gate += [flag, val]
+                if flag in VQA_VALUED:
+                    vqa += [flag, val]
+                if flag in PRINT_VALUED:
+                    prn += [flag, val]
+            i += step
+        elif a.startswith("--") and a != "--":
+            if a not in GATE_BOOL | VQA_BOOL | STUDIO_BOOL:
+                raise ValueError(f"unknown flag {a}; wrap it as --gate-arg/--vqa-arg/--print-arg {a}")
+            if a in STUDIO_BOOL:
+                opts[a] = True
+            if a in GATE_BOOL:
+                gate.append(a)
+            if a in VQA_BOOL:
+                vqa.append(a)
             i += 1
         else:
-            paths.append(a)
+            if a != "--":
+                paths.append(a)
             i += 1
-    imgs, vids, code = [], [], []
+    return paths, opts, gate, vqa, prn
+
+
+def find_job(paths, explicit=None):
+    """The job folder (has job.json): --job, else a path or one of its two parents."""
+    cands = [explicit] if explicit else []
     for p in paths:
-        walk = [p] if os.path.isfile(p) else [os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs]
+        ap = os.path.abspath(p)
+        base = ap if os.path.isdir(ap) else os.path.dirname(ap)
+        cands += [base, os.path.dirname(base), os.path.dirname(os.path.dirname(base))]
+    for c in cands:
+        if c and os.path.exists(os.path.join(c, "job.json")):
+            return c
+    return None
+
+
+def aggregate_video(per_video, out):
+    """Merge per-video video_qa.json reports into <out>/video_qa.json: FAIL if any video fails."""
+    overall = "FAIL" if any(r.get("overall") == "FAIL" for r in per_video) else \
+        "WARN" if any(r.get("overall") == "WARN" for r in per_video) else "PASS"
+    agg = {"overall": overall, "videos": per_video,
+           "counts": {s: sum(1 for r in per_video if r.get("overall") == s) for s in ("PASS", "WARN", "FAIL")}}
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "video_qa.json"), "w") as f:
+        json.dump(agg, f, indent=2, default=str)
+    lines = [f"# Video QA: {overall} ({len(per_video)} videos)", ""]
+    for r in per_video:
+        lines.append(f"- {r.get('overall')} {r.get('file') or r.get('_video')}  (detail: {r.get('_report')})")
+    with open(os.path.join(out, "video_qa.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return agg
+
+
+def run_capture(name, args):
+    script = os.path.join(HERE, TOOLS[name])
+    uv = shutil.which("uv")
+    env = dict(os.environ)
+    env.pop("PYTHONPATH", None)
+    cmd = [uv, "run", "-q", "--script", script, *args] if uv else [sys.executable, script, *args]
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    return r.returncode, r.stdout, r.stderr
+
+
+def type_audit(code, out, strict=False):
+    """fonts.py audit --json -> <out>/type_audit.json with a status the loop checker reads."""
+    rc, so, se = run_capture("fonts", ["audit", *code, "--json"] + (["--strict"] if strict else []))
+    try:
+        data = json.loads(so)
+    except ValueError:
+        data = {"findings": [], "warn": None, "error": (se or so).strip()[-2000:]}
+    warns = data.get("warn") or 0
+    status = "FAIL" if (data.get("error") or (strict and warns)) else ("WARN" if warns else "PASS")
+    rep = {"status": status, "strict": strict, "files": code, "warn": warns, "findings": data.get("findings", [])}
+    if data.get("error"):
+        rep["error"] = data["error"]
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "type_audit.json"), "w") as f:
+        json.dump(rep, f, indent=2)
+    for fd in rep["findings"]:
+        if fd.get("level") in ("WARN", "NOTE"):
+            print(f"  {fd['level']:4} {fd.get('family')!r} {fd.get('file')}:{fd.get('line')} {fd.get('msg', '')[:100]}")
+    print(f"  type audit: {status} ({warns} WARN) -> {os.path.join(out, 'type_audit.json')}")
+    return 1 if status == "FAIL" else 0
+
+
+def cmd_qa(argv):
+    try:
+        paths, opts, gate, vqa, prn = split_qa_args(argv)
+    except ValueError as e:
+        print(f"studio qa: {e}", file=sys.stderr)
+        return 2
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)  # headers print before each child's output, not after
+    imgs, vids, code, prints = [], [], [], []
+    for p in paths:
+        walk = [p] if os.path.isfile(p) else sorted(os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs)
         for f in walk:
             ext = os.path.splitext(f)[1].lower()
-            (imgs if ext in IMG else vids if ext in VID else code if ext in CODE else []).append(f)
-    out = out or "qa"
+            (imgs if ext in IMG else vids if ext in VID else code if ext in CODE
+             else prints if ext in PRINT_EXT else []).append(f)
+    out = opts.get("--out") or "qa"
     rc = 0
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
-        rc |= run_tool("gate", [*imgs, "--out", out, *rest])
+        rc |= run_tool("gate", [*imgs, "--out", out, *gate])
     if vids:
         print(f"== video gate ({len(vids)} files)")
-        for v in vids:
-            rc |= run_tool("vqa", [v, "--out", out])
+        per = []
+        for idx, v in enumerate(vids, 1):
+            stem = re.sub(r"[^A-Za-z0-9._-]+", "_", os.path.splitext(os.path.basename(v))[0])
+            vdir = os.path.join(out, "video", f"{idx:02d}_{stem}")
+            r = run_tool("vqa", [v, "--out", vdir, *vqa])
+            rep = _load_json(os.path.join(vdir, "video_qa.json"), None)
+            if not isinstance(rep, dict):
+                rep = {"overall": "FAIL", "error": f"video_qa.py exited {r} without a report"}
+            rep["_video"], rep["_report"] = v, os.path.join(vdir, "video_qa.json")
+            per.append(rep)
+        agg = aggregate_video(per, out)
+        print(f"  video overall: {agg['overall']} -> {os.path.join(out, 'video_qa.json')}")
+        rc |= int(agg["overall"] == "FAIL")
     if code:
         print(f"== type audit ({len(code)} files)")
-        rc |= run_tool("fonts", ["audit", *code])
-    if not (imgs or vids or code):
-        print("studio qa: nothing to check (no images, videos or style files found)")
+        rc |= type_audit(code, out, strict=bool(opts.get("--strict-fonts")))
+    checked_print = False
+    if prints:
+        job = _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"), {})
+        if job.get("print_size"):
+            print(f"== print preflight ({len(prints)} files, {job['print_size']})")
+            extra = ["--size", str(job["print_size"])]
+            if job.get("bleed") is not None:
+                extra += ["--bleed", str(job["bleed"])]
+            if job.get("process"):
+                extra += ["--process", str(job["process"])]
+            for f in prints:
+                rc |= run_tool("print", [f, *extra, "--out", out, *prn])
+            checked_print = True
+        else:
+            print(f"== print preflight skipped: {len(prints)} PDF/TIFF file(s) but job.json has no print_size "
+                  "(add \"print_size\": \"210x297 mm\", optional \"bleed\" and \"process\")")
+    if not (imgs or vids or code or checked_print):
+        print("studio qa: nothing to check (no images, videos, style files or print files with a print_size)")
         return 2
     return 1 if rc else 0
 

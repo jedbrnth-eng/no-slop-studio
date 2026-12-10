@@ -21,7 +21,8 @@ Providers (keys from env only, never printed):
   agy      SUBSCRIPTION quota (Google Antigravity CLI `agy`, signed in with a Google AI plan): its agent calls the
            built-in Nano Banana `generate_image` tool headless. No API key, not metered per image, but a small
            separate image quota. Takes refs (copied into its scratch workspace). ~1-3 min per call. --model here
-           picks the agy DRIVER chat model (`agy models`); the image model id is never reported, so provenance
+           picks the agy DRIVER chat model (`agy models`); omit it to use agy's own default (no name is
+           pinned here because display names change between agy releases). The image model id is never reported, so provenance
            says "gemini-image via agy (unverified id)". No seed, no size control beyond the aspect sentence.
   openai   PAID. OPENAI_API_KEY. GPT Image. Refs go through /v1/images/edits.
   fal      PAID. FAL_KEY. Any fal model id (flux, nano-banana, seedream, recraft...). Refs as data URIs on edit models.
@@ -79,9 +80,10 @@ PROVIDERS = {
                "default": "gpt-image-2.6-flare",
                "models": ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "gpt-image-2.5-flare",
                           "gpt-image-2.5-sunburst", "gpt-image-2"]},
-    "agy": {"env": [], "cli": "agy", "paid": False, "refs": True, "max_refs": 10, "default": "Gemini 4 Neon (High)",
-            "label": "gemini-image via agy (unverified id)",
-            "models": ["Gemini 4 Neon (High)", "Gemini 4 Neon (Medium)", "Gemini 4 Carbon (High)"]},
+    # agy: no pinned default. Without --model, agy uses its own current default driver model; display names
+    # change between agy releases and an unknown name exits 0 with no image. List them with `agy models`.
+    "agy": {"env": [], "cli": "agy", "paid": False, "refs": True, "max_refs": 10, "default": None,
+            "label": "gemini-image via agy (unverified id)", "models": []},
     "fal": {"env": ["FAL_KEY"], "paid": True, "refs": True, "max_refs": 10, "default": "fal-ai/flux/dev",
             "models": ["fal-ai/flux/dev", "fal-ai/flux/schnell", "fal-ai/nano-banana-pro", "fal-ai/nano-banana-pro/edit",
                        "fal-ai/recraft/v4/pro/text-to-image", "fal-ai/bytedance/seedream/v4/edit", "fal-ai/qwen-image"]},
@@ -98,7 +100,7 @@ AGY_IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 GEMINI_COST = {  # per output image by image_size
     "gemini-nano-banana-3": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113, "8K": 0.3402},
     "gemini-nano-banana-2.1": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113},
-    "gemini-3.1-flash-image": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113},
+    "gemini-3.1-flash-image": {"0.5K": 0.045, "1K": 0.067, "2K": 0.101, "4K": 0.151},  # $60/1M image tokens
     "gemini-3.1-flash-lite-image": {"1K": 0.0336},
     "gemini-3-pro-image": {"1K": 0.134, "2K": 0.134, "4K": 0.24},
     "gemini-2.5-flash-image": {"1K": 0.039},
@@ -403,8 +405,8 @@ def agy_request(model, prompt, refs, wh, aspect, n):
     ga = agy_aspect(aspect, wh)
     names = agy_ref_names(refs)
     text = agy_instruction(prompt, names, ga, n)
-    cmd = [agy_bin() or "agy", "-p", text, "--model", model, "--dangerously-skip-permissions",
-           "--output-format", "json", "--print-timeout", "<timeout>s"]
+    cmd = [agy_bin() or "agy", "-p", text] + (["--model", model] if model else []) + [
+        "--dangerously-skip-permissions", "--output-format", "json", "--print-timeout", "<timeout>s"]
     return {"cmd": cmd, "calls": 1, "n": n, "refs": list(zip(refs, names)), "size": ga or "model default",
             "stem": "image"}
 
@@ -573,6 +575,11 @@ def agy_collect(workdir, ref_names, brain, since, n):
     return found[-n:]
 
 
+def agy_driver(cmd):
+    """The --model passed to agy, or a note that agy picked its own default."""
+    return cmd[cmd.index("--model") + 1] if "--model" in cmd else "agy default"
+
+
 def run_agy(req, timeout):
     exe = agy_bin()
     if not exe:
@@ -612,13 +619,14 @@ def run_agy(req, timeout):
                 i = ctx.find(m.group(0))
                 raise QuotaError("agy image quota/capacity: %s" % ctx[max(0, i - 120):i + 200].strip())
             if "Available models" in said or "not recognized" in said:
-                raise GenError("agy rejected --model %r: pick one from `agy models`" % cmd[cmd.index("--model") + 1])
+                raise GenError("agy rejected --model %r: pick one from `agy models`, or omit --model"
+                               % agy_driver(cmd))
             raise GenError("agy exit %s status %s, no image saved: %s" % (proc.returncode, d.get("status"),
                                                                            said.strip()[:300]))
         images = []
         for fp in files:
             with open(fp, "rb") as fh:
-                images.append((fh.read(), {"prov": {"agy_driver": cmd[cmd.index("--model") + 1],
+                images.append((fh.read(), {"prov": {"agy_driver": agy_driver(cmd),
                                                     "agy_conversation": cid}}))
         return images
     finally:
@@ -726,7 +734,8 @@ def list_routes():
         if p == "agy" and usable == "yes":
             usable = "yes(cli)"
         print("%-7s %-5s %-5s %-10s %s | %s" % (p, "yes" if s["paid"] else "free", "yes" if s["refs"] else "no",
-                                                usable, s["default"], ", ".join(s["models"])))
+                                                usable, s["default"] or "(CLI's own default; `agy models` lists names)",
+                                                ", ".join(s["models"])))
     print("auto order: %s (paid ones only with --yes-spend)" % " -> ".join(AUTO_ORDER))
 
 

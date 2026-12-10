@@ -5,11 +5,19 @@
 # ///
 """provenance: the ledger that proves where a generated asset came from.
 
-Every generated file gets an entry in a `provenance.json` that sits in the SAME folder as the file
-(qa_gate.py --sold looks there). The file is a JSON list of objects:
+Every generated, downloaded or rendered file gets an entry in a `provenance.json` in the SAME folder as
+the file (qa_gate.py --sold looks there). One format for every writer (gen_image.py, assets.py,
+meshy.py, blender_render.py, this tool): a JSON list of objects. Required: `file` (path relative to the
+folder holding provenance.json) and `sha256` (hex of the raw bytes). Optional: kind (generated | edit |
+upscale | synthetic-ref | asset | render | manual), model, provider, date, prompt, refs, licence,
+source_url, author, title, notes, derived_from, settings, and any other key.
 
-  {"file": "hero_01.png", "sha256": "<hex of the raw bytes>", "model": "flux.1-dev", "provider": "nvidia",
-   "date": "2026-12-11T10:22:03+07:00", "prompt": "...", "refs": ["refs/03.jpg"], "kind": "generated", ...}
+  {"file": "hero_01.png", "sha256": "<hex>", "kind": "generated", "model": "flux.1-dev", "provider": "nvidia",
+   "date": "2026-12-11T10:22:03+07:00", "prompt": "...", "refs": ["refs/03.jpg"]}
+  {"file": "textures/oak_diff_1k.jpg", "sha256": "<hex>", "kind": "asset", "licence": "CC0-1.0",
+   "source_url": "https://polyhaven.com/a/oak", "author": "Rob Tuytel"}
+
+Readers also accept the older {"schema": ..., "items": [{"path": ...}]} shape and treat `path` as `file`.
 
   uv run scripts/provenance.py add out/hero_01.png --model flux.1-dev --provider nvidia --prompt-file p.txt --ref refs/03.jpg
   uv run scripts/provenance.py verify out/            exit 1 if any entry's hash no longer matches, or a file is missing
@@ -46,20 +54,53 @@ def now_iso():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+def normalise(data):
+    """Any ledger shape -> list of entries keyed by `file`. Accepts the legacy {"items": [{"path": ...}]}."""
+    if isinstance(data, dict):
+        data = data.get("items", [])
+    if not isinstance(data, list):
+        raise ValueError("provenance ledger is not a JSON list")
+    out = []
+    for it in data:
+        if not isinstance(it, dict):
+            continue
+        if "file" not in it and it.get("path"):
+            it = dict(it)
+            it["file"] = it.pop("path")
+        out.append(it)
+    return out
+
+
+def is_asset(entry):
+    """Third-party download (needs licence + source_url) vs. something we made (needs model/provider)."""
+    kind = entry.get("kind")
+    if kind:
+        return kind == "asset"
+    return not entry.get("model") and bool(entry.get("source_url") or entry.get("licence") or entry.get("source"))
+
+
+def required_keys(entry):
+    if is_asset(entry):
+        return ("licence", "source_url")
+    if entry.get("kind") == "render":
+        return ("model", "provider", "date")
+    if entry.get("kind") == "manual":
+        return ()
+    return ("model", "provider", "date", "prompt")
+
+
 def load(ledger_path):
-    """Return the ledger as a list. Accepts the legacy {"items": [...]} shape too."""
+    """Return the ledger as a list of entries keyed by `file` (legacy shapes normalised)."""
     if not os.path.exists(ledger_path):
         return []
     with open(ledger_path, encoding="utf-8") as fh:
         txt = fh.read().strip()
     if not txt:
         return []
-    data = json.loads(txt)
-    if isinstance(data, dict):
-        data = data.get("items", [])
-    if not isinstance(data, list):
-        raise ValueError("%s is not a JSON list" % ledger_path)
-    return data
+    try:
+        return normalise(json.loads(txt))
+    except ValueError as e:
+        raise ValueError("%s: %s" % (ledger_path, e))
 
 
 def save(ledger_path, items):
@@ -96,6 +137,16 @@ def append(file_path, entry, ledger_dir=None):
     return ledger_path
 
 
+def upsert(folder, entries):
+    """Write entries into <folder>/provenance.json, replacing older entries for the same `file`.
+    Converts a legacy {schema, items} ledger to the list format on the way. Returns the ledger path."""
+    ledger_path = os.path.join(folder, LEDGER)
+    names = {e["file"] for e in entries}
+    items = [it for it in load(ledger_path) if it.get("file") not in names] + list(entries)
+    save(ledger_path, items)
+    return ledger_path
+
+
 def ledgers_under(target):
     if os.path.isfile(target):
         if os.path.basename(target) == LEDGER:
@@ -128,7 +179,7 @@ def verify(target, strict=False):
             f = it.get("file")
             if only and f != only:
                 continue
-            missing = [k for k in ("file", "sha256", "model", "provider", "date", "prompt", "refs") if k not in it]
+            missing = [k for k in ("sha256",) + required_keys(it) if it.get(k) in (None, "")]
             path = os.path.join(base, f or "")
             if not f or not os.path.exists(path):
                 rows.append(("FAIL", base, f or "?", "file missing"))
@@ -142,7 +193,9 @@ def verify(target, strict=False):
             elif missing:
                 rows.append(("WARN", base, f, "hash ok; missing keys: %s" % ", ".join(missing)))
             else:
-                rows.append(("PASS", base, f, "sha256 %s.. %s/%s" % (got[:12], it.get("provider"), it.get("model"))))
+                what = ("%s %s" % (it.get("licence"), it.get("source_url")) if is_asset(it)
+                        else "%s/%s" % (it.get("provider"), it.get("model")))
+                rows.append(("PASS", base, f, "sha256 %s.. %s" % (got[:12], what)))
         if only and only not in seen:
             rows.append(("FAIL", base, only, "no entry for this file"))
             ok = False

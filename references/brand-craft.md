@@ -123,7 +123,7 @@ Build in OKLCH (`oklch(L C H)` in CSS, supported in current browsers per MDN). I
 - **Pairing reason:** write why ("both have the same x-height", "display is wide, text is narrow, so headlines and body never blur").
 - **Scale:** ratio stated (1.25 or 1.333), at least 3 steps used, body 45-75 characters per line.
 - **Multi-script:** pick families designed together where possible (e.g. IBM Plex Sans with IBM Plex Sans Thai, Noto with Noto). Thai text needs more line height than Latin because vowels and tone marks stack above and below; start around 1.6-1.8 and check with real copy (rule of thumb, test it).
-- **Licence:** OFL or system fonts for anything shipped unless the owner holds a licence. Note each family's licence and source in the book.
+- **Licence:** OFL, Apache-2.0, UFL or MIT (or a system font, or a licence the owner holds) for anything shipped; Fontshare ITF faces only for the owner's own use (no redistribution). Note each family's licence and source in the book.
 
 ## 9. Graphic devices and motifs
 
@@ -231,10 +231,10 @@ Contrast on enamel: ink 14.4:1, cobalt 8.6:1, red 5.1:1, grey 4.8:1, so all pass
 
 ## Sources
 
-- Structure ideas paraphrased from local skills: hue ("every adjective becomes a number", observed vs fallback), art-director (the bar, routes), personal-brand-character-art (motif and cultural pitfalls).
+- Structure ideas paraphrased from hue (github.com/dominikmartn/hue: "every adjective becomes a number", observed vs fallback) and local companion skills on art direction and character motifs (not public).
 - Trademark search tools loaded 2026-12-11: tmsearch.uspto.gov, branddb.wipo.int; Thailand DIP search (search.ipthailand.go.th) found via search, blocked to scripted fetch.
 - OKLCH: MDN `oklch()` reference; Evil Martians, "OKLCH in CSS: why we moved from RGB and HSL".
 - Thai cannabis law: Reuters (9 June 2022 decriminalisation), AP and Thailand Government Public Relations Department (June 2025 controlled-herb notice and advertising ban).
 - Tiffin carrier (pinto) as a Thai object: Wikipedia "Tiffin carrier"; Lampang rooster bowl: thailand.go.th "The Legend of Rooster Bowl GI Lampang".
 - Font licences: google/fonts repository licence folders (Archivo, Kanit, IBM Plex Sans, IBM Plex Sans Thai Looped, IBM Plex Mono all OFL).
-- Palette numbers: computed with `.work/slice-e/oklch.py` (hex to OKLCH, WCAG 2 contrast).
+- Palette numbers: computed with a short OKLCH script during the build (hex to OKLCH, WCAG 2 contrast); `scripts/colorlib.py` does the same maths.
