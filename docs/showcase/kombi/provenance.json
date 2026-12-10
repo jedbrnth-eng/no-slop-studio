@@ -1,0 +1,42 @@
+[
+ {
+  "file": "hero.jpg",
+  "sha256": "9862c633f87630a334899b6f29ee353bd06c08440b992630e595a8c43a0bd50f",
+  "kind": "render",
+  "date": "2026-12-10T14:42:35-08:00",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "derived_from": "out/hero.jpg (work dir)",
+  "notes": "make/apps/hero.html rendered in Chromium; includes the painted-wall mockup (mockup.py on CC0 photo by Mussi Katz, ref 49) and the applications"
+ },
+ {
+  "file": "applications.jpg",
+  "sha256": "5fe55ae89525434ed792348154210acfaf6f9dccb02fa89ffb4ee563da84b48f",
+  "kind": "render",
+  "date": "2026-12-10T14:42:35-08:00",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "derived_from": "out/applications.jpg (work dir), resized to 1600 px",
+  "notes": "make/apps/applications.html in Chromium; includes the gate-board mockup (CC0 photo, ref 10)"
+ },
+ {
+  "file": "process.jpg",
+  "sha256": "2929a675ff6d755304f222c7c5dc3568215874b73e52a1af02e206ef18c066ff",
+  "kind": "render",
+  "date": "2026-12-10T14:42:35-08:00",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "derived_from": "make/process.png (work dir)",
+  "notes": "make/apps/process.html: rough sketch, vectorize.py trace, construction grid, shipped wordmark"
+ },
+ {
+  "file": "board.jpg",
+  "sha256": "5652173aa84213121951aaefddcd1d85576a295b44bc3daad9fb1cf6999b0ff2",
+  "kind": "render",
+  "date": "2026-12-10T14:42:35-08:00",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "derived_from": "public_board/board.png (work dir), resized to 1400 px",
+  "notes": "studio.py board --public: licensed refs only, credits in CREDITS.md"
+ }
+]

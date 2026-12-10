@@ -88,3 +88,29 @@ def test_sheet_chunks_instead_of_truncating():
 def test_refmatch_default_widths_include_360():
     src = open(os.path.join(SCRIPTS, "refmatch.py")).read()
     assert 'default="360,390,768,1440"' in src
+
+
+@__import__("pytest").mark.skipif(not (__import__("shutil").which("ffmpeg") and __import__("shutil").which("ffprobe")),
+                                  reason="ffmpeg not installed")
+def test_sheet_native_fps_reaches_the_last_frame(tmp_path):
+    import argparse
+    import subprocess
+    import numpy as np
+    from PIL import Image
+    v = str(tmp_path / "v14.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=160x120:rate=30:duration=14",
+                    "-pix_fmt", "yuv420p", "-c:v", "libx264", v], check=True)
+    info = sheet.probe(v)
+    args = argparse.Namespace(start=13.8, end=14.0, fps="native", frames=12)
+    times = sheet.video_times(info, args)
+    assert abs(times[-1] - 419 / 30) < 1e-6  # the last frame, 13.967 s
+    tiles = sheet.grab_frames(v, times, 160, str(tmp_path), fps=info["fps"], dur=info["dur"])
+    assert all(tiles), tiles
+    # frame-exact: the tile for 13.967 s is frame 419, not 418
+    ref = str(tmp_path / "ref419.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-vf", "select=eq(n\\,419),scale=160:-2:flags=lanczos",
+                    "-frames:v", "1", ref], check=True)
+    a = np.asarray(Image.open(tiles[-1]).convert("L"), dtype=float)
+    b = np.asarray(Image.open(ref).convert("L"), dtype=float)
+    c = np.asarray(Image.open(tiles[-2]).convert("L"), dtype=float)
+    assert np.abs(a - b).mean() < 1.0 and np.abs(c - b).mean() > np.abs(a - b).mean()

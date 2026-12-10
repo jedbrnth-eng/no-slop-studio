@@ -300,3 +300,72 @@ def test_render_cmd_is_headless_factory_startup():
     cmd = studio.render_cmd("/x/blender", ["--", "--model", "m.glb", "--out", "o"])
     assert cmd[:4] == ["/x/blender", "-b", "--factory-startup", "-P"]
     assert cmd[-4:] == ["--model", "m.glb", "--out", "o"] and cmd.count("--") == 1
+
+
+def test_look_only_refs_capped_and_no_families(tmp_path):
+    # M needs 15 refs / 3 families; look-only counts up to 5 and adds no family.
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "M"])
+    refs = []
+    for i in range(10):
+        (d / "refs" / f"r{i}.jpg").write_bytes(b"x")
+        refs.append({"file": f"r{i}.jpg", "source": "Met", "lesson": "l", "group": "Avoid" if i == 0 else "Steal",
+                     "licence": "CC0"})
+    for i in range(8):
+        (d / "refs" / f"l{i}.jpg").write_bytes(b"x")
+        refs.append({"file": f"l{i}.jpg", "source": ["Pinterest", "Dribbble"][i % 2], "lesson": "l",
+                     "kind": "look-only", "licence": "look-only (all rights reserved)"})
+    for i in range(3):
+        (d / "refs" / f"a{i}.jpg").write_bytes(b"x")
+        refs.append({"file": f"a{i}.jpg", "source": "itunes:app", "lesson": "l",
+                     "licence": "inspiration only (App Store screenshot, developer copyright)"})
+    (d / "refs" / "refs.json").write_text(json.dumps(refs))
+    st, detail = _steps(d)[0]["3 refs"]
+    assert st == "FAIL"
+    assert "counted refs" not in detail and "10 real (licensed), 11 look-only (5 counted)" in detail
+    assert "1/3 source families" in detail
+    for i, fam in enumerate(["Openverse", "Wikimedia"]):
+        refs[i + 1]["source"] = fam
+    (d / "refs" / "refs.json").write_text(json.dumps(refs))
+    st, detail = _steps(d)[0]["3 refs"]
+    assert st == "PASS", detail
+    assert "10 real (licensed), 11 look-only (5 counted), 3 families" in detail
+    (d / "refs" / "refs.json").write_text(json.dumps(refs[1:]))  # 9 licensed + 5 = 14 < 15
+    st, detail = _steps(d)[0]["3 refs"]
+    assert st == "FAIL" and "14/15" in detail
+
+
+def test_old_print_report_does_not_make_qa_stale_forever(tmp_path):
+    d = _ready_job(tmp_path)
+    with open(d / "CRIT.md", "a") as f:
+        f.write(CRIT_ROUND.format(n=1))
+    hero, card = d / "out" / "hero.png", d / "out" / "card.pdf"
+    hero.write_bytes(b"x")
+    card.write_bytes(b"x")
+    os.utime(card, (1000, 1000))
+    old = d / "qa" / "print_check_card.json"
+    old.write_text(json.dumps({"verdict": "PASS", "file": str(card)}))
+    os.utime(old, (2000, 2000))
+    os.utime(hero, (3000, 3000))  # hero changed long after the old print report
+    (d / "qa" / "qa_report.json").write_text(json.dumps([{"file": "out/hero.png", "checks": [{"level": "PASS"}]}]))
+    os.utime(d / "qa" / "qa_report.json", (4000, 4000))
+    steps, ok = _steps(d)
+    assert steps["8 QA gate"][0] == "PASS" and ok, steps["8 QA gate"]
+    os.utime(card, (2500, 2500))  # the print file changed after its own report: stale
+    steps, ok = _steps(d)
+    assert steps["8 QA gate"][0] == "FAIL" and "out/card.pdf" in steps["8 QA gate"][1]
+    os.utime(card, (1000, 1000))
+    os.utime(hero, (5000, 5000))  # hero changed after the image report: stale
+    steps, _ = _steps(d)
+    assert steps["8 QA gate"][0] == "FAIL" and "out/hero.png" in steps["8 QA gate"][1]
+
+
+def test_qa_default_out_is_the_job_qa_never_repo_root(tmp_path):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "S"])
+    assert studio.default_qa_out([str(d / "out")]) == str(d / "qa")
+    loose = tmp_path / "loose"
+    loose.mkdir()
+    assert studio.default_qa_out([str(loose)], cwd=str(tmp_path)) == "qa"
+    assert studio.default_qa_out([str(loose)], cwd=studio.ROOT) == str(tmp_path / "qa")
+    assert studio.default_qa_out([os.path.join(studio.ROOT, "docs")], cwd=studio.ROOT) is None

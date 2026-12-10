@@ -118,6 +118,44 @@ class LogoCheckTest(unittest.TestCase):
         self.assertEqual(levels(res).get("ink_height_16"), "WARN")
         self.assertNotIn("aspect", levels(res))
 
+    def test_pill_has_no_gap_false_positive(self):
+        """The open corners beside a pill are outside space, not a hairline gap between ink and the frame."""
+        im = Image.new("RGBA", (800, 400), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rounded_rectangle([0, 0, 799, 399], 200, fill="#111111")
+        im.save(self.p("pill.png"))
+        res, _ = lc.analyse(lc.Logo(self.p("pill.png")))
+        self.assertEqual(res["signals"]["min_gap_32"], ">3")
+        self.assertNotIn("min_gap_32", levels(res))
+        im = Image.new("RGBA", (800, 800), (0, 0, 0, 0))
+        ImageDraw.Draw(im).ellipse([0, 0, 799, 799], fill="#111111")
+        im.save(self.p("disc.png"))
+        res, _ = lc.analyse(lc.Logo(self.p("disc.png")))
+        self.assertNotIn("min_gap_32", levels(res))
+
+    def test_pill_svg_if_renderer(self):
+        svg = self.p("pill.svg")
+        open(svg, "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">'
+                             '<rect width="200" height="100" rx="50" fill="#111"/></svg>')
+        try:
+            logo = lc.Logo(svg)
+        except RuntimeError as e:
+            self.skipTest(f"no SVG renderer here: {str(e).splitlines()[0]}")
+        try:
+            res, _ = lc.analyse(logo)
+            self.assertNotIn("min_gap_32", levels(res))
+        finally:
+            logo.close()
+
+    def test_real_narrow_gap_still_warns(self):
+        # two solid blocks with a slit ~0.4 px wide at 32 px (1024 px master -> 32 px: 1 px = 32 master px)
+        im = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, 505, 1023], fill="#111111")
+        d.rectangle([518, 0, 1023, 1023], fill="#111111")
+        im.save(self.p("slit.png"))
+        res, _ = lc.analyse(lc.Logo(self.p("slit.png")))
+        self.assertEqual(levels(res).get("min_gap_32"), "WARN", res["signals"].get("min_gap_32"))
+
     def test_cli_writes_sheet_and_exit_codes(self):
         out = self.p("qa")
         tok = self.p("tokens.json")

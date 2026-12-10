@@ -1,0 +1,47 @@
+seeds: #2d6bb4 oklch(52.5% 0.132 254.5), #f7ae2e oklch(80.1% 0.156 75.7)
+neutral chroma 0.013 at hue 255
+
+[light] bg=#f7faff  surface=#f0f4f9  border=#e2e7ec  border-strong=#6e737a  text=#26292d  text-muted=#6a6f76  accent=#2d6bb4  accent-fill=#2d6bb4  accent-fill-hover=#1959a1  on-accent=#f7faff  secondary=#966500  success-subtle=#d7fae6  success=#007d52  warning-subtle=#fdefcf  warning=#876700  error-subtle=#ffeaeb  error=#a84e58
+[dark] bg=#141619  surface=#26292d  border=#3c4045  border-strong=#6e737a  text=#f7faff  text-muted=#b2b8c0  accent=#84bbff  accent-fill=#2d6bb4  accent-fill-hover=#3f7dc8  on-accent=#f7faff  secondary=#f7ae2e  success-subtle=#173526  success=#6acd9c  warning-subtle=#382c11  warning=#dbb55a  error-subtle=#422426  error=#ff9ea6
+
+mode  fg             bg                 WCAG  APCA Lc  verdict
+light text           bg                13.96     98.3  ok; APCA body+ (90)
+light text           surface           13.23     94.6  ok; APCA body+ (90)
+light text-muted     bg                 4.84     71.8  ok; APCA content (60)
+light text-muted     surface            4.58     68.1  ok; APCA content (60)
+light accent         bg                 5.18     73.5  ok; APCA content (60)
+light accent         surface            4.91     69.8  ok; APCA content (60)
+light secondary      bg                 4.83     71.4  ok; APCA content (60)
+light secondary      surface            4.57     67.7  ok; APCA content (60)
+light success        bg                 4.95     71.9  ok; APCA content (60)
+light success        surface            4.69     68.2  ok; APCA content (60)
+light warning        bg                 5.06     72.9  ok; APCA content (60)
+light warning        surface            4.79     69.2  ok; APCA content (60)
+light error          bg                 5.15     73.2  ok; APCA content (60)
+light error          surface            4.88     69.6  ok; APCA content (60)
+light on-accent      accent-fill        5.18    -78.5  ok; APCA body (75)
+light border-strong  bg                 4.57     70.0  ok; APCA content (60)
+light success        success-subtle     4.61     67.1  ok; APCA content (60)
+light warning        warning-subtle     4.64     67.2  ok; APCA content (60)
+light error          error-subtle       4.68     66.7  ok; APCA content (60)
+dark  text           bg                17.33   -103.5  ok; APCA body+ (90)
+dark  text           surface           13.96   -100.8  ok; APCA body+ (90)
+dark  text-muted     bg                 9.07    -62.8  ok; APCA content (60)
+dark  text-muted     surface            7.31    -60.1  ok; APCA content (60)
+dark  accent         bg                 9.09    -63.0  ok; APCA content (60)
+dark  accent         surface            7.33    -60.3  ok; APCA content (60)
+dark  secondary      bg                 9.54    -65.7  ok; APCA content (60)
+dark  secondary      surface            7.69    -63.0  ok; APCA content (60)
+dark  success        bg                 9.34    -64.5  ok; APCA content (60)
+dark  success        surface            7.53    -61.8  ok; APCA content (60)
+dark  warning        bg                 9.30    -64.1  ok; APCA content (60)
+dark  warning        surface            7.49    -61.5  ok; APCA content (60)
+dark  error          bg                 9.23    -63.9  ok; APCA content (60)
+dark  error          surface            7.44    -61.2  ok; APCA content (60)
+dark  on-accent      accent-fill        5.18    -78.5  ok; APCA body (75)
+dark  border-strong  bg                 3.79    -27.6  ok; APCA invisible-ish
+dark  success        success-subtle     6.88    -60.4  ok; APCA content (60)
+dark  warning        warning-subtle     7.01    -60.4  ok; APCA content (60)
+dark  error          error-subtle       7.07    -60.4  ok; APCA content (60)
+
+RESULT: PASS

@@ -9,6 +9,7 @@
   uv run scripts/studio.py init jobs/rave-poster --size M --brand "Night Shift"
   uv run scripts/studio.py status jobs/rave-poster     which studio-loop step is missing; exit 1 until shippable
   uv run scripts/studio.py refs  ...                   free open-licence reference search      (ref_search.py)
+  uv run scripts/studio.py inspo ...                   look-only pulls: Pinterest, Dribbble, Behance, Are.na, Cosmos, Fonts In Use (inspo.py)
   uv run scripts/studio.py board ...                   inspo board from refs/                  (make_board.py)
   uv run scripts/studio.py gen   ...                   image generation router + provenance    (gen_image.py)
   uv run scripts/studio.py fonts ...                   slop-font audit, suggestions, OFL download (fonts.py)
@@ -43,7 +44,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 TOOLS = {
-    "doctor": "doctor.py", "refs": "ref_search.py", "board": "make_board.py", "gen": "gen_image.py",
+    "doctor": "doctor.py", "refs": "ref_search.py", "inspo": "inspo.py", "board": "make_board.py", "gen": "gen_image.py",
     "fonts": "fonts.py", "type": "typeset.py", "assets": "assets.py", "meshy": "meshy.py",
     "sheet": "sheet.py", "brand": "brand_check.py", "match": "refmatch.py", "prov": "provenance.py",
     "gate": "qa_gate.py", "vqa": "video_qa.py",
@@ -126,7 +127,7 @@ DIRECTION_BLOCK = """## Direction {n}: <<fill: name>>
 - Concept (one line you could see in the work): <<fill>>
 - Aesthetic + twist: <<fill>>
 - Refs it takes from (numbers) and what it takes: <<fill>>
-- Palette tokens: <<fill>>
+- Palette tokens (each with the ref number it was sampled from): <<fill>>
 - Type pairing (with licence): <<fill>>
 - Image / 3D / motion treatment: <<fill>>
 - Beats the best ref because: <<fill>>
@@ -321,8 +322,27 @@ def check_crit(text, need_rounds):
     return "PASS", f"{len(rounds)} rounds, min {lo}"
 
 
-def _qa_reports(qa_dir):
-    """Every QA report in qa/: [(label, path, status, fails)] from structured fields, never text counts."""
+def _report_files(kind, data):
+    """File paths a QA report says it checked (as written in the report)."""
+    out = []
+    if kind == "image" and isinstance(data, (list, dict)):
+        items = data if isinstance(data, list) else data.get("files", [])
+        out = [it.get("file") for it in items if isinstance(it, dict)]
+    elif kind == "video" and isinstance(data, dict):
+        vids = data.get("videos") if isinstance(data.get("videos"), list) else [data]
+        for v in vids:
+            if isinstance(v, dict):
+                out += [v.get("_video"), v.get("file")]
+    elif kind == "type" and isinstance(data, dict):
+        out = list(data.get("files") or [])
+    elif kind == "print" and isinstance(data, dict):
+        out = [data.get("file")]
+    return [f for f in out if isinstance(f, str) and f]
+
+
+def _qa_reports(qa_dir, with_files=False):
+    """Every QA report in qa/: [(label, path, status, fails)] from structured fields, never text counts.
+    with_files=True adds a fifth field: the file paths the report checked."""
     found = []
     rep_p = os.path.join(qa_dir, "qa_report.json")
     rep = _load_json(rep_p, None)
@@ -333,7 +353,7 @@ def _qa_reports(qa_dir):
             for c in (it.get("checks") or []) if isinstance(it, dict) else []:
                 if (c.get("level") or c.get("status")) == "FAIL":
                     fails += 1
-        found.append(("image", rep_p, "FAIL" if fails else "PASS", fails))
+        found.append(("image", rep_p, "FAIL" if fails else "PASS", fails, _report_files("image", rep)))
     vp = os.path.join(qa_dir, "video_qa.json")
     vrep = _load_json(vp, None)
     if isinstance(vrep, dict):
@@ -341,20 +361,57 @@ def _qa_reports(qa_dir):
         fails = sum(1 for v in vids if isinstance(v, dict) and v.get("overall") == "FAIL")
         if vrep.get("overall") == "FAIL" and not fails:
             fails = 1
-        found.append(("video", vp, "FAIL" if fails else "PASS", fails))
+        found.append(("video", vp, "FAIL" if fails else "PASS", fails, _report_files("video", vrep)))
     tp = os.path.join(qa_dir, "type_audit.json")
     trep = _load_json(tp, None)
     if isinstance(trep, dict):
         st = trep.get("status", "PASS")
-        found.append(("type", tp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL")))
+        found.append(("type", tp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL"), _report_files("type", trep)))
     if os.path.isdir(qa_dir):
         for n in sorted(os.listdir(qa_dir)):
             if n.startswith("print_check_") and n.endswith(".json"):
                 pp = os.path.join(qa_dir, n)
                 prep = _load_json(pp, {})
                 st = prep.get("verdict", "FAIL") if isinstance(prep, dict) else "FAIL"
-                found.append(("print", pp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL")))
-    return found
+                found.append(("print", pp, "FAIL" if st == "FAIL" else "PASS", int(st == "FAIL"),
+                              _report_files("print", prep)))
+    return found if with_files else [r[:4] for r in found]
+
+
+# Which report kind checks which out/ file type.
+def _kind_of(path):
+    ext = os.path.splitext(path)[1].lower()
+    return ("image" if ext in IMG else "video" if ext in VID else "print" if ext in PRINT_EXT
+            else "type" if ext in CODE else None)
+
+
+def _covers(report_path, out_file, job_dir):
+    """Does a path written in a report name this out/ file? Absolute, cwd-relative or job-relative."""
+    if os.path.abspath(report_path) == os.path.abspath(out_file):
+        return True
+    rp = os.path.normpath(report_path).lstrip("./" + os.sep)
+    rel = os.path.normpath(os.path.relpath(out_file, job_dir))
+    of = os.path.normpath(os.path.abspath(out_file))
+    return bool(rp) and (of.endswith(os.sep + rp) or rp.endswith(os.sep + rel) or rp == rel)
+
+
+def qa_freshness(outs, reports, job_dir):
+    """Stale out/ files: [(file, why)]. Each file is compared with the newest report that checked it;
+    files no report names fall back to the newest report of their kind (then the newest report).
+    Old reports for other files (e.g. an early print_check) never make the gate stale."""
+    times = [(k, p, os.path.getmtime(p), files) for k, p, _, _, files in reports if os.path.exists(p)]
+    if not times:
+        return []
+    newest_any = max(t for _, _, t, _ in times)
+    stale = []
+    for o in outs:
+        cover = [t for _, _, t, files in times if any(_covers(f, o, job_dir) for f in files)]
+        if not cover:
+            kind = _kind_of(o)
+            cover = [t for k, _, t, _ in times if k == kind] or [newest_any]
+        if os.path.getmtime(o) > max(cover):
+            stale.append(o)
+    return stale
 
 
 def _count_provenance(path):
@@ -362,6 +419,14 @@ def _count_provenance(path):
     if isinstance(data, dict):
         data = data.get("items", [])
     return len([e for e in data if isinstance(e, dict)]) if isinstance(data, list) else 0
+
+
+def is_look_only(ref):
+    """Look-only refs: inspo.py pulls (kind look-only) and ref_search App Store screenshots
+    (licence 'inspiration only'). Lessons, never pixels."""
+    kind = str(ref.get("kind") or "").lower().replace("_", "-")
+    lic = str(ref.get("licence") or ref.get("license") or "").lower()
+    return kind == "look-only" or "inspiration only" in lic
 
 
 def job_status(d):
@@ -380,9 +445,15 @@ def job_status(d):
         rows.append(("1 brief", "FAIL", "BRIEF.md missing (studio.py init)"))
 
     refs = _load_json(os.path.join(d, "refs", "refs.json"), [])
+    refs = [r for r in refs if isinstance(r, dict)] if isinstance(refs, list) else []
     real = [r for r in refs if r.get("kind", "real") != "synthetic"]
     synth = [r for r in refs if r.get("kind") == "synthetic"]
-    fams = {(r.get("source") or "?").split(":")[0].strip().lower() for r in real}
+    look = [r for r in real if is_look_only(r)]
+    licensed = [r for r in real if not is_look_only(r)]
+    # Look-only refs count toward the total only up to a third of the minimum, never toward families.
+    look_counted = min(len(look), need_refs // 3)
+    n_refs = len(licensed) + look_counted
+    fams = {(r.get("source") or "?").split(":")[0].strip().lower() for r in licensed}
     missing_files = [r.get("file") for r in refs
                      if r.get("file") and not os.path.exists(os.path.join(d, "refs", r["file"]))]
     no_lesson = [r for r in real if not (r.get("lesson") or "").strip()]
@@ -391,8 +462,8 @@ def job_status(d):
         rows.append(("3 refs", "SKIP", "XS: brand tokens only"))
     else:
         bad = []
-        if len(real) < need_refs:
-            bad.append(f"{len(real)}/{need_refs} real refs")
+        if n_refs < need_refs:
+            bad.append(f"{n_refs}/{need_refs} counted refs (look-only count up to {need_refs // 3})")
         if len(fams) < need_fams:
             bad.append(f"{len(fams)}/{need_fams} source families")
         if no_lesson:
@@ -401,8 +472,9 @@ def job_status(d):
             bad.append(f"{len(missing_files)} files missing")
         if size in ("M", "L") and not avoid:
             bad.append("no 'Avoid' group")
-        rows.append(("3 refs", "FAIL" if bad else "PASS",
-                     "; ".join(bad) if bad else f"{len(real)} real, {len(fams)} families, {len(synth)} synthetic (not counted)"))
+        summary = (f"{len(licensed)} real (licensed), {len(look)} look-only ({look_counted} counted), "
+                   f"{len(fams)} families, {len(synth)} synthetic (not counted)")
+        rows.append(("3 refs", "FAIL" if bad else "PASS", "; ".join(bad + [summary]) if bad else summary))
 
     board = os.path.join(d, "board.png")
     if size == "XS":
@@ -434,7 +506,8 @@ def job_status(d):
     rows.append(("7 make", "PASS" if outs else "FAIL", f"{len(outs)} deliverables in out/" if outs else "out/ is empty"))
 
     qa_dir = os.path.join(d, "qa")
-    reports = _qa_reports(qa_dir)
+    reports_f = _qa_reports(qa_dir, with_files=True)
+    reports = [r[:4] for r in reports_f]
     if not reports:
         rows.append(("8 QA gate", "FAIL", f"no report: studio.py qa {d}/out --out {d}/qa"))
     else:
@@ -446,12 +519,11 @@ def job_status(d):
         if exts & VID and "video" not in kinds:
             uncovered.append("videos")
         failed = [(k, f) for k, _, st, f in reports if st == "FAIL"]
-        newest_out = max((os.path.getmtime(o) for o in outs), default=0)
-        rep_t = min(os.path.getmtime(pth) for _, pth, _, _ in reports)
-        stale = newest_out > rep_t
+        stale = qa_freshness(outs, reports_f, d)
         detail = []
         if stale:
-            detail.append("stale: outputs changed after the report; rerun.")
+            names = ", ".join(os.path.relpath(o, d) for o in stale[:3]) + (" ..." if len(stale) > 3 else "")
+            detail.append(f"stale: {len(stale)} output(s) changed after the report that checked them ({names}); rerun.")
         if uncovered:
             detail.append("no report for " + " and ".join(uncovered))
         if failed:
@@ -623,6 +695,23 @@ def type_audit(code, out, strict=False):
     return 1 if status == "FAIL" else 0
 
 
+def default_qa_out(paths, job=None, cwd=None):
+    """--out default: the job's qa/ when the paths sit in a job folder; else ./qa unless cwd is the skill repo
+    root (never litter the repo); then next to the first input. None when that would still be the repo's qa/."""
+    j = find_job(paths, job)
+    if j:
+        return os.path.join(j, "qa")
+    cwd = os.path.abspath(cwd or os.getcwd())
+    if os.path.realpath(cwd) != os.path.realpath(ROOT):
+        return "qa"
+    if not paths:
+        return None
+    first = os.path.abspath(paths[0])
+    base = os.path.dirname(first.rstrip(os.sep)) if os.path.isdir(first) else os.path.dirname(first)
+    out = os.path.join(base, "qa")
+    return None if os.path.realpath(out) == os.path.realpath(os.path.join(ROOT, "qa")) else out
+
+
 def cmd_qa(argv):
     try:
         paths, opts, gate, vqa, prn = split_qa_args(argv)
@@ -638,7 +727,11 @@ def cmd_qa(argv):
             ext = os.path.splitext(f)[1].lower()
             (imgs if ext in IMG else vids if ext in VID else code if ext in CODE
              else prints if ext in PRINT_EXT else []).append(f)
-    out = opts.get("--out") or "qa"
+    out = opts.get("--out") or default_qa_out(paths, opts.get("--job"))
+    if out is None:
+        print("studio qa: pass --out <job>/qa (refusing to write reports into the skill repo's own qa/)",
+              file=sys.stderr)
+        return 2
     rc = 0
     if imgs:
         print(f"== image gate ({len(imgs)} files)")

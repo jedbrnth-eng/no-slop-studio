@@ -130,3 +130,13 @@ fonts {
     assert (name, lic, files[0]["filename"], files[0]["weight"]) == ("Gloock", "OFL", "Gloock-Regular.ttf", "400")
     css = fonts.font_face_css(name, files, axes)
     assert 'font-family: "Gloock"' in css and "font-display: swap" in css
+
+
+def test_suggest_free_text_falls_back_to_keywords(capsys):
+    assert fonts.suggest("map cartographic labels", CAT) == 0
+    out = capsys.readouterr().out
+    assert "not a mood" in out
+    first = [ln for ln in out.splitlines() if ln.startswith("- ")][:3]
+    assert first and all("label" in out.split(ln, 1)[1].split("\n- ", 1)[0].lower() for ln in first[:1])
+    assert "Chewy" not in out  # 'cartoon' is not 'cartographic'
+    assert fonts.suggest("zzqx blorp", CAT) == 2

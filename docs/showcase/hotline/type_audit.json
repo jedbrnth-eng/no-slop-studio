@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "strict": false,
+  "files": [
+    "make/app/src/app.css",
+    "make/app/src/home.html",
+    "make/app/src/tracking.html",
+    "make/app/src/vendor.html",
+    "make/hero/hero.html"
+  ],
+  "warn": 0,
+  "findings": [
+    {
+      "file": "make/app/src/app.css",
+      "line": 6,
+      "family": "Kanit",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 7,
+      "family": "Kanit",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 8,
+      "family": "Kanit",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 9,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 10,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 11,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 12,
+      "family": "Chakra Petch",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/app.css",
+      "line": 13,
+      "family": "Chakra Petch",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/app/src/tracking.html",
+      "line": 104,
+      "family": "IBM Plex Sans Thai",
+      "how": "font-family",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 4,
+      "family": "Kanit",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 5,
+      "family": "Kanit",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 6,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 7,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 10,
+      "family": "IBM Plex Sans Thai",
+      "how": "font-family",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 17,
+      "family": "Kanit",
+      "how": "font-family",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 18,
+      "family": "Kanit",
+      "how": "font-family",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "make/hero/hero.html",
+      "line": 19,
+      "family": "Kanit",
+      "how": "font-family",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    }
+  ]
+}

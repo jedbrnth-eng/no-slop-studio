@@ -1,14 +1,64 @@
 [
   {
-    "file": "samchan-poster.png",
-    "sha256": "17b81f2265d826fcfe8be30e11f29a97b7316fbbafa2e4ac6a5730a5ddaacf8e",
-    "model": "html+css via playwright chromium",
-    "provider": "manual",
-    "date": "2026-12-10T11:29:09-08:00",
+    "file": "hero.png",
+    "sha256": "a0a03f604f40401c4db046fc93f5452fd4e44a60d62f91021eee409352d72399",
+    "model": "blender 5.2.3 cycles (Metal)",
+    "provider": "blender",
+    "date": "2026-12-10T15:22:34-08:00",
     "prompt": "n/a",
-    "refs": [],
+    "refs": [
+      "../scene_pinto.py"
+    ],
+    "kind": "render",
+    "notes": "job/make/v5/hero.png: scene_pinto.py render v5 final: bmesh tiers (noise waviness + soft dents), rim-pooling shader, 2 rim chips, stamped ear brackets with pressed ribs + rivets, strap with cradle bar under the bottom tier, oval grip sleeve, light-linked rim/strip, far wall wash, card behind camera; lens 64 shift -0.136 0.104; 2160x2700, 160 spp, Standard view, exposure -0.35"
+  },
+  {
+    "file": "clay.png",
+    "sha256": "5c40539494d01cab77c6e80d2a3b61b83f12501c814c764c2a0ee044163f9e3f",
+    "model": "blender 5.2.3 cycles (Metal)",
+    "provider": "blender",
+    "date": "2026-12-10T15:22:34-08:00",
+    "prompt": "n/a",
+    "refs": [
+      "../scene_pinto.py"
+    ],
+    "kind": "render",
+    "notes": "job/make/v5/clay.png: clay pass (--clay), 1080x1350, 64 spp; before the cradle bar was added"
+  },
+  {
+    "file": "samchan-poster.png",
+    "sha256": "ec1d99fc1df960609510ae8e66f1882df2b1493667cc71884d0049efb3d47da1",
+    "model": "chromium via playwright 1.65.3 (shoot.py)",
+    "provider": "manual",
+    "date": "2026-12-10T15:22:34-08:00",
+    "prompt": "n/a",
+    "refs": [
+      "../make/v5/poster.html"
+    ],
     "kind": "manual",
-    "derived_from": "make/lit3/hero.png",
-    "notes": "Kanit, Chonburi, IBM Plex Mono (OFL); product = procedural Blender model make/build_pinto.py, Cycles render"
+    "derived_from": "../make/v5/hero.png",
+    "notes": "job/out/samchan-poster.png: make/v5/poster.html over make/v5/hero.png, 1080x1350 @2x; type Noto Sans Thai Looped (OFL); 16% overlay grain"
+  },
+  {
+    "file": "render.jpg",
+    "sha256": "736b7b6a8ba86e1537a23d28e6ac144ab1ca23e805865d073dc719f519e6fdc8",
+    "kind": "edit",
+    "model": "Pillow JPEG q88",
+    "provider": "manual",
+    "date": "2026-12-10T15:25:18-08:00",
+    "prompt": "n/a",
+    "derived_from": "hero.png",
+    "notes": "the render behind the poster, same pixels as job/make/v5/hero.png at q88"
+  },
+  {
+    "file": "poster.jpg",
+    "sha256": "26dc19cce7020cb3121b0944cf8acfed6cc4f3e48819293292f9108cb46badec",
+    "kind": "edit",
+    "model": "Pillow JPEG q88",
+    "provider": "manual",
+    "date": "2026-12-10T15:25:18-08:00",
+    "prompt": "n/a",
+    "derived_from": "samchan-poster.png",
+    "notes": "2160x2700, from job/out/samchan-poster.png"
   }
 ]

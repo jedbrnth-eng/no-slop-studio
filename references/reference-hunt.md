@@ -36,10 +36,15 @@ self-made references: `synthetic-refs.md`. They are labelled `kind: synthetic` a
 
 ## Access tricks (checked against real blocks)
 
+- **The fast path:** `uv run scripts/inspo.py pull --query "<q>" --site pinterest,dribbble,behance,arena,cosmos,fontsinuse --out <job>/refs`
+  does the logged-out headless pull below for you (checked 2026-12-11: all six worked; Savee and Mobbin show a
+  login wall; Awwwards returns 403). Entries land as `kind: look-only`. Then curate: delete the off-topic ones,
+  trace each keeper to its maker, write the lesson. `inspo.py links --query "<q>"` prints links for the rest.
+
 - **Dribbble:** works logged out. Shots are `div.shot2-item` (img plus `a[href*="/shots/<digits>"]`). Take images whose src matches `cdn.dribbble.com/userupload`, add `?resize=800x` and send a `Referer: https://dribbble.com/` header. Drop the promo tiles mixed into the results.
 - **Pinterest:** works logged out, with few results per scroll, so keep scrolling.
-- **Behance:** usually blocks curl (403) and headless browsers. Try once with a Referer. Then run a HEADED Playwright Chromium (`launchPersistentContext(dir, {headless:false, args:['--disable-blink-features=AutomationControlled']})`), scroll, and save the `project_modules` images through `page.request.get` with a Behance Referer. If that fails too, ask the owner for screenshots.
-- **Savee, Cosmos, Mobbin:** behind a login wall. Use the owner's own logged-in browser to look only, or use the iTunes trick for apps.
+- **Behance:** blocks curl (403). A headless Chromium with a normal user agent still renders the search page (it answers 403 but serves the grid); `inspo.py` uses that. If it stops working, ask the owner for screenshots rather than fighting the block.
+- **Cosmos:** search works logged out. **Savee, Mobbin:** behind a login wall. Use the owner's own logged-in browser to look only, or use the iTunes trick for apps.
 - **Award portfolios** with heavy loaders: retry once with a longer wait, then leave them out. Capture the first screen and one scroll step.
 - **Download** with `curl -sL -e <site origin> "<img url>" -o refs/NN.jpg`. Keep refs out of public repos unless each ref's licence allows it.
 

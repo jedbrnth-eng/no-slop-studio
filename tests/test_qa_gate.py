@@ -250,3 +250,113 @@ def test_cli_fake_lettering_fails_when_generated(tmp_path):
     r = gate(p, "--out", tmp_path / "qa2")
     rep = json.load(open(tmp_path / "qa2" / "qa_report.json"))
     assert next(c for c in rep[0]["checks"] if c["check"] == "gibberish")["level"] == "WARN"
+
+
+def test_house_default_fires_on_oatmeal_and_clay_not_on_white_or_grey():
+    import slop_signals as s
+    from PIL import Image, ImageDraw
+    for field in s.HOUSE_FIELDS:
+        assert s.house_default(Image.new("RGB", (400, 400), field))["level"] == "WARN", field
+    im = Image.new("RGB", (400, 400), "#F4F3EE")
+    ImageDraw.Draw(im).rectangle([40, 40, 120, 120], fill="#D97757")
+    r = s.house_default(im)
+    assert r["level"] == "WARN" and "clay" in r["msg"] and "fix" in r
+    for clean in ("#FFFFFF", "#F5F5F5", "#FEFEFE", "#141414", "#0F6B46", "#E8418A"):
+        assert s.house_default(Image.new("RGB", (400, 400), clean))["level"] == "PASS", clean
+
+
+def test_palette_warns_on_house_clay_only():
+    import palette
+    assert palette.is_house_clay("#D97757") and palette.is_house_clay("#C15F3C")
+    assert not palette.is_house_clay("#0F6B46") and not palette.is_house_clay("#E8418A")
+    assert not palette.is_house_clay("#C8202A")  # constructivist red is a different hue
+
+
+# ---------------------------------------------------------------- upscale vs flat/graphic art
+
+def text_2x(w=780, h=1688):
+    """A crisp @2x UI-like text render: light type on a dark solid field, no upscaling."""
+    im = Image.new("RGB", (w, h), (24, 22, 20))
+    dr = ImageDraw.Draw(im)
+    for i in range(40):
+        dr.text((30, 40 * i + 10), "Basil crispy pork belly 60 THB fried egg", fill=(240, 230, 210), font=font(28))
+    return im
+
+
+def flat_vector(w=2400, h=1500):
+    """Flat vector art rendered with anti-aliasing (4x supersampled), thin strokes, solid fills."""
+    big = Image.new("RGB", (w * 4, h * 4), (30, 60, 40))
+    dr = ImageDraw.Draw(big)
+    dr.rounded_rectangle((800, 800, 4800, 3600), 300, fill=(220, 180, 40))
+    dr.ellipse((5200, 1200, 8800, 5200), fill=(200, 50, 40))
+    for i in range(30):
+        dr.line((0, 200 * i, w * 4, 200 * i + 900), fill=(240, 240, 230), width=6)
+    return big.resize((w, h), Image.LANCZOS)
+
+
+def upscale_level(path, *extra, tmp):
+    r = gate(path, "--no-ocr", "--no-slop", "--min-long", "500", "--out", tmp, *extra)
+    rep = json.load(open(os.path.join(tmp, "qa_report.json")))[0]
+    return next(c for c in rep["checks"] if c["check"] == "upscale"), rep, r
+
+
+def test_upscale_not_fail_on_crisp_2x_text(tmp_path):
+    p = tmp_path / "text.png"
+    text_2x().save(p)
+    c, rep, r = upscale_level(p, tmp=tmp_path / "qa")
+    assert c["level"] != "FAIL" and r.returncode == 0, c
+    assert rep["flat_share"] >= 0.5
+    if rep["upscale_estimate"] >= 1.15:
+        assert "unreliable" in c["msg"]
+
+
+def test_upscale_not_fail_on_flat_vector(tmp_path):
+    p = tmp_path / "vec.png"
+    flat_vector().save(p)
+    c, rep, r = upscale_level(p, tmp=tmp_path / "qa")
+    assert c["level"] != "FAIL" and r.returncode == 0, c
+
+
+def test_upscale_ui_flag_never_fails(tmp_path):
+    p = tmp_path / "up.png"
+    photo_like(800, 600).resize((1600, 1200), Image.BICUBIC).save(p)
+    c, _, r = upscale_level(p, "--ui", tmp=tmp_path / "qa")
+    assert c["level"] == "WARN" and "--ui" in c["msg"]
+
+
+def test_upscale_still_fails_on_upscaled_photo(tmp_path):
+    for s in (1.5, 2, 3):
+        p = tmp_path / f"up{s}.png"
+        photo_like(1600, 1200).resize((int(1600 / s), int(1200 / s)), Image.LANCZOS) \
+            .resize((1600, 1200), Image.BICUBIC).save(p)
+        c, rep, r = upscale_level(p, tmp=tmp_path / f"qa{s}")
+        assert c["level"] == "FAIL" and r.returncode == 1, (s, c, rep.get("flat_share"))
+    p = tmp_path / "native.png"
+    photo_like(1600, 1200).save(p)
+    c, _, _ = upscale_level(p, tmp=tmp_path / "qan")
+    assert c["level"] == "PASS"
+
+
+def test_default_out_never_targets_repo_root_qa(tmp_path):
+    import qa_gate
+    root = qa_gate.REPO_ROOT
+    assert qa_gate.default_out([str(tmp_path / "x.png")], cwd=str(tmp_path)) == "qa"
+    job_out = tmp_path / "job" / "out"
+    job_out.mkdir(parents=True)
+    assert qa_gate.default_out([str(job_out)], cwd=root) == str(tmp_path / "job" / "qa")
+    assert qa_gate.default_out([str(job_out / "hero.png")], cwd=root) == str(job_out / "qa")
+    with pytest.raises(SystemExit):
+        qa_gate.default_out([os.path.join(root, "docs")], cwd=root)  # sibling qa/ would be <repo>/qa
+
+
+def test_cli_without_out_from_repo_root_writes_next_to_input(tmp_path):
+    import qa_gate
+    d = tmp_path / "job" / "out"
+    d.mkdir(parents=True)
+    photo_like(1600, 1200).save(d / "p.png")
+    before = os.path.exists(os.path.join(qa_gate.REPO_ROOT, "qa"))
+    r = subprocess.run([sys.executable, GATE, str(d), "--no-ocr", "--json-only"], capture_output=True, text=True,
+                       cwd=qa_gate.REPO_ROOT)
+    assert r.returncode == 0, r.stderr
+    assert (tmp_path / "job" / "qa" / "qa_report.json").exists()
+    assert os.path.exists(os.path.join(qa_gate.REPO_ROOT, "qa")) == before

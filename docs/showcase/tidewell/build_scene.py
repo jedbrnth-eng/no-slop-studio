@@ -1,0 +1,503 @@
+"""SOUR SOI reel: the paper-theatre scene, built and animated procedurally, rendered with EEVEE.
+
+blender -b --factory-startup -P build_scene.py -- --out frames/ [--frames 0-419] [--step 1] [--samples 32] [--res 1080x1920]
+
+Everything is a pure function of time t (seconds), 30 fps, 120 BPM (beat 0.5 s, bar 2.0 s):
+  0.0-4.0  hook + confirm   pod swings on its stem; tugs on beats 1.0 / 2.0 / 3.0 (it won't open)
+  4.0-5.2  setback          halves crack open ~28 deg, snap shut at 5.0 (sticky), settle
+  5.2-6.0  hold             near-stillness before the reveal
+  6.0      DROP             halves burst out to the sides (expo out), can spins one turn (cubic out),
+                            camera pushes in 6.0-7.6 (quart in-out)
+  6.0-12.8 payoff           can turns, settles front-facing at 10.0, slow drift; leaves sway
+  12.8-14.0 loop            camera pulls back, halves swing shut, pod swing resumes -> frame 0
+Palette tokens (sRGB hex, sampled from refs, see DIRECTIONS.md) are converted to linear for the shaders.
+"""
+import bpy, bmesh, math, os, sys, time, random
+from mathutils import Vector, Matrix
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+def arg(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(arg("--out", os.path.join(HERE, "frames")))
+F0, F1 = [int(x) for x in arg("--frames", "0-419").split("-")]
+STEP = int(arg("--step", "1"))
+SAMPLES = int(arg("--samples", "32"))
+RW, RH = [int(x) for x in arg("--res", "1080x1920").split("x")]
+ONLY = [int(x) for x in arg("--only", "").split(",") if x]
+FPS = 30
+os.makedirs(OUT, exist_ok=True)
+
+TOK = dict(chili="#A62C3C", rose="#CF4761", shell="#A77043", pulp="#5A3420", maroon="#440A17", leaf="#787C31", sugar="#E4DCBB",
+           seed="#2A120A", branch="#4A2A18")
+
+def lin(hexs):
+    h = hexs.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c) + (1.0,)
+
+# ------------------------------------------------------------------ easing
+def clamp01(x): return max(0.0, min(1.0, x))
+def ease_out_expo(u): u = clamp01(u); return 1.0 if u >= 1 else 1 - 2 ** (-10 * u)
+def ease_out_cubic(u): u = clamp01(u); return 1 - (1 - u) ** 3
+def ease_inout_quart(u):
+    u = clamp01(u); return 8 * u ** 4 if u < 0.5 else 1 - (-2 * u + 2) ** 4 / 2
+def ease_out_back(u, k=1.70158):
+    u = clamp01(u); return 1 + (k + 1) * (u - 1) ** 3 + k * (u - 1) ** 2
+def ease_in_quart(u): u = clamp01(u); return u ** 4
+def smooth(u): u = clamp01(u); return u * u * (3 - 2 * u)
+def pulse(t, t0, up, down):
+    """quick physical tug: rise (expo out) over `up`, fall back (back out) over `down`."""
+    if t < t0: return 0.0
+    if t < t0 + up: return ease_out_expo((t - t0) / up)
+    return 1 - ease_out_back((t - t0 - up) / down)
+
+# ------------------------------------------------------------------ scene reset
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+    try:
+        sc.render.engine = eng; break
+    except TypeError:
+        pass
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = RW, RH, 100
+sc.render.fps = FPS
+sc.render.image_settings.file_format = "PNG"
+sc.render.image_settings.color_mode = "RGB"
+sc.view_settings.view_transform = arg("--view", "AgX")
+try:
+    sc.view_settings.look = arg("--look", "AgX - Punchy")
+except TypeError:
+    pass
+sc.view_settings.exposure = float(arg("--exposure", "-0.55"))
+ee = sc.eevee
+ee.taa_render_samples = SAMPLES
+for attr, val in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8),
+                  ("use_gtao", True), ("fast_gi_method", "GLOBAL_ILLUMINATION")):
+    try:
+        setattr(ee, attr, val)
+    except Exception:
+        pass
+try:
+    ee.ray_tracing_options.resolution_scale = "1"
+except Exception:
+    pass
+
+# world: studio HDRI at low strength, only for reflections on the can
+world = bpy.data.worlds.new("W"); sc.world = world; world.use_nodes = True
+wn = world.node_tree.nodes; wl = world.node_tree.links
+bg = wn["Background"]; env = wn.new("ShaderNodeTexEnvironment")
+env.image = bpy.data.images.load(os.path.join(HERE, "assets/studio_small_03/studio_small_03_1k.hdr"))
+mapn = wn.new("ShaderNodeMapping"); tc = wn.new("ShaderNodeTexCoord")
+mapn.inputs["Rotation"].default_value[2] = math.radians(110)
+wl.new(tc.outputs["Generated"], mapn.inputs["Vector"]); wl.new(mapn.outputs["Vector"], env.inputs["Vector"])
+wl.new(env.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 0.35
+
+# ------------------------------------------------------------------ materials
+PAPER_N = bpy.data.images.load(os.path.join(HERE, "assets/Paper005/Paper005_2K-JPG_NormalGL.jpg"))
+PAPER_N.colorspace_settings.name = "Non-Color"
+PAPER_C = bpy.data.images.load(os.path.join(HERE, "assets/Paper005/Paper005_2K-JPG_Color.jpg"))
+PAPER_C.colorspace_settings.name = "Non-Color"
+
+def paper_mat(name, hexs, rough=0.85, scale=6.0, nstr=0.35, gloss=False, sat=1.0, val=1.12):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; n = nt.nodes; l = nt.links
+    p = n["Principled BSDF"]
+    p.inputs["Roughness"].default_value = rough
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale)
+    l.new(tc.outputs["Object"], mp.inputs["Vector"])
+    tn = n.new("ShaderNodeTexImage"); tn.image = PAPER_N; tn.projection = "BOX"; tn.projection_blend = 0.3
+    l.new(mp.outputs["Vector"], tn.inputs["Vector"])
+    nm = n.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nstr
+    l.new(tn.outputs["Color"], nm.inputs["Color"]); l.new(nm.outputs["Normal"], p.inputs["Normal"])
+    # fibre variation: +-6% value from the scanned paper colour map
+    tcol = n.new("ShaderNodeTexImage"); tcol.image = PAPER_C; tcol.projection = "BOX"
+    l.new(mp.outputs["Vector"], tcol.inputs["Vector"])
+    mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.22
+    mix.inputs["A"].default_value = lin(hexs)
+    l.new(tcol.outputs["Color"], mix.inputs["B"])
+    # bring the multiply back up so the mean stays near the token
+    br = n.new("ShaderNodeBrightContrast"); br.inputs["Bright"].default_value = 0.0
+    l.new(mix.outputs["Result"], br.inputs["Color"])
+    hsv = n.new("ShaderNodeHueSaturation"); hsv.inputs["Value"].default_value = val; hsv.inputs["Saturation"].default_value = sat
+    l.new(br.outputs["Color"], hsv.inputs["Color"]); l.new(hsv.outputs["Color"], p.inputs["Base Color"])
+    if gloss:
+        p.inputs["Roughness"].default_value = 0.32
+    return m
+
+M = {k: paper_mat(k, v) for k, v in TOK.items()}
+M["shell"] = paper_mat("shell", TOK["shell"], val=0.78, sat=1.05)
+M["patch"] = paper_mat("patch", "#8C5A36", val=0.9)
+M["seed"] = paper_mat("seedgloss", TOK["seed"], gloss=True)
+M["vein"] = paper_mat("vein", "#6E4227", val=0.9)
+M["rose"] = paper_mat("rose", TOK["rose"], scale=3.0, nstr=0.5, sat=1.25)
+
+def can_label_mat():
+    m = bpy.data.materials.new("label"); m.use_nodes = True
+    n = m.node_tree.nodes; l = m.node_tree.links; p = n["Principled BSDF"]
+    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(HERE, "label.png"))
+    t.interpolation = "Cubic"
+    l.new(t.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.3
+    p.inputs["Metallic"].default_value = 0.0
+    for nm_, v in (("Coat Weight", 0.25), ("Coat Roughness", 0.12)):
+        try: p.inputs[nm_].default_value = v
+        except KeyError: pass
+    # faint print-varnish unevenness so the gloss is not a perfect CG mirror
+    nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60
+    rmp = n.new("ShaderNodeMapRange"); rmp.inputs["To Min"].default_value = 0.30; rmp.inputs["To Max"].default_value = 0.42
+    l.new(nz.outputs["Fac"], rmp.inputs["Value"]); l.new(rmp.outputs["Result"], p.inputs["Roughness"])
+    return m
+
+def alu_mat():
+    m = bpy.data.materials.new("alu"); m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (0.62, 0.62, 0.64, 1)
+    p.inputs["Metallic"].default_value = 1.0
+    p.inputs["Roughness"].default_value = 0.22
+    return m
+
+# ------------------------------------------------------------------ geometry helpers
+def mesh_obj(name, verts, faces, mat=None, uvs=None, parent=None):
+    me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+    if uvs is not None:
+        uvl = me.uv_layers.new(name="UVMap")
+        for poly in me.polygons:
+            for li in poly.loop_indices:
+                uvl.data[li].uv = uvs[me.loops[li].vertex_index]
+    ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob)
+    if mat: ob.data.materials.append(mat)
+    if parent: ob.parent = parent
+    for p in me.polygons: p.use_smooth = True
+    return ob
+
+def card(name, poly2d, mat, y, thick=0.0018, parent=None):
+    """A flat cut-paper piece: 2D outline in the XZ plane (x, z), filled and given thickness toward +y."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, y, z)) for x, z in poly2d]
+    es = [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
+    bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=es, normal=(0, -1, 0))
+    for f in bm.faces: f.normal_update()
+    if any(f.normal.y > 0 for f in bm.faces):
+        bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if f.normal.y > 0])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob)
+    ob.data.materials.append(mat)
+    sol = ob.modifiers.new("thick", "SOLIDIFY"); sol.thickness = thick; sol.offset = -1.0  # grow toward +y (away)
+    sol.use_even_offset = True
+    if parent: ob.parent = parent
+    return ob
+
+RNG = random.Random(11)
+def wobble(n, amp_lo, amp_hi, seed):
+    r = random.Random(seed)
+    lo = [r.uniform(-1, 1) for _ in range(8)]
+    out = []
+    for i in range(n):
+        t = i / max(1, n - 1) * 7
+        a = int(t); f = t - a; f = f * f * (3 - 2 * f)
+        v = lo[a] * (1 - f) + lo[min(a + 1, 7)] * f
+        out.append(v * amp_lo + r.uniform(-1, 1) * amp_hi)
+    return out
+
+# ------------------------------------------------------------------ the pod
+H, W, BEND, BULGES = 0.46, 0.098, 0.022, 5
+N = 120
+def pod_profile(scale=1.0, seed=1):
+    zs, xc, hw = [], [], []
+    wl = wobble(N + 1, 0.0018 * scale, 0.0004, seed); wr = wobble(N + 1, 0.0018 * scale, 0.0004, seed + 50)
+    for i in range(N + 1):
+        t = i / N
+        z = (t - 0.5) * H * scale
+        env = math.sin(math.pi * clamp01(t * 1.01 - 0.005)) ** 0.32
+        lump = 0.74 + 0.26 * abs(math.sin(math.pi * BULGES * t)) ** 0.7
+        half = W / 2 * scale * env * lump
+        c = BEND * math.sin(math.pi * t) * scale
+        zs.append(z); xc.append(c); hw.append((max(0.0006, half + wl[i]), max(0.0006, half + wr[i])))
+    return zs, xc, hw
+
+zs, xc, hw = pod_profile()
+# jagged seam (where it cracks), torn-edge zigzag
+seam = []
+r = random.Random(5)
+for i in range(N + 1):
+    zz = 0.0028 * (1 if i % 2 else -1) * r.uniform(0.4, 1.0) if 3 < i < N - 3 else 0.0
+    seam.append(xc[i] + zz)
+left_poly = [(xc[i] - hw[i][0], zs[i]) for i in range(N + 1)] + [(seam[i], zs[i]) for i in range(N, -1, -1)]
+right_poly = [(seam[i], zs[i]) for i in range(N + 1)] + [(xc[i] + hw[i][1], zs[i]) for i in range(N, -1, -1)]
+# dedupe the shared tips
+def dedupe(p):
+    o = []
+    for q in p:
+        if not o or (abs(o[-1][0] - q[0]) + abs(o[-1][1] - q[1])) > 1e-6: o.append(q)
+    if abs(o[0][0] - o[-1][0]) + abs(o[0][1] - o[-1][1]) < 1e-6: o.pop()
+    return o
+left_poly, right_poly = dedupe(left_poly), dedupe(right_poly)
+
+PIVOT_Z = 0.40
+swing = bpy.data.objects.new("swing", None); sc.collection.objects.link(swing)
+swing.location = (0, 0, PIVOT_Z)
+podroot = bpy.data.objects.new("podroot", None); sc.collection.objects.link(podroot)
+podroot.parent = swing; podroot.location = (0, 0, -PIVOT_Z)
+
+Y_SHELL = -0.050
+# hinge empties at the outer edge of each half
+hingeL = bpy.data.objects.new("hingeL", None); sc.collection.objects.link(hingeL)
+hingeL.parent = podroot; hingeL.location = (-W / 2, Y_SHELL, 0)
+hingeR = bpy.data.objects.new("hingeR", None); sc.collection.objects.link(hingeR)
+hingeR.parent = podroot; hingeR.location = (W / 2, Y_SHELL, 0)
+def shift(poly, dx): return [(x + dx, z) for x, z in poly]
+shellL = card("shellL", shift(left_poly, W / 2), M["shell"], 0.0, 0.0022, hingeL)
+shellR = card("shellR", shift(right_poly, -W / 2), M["shell"], 0.0, 0.0022, hingeR)
+# cut veins on the shell: thin darker strips pasted on top (front layer, -y)
+def strip(x0, z0, x1, z1, w, seed):
+    n = 24; ww = wobble(n, w * 0.25, w * 0.08, seed)
+    a = []; b = []
+    for i in range(n):
+        t = i / (n - 1); x = x0 + (x1 - x0) * t; z = z0 + (z1 - z0) * t
+        tw = w * (0.35 + 0.65 * math.sin(math.pi * t)) / 2 + ww[i]
+        L_ = math.hypot(x1 - x0, z1 - z0) or 1.0
+        nx, nz = -(z1 - z0) / L_, (x1 - x0) / L_   # unit normal to the strip direction
+        a.append((x + nx * tw, z + nz * tw)); b.append((x - nx * tw, z - nz * tw))
+    return a + b[::-1]
+def curved_strip(xoff, z0, z1, w, seed):
+    n = 40; ww = wobble(n, w * 0.25, w * 0.08, seed); a = []; b = []
+    for i in range(n):
+        t = i / (n - 1); z = z0 + (z1 - z0) * t
+        tt = z / H + 0.5
+        x = xoff + BEND * math.sin(math.pi * tt)
+        tw = w * (0.3 + 0.7 * math.sin(math.pi * t)) / 2 + ww[i]
+        a.append((x - tw, z)); b.append((x + tw, z))
+    return a + b[::-1]
+for k, x in enumerate((-0.024, -0.010, 0.012, 0.025)):
+    hinge = hingeL if x < 0 else hingeR
+    dx = W / 2 if x < 0 else -W / 2
+    card(f"vein{k}", shift(curved_strip(x, -0.15 + 0.02 * k, 0.14 - 0.015 * k, 0.0034, 30 + k), dx), M["vein"], -0.0013, 0.0008, hinge)
+
+# pulp card behind the can, with seeds and fibres
+zs2, xc2, hw2 = pod_profile(0.93, seed=9)
+pulp_poly = dedupe([(xc2[i] - hw2[i][0], zs2[i]) for i in range(N + 1)] + [(xc2[i] + hw2[i][1], zs2[i]) for i in range(N, -1, -1)])
+card("pulp", pulp_poly, M["pulp"], 0.040, 0.002, podroot)
+def ellipse(cx, cz, rx, rz, n=40, seed=0, rot=0.0):
+    ww = wobble(n, min(rx, rz) * 0.06, min(rx, rz) * 0.02, seed)
+    c, s = math.cos(rot), math.sin(rot)
+    pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x, z = (rx + ww[i]) * math.cos(a), (rz + ww[i]) * math.sin(a)
+        pts.append((cx + x * c - z * s, cz + x * s + z * c))
+    return pts
+for k, (cx_, cz_) in enumerate(((0.016, 0.088), (0.020, 0.170), (0.022, -0.090), (0.016, -0.172))):
+    card(f"seed{k}", ellipse(cx_, cz_, 0.012, 0.0085, seed=70 + k, rot=0.3 * (k % 2 * 2 - 1)), M["seed"], 0.036, 0.003, podroot)
+for k, x in enumerate((0.000, 0.012, 0.030, 0.040)):
+    card(f"fibre{k}", strip(x, -0.15, x + 0.004, 0.15, 0.0022, 90 + k), M["patch"], 0.0375, 0.0006, podroot)
+# torn darker patches on the brittle shell (ref 09): irregular scraps pasted on each half
+br_ = random.Random(31)
+for k in range(10):
+    side = -1 if k % 2 == 0 else 1
+    zc = -0.18 + 0.36 * (k // 2) / 4 + br_.uniform(-0.03, 0.03)
+    tt = zc / H + 0.5
+    xc_ = BEND * math.sin(math.pi * tt) + side * br_.uniform(0.012, 0.026)
+    pts = ellipse(xc_, zc, br_.uniform(0.004, 0.007), br_.uniform(0.022, 0.040), n=22, seed=400 + k, rot=br_.uniform(-0.12, 0.12))
+    hinge = hingeL if side < 0 else hingeR
+    dx = W / 2 if side < 0 else -W / 2
+    card(f"patch{k}", shift(pts, dx), M["patch"], -0.0011, 0.0006, hinge)
+
+# stem from the pod tip up to the branch
+card("stem", strip(0.0, 0.205, 0.004, PIVOT_Z + 0.02, 0.007, 3), M["branch"], 0.042, 0.002, podroot)
+
+# ------------------------------------------------------------------ the can (real 330 ml: 66 x 115 mm)
+R = 0.033; CAN_H = 0.115; Z0 = -CAN_H / 2
+canroot = bpy.data.objects.new("canroot", None); sc.collection.objects.link(canroot)
+canroot.parent = podroot; canroot.location = (BEND, 0, 0)
+SEG = 192
+def lathe(name, prof, mat, uv=False, v0=0.0, v1=1.0):
+    verts, faces, uvs = [], [], []
+    cols = SEG + 1
+    for j, (rr, zz) in enumerate(prof):
+        for i in range(cols):
+            u = i / SEG
+            phi = -math.pi / 2 + (u - 0.5) * 2 * math.pi
+            verts.append((rr * math.cos(phi), rr * math.sin(phi), Z0 + zz))
+            uvs.append((u, (zz - v0) / (v1 - v0)))
+    for j in range(len(prof) - 1):
+        for i in range(SEG):
+            a = j * cols + i; b = a + 1; c = a + cols + 1; d = a + cols
+            faces.append((a, b, c, d))
+    return mesh_obj(name, verts, faces, mat, uvs if uv else None, canroot)
+LZ0, LZ1 = 0.008, 0.104
+body = [(R, LZ0 + (LZ1 - LZ0) * k / 40) for k in range(41)]
+lathe("can_label", body, can_label_mat(), uv=True, v0=LZ0, v1=LZ1)
+alu = alu_mat()
+bottom = [(0.0, 0.011), (0.012, 0.009), (0.020, 0.004), (0.0235, 0.0005), (0.0255, 0.0), (0.0275, 0.0006),
+          (0.0305, 0.003), (0.0322, 0.0055), (R, LZ0)]
+top = [(R, LZ1), (0.0326, 0.1065), (0.0300, 0.1100), (0.0287, 0.1125), (0.0290, 0.1142), (0.0284, 0.1150),
+       (0.0274, 0.1140), (0.0268, 0.1105), (0.0200, 0.1100), (0.0, 0.1098)]
+lathe("can_bottom", bottom, alu); lathe("can_top", top, alu)
+
+# ------------------------------------------------------------------ branch, leaves, backdrop
+def leaf_spray(name, base, length, ang, pairs, y, seed, mat, scale=1.0, parent=None):
+    """Tamarind leaf: a thin rachis with `pairs` pairs of oblong leaflets, cut from one sheet."""
+    piv = bpy.data.objects.new(name, None); sc.collection.objects.link(piv)
+    piv.location = (base[0], y, base[1])
+    if parent: piv.parent = parent
+    c, s = math.cos(ang), math.sin(ang)
+    rach = strip(0, 0, length * c, length * s, 0.0026 * scale, seed)
+    card(name + "_r", rach, mat, 0.0, 0.0012, piv)
+    rr = random.Random(seed)
+    for k in range(pairs):
+        t = 0.12 + 0.86 * k / max(1, pairs - 1)
+        px, pz = length * c * t, length * s * t
+        for side in (-1, 1):
+            la = ang + side * math.radians(62 + rr.uniform(-6, 6))
+            ll = (0.0125 + rr.uniform(-0.001, 0.001)) * scale * (1.0 - 0.25 * t)
+            lw = 0.0042 * scale
+            cx_, cz_ = px + math.cos(la) * ll * 0.95, pz + math.sin(la) * ll * 0.95
+            card(f"{name}_l{k}{side}", ellipse(cx_, cz_, ll, lw, n=22, seed=seed * 7 + k * 2 + side, rot=la),
+                 mat, 0.0002 * side, 0.0010, piv)
+    return piv
+
+Y_LEAF = 0.062
+branch_poly = strip(-0.40, PIVOT_Z + 0.050, 0.40, PIVOT_Z + 0.012, 0.034, 4)
+card("branch", branch_poly, M["branch"], Y_LEAF + 0.004, 0.003)
+sprays = []
+spec = [((-0.26, PIVOT_Z + 0.04), 0.26, math.radians(-62), 13, Y_LEAF, 1.5),
+        ((-0.10, PIVOT_Z + 0.03), 0.22, math.radians(-118), 12, Y_LEAF + 0.002, 1.4),
+        ((0.12, PIVOT_Z + 0.025), 0.24, math.radians(-58), 13, Y_LEAF, 1.5),
+        ((0.27, PIVOT_Z + 0.02), 0.26, math.radians(-112), 13, Y_LEAF + 0.002, 1.5),
+        # foreground sprays in the bottom zone, closer to camera (front layer)
+        ((-0.30, -0.47), 0.30, math.radians(52), 14, -0.085, 1.8),
+        ((0.30, -0.45), 0.28, math.radians(122), 13, -0.083, 1.8),
+        ((-0.30, -0.05), 0.20, math.radians(-150), 11, Y_LEAF, 1.4),
+        ((0.30, 0.06), 0.20, math.radians(-30), 11, Y_LEAF, 1.4)]
+for k, (b, L_, a, n_, y_, s_) in enumerate(spec):
+    sprays.append((leaf_spray(f"spray{k}", b, L_, a, n_, y_, 200 + k, M["leaf"], s_), RNG.uniform(0, 6.28), k))
+
+back = card("backdrop", [(-2, -2), (2, -2), (2, 2), (-2, 2)], M["rose"], 0.080, 0.002)
+
+# chili-salt flakes: small cut-paper bits that fall past the can on the send-trigger line (9.3-12.7 s)
+FLAKES = []
+fr = random.Random(77)
+for k in range(60):
+    mat = M["chili"] if k % 3 else M["sugar"]
+    sz = fr.uniform(0.0022, 0.0048); stretch = fr.uniform(1.0, 2.2)
+    n = fr.choice((4, 5, 6))
+    pts = []
+    for i in range(n):
+        a_ = 2 * math.pi * i / n + fr.uniform(-0.4, 0.4)
+        rr = sz * fr.uniform(0.6, 1.0)
+        pts.append((rr * math.cos(a_) * stretch, rr * math.sin(a_)))
+    ob = card(f"flake{k}", pts, mat, 0.0, 0.0008)
+    side_ = -1 if k % 2 else 1
+    fx = BEND + side_ * fr.uniform(0.042, 0.10) if k % 7 else BEND + fr.uniform(-0.03, 0.03)
+    FLAKES.append(dict(ob=ob, x=fx, y=fr.uniform(-0.075, -0.045), t0=9.3 + fr.uniform(0, 1.6),
+                       v=fr.uniform(0.11, 0.17), ph=fr.uniform(0, 6.28), w=fr.uniform(2, 5), spin=fr.uniform(-6, 6)))
+
+# ------------------------------------------------------------------ light
+def area(name, loc, size, energy, col, target=(0, 0, 0)):
+    ld = bpy.data.lights.new(name, "AREA"); ld.energy = energy; ld.size = size; ld.color = col
+    ob = bpy.data.objects.new(name, ld); sc.collection.objects.link(ob); ob.location = loc
+    d = Vector(target) - Vector(loc); ob.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    return ob
+area("key", (-0.65, -0.85, 0.75), 0.14, 70, (1.0, 0.93, 0.84))
+area("fill", (0.75, -0.9, 0.05), 1.2, 9, (0.90, 0.94, 1.0))
+area("top", (0.15, -0.25, 0.75), 0.5, 7, (1.0, 0.97, 0.92), target=(0, 0.02, 0))
+
+# ------------------------------------------------------------------ camera
+cd = bpy.data.cameras.new("cam"); cd.lens = 85; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36
+cd.clip_start = 0.05; cd.clip_end = 10
+cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
+cam.rotation_euler = (math.radians(90), 0, 0)
+VFOV_K = 2 * math.tan(math.atan(18 / 85))  # visible height = K * distance
+WIDE_H, CLOSE_H = 0.80, 0.30
+def cam_pose(vis_h, centre_px, subject_z):
+    d = vis_h / VFOV_K
+    z = subject_z - (960 - centre_px) / 1920 * vis_h
+    return d, z
+WIDE = cam_pose(WIDE_H, 1000, 0.0)
+CLOSE = cam_pose(CLOSE_H, 890, 0.0)
+
+# ------------------------------------------------------------------ animation as a function of t
+T_END = 14.0
+def state(t):
+    s = {}
+    # pod swing (pendulum, one bar period), decays out by the drop, restarts into the loop
+    A, T = math.radians(8.0), 2.0
+    env_in = math.exp(-t / 2.4) if t < 6 else 0.0
+    env_out = smooth((t - 12.6) / 1.4)
+    phase = 0.6
+    s["swing"] = A * (env_in * math.sin(2 * math.pi * t / T + phase) + env_out * math.sin(2 * math.pi * (t - T_END) / T + phase))
+    # half-open angle of the doors (degrees) before the drop: tugs then the setback crack
+    tugk = pulse(t, 1.0, 0.12, 0.35) * 0.4 + pulse(t, 2.0, 0.12, 0.35) * 0.7 + pulse(t, 3.0, 0.12, 0.4) * 1.0
+    tug = 6 * tugk
+    if 4.0 <= t < 5.0:
+        crack = 28 * ease_out_cubic((t - 4.0) / 0.9)
+    elif 5.0 <= t < 6.0:
+        crack = 28 * (1 - ease_out_back((t - 5.0) / 0.35, 2.2))
+    else:
+        crack = 0.0
+    door = tug + crack
+    slide = 0.009 * tugk + 0.012 * crack / 28
+    if t >= 6.0:
+        u = ease_out_cubic((t - 6.0) / 0.9)
+        door = 32 * u; slide = 0.36 * u
+        if t >= 12.8:
+            v = ease_inout_quart((t - 12.8) / 1.2)
+            door = 32 * (1 - v); slide = 0.36 * (1 - v)
+    s["door"], s["slide"] = math.radians(door), slide
+    # can spin: one turn out of the burst, then a slow drift
+    if t < 6.0:
+        spin = 0.0
+    else:
+        spin = 2 * math.pi * ease_out_cubic((t - 6.0) / 3.2) + 0.06 * max(0.0, t - 9.2)
+        if t > 12.8:
+            spin += 0.0
+    s["spin"] = spin
+    # camera push in at the drop, pull back into the loop
+    if t < 6.0:
+        k = 0.0
+    elif t < 12.8:
+        k = ease_inout_quart((t - 6.0) / 1.6) + 0.06 * smooth((t - 8.0) / 4.8)   # slow creep closer
+    else:
+        k = 1 - ease_inout_quart((t - 12.8) / 1.2)
+    s["cam_d"] = WIDE[0] + (CLOSE[0] - WIDE[0]) * k
+    s["cam_z"] = WIDE[1] + (CLOSE[1] - WIDE[1]) * k
+    return s
+
+def apply(t):
+    s = state(t)
+    swing.rotation_euler = (0, s["swing"], 0)
+    tilt = s["slide"] / 0.36 * math.radians(28)
+    hingeL.rotation_euler = (0, -tilt, s["door"]); hingeL.location.x = -W / 2 - s["slide"]
+    hingeR.rotation_euler = (0, tilt, -s["door"]); hingeR.location.x = W / 2 + s["slide"]
+    canroot.rotation_euler = (0, 0, s["spin"])
+    kx = (WIDE[0] - s["cam_d"]) / (WIDE[0] - CLOSE[0])
+    cam.location = (BEND * kx, -s["cam_d"], s["cam_z"])
+    for fl in FLAKES:
+        dt = t - fl["t0"]
+        top = 0.20
+        if dt < 0 or t > 12.75:
+            fl["ob"].location = (0, 5, 0); continue   # parked out of view
+        z = top - fl["v"] * dt - 0.02 * dt * dt
+        fl["ob"].location = (fl["x"] + 0.008 * math.sin(fl["w"] * dt + fl["ph"]), fl["y"], z)
+        fl["ob"].rotation_euler = (fl["spin"] * dt * 0.3, fl["spin"] * dt, 0)
+    for ob, ph, k in sprays:
+        per = 14.0 / (3 + k % 2)
+        ob.rotation_euler = (0, math.radians(1.8 + 0.4 * k % 3) * math.sin(2 * math.pi * t / per + ph), 0)
+
+frames = ONLY or list(range(F0, F1 + 1, STEP))
+t_start = time.time(); done = 0
+for f in frames:
+    path = os.path.join(OUT, f"f{f:04d}.png")
+    if os.path.exists(path):
+        continue
+    apply(f / FPS)
+    sc.frame_set(f)
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    done += 1
+    if done % 10 == 1:
+        el = time.time() - t_start
+        print(f"[sour-soi] frame {f} done={done} avg={el / done:.2f}s", flush=True)
+print(f"[sour-soi] rendered {done} frames in {time.time() - t_start:.1f}s", flush=True)

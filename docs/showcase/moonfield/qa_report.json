@@ -1,0 +1,217 @@
+[
+  {
+    "file": "out/bag_render.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "1600x2000"
+      },
+      {
+        "check": "upscale",
+        "level": "WARN",
+        "msg": "possible mild upscale ~1.27x; view at 100% crop"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (62% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.24 DN, grain/edge 0.10",
+        "score": 1.236
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.0%",
+        "score": 0.0
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 8.9%, L/R similarity 0.37",
+        "score": 0.375
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.04",
+        "score": 1.04
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 1%",
+        "score": 0.012
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 0 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      1600,
+      2000
+    ],
+    "upscale_estimate": 1.27,
+    "flat_share": 0.081,
+    "dominant": [
+      [
+        "#0e1805",
+        0.445875
+      ],
+      [
+        "#444741",
+        0.3261875
+      ],
+      [
+        "#828568",
+        0.19646875
+      ],
+      [
+        "#070e02",
+        0.03146875
+      ]
+    ],
+    "grain": 1.236,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/tote_mockup.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "1600x2000"
+      },
+      {
+        "check": "upscale",
+        "level": "WARN",
+        "msg": "possible mild upscale ~1.27x; view at 100% crop"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "no smooth bloom",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 12.36 DN, grain/edge 0.84",
+        "score": 12.355
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 1.6%",
+        "score": 0.016
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 15.9%, L/R similarity 0.03",
+        "score": 0.029
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "WARN",
+        "msg": "38% pure #fff flat field. Fix: Tint the light and dark ends toward the brand hue (not the warm-cream default), not #fff / #000.",
+        "score": 0.384,
+        "fix": "Tint the light and dark ends toward the brand hue (not the warm-cream default), not #fff / #000."
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 28%",
+        "score": 0.285
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.08",
+        "score": 1.081
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 1%",
+        "score": 0.015
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 1 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      1600,
+      2000
+    ],
+    "upscale_estimate": 1.27,
+    "flat_share": 0.332,
+    "dominant": [
+      [
+        "#fffefe",
+        0.363
+      ],
+      [
+        "#f5e9db",
+        0.31528125
+      ],
+      [
+        "#fdfcfd",
+        0.214
+      ],
+      [
+        "#aca28c",
+        0.10771875
+      ]
+    ],
+    "grain": 12.355,
+    "slop_signals_fired": 1
+  }
+]

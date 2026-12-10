@@ -331,19 +331,22 @@ def dilate(m, r):
     return m
 
 
-def thinnest(mask, unit, widths=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0)):
+def thinnest(mask, unit, widths=(0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0), roi=None):
     """Smallest width (in output px, `unit` mask px each) whose opening removes a real share of the shape.
 
     Opening by radius r deletes every part thinner than ~2r. Corners also lose slivers, but those grow
-    smoothly with r; a stroke vanishes all at once, so we look for a jump in removed area."""
-    area = mask.sum()
+    smoothly with r; a stroke vanishes all at once, so we look for a jump in removed area.
+    roi (a pair of slices) limits the area count to the logo's own frame, for masks padded with open space."""
+    region = mask[roi] if roi is not None else mask
+    area = region.sum()
     if area == 0:
         return None
     prev = 0.0
     for w in widths:
         r = max(1, round(w * unit / 2))
         opened = dilate(erode(mask, r), r)
-        lost = float((mask & ~opened).sum()) / area
+        lost_m = mask & ~opened
+        lost = float((lost_m[roi] if roi is not None else lost_m).sum()) / area
         if lost - prev >= 0.02 or lost >= 0.06:
             return w
         prev = lost
@@ -502,8 +505,13 @@ def analyse(logo, photo=None, tokens=None, lockup=False, dark="#141414"):
         verdict("FAIL", "min_stroke_32", f"thinnest stroke is ~{ms} px at 32 px: it will vanish; thicken to 1.5 px+ at 32")
     elif ms is not None and ms < 1.5:
         verdict("WARN", "min_stroke_32", f"thinnest stroke is ~{ms} px at 32 px (< 1.5): thicken it or make a small-size cut")
-    inv = np.pad(~mask, 1, constant_values=False)
-    mg = thinnest(inv, unit, widths=(0.5, 0.75, 1.0, 1.5, 2.0, 3.0))
+    # Gaps: the space outside the frame is open background, not ink. Padding the inverted mask with False
+    # made the frame edge a wall, so the open corners beside a pill or circle read as a hairline gap.
+    # Pad with True wider than the largest opening, and count only what is lost inside the frame.
+    gp = unit * 4
+    inv = np.pad(~mask, gp, constant_values=True)
+    roi = (slice(gp, gp + mask.shape[0]), slice(gp, gp + mask.shape[1]))
+    mg = thinnest(inv, unit, widths=(0.5, 0.75, 1.0, 1.5, 2.0, 3.0), roi=roi)
     sig["min_gap_32"] = mg if mg is not None else ">3"
     if mg is not None and mg < 1.0:
         verdict("WARN", "min_gap_32", f"narrowest gap/counter is ~{mg} px at 32 px: it will fill in (ink traps, open the counter)")

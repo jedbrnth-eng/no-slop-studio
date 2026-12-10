@@ -68,6 +68,23 @@ class ProvenanceTest(unittest.TestCase):
             self.run_cli("add", self.img, "--model", "m", "--provider", "p", "--prompt", "x")
         self.assertEqual(len(prov.load(os.path.join(self.tmp, "provenance.json"))), 1)
 
+    def test_readd_edited_file_replaces_entry(self):
+        lp = os.path.join(self.tmp, "provenance.json")
+        self.run_cli("add", self.img, "--model", "m", "--provider", "p", "--prompt", "v1")
+        with open(self.img, "ab") as fh:
+            fh.write(b"edited")
+        self.run_cli("add", self.img, "--model", "m2", "--provider", "p", "--prompt", "v2")
+        items = prov.load(lp)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["sha256"], prov.sha256_file(self.img))
+        self.assertEqual(items[0]["prompt"], "v2")
+        self.assertEqual(self.run_cli("verify", self.tmp)[0], 0)  # no stale entry left to mismatch
+        other = write(os.path.join(self.tmp, "other.png"), b"other")
+        self.run_cli("add", other, "--model", "m", "--provider", "p", "--prompt", "x")
+        json.dump(prov.load(lp) + [dict(items[0], file="./hero_01.png")], open(lp, "w"))
+        self.run_cli("add", self.img, "--model", "m3", "--provider", "p", "--prompt", "v3")
+        self.assertEqual(sorted(it["file"] for it in prov.load(lp)), ["hero_01.png", "other.png"])
+
     def test_legacy_items_dict_is_read(self):
         lp = os.path.join(self.tmp, "provenance.json")
         json.dump({"items": [prov.make_entry(self.img, "m", "p", "x")]}, open(lp, "w"))

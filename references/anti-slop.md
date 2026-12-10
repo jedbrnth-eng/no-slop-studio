@@ -2,13 +2,32 @@
 
 Slop is the median: what every template and every model produces when nobody made a decision. Each item below is a symptom with a fix. Check the directions against this list before making anything, then check the output again afterwards. Don't paste this whole list into a generator prompt, because long ban lists backfire. Use it to judge the work.
 
+## The house default (the slop that looks like taste)
+
+Violet gradients are easy to spot now. The newer default is harder, because it looks considered: a warm
+oatmeal or parchment field (#F4F3EE, #F0EEE6, #EFE8D8, #F7F5F0), a clay or terracotta accent (#D97757,
+#C15F3C, #CC785C), an editorial serif headline, monospaced micro-caps labels and thin hairline rules. It is
+Claude's own brand palette (#F4F3EE and #D97757 per prefetch.io/brands/claude), and models reach for it
+whenever a brief says "premium", "editorial" or "tasteful" without saying anything else. Our own first
+showcase poster fell into it, and the owner spotted it in one look.
+
+- `slop_signals.py` WARNs `house-default` when a warm oatmeal field covers 35%+ of a frame (0 of 15 human
+  calibration images fired). `palette.py` WARNs `house clay` when a seed sits on the clay family.
+- The fix is not "use a different beige". Pull the field and the accent out of the subject's own world
+  (`palette.py --image <steal ref>`): the enamel of the real object, the paint of the real street, the ink of
+  the real print. Write the source ref next to every token in `DIRECTIONS.md`.
+- Paper is right when the atlas entry was printed on paper (Constructivist newsprint, Victorian labels,
+  varsity felt). Then name the entry and match the actual paper in a ref, not the house cream.
+- Serif + mono is a pairing, not a personality. Use it only when a ref shows that pairing doing a job.
+
 ## Everywhere
 
 | Slop | Fix |
 |---|---|
 | No idea, just "clean and modern" | One sentence you can see in the work ("the lyrics are the interface") |
 | Violet-to-blue gradients, purple glow, neon on black | Base colour pair + one accent taken from a real object in the brand's world |
-| Pure #000 or #fff everywhere | Tinted near-black and paper white |
+| Pure #000 or #fff everywhere | Light and dark ends tinted toward the brand's own hue |
+| The "tasteful AI" house look: oatmeal or parchment field, clay or terracotta accent, editorial serif headline, mono micro-caps labels, hairline rules | Field and accent sampled from a Steal ref of the subject's world, each token citing its ref. See "The house default" below |
 | Everything centred and symmetric | A named grid; asymmetry with a reason |
 | Decorative sparkles, blobs, orbs, floating 3D shapes | Remove them, or replace with a real object or photograph |
 | Same weight and size for everything | A real type scale (at least 3 steps, ratio stated); one hero moment |

@@ -1,0 +1,30 @@
+/* OO NOI MOTO shared tokens + faces. Hex from make/colour (palette.py) and DIRECTIONS.md (ref numbers). */
+@font-face { font-family: "Kanit"; font-weight: 900; src: url("../fonts/Kanit/Kanit-Black.ttf"); }
+@font-face { font-family: "Kanit"; font-weight: 800; src: url("../fonts/Kanit/Kanit-ExtraBold.ttf"); }
+@font-face { font-family: "Kanit"; font-weight: 600; src: url("../fonts/Kanit/Kanit-SemiBold.ttf"); }
+@font-face { font-family: "Big Shoulders Stencil"; font-weight: 100 900; src: url("../fonts/Big Shoulders Stencil/BigShouldersStencil[opsz,wght].ttf"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 400; src: url("../fonts/Bai Jamjuree/BaiJamjuree-Regular.ttf"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 500; src: url("../fonts/Bai Jamjuree/BaiJamjuree-Medium.ttf"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 600; src: url("../fonts/Bai Jamjuree/BaiJamjuree-SemiBold.ttf"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 700; src: url("../fonts/Bai Jamjuree/BaiJamjuree-Bold.ttf"); }
+
+:root {
+  --tarp: #2D6BB4;        /* ref 10 tarp (shade) */
+  --tarp-deep: #215593;   /* tarp ramp 700 */
+  --tarp-white: #E6EFF7;  /* ref 10 tarp white stripe */
+  --grease: #16181B;      /* ref 10 grease */
+  --hoist: #F7AE2E;       /* ref 51 chain hoists: OPEN / price only */
+  --drum: #4F5E57;        /* ref 10 oil drum, ref 44 shirts: garments */
+  --zinc: #8E9690;        /* ref 10 accordion gate */
+  --zinc-dark: #3C4045;   /* neutral 800 */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.th { font-family: "Kanit", sans-serif; }
+.st { font-family: "Big Shoulders Stencil", sans-serif; font-variation-settings: "opsz" 72; }
+.tx { font-family: "Bai Jamjuree", sans-serif; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+img { display: block; }
+/* device 1: the tarp stripe. Equal bands, parallel to the longest edge, never curved, never an underline. */
+.tarp-h { background: repeating-linear-gradient(0deg, var(--tarp) 0 var(--s,24px), var(--tarp-white) var(--s,24px) calc(var(--s,24px)*2)); }
+.tarp-v { background: repeating-linear-gradient(90deg, var(--tarp) 0 var(--s,24px), var(--tarp-white) var(--s,24px) calc(var(--s,24px)*2)); }

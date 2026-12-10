@@ -1,0 +1,48 @@
+[
+  {
+    "file": "label.png",
+    "sha256": "f29b2dcf7ded496b43d8324a29454b3adae8fde2d24caafb17931cdc649d630e",
+    "model": "HTML/CSS + Playwright Chromium (Kanit OFL)",
+    "provider": "manual",
+    "date": "2026-12-10T14:57:02-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "manual",
+    "notes": "make/label.html rendered by make/shoot.py at 4096x2058; flat print file UV-wrapped on the can in build_scene.py; no generator"
+  },
+  {
+    "file": "reel.mp4",
+    "sha256": "f778ef24fff93d10752cf908a91a3565519760ba2ff1cc447e0d6003122a6782",
+    "model": "Blender 5.2.3 EEVEE + Playwright type frames + ffmpeg",
+    "provider": "manual",
+    "date": "2026-12-10T14:57:02-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "manual",
+    "notes": "make/build_scene.py (420 frames 1080x1920, 32 samples) + make/overlay.html via render_overlay.py + make/mix.py (CC0 Freesound 572781, 244100, 349702, 140461) + make/assemble.sh; no generated images or audio"
+  },
+  {
+    "file": "hero.jpg",
+    "sha256": "0bfabc620cbf4eb71bb88a68d603b176a8f888b6e773b96258769d3ed8f4132a",
+    "model": "ffmpeg frame grabs",
+    "provider": "manual",
+    "date": "2026-12-10T14:57:02-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "edit",
+    "derived_from": "reel.mp4",
+    "notes": "frames at 0.0, 6.2, 11.0 s hstacked, scaled to 2400 px, JPEG q88"
+  },
+  {
+    "file": "sheet.jpg",
+    "sha256": "b045197a7d96dcbad605419b215ff21bc0a986ad2e352c87269dcfcee215d550",
+    "model": "scripts/sheet.py",
+    "provider": "manual",
+    "date": "2026-12-10T14:57:02-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "edit",
+    "derived_from": "reel.mp4",
+    "notes": "1 fps contact sheet of reel.mp4"
+  }
+]

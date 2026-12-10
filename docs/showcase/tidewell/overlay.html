@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- SOUR SOI reel: on-screen type, rendered frame by frame (window.render(t)) over the Blender plate.
+     Paper slips cut from "sugar" paper (#E4DCBB, ref 44), maroon ink (#440A17, ref 44), one key word in rose (#CF4761, ref 25).
+     Kanit (Cadson Demak, OFL). Live area per Meta: x 65-1015, y 269-1248. -->
+<style>
+@font-face{font-family:Kanit;font-weight:900;src:url(fonts/Kanit/Kanit-Black.ttf)}
+@font-face{font-family:Kanit;font-weight:600;src:url(fonts/Kanit/Kanit-SemiBold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+body{position:relative;font-family:Kanit;color:#440A17}
+.slip{position:absolute;left:78px;top:292px;
+  filter:drop-shadow(7px 9px 0 rgba(60,6,18,.28)) drop-shadow(10px 14px 10px rgba(60,6,18,.25));
+  opacity:0;will-change:transform}
+.slip .in{display:flex;flex-direction:column;align-items:flex-start;padding:14px 30px 20px 26px;background:#E4DCBB}
+.row{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.s{font-weight:600;font-size:54px;line-height:1.05;letter-spacing:.005em}
+.b{font-weight:900;font-size:136px;line-height:.92;letter-spacing:-.01em}
+.b.m{font-size:88px;line-height:.98}
+#s5{top:274px}
+#s5 .in{padding-top:10px;padding-bottom:14px}
+.rose{color:#CF4761}
+</style></head><body>
+<div class="slip" id="s1"><div class="in"><div class="row"><span class="s">what's in the</span><span class="b rose">pod?</span></div></div></div>
+<div class="slip" id="s2"><div class="in"><div class="row"><span class="s">sour, sticky,</span><span class="b">stubborn.</span></div></div></div>
+<div class="slip" id="s3"><div class="in"><div class="row"><span class="s">nope.</span><span class="b">too sticky.</span></div></div></div>
+<div class="slip" id="s4"><div class="in"><div class="row"><span class="s">sparkling</span><span class="b rose">tamarind</span></div><span class="s">soda &middot; 330 ml &middot; made in Bangkok</span></div></div>
+<div class="slip" id="s5"><div class="in"><span class="s">for the friend who</span><span class="b m">salts their <span class="rose">fruit.</span></span></div></div>
+<script>
+// scissor-cut slip edges: a seeded irregular polygon per slip (not a rounded pill)
+function cut(el, seed){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const j=()=>(r()*2-1);const p=[];const n=7;
+  for(let i=0;i<=n;i++)p.push(`${(i/n*100).toFixed(2)}% ${(0.6+j()*0.6).toFixed(2)}%`);
+  for(let i=1;i<=n;i++)p.push(`${(99.2+j()*0.7).toFixed(2)}% ${(i/n*100).toFixed(2)}%`);
+  for(let i=n-1;i>=0;i--)p.push(`${(i/n*100).toFixed(2)}% ${(99.2+j()*0.7).toFixed(2)}%`);
+  for(let i=n-1;i>0;i--)p.push(`${(0.6+j()*0.6).toFixed(2)}% ${(i/n*100).toFixed(2)}%`);
+  el.style.clipPath=`polygon(${p.join(',')})`; el.dataset.clip=el.style.clipPath;}
+// timing: [id, in, out]. Holds >= 0.5 s + 0.3 s/word (motion-and-reels.md section 5).
+const T=[["s1",-1,2.45],["s2",2.75,4.05],["s3",4.25,5.45],["s4",6.55,9.25],["s5",9.5,12.45],["s1",13.55,99]];
+const outExpo=u=>u>=1?1:1-Math.pow(2,-10*u), inQuart=u=>u*u*u*u, cl=u=>Math.max(0,Math.min(1,u));
+document.querySelectorAll('.slip .in').forEach((e,i)=>cut(e,1234+i*97));
+window.render=function(t){
+  document.querySelectorAll('.slip').forEach(e=>{e.style.opacity=0});
+  for(const [id,a,b] of T){ if(t<a-0.001||t>b+0.25) continue;
+    const e=document.getElementById(id);
+    const inn=a<0?1:outExpo(cl((t-a)/0.32));       // enter: mask reveal left->right, 320 ms expo out
+    const out=inQuart(cl((t-b)/0.2));               // exit: 200 ms ease-in, faster than the entrance
+    if(out>=1) continue;
+    e.style.opacity=1-out;
+    const reveal=(1-inn)*100;
+    e.style.webkitMaskImage=`linear-gradient(90deg,#000 ${100-reveal}%,transparent ${100-reveal+0.01}%)`;
+    e.style.transform=`translateX(${(-14*(1-inn)-10*out).toFixed(2)}px)`;
+  }
+  return true;};
+window.render(0);
+</script>
+</body></html>

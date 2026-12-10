@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+body { width: 2400px; height: 1500px; background: var(--tarp-white); position: relative; overflow: hidden; color: var(--grease); }
+/* elevation drawn at 1 m = 380 px; bay 4.4 m wide */
+.bay { position: absolute; left: 260px; top: 150px; width: 1672px; height: 1200px; }
+.pillar { position: absolute; top: 0; bottom: 0; width: 120px; background: #B9BDB8; }
+.pillar.l { left: 0; } .pillar.r { right: 0; }
+.pillar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 38px); }
+.housenum { position: absolute; left: 14px; top: 470px; width: 92px; height: 120px; background: var(--tarp-white);
+  border: 6px solid var(--grease); display: grid; place-items: center; font: 900 64px/1 "Kanit"; z-index: 2; }
+.fascia { position: absolute; left: 120px; right: 120px; top: 0; height: 342px; background: var(--tarp); display: flex; align-items: center; }
+.fascia .lock { margin-left: 60px; width: 580px; flex-shrink: 0; }
+.fascia .what { margin-left: 44px; color: var(--tarp-white); }
+.fascia .what .t1 { font: 800 74px/1.08 "Kanit"; }
+.fascia .what .t2 { font: 800 34px/1 "Big Shoulders Stencil"; letter-spacing: .06em; margin-top: 16px; white-space: nowrap; }
+.fascia .phone { margin-left: auto; height: 100%; width: 360px; flex-shrink: 0; background: var(--hoist); display: flex; flex-direction: column; justify-content: center; padding-left: 36px; }
+.phone .k { font: 800 34px/1 "Big Shoulders Stencil"; letter-spacing: .08em; }
+.phone .n { font: 900 60px/1.04 "Kanit"; margin-top: 12px; white-space: nowrap; }
+.stripe { position: absolute; left: 120px; right: 120px; top: 342px; height: 60px; --s: 30px; }
+.stripe.tarp-v { background: repeating-linear-gradient(90deg, var(--tarp) 0 59.667px, var(--tarp-white) 59.667px 119.333px); }
+.shutter { position: absolute; left: 120px; right: 120px; top: 402px; bottom: 0;
+  background: repeating-linear-gradient(180deg, #A3AAA6 0 22px, #8E9690 22px 25px, #C4C9C5 25px 27px, #A3AAA6 27px 40px); }
+.shutter .box { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: #7D857F; }
+.paint { position: absolute; left: 120px; top: 170px; color: var(--tarp); }
+.paint .big { font: 900 300px/0.9 "Kanit"; letter-spacing: 0; }
+.paint .sub { font: 800 64px/1 "Kanit"; margin-top: 40px; color: var(--grease); }
+.paint .hours { font: 600 46px/1.4 "Bai Jamjuree"; color: var(--grease); margin-top: 18px; }
+.paint .hours b { font-weight: 700; }
+.plate-paint { position: absolute; right: 130px; top: 520px; width: 300px; }
+.handle { position: absolute; bottom: 70px; left: 50%; width: 200px; height: 18px; margin-left: -100px; background: #5A615C; border-radius: 9px; }
+.ground { position: absolute; left: 160px; right: 160px; top: 1350px; height: 6px; background: var(--grease); }
+/* spec annotations: workwear structure */
+.spec { position: absolute; font: 800 30px/1.15 "Big Shoulders Stencil"; letter-spacing: .07em; text-transform: uppercase; }
+.spec small { display: block; font: 500 24px/1.3 "Bai Jamjuree"; letter-spacing: 0; text-transform: none; color: #3C4045; }
+.dim { position: absolute; background: var(--grease); }
+.tick { position: absolute; width: 4px; height: 26px; background: var(--grease); }
+.title { position: absolute; left: 260px; top: 46px; display: flex; gap: 40px; align-items: baseline; }
+.title .a { font: 800 40px/1 "Big Shoulders Stencil"; letter-spacing: .08em; }
+.title .b { font: 500 28px/1 "Bai Jamjuree"; color: #3C4045; }
+.grain::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); mix-blend-mode: overlay; opacity: .55; pointer-events: none; z-index: 1; }
+/* zinc, concrete and enamel are not flat: a fine material noise, like the gate in ref 10 */
+</style></head><body>
+<div class="title"><span class="a">SHOPFRONT · BAY ELEVATION 1:12</span><span class="b">อู่น้อย โมโต · ซอยวานิช 2 · ตลาดน้อย (fictional)</span></div>
+<div class="bay">
+  <div class="pillar l grain"></div><div class="pillar r grain"></div>
+  <div class="housenum num">41</div>
+  <div class="fascia grain">
+    <img class="lock" src="../../out/logo/variants/primary_tarpwhite_hoist.svg">
+    <div class="what"><div class="t1">ซ่อม · แต่ง<br>อะไหล่</div><div class="t2">REPAIR · CUSTOM · PARTS</div></div>
+    <div class="phone"><div class="k">CALL / LINE</div><div class="n num">089<br>000 0000</div></div>
+  </div>
+  <div class="stripe tarp-v"></div>
+  <div class="shutter grain"><div class="box"></div>
+    <div class="paint"><div class="big">อู่น้อย</div>
+      <div class="sub">เปลี่ยนโซ่ ปะยาง ทำสี</div>
+      <div class="hours"><b>เปิด</b> 08:00–18:00 · <b>ปิด</b> วันอาทิตย์</div></div>
+    <img class="plate-paint" src="../../out/logo/variants/plate_grease.svg">
+    <div class="handle"></div>
+  </div>
+</div>
+<div class="ground"></div>
+<!-- dimension: fascia height -->
+<div class="dim" style="left:2000px; top:150px; width:4px; height:342px"></div>
+<div class="tick" style="left:1989px; top:148px; transform:rotate(90deg)"></div>
+<div class="tick" style="left:1989px; top:478px; transform:rotate(90deg)"></div>
+<div class="spec" style="left:2030px; top:200px; width:340px">FASCIA 4.0 × 0.9 M<small>Enamel on 1.2 mm steel. Tarp blue, wordmark tarp-white, phone panel hoist yellow.</small></div>
+<div class="spec" style="left:2030px; top:520px; width:340px">TARP BAND<small>Equal 160 mm stripes, painted. Never curved, never an underline.</small></div>
+<div class="spec" style="left:2030px; top:780px; width:340px">SHUTTER<small>Brush-painted by a local sign painter from this drawing, one coat tarp blue + grease. Thai first.</small></div>
+<div class="spec" style="left:2030px; top:1080px; width:340px">POST NUMBER<small>House number on the left post, like the soi's own (ref 10).</small></div>
+</body></html>

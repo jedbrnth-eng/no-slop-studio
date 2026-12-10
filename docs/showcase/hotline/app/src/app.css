@@ -1,0 +1,116 @@
+/* HOTLINE · สายด่วน — shared tokens and components.
+   Structure: atlas 9 Neo-brutalist (2 px cut lines, zero-blur offset shadows, flat fills, dense data).
+   Surface: atlas 39 Bangkok night market (palette sampled from refs; ref numbers in DIRECTIONS.md).
+   Dark only by decision: the product runs 18:00-05:00. */
+
+@font-face { font-family: "Kanit"; src: url(fonts/Kanit-BlackItalic.ttf); font-weight: 900; font-style: italic; }
+@font-face { font-family: "Kanit"; src: url(fonts/Kanit-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Kanit"; src: url(fonts/Kanit-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "IBM Plex Sans Thai"; src: url(fonts/IBMPlexSansThai-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "IBM Plex Sans Thai"; src: url(fonts/IBMPlexSansThai-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "IBM Plex Sans Thai"; src: url(fonts/IBMPlexSansThai-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Chakra Petch"; src: url(fonts/ChakraPetch-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Chakra Petch"; src: url(fonts/ChakraPetch-SemiBold.ttf); font-weight: 600; }
+
+:root {
+  color-scheme: dark;
+  /* field + surfaces: warm smoke black (refs 05, 20), palette.py neutral ramp at hue 82 */
+  --night: #181612;      /* oklch(20.1% 0.008 85) */
+  --stall: #23201c;      /* oklch(24.5% 0.009 75) */
+  --stall-2: #2b2824;    /* oklch(27.9% 0.008 75) */
+  --rule: #423f3a;       /* oklch(36.9% 0.009 81) hairlines, decorative */
+  --border: #77726a;     /* oklch(55.4% 0.014 80) inputs, 3.78:1 on night */
+  --cut: #0b0a08;        /* the brutalist cut line */
+  /* ink: fluorescent-tube white (ref 18), not paper white */
+  --ink: #edf1e8;        /* oklch(95.3% 0.013 126) 15.8:1 on night */
+  --ink-2: #bcb7ad;      /* oklch(78.1% 0.015 85)  9.05:1 on night, 7.34:1 on stall-2 */
+  /* the one action colour: sign gold / tungsten (refs 04, 10) */
+  --tungsten: #e2a822;   /* oklch(76.6% 0.150 82) */
+  --tungsten-hi: #f6bb3f;
+  --on-tungsten: #181612;/* 8.48:1 */
+  /* vendor tarps: identity only, never actions (refs 10, 11, 04) */
+  --tarp-red: #d0211c;     /* oklch(55.1% 0.208 28)  ink on it 4.69:1 */
+  --tarp-blue: #1f6ca4;    /* oklch(51.3% 0.115 245) ink on it 4.91:1 */
+  --tarp-blue-t: #75befb;  /* route + text tint, 9.05:1 on night */
+  --tarp-magenta: #bd2a70; /* ref 10 #c92f79 darkened so ink passes */
+  --tarp-orange: #d17d27;  /* oklch(66.7% 0.140 61)  night text on it 5.74:1 */
+  --sign-teal: #1f99b6;    /* oklch(63.3% 0.108 219) night text on it 5.41:1 */
+  /* status (palette.py dark) */
+  --warning: #eeaf4c; --warning-well: #3b2a12;
+  --error: #ffa18e;
+  --success: #7fcc7c;
+  --focus: #f6bb3f;
+  /* scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --r-tag: 4px; --r-ctl: 6px; --r-card: 8px;
+  --f-ui: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --f-head: "Kanit", "IBM Plex Sans Thai", sans-serif;
+  --f-num: "Chakra Petch", "IBM Plex Sans Thai", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--night); }
+body {
+  width: 100%; height: 844px; overflow: hidden; position: relative;
+  font-family: var(--f-ui); font-size: 14px; line-height: 1.5; color: var(--ink);
+  font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  letter-spacing: 0.005em;
+}
+::selection { background: var(--tungsten); color: var(--on-tungsten); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: 0; }
+.th { line-height: 1.45; }
+.en { color: var(--ink-2); }
+.ic { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; }
+.ic-s { width: 16px; height: 16px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* iOS status bar (device chrome, drawn) */
+.status { height: 47px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 26px 0 32px; font-weight: 600; font-size: 16px; position: relative; z-index: 300; }
+.status .t { font-family: var(--f-ui); font-weight: 600; letter-spacing: 0; }
+.status .sys { display: flex; gap: 6px; align-items: center; }
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px;
+  border-radius: 3px; background: var(--ink); z-index: 600; }
+
+/* wordmark */
+.wm { display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+.wm b { font-family: var(--f-head); font-weight: 900; font-style: italic; font-size: 28px; line-height: 1; letter-spacing: 0; }
+.wm span { font-family: var(--f-head); font-weight: 700; font-size: 15px; line-height: 1; padding: 5px 7px 6px;
+  background: var(--tungsten); color: var(--on-tungsten); border: 2px solid var(--cut); border-radius: var(--r-tag);
+  box-shadow: 2px 2px 0 var(--cut); }
+
+/* brutalist button family: two heights only, 44 and 52 */
+.btn { height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px;
+  border: 2px solid var(--cut); border-radius: var(--r-ctl); background: var(--stall-2); color: var(--ink);
+  font-weight: 600; box-shadow: 3px 3px 0 var(--cut); transition: transform 100ms steps(2), box-shadow 100ms steps(2); white-space: nowrap; }
+.btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--cut); }
+.btn-primary { height: 52px; background: var(--tungsten); color: var(--on-tungsten); box-shadow: 4px 4px 0 var(--ink); }
+.btn-primary:active { box-shadow: 0 0 0 var(--ink); transform: translate(4px,4px); }
+@media (hover: hover) { .btn-primary:hover { background: var(--tungsten-hi); } .btn:hover { background: var(--rule); } }
+.btn-sq { width: 44px; padding: 0; }
+
+/* tab bar */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--night);
+  border-top: 2px solid var(--cut); box-shadow: 0 -1px 0 var(--rule); display: grid; grid-template-columns: repeat(4,1fr);
+  padding: 8px 8px 0; z-index: 200; }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink-2); text-decoration: none;
+  font-size: 12px; font-weight: 500; line-height: 1.3; position: relative; }
+.tabbar a[aria-current] { color: var(--tungsten); }
+.tabbar a[aria-current]::before { content: ""; position: absolute; top: -10px; width: 28px; height: 3px; background: var(--tungsten); }
+.tabbar .badge { position: absolute; top: -4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 4px; background: var(--tarp-red); color: var(--ink); font-family: var(--f-num); font-size: 12px; font-weight: 600;
+  display: grid; place-items: center; border: 2px solid var(--night); line-height: 1; }
+
+/* lit-until bar: how much of the stall's night is left */
+.lit { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); line-height: 1.3; }
+.lit .bar { flex: 1; height: 6px; background: var(--rule); position: relative; border-radius: 1px; overflow: hidden; }
+.lit .bar i { position: absolute; inset: 0 auto 0 0; background: var(--tungsten); }
+.lit.late .bar i { background: var(--warning); }
+.lit .num { font-size: 13px; color: var(--ink); }
+
+/* spice: a drawn 3-step bar, not emoji */
+.spice { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
+.spice i { width: 8px; height: 8px; border: 1.5px solid var(--tarp-red); border-radius: 1px; }
+.spice i.on { background: var(--tarp-red); }

@@ -247,6 +247,67 @@ def audit(paths, cat, strict=False, as_json=False):
 
 # ---------------------------------------------------------------- suggest
 
+STOP = {"the", "and", "for", "with", "font", "fonts", "type", "typeface", "face", "faces", "that", "like", "some",
+        "good", "nice", "best", "font-family", "use", "used", "looks", "look", "style"}
+
+
+def _stems(text):
+    """Lowercase word stems (plural s dropped, first 6 letters) of 3+ letter words: 'cartographic' ~
+    'cartography', 'labels' ~ 'label', but 'cartoon' stays apart."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]{3,}", str(text).lower()):
+        if w in STOP:
+            continue
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.add(w[:6])
+    return out
+
+
+def suggest_free_text(query, cat, use=None, show_all=False, as_json=False, top=8):
+    """Free-text fallback for suggest ('map cartographic labels'): keyword match over every family's name,
+    note, mood, mood description and use, plus mood names, aliases and pairing notes. Prints the best matches."""
+    d = cat.data
+    want = _stems(query)
+    if not want:
+        print(f"unknown mood {query!r}. Moods: {', '.join(d['moods'])}", file=sys.stderr)
+        return 2
+    alias_by_mood = {}
+    for a, b in d["aliases"].items():
+        alias_by_mood.setdefault(b, []).append(a)
+    mood_score = {k: len(want & _stems(" ".join([k, v] + alias_by_mood.get(k, [])))) for k, v in d["moods"].items()}
+    rows = []
+    for f in d["families"]:
+        if use and f["use"] not in (use, "both"):
+            continue
+        s = cat.slop.get(norm(f["family"]))
+        status = s["level"] if s else "ok"
+        if status == "slop" and not show_all:
+            continue
+        hay = _stems(" ".join(str(f.get(k, "")) for k in ("family", "note", "mood", "use", "foundry")))
+        score = 2 * len(want & hay) + mood_score.get(f["mood"], 0)
+        if score:
+            rows.append(dict(f, status=status, score=score))
+    rows.sort(key=lambda r: (-r["score"], {"ok": 0, "saturated": 1, "slop": 2}[r["status"]], r["family"]))
+    rows = rows[:top]
+    moods = [k for k, v in sorted(mood_score.items(), key=lambda kv: -kv[1]) if v][:3]
+    if not rows:
+        print(f"unknown mood {query!r} and no catalogue note matches it. Moods: {', '.join(d['moods'])}",
+              file=sys.stderr)
+        return 2
+    if as_json:
+        print(json.dumps({"query": query, "moods": moods, "families": rows}, indent=1, ensure_ascii=False))
+        return 0
+    print(f"# {query!r} is not a mood; best keyword matches over the catalogue notes"
+          + (f" (closest moods: {', '.join(moods)})" if moods else "") + "\n")
+    for r in rows:
+        flag = "" if r["status"] == "ok" else f" [{r['status'].upper()}]"
+        print(f"- {r['family']}{flag} · {r['mood']} · {r['use']} · {r['licence']} · {r['foundry']}\n"
+              f"    {r['note']}\n    {r['url']}")
+    print(f"\nMoods: {', '.join(d['moods'])} (`fonts.py suggest <mood>` for the full list and pairings)")
+    return 0
+
+
 def suggest(mood, cat, use=None, show_all=False, as_json=False):
     d = cat.data
     if mood in ("list", "moods", ""):
@@ -257,8 +318,7 @@ def suggest(mood, cat, use=None, show_all=False, as_json=False):
         return 0
     m = d["aliases"].get(mood.lower(), mood.lower())
     if m not in d["moods"]:
-        print(f"unknown mood {mood!r}. Moods: {', '.join(d['moods'])}", file=sys.stderr)
-        return 2
+        return suggest_free_text(mood, cat, use, show_all, as_json)
     rows = []
     for f in d["families"]:
         if f["mood"] != m:

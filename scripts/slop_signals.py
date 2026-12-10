@@ -43,7 +43,15 @@ THRESH = {
     "halo_share": 0.33,         # strong edges with two-sided overshoot
     "halo_rel": 0.08,           # overshoot past both plateaus, as a share of the edge step
     "gib_words": 6,             # low-confidence word-like OCR tokens
+    "house_field": 0.35,        # share of frame that is the warm oatmeal/parchment field
+    "house_clay": 0.004,        # share of frame near the clay/terracotta accent family
 }
+
+# The 2024-26 "tasteful AI" default: Claude's own brand field and accent, and their near neighbours.
+# Source for the first field and accent: prefetch.io/brands/claude (#F4F3EE, #D97757, checked 2026-12-11);
+# the rest are the copies that show up in AI-made pages.
+HOUSE_FIELDS = ["#F4F3EE", "#F0EEE6", "#FAF9F5", "#F5F1E8", "#EFE8D8", "#F3F0E8", "#F7F5F0", "#EDE6D6"]
+HOUSE_CLAY = ["#D97757", "#C15F3C", "#CC785C", "#DA7756", "#C96442", "#BD5D3A"]
 
 FIX = {
     "gradient": "Base colour pair + one accent taken from a real object in the brand's world.",
@@ -52,9 +60,12 @@ FIX = {
     "banding": "Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export.",
     "centre": "Put the subject on a named grid; asymmetry with a reason.",
     "cards": "Show the feature working, with a real screenshot or a short loop, not a 3-card grid.",
-    "white": "Use paper white (e.g. #f7f5f0) and tinted near-black, not #fff / #000.",
+    "white": "Tint the light and dark ends toward the brand hue (not the warm-cream default), not #fff / #000.",
     "jpeg": "Export from the master as PNG or JPEG quality 90+; never re-save a JPEG.",
     "sharpen": "Generate or shoot at size; sharpen at output size with radius under 1 px, or not at all.",
+    "house": ("Oatmeal field + clay accent is the house look of AI-made 'tasteful' design (Claude's own brand). "
+              "Sample the field and accent from a Steal ref of the subject's real world (palette.py from an image) "
+              "and cite the ref per token in DIRECTIONS.md. If the atlas entry truly wants paper, name it and say why."),
     "lettering": "Fake lettering: regenerate without text, or crop and composite; set words in a real layout engine.",
 }
 
@@ -340,6 +351,46 @@ def three_cards(small):
 
 # ---------------------------------------------------------------- (g) pure white fields
 
+def _oklab(rgb):
+    """sRGB 0-255 array (..., 3) to OKLab."""
+    c = rgb / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    l = 0.4122214708 * c[..., 0] + 0.5363325363 * c[..., 1] + 0.0514459929 * c[..., 2]
+    m = 0.2119034982 * c[..., 0] + 0.6806995451 * c[..., 1] + 0.1073969566 * c[..., 2]
+    s_ = 0.0883024619 * c[..., 0] + 0.2817188376 * c[..., 1] + 0.6299787005 * c[..., 2]
+    l, m, s_ = np.cbrt(l), np.cbrt(m), np.cbrt(s_)
+    return np.stack([0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s_,
+                     1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s_,
+                     0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s_], axis=-1)
+
+
+def _hexes(hs):
+    return np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in hs], dtype=np.float64)
+
+
+def house_default(small):
+    """Warm oatmeal/parchment field (OKLCH L .86-.985, C .0045-.05, h 55-110: every HOUSE_FIELDS swatch) covering
+    much of the frame, alone or with a clay/terracotta accent. WARN only: some atlas entries want paper on purpose."""
+    im = small.copy()
+    im.thumbnail((200, 200))
+    lab = _oklab(np.asarray(im.convert("RGB"), dtype=np.float64))
+    a, b = lab[..., 1], lab[..., 2]
+    L, C = lab[..., 0], np.hypot(a, b)
+    h = (np.degrees(np.arctan2(b, a)) + 360) % 360
+    # The band covers every HOUSE_FIELDS swatch (C .005-.023, h 87-97) but not neutral white or grey (C < .0045).
+    field = (L >= 0.86) * (L <= 0.985) * (C >= 0.0045) * (C <= 0.05) * (h >= 55) * (h <= 110)
+    cover = float(field.mean())
+    clay = np.zeros(field.shape, dtype=bool)
+    for ref in _oklab(_hexes(HOUSE_CLAY)):
+        clay = clay | (np.linalg.norm(lab - ref, axis=-1) < 0.06)
+    clay_share = float(clay.mean())
+    if cover >= THRESH["house_field"]:
+        extra = f" + clay accent {clay_share:.1%}" if clay_share >= THRESH["house_clay"] else ""
+        return _sig("house-default", "WARN", cover,
+                    f"{cover:.0%} warm oatmeal/parchment field{extra} (the AI 'tasteful' default)", FIX["house"])
+    return _sig("house-default", "PASS", cover, f"oatmeal field {cover:.0%}")
+
+
 def pure_white(small):
     rgb = np.asarray(small, dtype=np.int16)
     white = (rgb.min(axis=2) >= 253).mean()
@@ -507,7 +558,7 @@ def analyse(img, generated=False, ui=False, ocr=None):
     tiles = native_tiles(img)
     half = img.convert("L").reduce(2) if min(img.size) >= 768 else None
     out = [gradient_bg(small), glow(small), banding(tiles), centre_symmetry(small),
-           three_cards(img), pure_white(small), blockiness(tiles),
+           three_cards(img), pure_white(small), house_default(small), blockiness(tiles),
            sharpen_halo(tiles, native_tiles(half) if half is not None else ())]
     g = grain(tiles)
     if ui and g["level"] == "WARN":

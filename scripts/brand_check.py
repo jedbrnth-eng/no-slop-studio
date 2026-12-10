@@ -83,9 +83,26 @@ def cmd_palette(a):
     return 0
 
 
+# CSS keywords that start with a common font name (text-justify: inter-word, ...): not a font use.
+CSS_KEYWORD_TAIL = r"-(?:word|character|ideograph|cluster|block|inline)\b"
+
+
+def retired_pattern(needles):
+    """One regex for retired tokens. Hex values match whole (#fff never hits #ffffff); font names match as
+    words, so 'Inter' finds font-family: Inter, "Inter Tight", Inter-Bold.woff2 and --font-inter, but not
+    pointer-events, interface, winter or text-justify: inter-word."""
+    parts = []
+    for n in needles:
+        if re.fullmatch(r"#?[0-9a-fA-F]{3,8}", n) and n.startswith("#"):
+            parts.append(re.escape(n) + r"(?![0-9a-fA-F])")
+        else:
+            parts.append(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_]|" + CSS_KEYWORD_TAIL + ")")
+    return re.compile("|".join(parts), re.I)
+
+
 def cmd_retired(a):
     needles = [n.strip() for n in a.retired.split(",") if n.strip()]
-    pat = re.compile("|".join(re.escape(n) for n in needles), re.I)
+    pat = retired_pattern(needles)
     hits = 0
     for p in a.paths:
         walk = [p] if os.path.isfile(p) else [os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs]

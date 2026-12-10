@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+/* Invoice header, A4 width at 300 ppi (2480 px). Printed on plain white office paper: ink only, no field. */
+body { width: 2480px; height: 1060px; background: #FFFFFF; color: var(--grease); position: relative; }
+.stripe { position: absolute; left: 0; right: 0; top: 0; height: 36px;
+  background: repeating-linear-gradient(90deg, var(--tarp) 0 62px, #fff 62px 124px); }
+.lock { position: absolute; left: 150px; top: 150px; width: 900px; }
+.doc { position: absolute; right: 150px; top: 150px; text-align: right; }
+.doc .k { font: 800 104px/1 "Kanit"; }
+.doc .e { font: 800 52px/1 "Big Shoulders Stencil"; letter-spacing: .1em; color: var(--tarp); margin-top: 14px; }
+.meta { position: absolute; right: 150px; top: 380px; display: grid; grid-template-columns: auto auto; column-gap: 40px; row-gap: 10px; font: 500 36px/1.3 "Bai Jamjuree"; text-align: right; }
+.meta .l { color: #54585e; font: 800 32px/1.4 "Big Shoulders Stencil"; letter-spacing: .08em; }
+.addr { position: absolute; left: 150px; top: 560px; font: 500 34px/1.5 "Bai Jamjuree"; color: #3C4045; }
+table { position: absolute; left: 150px; right: 150px; top: 760px; width: 2180px; border-collapse: collapse; }
+th { background: var(--grease); color: var(--tarp-white); font: 800 34px/1 "Big Shoulders Stencil"; letter-spacing: .08em; text-align: left; padding: 22px 24px 18px; }
+th span { font: 600 30px/1 "Kanit"; letter-spacing: 0; margin-right: 14px; color: var(--hoist); }
+td { font: 500 36px/1.2 "Bai Jamjuree"; padding: 22px 24px; border-bottom: 3px solid #D7DCE2; }
+td.code { font: 600 34px/1 "Bai Jamjuree"; color: var(--tarp); letter-spacing: .02em; }
+.r { text-align: right; }
+</style></head><body>
+<div class="stripe"></div>
+<img class="lock" src="../../out/logo/variants/primary_tarp_grease.svg">
+<div class="doc"><div class="k">ใบแจ้งหนี้</div><div class="e">INVOICE</div></div>
+<div class="meta num">
+  <div class="l">NO.</div><div>OON-2612-0418</div>
+  <div class="l">DATE</div><div>10 ธ.ค. 2569 / 10 Dec 2026</div>
+  <div class="l">BIKE</div><div>Honda Wave 110i · กข 1234 (sample)</div>
+</div>
+<div class="addr">41 ซอยวานิช 2 ตลาดน้อย สัมพันธวงศ์ กรุงเทพฯ 10100 · โทร 089 000 0000<br>เลขประจำตัวผู้เสียภาษี 0-0000-00000-00-0 (placeholder) · fictional business</div>
+<table class="num">
+  <tr><th style="width:420px"><span>รหัส</span>PART CODE</th><th><span>รายการ</span>ITEM</th><th class="r" style="width:220px"><span>จำนวน</span>QTY</th><th class="r" style="width:360px"><span>ราคา</span>THB</th></tr>
+  <tr><td class="code">CH-428H-118</td><td>โซ่ 428H 118 ข้อ / chain 428H × 118 links</td><td class="r">1</td><td class="r">420.00</td></tr>
+  <tr><td class="code">SP-14T-428</td><td>สเตอร์หน้า 14 ฟัน / front sprocket 14T</td><td class="r">1</td><td class="r">180.00</td></tr>
+</table>
+</body></html>

@@ -74,7 +74,12 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    product unless asked.
 3. **Hunt (researcher).** `references/reference-hunt.md` for where to look by discipline and access tricks;
    `studio.py refs` pulls open-licence refs (museum collections, Openverse, Wikimedia, app-store screenshots) with
-   licence data straight into `refs.json`. Scroll past page one: page one of any inspo site is the median.
+   licence data straight into `refs.json`. `studio.py inspo pull` adds look-only refs from where designers
+   actually look (Pinterest, Dribbble, Behance, Are.na, Cosmos, Fonts In Use) through a logged-out headless
+   browser; `inspo links` prints search links for login-only sites (Savee, Mobbin) to open in the owner's browser.
+   Look-only refs teach lessons, never pixels, and stay off public boards (`board --public`). Status counts them
+   up to a third of the ref minimum and never as a source family. Scroll past page
+   one: page one of any inspo site is the median.
 4. **Board (art director).** `references/boards.md`; `studio.py board jobs/<name>/refs --out jobs/<name>`. A Steal
    group (a named lesson per ref) and an Avoid / median group. Thin board? Make synthetic refs
    (`references/synthetic-refs.md`, `studio.py gen ... --synthetic-ref jobs/<name>/refs`): style frames, material and light studies.
@@ -82,8 +87,10 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 5. **Principles.** 3-6 rules the best refs share: grid, type logic, palette logic, image treatment, motion feel.
 6. **Directions (creative director).** 2-3 named directions in `DIRECTIONS.md`, each a different idea: concept
    line, aesthetic + twist (`references/aesthetics-atlas.md`), refs it takes from, palette tokens, type pairing with
-   licence (`references/type-library.md`), image/3D/motion treatment, "beats the best ref because". Run
-   `references/anti-slop.md` on the directions before making anything.
+   licence (`references/type-library.md`), image/3D/motion treatment, "beats the best ref because". Palette
+   tokens are sampled from Steal refs of the subject's world (`palette.py --image`) and each cites its ref. Never
+   the house default: oatmeal field + clay accent + serif and mono micro-caps is Claude's own look and the new
+   AI median (`anti-slop.md`, "The house default"). Run `references/anti-slop.md` on the directions first.
 7. **Make (designers, production).** Follow the medium route below. Generated images get shot-list prompts and 3-4
    deliberate variants (`references/prompt-craft.md`, `references/generators.md`), each viewed at a 100% crop.
    Words go on in a real layout engine. Final files go in `out/`. Reels: the brief names the hook as a question
