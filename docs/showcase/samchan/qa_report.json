@@ -1,6 +1,6 @@
 [
   {
-    "file": ".work/demo/samchan/out/samchan-poster.png",
+    "file": "out/samchan-poster.png",
     "checks": [
       {
         "check": "resolution",
@@ -13,11 +13,6 @@
         "msg": "native detail"
       },
       {
-        "check": "text",
-        "level": "WARN",
-        "msg": "readable text found (STACK SEAL CARRY BANGKOK WORKSHOP SAMCHAN THREE CLIP); generated lettering must be replaced with real type"
-      },
-      {
         "check": "gradient-bg",
         "level": "PASS",
         "msg": "no smooth violet/blue/pink field",
@@ -26,55 +21,61 @@
       {
         "check": "glow",
         "level": "PASS",
-        "msg": "textured frame (74% smooth): blooms read as real light",
+        "msg": "textured frame (62% smooth): blooms read as real light",
         "score": 0.0
       },
       {
         "check": "grain",
         "level": "PASS",
-        "msg": "grain 2.22 DN, grain/edge 0.30",
-        "score": 2.224
+        "msg": "grain 1.24 DN, grain/edge 0.15",
+        "score": 1.235
       },
       {
         "check": "banding",
         "level": "PASS",
-        "msg": "stepped-gradient area 0.0%",
-        "score": 0.0
+        "msg": "stepped-gradient area 0.5%",
+        "score": 0.005
       },
       {
         "check": "centre",
         "level": "PASS",
-        "msg": "centroid off-centre 14.1%, L/R similarity 0.24",
-        "score": 0.245
+        "msg": "centroid off-centre 15.6%, L/R similarity 0.21",
+        "score": 0.207
       },
       {
         "check": "card-grid",
         "level": "PASS",
-        "msg": "no repeated card edges",
+        "msg": "no 3-up equal card row",
         "score": 0.0
       },
       {
         "check": "pure-white",
         "level": "PASS",
         "msg": "pure white 0%",
-        "score": 0.0
+        "score": 0.004
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.001
       },
       {
         "check": "jpeg-blocks",
         "level": "PASS",
-        "msg": "block ratio 1.03",
-        "score": 1.028
+        "msg": "block ratio 1.15",
+        "score": 1.146
       },
       {
         "check": "sharpen-halo",
         "level": "PASS",
         "msg": "edge overshoot 1%",
-        "score": 0.009
+        "score": 0.008
       },
       {
         "check": "gibberish",
         "level": "PASS",
-        "msg": "0 non-word letter strings, 24 word-like",
+        "msg": "0 non-word letter strings, 0 word-like",
         "score": 0.0
       }
     ],
@@ -83,25 +84,26 @@
       2700
     ],
     "upscale_estimate": 1.0,
+    "flat_share": 0.106,
     "dominant": [
       [
-        "#e6dfcf",
-        0.7091875
+        "#dbc23c",
+        0.33121875
       ],
       [
-        "#b8b9ab",
-        0.16828125
+        "#eacf44",
+        0.24259375
       ],
       [
-        "#e4dfd2",
-        0.08640625
+        "#8e3e57",
+        0.2184375
       ],
       [
-        "#e7e2d4",
-        0.036125
+        "#7c8046",
+        0.20775
       ]
     ],
-    "grain": 2.224,
+    "grain": 1.235,
     "slop_signals_fired": 0
   }
 ]

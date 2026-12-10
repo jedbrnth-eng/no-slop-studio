@@ -41,9 +41,31 @@ def palette(img, n=6):
     return out
 
 
-def font(size):
-    for p in ("/System/Library/Fonts/SFNSMono.ttf", "/System/Library/Fonts/Menlo.ttc",
-              "/Library/Fonts/Arial.ttf"):
+THAI_FONTS = ("/System/Library/Fonts/Supplemental/Thonburi.ttc", "/System/Library/Fonts/Thonburi.ttc",
+              "/System/Library/Fonts/Supplemental/Ayuthaya.ttf", "/System/Library/Fonts/Supplemental/Sathu.ttf",
+              "/System/Library/Fonts/Supplemental/Silom.ttf", "/System/Library/Fonts/Supplemental/Krungthep.ttf",
+              "/usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf",
+              "/usr/share/fonts/opentype/noto/NotoSansThai-Regular.ttf",
+              "/usr/share/fonts/truetype/tlwg/Loma.ttf", "/usr/share/fonts/truetype/tlwg/Garuda.ttf")
+
+
+def has_thai(text):
+    return any("\u0e00" <= ch <= "\u0e7f" for ch in str(text or ""))
+
+
+def font(size, text=""):
+    """Latin UI face; when the text holds Thai, the first installed face with Thai coverage
+    (Helvetica has none: Thai would render as boxes)."""
+    if has_thai(text):
+        for p in THAI_FONTS:
+            if os.path.exists(p):
+                try:
+                    return ImageFont.truetype(p, size)
+                except OSError:
+                    pass
+    for p in ("/System/Library/Fonts/HelveticaNeue.ttc", "/System/Library/Fonts/Helvetica.ttc",
+              "/Library/Fonts/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
         if os.path.exists(p):
             try:
                 return ImageFont.truetype(p, size)
@@ -58,6 +80,13 @@ def thumb_data_uri(img, max_w=900):
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=82)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def look_only(m):
+    lic = str(m.get("licence", "")).lower()
+    return (m.get("kind") == "look-only" or lic.startswith("look-only") or lic.startswith("look only")
+            or "inspiration only" in lic or "-nc" in lic or " nc" in lic
+            or "-nd" in lic or " nd" in lic or "editorial" in lic or "all rights reserved" in lic)
 
 
 def load(refs_dir):
@@ -105,15 +134,15 @@ def write_html(items, title, path, board_pal):
     strip = "".join('<i style="background:%s;flex:%.3f" title="%s"></i>' % (h, max(s, .02), h) for h, s in board_pal)
     doc = """<!doctype html><meta charset="utf-8"><title>%s</title>
 <style>
-:root{--bg:#f3f0e8;--ink:#17161a;--mute:#6b6862}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 ui-monospace,Menlo,monospace}
-header{padding:40px 40px 16px}h1{font:600 44px/1 ui-serif,Georgia,serif;margin:0 0 12px;letter-spacing:-.02em}
-.strip{display:flex;height:18px;border-radius:3px;overflow:hidden;margin-top:14px}.strip i{display:block}
-main{columns:4 280px;column-gap:18px;padding:16px 40px 60px}
-figure{break-inside:avoid;margin:0 0 18px;background:#fff;border-radius:6px;overflow:hidden;
-box-shadow:0 1px 2px rgba(40,30,10,.08),0 8px 24px rgba(40,30,10,.06)}
-img{display:block;width:100%%}figcaption{padding:10px 12px 12px}figcaption span{color:var(--mute)}
-p{margin:6px 0}small{color:var(--mute)}.pal{display:flex;gap:3px;margin:6px 0}.pal i{width:18px;height:18px;border-radius:2px}
+:root{--bg:#141414;--ink:#ededed;--mute:#8e8e93;--card:#1e1e1f}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif}
+header{padding:40px 40px 16px}h1{font:700 40px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 12px;letter-spacing:-.025em}
+.strip{display:flex;height:14px;overflow:hidden;margin-top:14px}.strip i{display:block}
+main{columns:4 280px;column-gap:14px;padding:16px 40px 60px}
+figure{break-inside:avoid;margin:0 0 14px;background:var(--card)}
+img{display:block;width:100%%}figcaption{padding:9px 10px 11px}figcaption span{color:var(--mute)}
+figcaption b{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+p{margin:6px 0}small{color:var(--mute)}.pal{display:flex;gap:2px;margin:6px 0}.pal i{width:16px;height:16px}
 </style><header><h1>%s</h1><div>%d refs · board palette</div><div class="strip">%s</div></header><main>%s</main>""" % (
         html.escape(title), html.escape(title), len(items), strip, "".join(tiles))
     with open(path, "w", encoding="utf-8") as fh:
@@ -134,16 +163,18 @@ def write_png(items, title, path, cols):
         c = col_h.index(min(col_h))
         pos.append((c, col_h[c]))
         col_h[c] += im.height + cap_h + pad
-    sheet = Image.new("RGB", (cols * (W + pad) + pad, max(col_h) + pad), (243, 240, 232))
+    sheet = Image.new("RGB", (cols * (W + pad) + pad, max(col_h) + pad), (20, 20, 20))
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 28), title, fill=(23, 22, 26), font=f_title)
+    d.text((pad, 28), title, fill=(237, 237, 237), font=font(30, title))
     for (m, im), (c, y) in zip(cells, pos):
         x = pad + c * (W + pad)
         sheet.paste(im, (x, y))
         cy = y + im.height + 6
         line1 = ("%s  %s" % (m.get("group", ""), m.get("creator", ""))).strip()[:52]
-        d.text((x, cy), line1 or m["file"], fill=(23, 22, 26), font=f_cap)
-        d.text((x, cy + 18), (m.get("lesson") or "(no lesson yet)")[:56], fill=(90, 88, 84), font=f_cap)
+        line1 = line1 or m["file"]
+        line2 = (m.get("lesson") or "(no lesson yet)")[:56]
+        d.text((x, cy), line1, fill=(237, 237, 237), font=font(13, line1) if has_thai(line1) else f_cap)
+        d.text((x, cy + 18), line2, fill=(142, 142, 147), font=font(13, line2) if has_thai(line2) else f_cap)
         for i, (h, _) in enumerate(m["_pal"]):
             d.rectangle([x + i * 22, cy + 40, x + i * 22 + 18, cy + 58], fill=h)
     sheet.save(path)
@@ -155,10 +186,18 @@ def main():
     ap.add_argument("--title", default="Inspo board")
     ap.add_argument("--out")
     ap.add_argument("--cols", type=int, default=4)
+    ap.add_argument("--public", action="store_true",
+                    help="leave out look-only refs (inspo.py pulls, App Store 'inspiration only', NC/ND/editorial): "
+                         "for boards you publish")
     a = ap.parse_args()
     out = a.out or os.path.dirname(os.path.abspath(a.refs_dir))
     os.makedirs(out, exist_ok=True)
     items = load(a.refs_dir)
+    if a.public:
+        before = len(items)
+        items = [m for m in items if not look_only(m)]
+        if before - len(items):
+            print("public: left out %d look-only refs" % (before - len(items)))
     if not items:
         sys.exit("no readable images in %s" % a.refs_dir)
     agg = Counter()

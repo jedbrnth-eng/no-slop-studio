@@ -9,6 +9,8 @@ Score each line from 1 to 5, only on images or screenshots you actually viewed. 
 5. **Space and composition:** a grid you can name, breathing room, concentric radii, nothing clipped at any target size.
 6. **Craft details:** tinted layered shadows, one icon set, empty/loading/error states, motion with a purpose, clean alpha edges, no artefacts at 100% crop.
 7. **Originality:** the beat-the-ref line names what is better than the best reference. If nothing is better, it's a copy, so go again.
+   Cap originality and colour at 2 when the palette could belong to any AI-made page (violet ramp, or the
+   oatmeal + clay house default in `anti-slop.md`) and no Steal ref explains it.
 8. **Fit:** the brand book, the taste log and the owner's culture, where it fits.
 9. **Scroll-stop:** would a working designer stop and save it? Say why in one line.
 10. **Reach** (anything posted to social): frame 0 or the cover wins within 3 seconds on a phone, and there's a named send trigger (why a viewer forwards it to a friend). No rage-bait or fake claims.

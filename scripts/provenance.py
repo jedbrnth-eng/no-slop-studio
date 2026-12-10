@@ -127,11 +127,18 @@ def make_entry(file_path, model, provider, prompt, refs=None, date=None, sha=Non
     return entry
 
 
+def _rel_key(f):
+    """'./a/b.png', 'a//b.png' and 'a/b.png' name the same ledger-relative file."""
+    return os.path.normpath(str(f or "")).replace(os.sep, "/") if f else ""
+
+
 def append(file_path, entry, ledger_dir=None):
-    """Append (or replace the entry with the same file name) in <dir of file>/provenance.json."""
+    """Add an entry to <dir of file>/provenance.json, replacing any entry for the same file (matched on the
+    ledger-relative path, whatever its hash: a re-added, edited file must not leave a stale entry behind)."""
     ledger_path = os.path.join(ledger_dir or os.path.dirname(os.path.abspath(file_path)), LEDGER)
     items = load(ledger_path)
-    items = [it for it in items if not (it.get("file") == entry["file"] and it.get("sha256") == entry["sha256"])]
+    key = _rel_key(entry["file"])
+    items = [it for it in items if _rel_key(it.get("file")) != key]
     items.append(entry)
     save(ledger_path, items)
     return ledger_path
@@ -141,8 +148,8 @@ def upsert(folder, entries):
     """Write entries into <folder>/provenance.json, replacing older entries for the same `file`.
     Converts a legacy {schema, items} ledger to the list format on the way. Returns the ledger path."""
     ledger_path = os.path.join(folder, LEDGER)
-    names = {e["file"] for e in entries}
-    items = [it for it in load(ledger_path) if it.get("file") not in names] + list(entries)
+    names = {_rel_key(e["file"]) for e in entries}
+    items = [it for it in load(ledger_path) if _rel_key(it.get("file")) not in names] + list(entries)
     save(ledger_path, items)
     return ledger_path
 

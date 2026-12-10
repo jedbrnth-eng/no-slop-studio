@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+/* Process strip: rough -> vectorize.py trace -> grid construction -> shipped mark. 2400 x 760 */
+body { width: 2400px; height: 760px; background: var(--grease); color: var(--tarp-white); display: flex; gap: 40px; padding: 60px 70px; }
+.p { flex: 1; display: flex; flex-direction: column; }
+.f { height: 470px; background: var(--tarp-white); display: grid; place-items: center; overflow: hidden; }
+.f img { max-width: 88%; max-height: 88%; }
+.n { font: 800 30px/1 "Big Shoulders Stencil"; letter-spacing: .08em; margin-top: 22px; color: var(--hoist); }
+.t { font: 500 24px/1.4 "Bai Jamjuree"; margin-top: 10px; color: var(--tarp-white); }
+</style></head><body>
+<div class="p"><div class="f"><img src="../sketch/rough.png"></div><div class="n">01 ROUGH</div><div class="t">Thumbnail-stage marker rough: plate + NOI.</div></div>
+<div class="p"><div class="f"><img src="../sketch/rough_trace.svg"></div><div class="n">02 VECTORIZE.PY TRACE</div><div class="t">251 nodes, copies every wobble. A start, not a logo.</div></div>
+<div class="p"><div class="f"><img src="../sketch/construction.svg"></div><div class="n">03 GRID</div><div class="t">u = 10: lobes 5.5u on a 12u pitch, holes 2.5u, ring 3u; cutters tangent to both lobes.</div></div>
+<div class="p"><div class="f" style="background:var(--tarp)"><img src="../../out/logo/variants/wordmark_tarpwhite.svg"></div><div class="n">04 SHIPPED</div><div class="t">Plate = 7 path commands. N stems 2.7u, rounds overshoot 1.4%.</div></div>
+</body></html>

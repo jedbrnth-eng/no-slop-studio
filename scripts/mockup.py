@@ -7,6 +7,7 @@
   uv run scripts/mockup.py --base tee.jpg --design art.png --quad "812,640 1290,655 1275,1240 798,1222" --out mock.png
   uv run scripts/mockup.py --base tote.jpg --design art.png --rect 400,500,600,700 --ink print --out mock.png
   uv run scripts/mockup.py --base tee.jpg --design logo.png --quad ... --ink embroidery --out chest.png
+  uv run scripts/mockup.py --base wall.jpg --design sign.png --quad ... --solid --out sign.png   # rigid board
   uv run scripts/mockup.py --blank                      # how to get a licence-clean blank or a Blender render
   uv run scripts/mockup.py --make-test-base base.png [--test-colour "#1C1B19"]   # synthetic shirt base, for tests
 
@@ -25,6 +26,11 @@ How it works (the same moves a retoucher makes by hand):
      water-based/discharge look on light cloth, 'embroidery' adds a raised edge shadow and thread sheen,
      'foil' boosts the highlights. Edges get a 0.5-1 px soften so they don't look cut out.
   6. --mask product_mask.png (white = product) clips the design to the product, e.g. at a seam or under a strap.
+
+--solid: rigid boards, signs, panels, framed prints, cards on a table. No displacement and no luminance or
+texture transfer through the design (a rigid printed board does not take the wall's folds or grain). Only the
+perspective warp, a light match from the base's average colour and brightness under the quad (the board sits in
+the same light), and a soft contact shadow under and behind it (--shadow strength, 0 = none).
 
 Writes the PNG and <out>.json (inputs, sha256, quad, settings) so the mockup can be redone exactly.
 A mockup is a sales picture, not a proof: run print_check.py on the real print file separately.
@@ -292,6 +298,48 @@ def compose(base_img, art_img, quad, a):
     return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB"), q
 
 
+def compose_solid(base_img, art_img, quad, a):
+    """Rigid mode: perspective + light match from the base average + soft contact shadow. No displacement,
+    no shading/texture transfer through the design."""
+    base = np.asarray(base_img.convert("RGB")).astype(np.float32) / 255
+    H, W = base.shape[:2]
+    art = art_img.convert("RGBA")
+    if a.fit == "cover":
+        art = crop_cover(art, quad)
+    q = fit_quad(quad, art.width, art.height, a.fit)
+    rgb, alpha = warp(art, q, (W, H))
+    qa = np.array(q)
+    d1, d2 = qa[2] - qa[0], qa[3] - qa[1]
+    span = max(8.0, float(np.sqrt(abs(d1[0] * d2[1] - d1[1] * d2[0]) / 2)))
+
+    inside = alpha > 0.5
+    region = base[inside] if inside.any() else base.reshape(-1, 3)
+    avg = region.mean(0)
+    Yavg = float(luminance(avg[None])[0])
+    # Light match: the board takes the scene's exposure and colour cast, not its texture.
+    gain = float(np.clip((Yavg + 0.05) / 0.80, 0.45, 1.1)) ** a.shade
+    cast = avg / max(Yavg, 1e-3)
+    cast = 1.0 + 0.25 * (np.clip(cast, 0.6, 1.4) - 1.0)
+    out_ink = np.clip(rgb * gain * cast[None, None, :], 0, 1)
+
+    # Soft contact shadow: blurred silhouette, nudged down and right, darkening the base around the board.
+    if a.shadow > 0:
+        r = max(1.5, span * 0.035)
+        off = int(round(max(1.0, span * 0.02)))
+        sh = np.zeros_like(alpha)
+        sh[off:, off // 2:] = alpha[:-off or None, :W - off // 2]
+        sh = blur(sh, r)
+        base = base * (1 - a.shadow * 0.55 * np.clip(sh - alpha, 0, 1)[..., None])
+
+    alpha = blur(alpha, a.edge_soften) if a.edge_soften > 0 else alpha
+    alpha = alpha * a.opacity
+    if a.mask:
+        prod = np.asarray(Image.open(a.mask).convert("L").resize((W, H), Image.Resampling.BILINEAR)).astype(np.float32) / 255
+        alpha = alpha * prod
+    out = base * (1 - alpha[..., None]) + out_ink * alpha[..., None]
+    return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB"), q
+
+
 # ------------------------------------------------------------------ test base
 def make_test_base(path, w=1600, h=2000, colour=(232, 230, 225)):
     """A shirt-like base: body + sleeves silhouette, soft key light from the left, diagonal folds."""
@@ -356,6 +404,10 @@ def main(argv=None):
     ap.add_argument("--opacity", type=float, default=1.0)
     ap.add_argument("--edge-soften", type=float, default=0.7, help="alpha blur radius px")
     ap.add_argument("--mask", help="product mask, white = printable surface")
+    ap.add_argument("--solid", action="store_true",
+                    help="rigid board/sign: perspective + light match + contact shadow; no displacement or "
+                         "luminance/texture transfer through the design")
+    ap.add_argument("--shadow", type=float, default=0.6, help="--solid: contact shadow strength 0-1")
     ap.add_argument("--out", default="mockup.png")
     ap.add_argument("--blank", action="store_true", help="print how to source a blank or render one; no download")
     ap.add_argument("--make-test-base", metavar="PNG", help="write a synthetic shirt base and print its quad")
@@ -379,14 +431,14 @@ def main(argv=None):
         quad = parse_quad(a.quad)
     base = Image.open(a.base)
     art = Image.open(a.design)
-    img, q = compose(base, art, quad, a)
+    img, q = (compose_solid if a.solid else compose)(base, art, quad, a)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     img.save(a.out)
     meta = {"out": a.out, "sha256": sha256(a.out), "base": a.base, "base_sha256": sha256(a.base),
             "design": a.design, "design_sha256": sha256(a.design), "quad_requested": quad,
             "quad_used": [[round(x, 1), round(y, 1)] for x, y in q],
             "settings": {k: getattr(a, k) for k in ("fit", "ink", "shade", "displace", "texture", "texture_file",
-                                                     "absorb", "opacity", "edge_soften", "mask")}}
+                                                     "absorb", "opacity", "edge_soften", "mask", "solid", "shadow")}}
     with open(os.path.splitext(a.out)[0] + ".json", "w") as f:
         json.dump(meta, f, indent=2)
     print(f"wrote {a.out} ({img.width}x{img.height}), quad used {meta['quad_used']}")

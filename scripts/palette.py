@@ -175,6 +175,20 @@ def is_violet(hx):
     return VIOLET[0] <= H <= VIOLET[1] and C >= VIOLET[2]
 
 
+# Claude's brand clay (#D97757, prefetch.io/brands/claude, checked 2026-12-11) and the terracotta copies that make
+# AI-made "tasteful" pages look alike. A seed this close needs a reason, like a violet one.
+CLAY = ["#D97757", "#C15F3C", "#CC785C", "#DA7756", "#C96442", "#BD5D3A"]
+
+
+def is_house_clay(hx, tol=0.045):
+    L, C, H = hex_to_oklch(hx)
+    for c in CLAY:
+        l2, c2, h2 = hex_to_oklch(c)
+        if abs(L - l2) < tol * 1.5 and abs(C - c2) < tol and abs(hue_dist(H, h2)) < 12:
+            return True
+    return False
+
+
 def neutral_ramp(hue, chroma):
     out = {}
     n = len(STEPS)
@@ -494,6 +508,10 @@ def main(argv=None):
                       "Pick a hue from the brand's real-world object, or pass --allow-violet with a written reason.")
     elif violet:
         status.append(f"WARN violet allowed: {', '.join(violet)}")
+    clay = [s for s in seeds if is_house_clay(s)]
+    if clay:
+        status.append(f"WARN house clay: {', '.join(clay)} is the terracotta of the AI 'tasteful' default (Claude's own "
+                      "brand). Keep it only if a Steal ref of the subject gave you this colour; cite it in DIRECTIONS.md.")
     for r in fails:
         status.append(f"FAIL {r['mode']} {r['fg']} on {r['bg']}: {r['wcag']}:1 < {r['need']}")
     for r in rows:

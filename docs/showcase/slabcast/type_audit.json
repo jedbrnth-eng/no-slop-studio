@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "strict": false,
+  "files": [
+    "out/site/index.html",
+    "out/site/styles.css"
+  ],
+  "warn": 0,
+  "findings": [
+    {
+      "file": "out/site/styles.css",
+      "line": 7,
+      "family": "Barlow Condensed",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "out/site/styles.css",
+      "line": 8,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "out/site/styles.css",
+      "line": 9,
+      "family": "IBM Plex Sans Thai",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    },
+    {
+      "file": "out/site/styles.css",
+      "line": 10,
+      "family": "IBM Plex Mono",
+      "how": "@font-face",
+      "first": true,
+      "level": "OK",
+      "kind": "catalogue",
+      "msg": "OFL-1.1 (google-fonts)"
+    }
+  ]
+}

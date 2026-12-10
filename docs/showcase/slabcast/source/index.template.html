@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAOFON SF-1: a rain post you build from blue pipe</title>
+<meta name="description" content="An open-source weather station for rice farmers in Isaan, built from Thai PVC pipe, plant-pot saucers and an ESP32. Fictional design study.">
+<link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="mark" href="#main" aria-label="SAOFON home"><span class="mark-en">SAOFON</span><span class="mark-th" lang="th">เสาฝน</span></a>
+    <nav aria-label="Sections">
+      <a href="#data">Data</a><a href="#hardware">Hardware</a><a href="#spec">Spec</a><a href="#build">Build</a>
+    </nav>
+    <a class="btn btn-primary top-cta" href="#build">Build one</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1"><span class="l">A rain post</span> <span class="l">you build from</span> <span class="l">blue pipe.</span></h1>
+    <p class="lead-th" lang="th">เสาวัดฝนสำหรับนาข้าว <span class="nw">ทำเองได้จากท่อพีวีซีสีฟ้า</span></p>
+    <p class="lead">SAOFON measures rain, wind, air and soil at the edge of a rice field and sends it to a phone in the house over LoRa radio. Twelve parts from the hardware shop and the electronics market, one weekend, every file open.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#build">Build one</a>
+      <a class="link" href="#spec">Read the spec</a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <div class="hero-art-in">
+      <img src="sf1-assembled.webp" width="{{HERO_W}}" height="{{HERO_H}}" alt="Axonometric drawing of the assembled SF-1 rain post: a blue PVC mast set in a concrete footing, a cross arm with a wind vane and a cup anemometer, a small solar panel on top, a rain gauge and a stack of white saucers on side brackets, and the electronics box at hand height.">
+      {{HERO_DIMS}}
+    </div>
+    <figcaption>SF-1 assembled. Dimensions in mm.</figcaption>
+  </figure>
+  <aside class="title-block" aria-label="Drawing title block">
+    <table>
+      <tr><th scope="row">Drawing</th><td>SF-1 rain post<span lang="th">เสาฝน รุ่น SF-1</span></td></tr>
+      <tr><th scope="row">Revision</th><td class="num">C, Nov 2026</td></tr>
+      <tr><th scope="row">Parts</th><td class="num">12</td></tr>
+      <tr><th scope="row">Hardware</th><td>CERN-OHL-S-2.0</td></tr>
+      <tr><th scope="row">Firmware</th><td>MIT</td></tr>
+      <tr><th scope="row">Status</th><td>Prototype, design study</td></tr>
+    </table>
+  </aside>
+  <dl class="figures">
+    <div><dt>Rain resolution</dt><dd><span class="num">0.3</span> mm per tip</dd></div>
+    <div><dt>Radio range, open paddy</dt><dd><span class="num">2–4</span> km</dd></div>
+    <div><dt>Logs every</dt><dd><span class="num">10</span> min</dd></div>
+    <div><dt>Runs without sun</dt><dd><span class="num">~3</span> weeks</dd></div>
+  </dl>
+</section>
+
+<section class="data" id="data" aria-labelledby="h-data">
+  <div class="wrap data-grid">
+    <div class="data-head">
+      <h2 id="h-data">Season 2026 at station KS-014, Kalasin</h2>
+      <p class="sample"><strong>Sample data.</strong> Generated for this page, not measured. <span lang="th">ข้อมูลตัวอย่าง</span></p>
+    </div>
+    <div class="chart" id="chart" tabindex="0" role="group" aria-label="Daily rain and soil water, 1 May to 31 October 2026, sample data. Use left and right arrow keys to read each day." aria-describedby="readout">
+      <div class="panel-label"><span>Daily rain, mm</span><span lang="th">ฝนรายวัน (มม.)</span></div>
+      <div class="plot plot-rain">
+        {{RAIN_SVG}}
+        <span class="ytick" style="top:75%">20</span><span class="ytick" style="top:50%">40</span><span class="ytick" style="top:25%">60</span>
+        <span class="note note-spell" style="left:{{SPELL_LEFT}}%">Dry spell, {{SPELL_DAYS}} days<i lang="th">ฝนทิ้งช่วง</i></span>
+      </div>
+      <div class="panel-label"><span>Soil water at 15 cm, %</span><span lang="th">ความชื้นในดินที่ 15 ซม.</span></div>
+      <div class="plot plot-soil">
+        {{SOIL_SVG}}
+        <span class="ytick" style="top:82.35%">20</span><span class="ytick" style="top:52.94%">30</span><span class="ytick" style="top:23.53%">40</span>
+        <span class="note note-thresh" style="top:{{THRESH_TOP}}%">35 %</span>
+      </div>
+      <div class="months" aria-hidden="true">{{MONTHS}}</div>
+      <p class="readout" id="readout" aria-live="polite">Point at the chart, or focus it and use the arrow keys, to read a day.</p>
+    </div>
+    <div class="data-side">
+      <p class="big"><span class="num">{{TOTAL_FMT}}</span> mm</p>
+      <p class="big-sub">rain this season, on {{WET_DAYS}} days. Wettest day {{WETTEST}} mm on {{WETTEST_DAY}}.</p>
+      <div class="window-status">
+        <p class="ws-head"><span class="swatch" aria-hidden="true"></span>Ready to transplant</p>
+        <p class="ws-date">from <span class="num">{{WINDOW}}</span></p>
+        <p class="ws-th" lang="th">ดินพร้อมปักดำ ตั้งแต่ 17 ก.ค.</p>
+        <p class="ws-rule">The rule: soil at 15 cm stays above 35 % for five days in a row. Set your own in the app.</p>
+      </div>
+      <table class="readings">
+        <caption>Last reading, 31 Oct, 18:40</caption>
+        <tr><th scope="row">Air</th><td class="num">27.4 °C</td></tr>
+        <tr><th scope="row">Humidity</th><td class="num">81 %</td></tr>
+        <tr><th scope="row">Pressure</th><td class="num">1,008.6 hPa</td></tr>
+        <tr><th scope="row">Wind</th><td class="num">7 km/h NE</td></tr>
+        <tr><th scope="row">Soil, 15 cm</th><td class="num">38.2 %</td></tr>
+        <tr><th scope="row">Battery</th><td class="num">3.97 V</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="hardware wrap" id="hardware" aria-labelledby="h-hw">
+  <div class="sec-head">
+    <h2 id="h-hw">Twelve parts, pulled apart</h2>
+    <p lang="th" class="th-sub">ชิ้นส่วนทั้ง 12 ชิ้น</p>
+  </div>
+  <figure class="drawing">
+    <div class="sheet">
+      <div class="ticks ticks-x" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <div class="ticks ticks-y" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+      <div class="art">
+        <img src="sf1-exploded.webp" width="{{DRAW_W}}" height="{{DRAW_H}}" alt="Exploded axonometric drawing of the SF-1 rain post: solar panel and cup anemometer at the top, wind vane, cross arm, rain gauge, a stack of white saucers as the radiation shield, two lengths of blue PVC pipe with a coupler, the electronics box, a concrete footing and a soil probe.">
+        {{LEADERS}}
+        {{BALLOONS}}
+      </div>
+    </div>
+    <figcaption>SF-1, exploded along each part's mounting axis. Rendered in Blender from the kit's real dimensions.</figcaption>
+  </figure>
+  <div class="parts-wrap"><table class="parts">
+    <caption class="vh">Parts list</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Part</th><th scope="col">Detail</th></tr></thead>
+    <tbody>{{PARTS_ROWS}}</tbody>
+  </table></div>
+</section>
+
+<section class="spec wrap" id="spec" aria-labelledby="h-spec">
+  <div class="sec-head">
+    <h2 id="h-spec">What it measures, and how well</h2>
+    <p class="sec-note">Accuracy figures are the sensor makers' datasheet values. Where the kit's own build sets the limit, the figure says estimate.</p>
+  </div>
+  <table class="spec-table">
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Sensor</th><th scope="col">Range</th><th scope="col">Accuracy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rain <span lang="th">ฝน</span></th><td>Tipping bucket, reed switch</td><td class="num">0.3 mm per tip</td><td>±5 % after the 100 mL calibration, estimate</td></tr>
+      <tr><th scope="row">Air temperature <span lang="th">อุณหภูมิ</span></th><td>Sensirion SHT31</td><td class="num">−40 to 125 °C</td><td>±0.2 °C typical</td></tr>
+      <tr><th scope="row">Humidity <span lang="th">ความชื้นอากาศ</span></th><td>Sensirion SHT31</td><td class="num">0 to 100 % RH</td><td>±2 % RH typical</td></tr>
+      <tr><th scope="row">Pressure <span lang="th">ความกดอากาศ</span></th><td>Bosch BMP280</td><td class="num">300 to 1,100 hPa</td><td>±1 hPa</td></tr>
+      <tr><th scope="row">Wind speed <span lang="th">ความเร็วลม</span></th><td>Cup anemometer</td><td class="num">1 pulse/s = 2.4 km/h</td><td>about ±10 %, uncalibrated</td></tr>
+      <tr><th scope="row">Wind direction <span lang="th">ทิศลม</span></th><td>Vane, resistor ladder</td><td class="num">16 positions</td><td>±11.25°</td></tr>
+      <tr><th scope="row">Soil water <span lang="th">ความชื้นในดิน</span></th><td>Capacitive probe v1.2</td><td class="num">0 to 50 % VWC</td><td>±3 % after two-point calibration in your soil, estimate</td></tr>
+    </tbody>
+  </table>
+  <dl class="system">
+    <div><dt>Controller</dt><dd>ESP32-WROOM-32E, asleep between readings</dd></div>
+    <div><dt>Radio</dt><dd>LoRa SX1276, AS923 band, 920–925 MHz</dd></div>
+    <div><dt>Receiver</dt><dd>A second ESP32 in the house serves a page on home Wi-Fi. No cloud account.</dd></div>
+    <div><dt>Power</dt><dd>6 V 2 W panel, CN3065 charger, one 18650 cell, 3,400 mAh</dd></div>
+    <div><dt>Without sun</dt><dd>About 3 weeks, calculated at 4.5 mA average</dd></div>
+    <div><dt>Storage</dt><dd>microSD, one CSV file per day</dd></div>
+    <div><dt>Box</dt><dd>IP65 ABS, 160 × 90 × 200 mm</dd></div>
+    <div><dt>Height</dt><dd>2.0 m to the panel, gauge rim at 1.5 m</dd></div>
+    <div><dt>Licences</dt><dd>CERN-OHL-S-2.0 hardware, MIT firmware, CC BY 4.0 docs</dd></div>
+  </dl>
+</section>
+
+<section class="build" id="build" aria-labelledby="h-build">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-build">Cast it on Saturday, raise it on Sunday</h2>
+      <p lang="th" class="th-sub">หล่อฐานวันเสาร์ ตั้งเสาวันอาทิตย์</p>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n num">1</span><div class="step-t"><h3>Cast the footing</h3><p lang="th">หล่อฐานปูน</p></div><p class="step-need">A 20 L bucket, one bag of premix concrete, the lower mast standing in it as the form.</p><p class="step-time num">40 min + 24 h cure</p></li>
+      <li><span class="step-n num">2</span><div class="step-t"><h3>Cut and glue the pipe</h3><p lang="th">ตัดและทากาวท่อ</p></div><p class="step-need">Hacksaw, PVC solvent cement, one 2 in tee, one coupler, the 20 mm cross arm.</p><p class="step-time num">30 min</p></li>
+      <li><span class="step-n num">3</span><div class="step-t"><h3>Stack the shield</h3><p lang="th">ร้อยจานรองกระถาง</p></div><p class="step-need">Seven white plant-pot saucers, an M6 rod, nuts and 20 mm spacers. White only: colour soaks up sun.</p><p class="step-time num">30 min</p></li>
+      <li><span class="step-n num">4</span><div class="step-t"><h3>Flash the board</h3><p lang="th">แฟลชเฟิร์มแวร์ลงบอร์ด</p></div><p class="step-need">A laptop, a USB cable and the firmware from the repository. One command.</p><p class="step-time num">15 min</p></li>
+      <li><span class="step-n num">5</span><div class="step-t"><h3>Wire the box</h3><p lang="th">เดินสายในกล่อง</p></div><p class="step-need">Screw terminals, two cable glands and the printed wiring card. No soldering.</p><p class="step-time num">60 min</p></li>
+      <li><span class="step-n num">6</span><div class="step-t"><h3>Raise, calibrate, pair</h3><p lang="th">ตั้งเสา ปรับเทียบ จับคู่กับโทรศัพท์</p></div><p class="step-need">A spirit level, 100 mL of water poured slowly into the gauge, and the phone on home Wi-Fi.</p><p class="step-time num">45 min</p></li>
+    </ol>
+    <div class="build-end">
+      <p class="build-files">The kit ships as drawings, firmware, a printed wiring card and a bill of materials, in Thai and English. This page is a design study, so the files are not published.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-mark"><span class="mark-en">SAOFON</span> <span lang="th">เสาฝน</span></p>
+    <p>SAOFON is a fictional project, made to test a design process. The station, its data and its season are imagined. The parts and their datasheet figures are real.</p>
+    <p>Type: Barlow Condensed, IBM Plex Sans Thai, IBM Plex Mono, all SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const D = {{DATA_JSON}};
+  const chart = document.getElementById('chart');
+  const out = document.getElementById('readout');
+  const cursors = chart.querySelectorAll('.cursor');
+  const n = D.rain.length, t0 = new Date(D.start + 'T00:00:00');
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let i = -1;
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    const d = new Date(t0); d.setDate(d.getDate() + i);
+    const x = (i + 0.5) / n * 1000;
+    cursors.forEach(c => { c.setAttribute('x1', x); c.setAttribute('x2', x); c.style.opacity = 1; });
+    out.textContent = d.getDate() + ' ' + M[d.getMonth()] + ': rain ' + D.rain[i].toFixed(1) + ' mm, soil ' + D.soil[i].toFixed(1) + ' %';
+  }
+  chart.addEventListener('pointermove', e => {
+    const r = chart.querySelector('.plot-rain').getBoundingClientRect();
+    show(Math.floor((e.clientX - r.left) / r.width * n));
+  });
+  chart.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show((i < 0 ? n - 1 : i) + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 7 : 1));
+    }
+  });
+})();
+</script>
+</body>
+</html>

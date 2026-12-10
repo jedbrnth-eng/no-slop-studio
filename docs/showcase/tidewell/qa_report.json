@@ -1,0 +1,336 @@
+[
+  {
+    "file": "out/hero.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2400x1422"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (friend salts their SPARKLING TAMARIND BANGKOK); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (57% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 0.74 DN, grain/edge 0.08",
+        "score": 0.741
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.8%",
+        "score": 0.008
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 6.2%, L/R similarity 0.22",
+        "score": 0.221
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 1%",
+        "score": 0.015
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.28",
+        "score": 1.28
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 5%",
+        "score": 0.05
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "1 non-word letter strings, 6 word-like",
+        "score": 1.0
+      }
+    ],
+    "size": [
+      2400,
+      1422
+    ],
+    "upscale_estimate": 1.03,
+    "dominant": [
+      [
+        "#c2555a",
+        0.3331512605042017
+      ],
+      [
+        "#731c28",
+        0.28869747899159665
+      ],
+      [
+        "#c1394b",
+        0.19016806722689075
+      ],
+      [
+        "#c07d68",
+        0.18798319327731092
+      ]
+    ],
+    "grain": 0.741,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/label.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "4096x2058"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (SPARKLING TAMARIND SOUR crack Made Tamarind Bangkok chili); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (72% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "INFO",
+        "msg": "too little smooth mid-tone shading to judge grain (flat graphic or busy texture)",
+        "score": null,
+        "quiet": true
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.6%",
+        "score": 0.006
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 4.8%, L/R similarity 0.54",
+        "score": 0.542
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.46",
+        "score": 1.464
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.0
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 12 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      4096,
+      2058
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#440a17",
+        0.76875
+      ],
+      [
+        "#924345",
+        0.16035
+      ],
+      [
+        "#410715",
+        0.0447
+      ],
+      [
+        "#430a17",
+        0.0262
+      ]
+    ],
+    "grain": null,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/sheet.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2164x1171"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (what friend friend friend sparkling sparkling sparkling salts); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (32% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 0.74 DN, grain/edge 0.05",
+        "score": 0.741
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.2%",
+        "score": 0.002
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 4.2%, L/R similarity 0.64",
+        "score": 0.639
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 1%",
+        "score": 0.011
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.33",
+        "score": 1.326
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 9%",
+        "score": 0.091
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "3 non-word letter strings, 20 word-like",
+        "score": 3.0
+      }
+    ],
+    "size": [
+      2164,
+      1171
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#bc4f55",
+        0.3513425925925926
+      ],
+      [
+        "#432422",
+        0.24925925925925926
+      ],
+      [
+        "#a4213a",
+        0.20587962962962963
+      ],
+      [
+        "#c1796a",
+        0.1935185185185185
+      ]
+    ],
+    "grain": 0.741,
+    "slop_signals_fired": 0
+  }
+]

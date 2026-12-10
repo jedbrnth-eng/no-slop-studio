@@ -182,3 +182,58 @@ def test_bad_input_exit_2(tmp_path):
     assert pc.main([str(tmp_path / "nope.png")]) == 2
     f = art(str(tmp_path / "x.png"), 10, 10, 0)
     assert pc.main([f, "--size", "tiny"]) == 2
+
+
+def cmyk_art(path, ground, text, w_mm=60, h_mm=40, bleed=3, ppi=300):
+    """CMYK file: a ground colour with 8 thin text-like rules (0.3 mm) in `text`; values in %."""
+    k = ppi / 25.4
+    W, H = round((w_mm + 2 * bleed) * k), round((h_mm + 2 * bleed) * k)
+    to = lambda v: tuple(int(round(x * 2.55)) for x in v)  # noqa: E731
+    im = Image.new("CMYK", (W, H), to(ground))
+    d = ImageDraw.Draw(im)
+    for i in range(8):
+        y = H * 0.3 + i * k * 2
+        d.rectangle([W * 0.1, y, W * 0.7, y + max(1, 0.3 * k)], fill=to(text))
+    im.save(path, dpi=(ppi, ppi))
+    return path
+
+
+def test_generic_cmyk_rich_black_text_warns(tmp_path):
+    # Generic CMYK conversion of black text: C80 M74 Y65 K63 = 282%; K is under 90 but it is still rich black
+    f = cmyk_art(str(tmp_path / "rich.tif"), (0, 0, 0, 0), (80, 74, 65, 63))
+    _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
+    assert c["black"]["status"] == "WARN" and "rich-black" in c["black"]["msg"]
+
+
+def test_100k_overprinting_a_tint_is_fine(tmp_path):
+    # moonfield back: 100K type over a C25 M5 Y50 tint carries the tint's CMY under it; that is not rich black
+    f = cmyk_art(str(tmp_path / "op.tif"), (25, 5, 50, 0), (25, 5, 50, 100))
+    _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
+    assert c["black"]["status"] == "PASS", c["black"]
+    assert "overprint" in c["black"]["msg"]
+    # the same tint, but the type adds its own heavy CMY on top: rich black, warn
+    f = cmyk_art(str(tmp_path / "rich2.tif"), (25, 5, 50, 0), (60, 50, 50, 100))
+    _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
+    assert c["black"]["status"] == "WARN"
+
+
+def test_plain_100k_text_passes(tmp_path):
+    f = cmyk_art(str(tmp_path / "k.tif"), (0, 0, 0, 0), (0, 0, 0, 100))
+    _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
+    assert c["black"]["status"] == "PASS"
+
+
+def test_rich_black_field_with_light_knockouts_is_not_detail(tmp_path):
+    # A rich-black ground (C70 M60 Y70 K65) cut by thin light lines every 1.5 mm: the dark slivers between the
+    # lines are a solid field, not rich-black type.
+    ppi, k = 300, 300 / 25.4
+    W, H = round(66 * k), round(46 * k)
+    to = lambda v: tuple(int(round(x * 2.55)) for x in v)  # noqa: E731
+    im = Image.new("CMYK", (W, H), to((70, 60, 70, 65)))
+    d = ImageDraw.Draw(im)
+    for i in range(0, W, round(1.5 * k)):
+        d.line([(i, 0), (i + W // 3, H)], fill=to((30, 0, 90, 0)), width=max(1, round(0.25 * k)))
+    f = str(tmp_path / "field.tif")
+    im.save(f, dpi=(ppi, ppi))
+    _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
+    assert c["black"]["status"] == "PASS", c["black"]

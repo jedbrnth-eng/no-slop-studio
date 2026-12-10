@@ -1,0 +1,1046 @@
+[
+  {
+    "file": "out/applications.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2400x2611"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (MOTO APPLICATIONS fictional Talat motorbike garage type marks); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (39% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.48 DN, grain/edge 0.09",
+        "score": 1.483
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 4.6%",
+        "score": 0.046
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 6.4%, L/R similarity 0.29",
+        "score": 0.292
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 9%",
+        "score": 0.088
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.001
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.32",
+        "score": 1.318
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 1%",
+        "score": 0.005
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "3 non-word letter strings, 63 word-like",
+        "score": 3.0
+      }
+    ],
+    "size": [
+      2400,
+      2611
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#e5edf6",
+        0.39133152173913044
+      ],
+      [
+        "#455d77",
+        0.23858695652173914
+      ],
+      [
+        "#b9c0c4",
+        0.20095108695652175
+      ],
+      [
+        "#ebf2fa",
+        0.1691304347826087
+      ]
+    ],
+    "grain": 1.483,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/apps/ig_avatar.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2160x2160"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "no smooth bloom",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "INFO",
+        "msg": "too little smooth mid-tone shading to judge grain (flat graphic or busy texture)",
+        "score": null,
+        "quiet": true
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.7%",
+        "score": 0.007
+      },
+      {
+        "check": "centre",
+        "level": "WARN",
+        "msg": "subject dead centre (off by 0.6%) and mirror-symmetric (L/R similarity 1.00). Fix: Put the subject on a named grid; asymmetry with a reason.",
+        "score": 1.0,
+        "fix": "Put the subject on a named grid; asymmetry with a reason."
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.01",
+        "score": 1.009
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.0
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 0 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      2160,
+      2160
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#2d6bb4",
+        0.703025
+      ],
+      [
+        "#dee9f4",
+        0.2777
+      ],
+      [
+        "#2968b3",
+        0.014325
+      ],
+      [
+        "#2c6bb4",
+        0.00495
+      ]
+    ],
+    "grain": null,
+    "slop_signals_fired": 1
+  },
+  {
+    "file": "out/apps/ig_post.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "1440x1800"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (WHILE WAIT LINE); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (37% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.98 DN, grain/edge 0.24",
+        "score": 1.977
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 1.4%",
+        "score": 0.014
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 9.8%, L/R similarity 0.14",
+        "score": 0.136
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.002
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.30",
+        "score": 1.304
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.002
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 6 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      1440,
+      1800
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#211b1b",
+        0.429125
+      ],
+      [
+        "#65473e",
+        0.292375
+      ],
+      [
+        "#b39983",
+        0.213625
+      ],
+      [
+        "#100f10",
+        0.064875
+      ]
+    ],
+    "grain": 1.977,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/apps/invoice_header.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "4960x2120"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (MOTO TALAT DATE BIKE Honda Wave fictional business); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (53% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "INFO",
+        "msg": "too little smooth mid-tone shading to judge grain (flat graphic or busy texture)",
+        "score": null,
+        "quiet": true
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 3.0%",
+        "score": 0.03
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 5.7%, L/R similarity 0.61",
+        "score": 0.608
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "WARN",
+        "msg": "76% pure #fff flat field. Fix: Tint the light and dark ends toward the brand hue (not the warm-cream default), not #fff / #000.",
+        "score": 0.756,
+        "fix": "Tint the light and dark ends toward the brand hue (not the warm-cream default), not #fff / #000."
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.53",
+        "score": 1.526
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.0
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 13 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      4960,
+      2120
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#ffffff",
+        0.6492941176470588
+      ],
+      [
+        "#4c6078",
+        0.14541176470588235
+      ],
+      [
+        "#ebecee",
+        0.12888235294117648
+      ],
+      [
+        "#feffff",
+        0.07641176470588236
+      ]
+    ],
+    "grain": null,
+    "slop_signals_fired": 1
+  },
+  {
+    "file": "out/apps/patch.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2100x1350"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "alpha",
+        "level": "PASS",
+        "msg": "clean alpha"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "no smooth bloom",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "INFO",
+        "msg": "too little smooth mid-tone shading to judge grain (flat graphic or busy texture)",
+        "score": null,
+        "quiet": true
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.7%",
+        "score": 0.007
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 2.9%, L/R similarity 0.58",
+        "score": 0.58
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.01",
+        "score": 1.014
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.0
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 0 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      2100,
+      1350
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#2d6bb4",
+        0.6059302325581395
+      ],
+      [
+        "#d7dee1",
+        0.3377906976744186
+      ],
+      [
+        "#2c6bb4",
+        0.045581395348837206
+      ],
+      [
+        "#215592",
+        0.010697674418604652
+      ]
+    ],
+    "grain": null,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/apps/shutter.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2400x1500"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (ELEVATION FASCIA CALL Enamel Tarp wordmark phone panel); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (59% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 4.45 DN, grain/edge 0.39",
+        "score": 4.448
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.9%",
+        "score": 0.009
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 3.5%, L/R similarity 0.55",
+        "score": 0.555
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.13",
+        "score": 1.127
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.002
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "2 non-word letter strings, 37 word-like",
+        "score": 2.0
+      }
+    ],
+    "size": [
+      2400,
+      1500
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#e6eff7",
+        0.41124
+      ],
+      [
+        "#b6b6a6",
+        0.30244
+      ],
+      [
+        "#6184a2",
+        0.17756
+      ],
+      [
+        "#cbd2d3",
+        0.10876
+      ]
+    ],
+    "grain": 4.448,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/apps/shutter_bay.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "1695x1225"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (MOTO TALAT); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (53% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 4.45 DN, grain/edge 0.39",
+        "score": 4.448
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.7%",
+        "score": 0.007
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 7.1%, L/R similarity 0.20",
+        "score": 0.2
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.13",
+        "score": 1.13
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.005
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 0 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      1695,
+      1225
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#afb5af",
+        0.42531034482758623
+      ],
+      [
+        "#cfcbb7",
+        0.24955172413793103
+      ],
+      [
+        "#346ba2",
+        0.24113793103448275
+      ],
+      [
+        "#96a4a6",
+        0.084
+      ]
+    ],
+    "grain": 4.448,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/hero.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2400x1600"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (IDENTITY MOTORBIKE REPAIR CUSTOM TALAT TALAT little garage); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (29% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.98 DN, grain/edge 0.19",
+        "score": 1.977
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 2.7%",
+        "score": 0.027
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 7.1%, L/R similarity 0.28",
+        "score": 0.283
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.36",
+        "score": 1.361
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.004
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "2 non-word letter strings, 38 word-like",
+        "score": 2.0
+      }
+    ],
+    "size": [
+      2400,
+      1600
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#4372a6",
+        0.36214285714285716
+      ],
+      [
+        "#b7bcba",
+        0.2914661654135338
+      ],
+      [
+        "#222021",
+        0.19413533834586466
+      ],
+      [
+        "#455c74",
+        0.15225563909774437
+      ]
+    ],
+    "grain": 1.977,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/mock_gate.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "1620x1365"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "palette",
+        "level": "PASS",
+        "msg": "dominant colours sit near brand tokens"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (MOTO TALAT); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (17% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 3.95 DN, grain/edge 0.31",
+        "score": 3.954
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 0.0%",
+        "score": 0.0
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 1.6%, L/R similarity 0.23",
+        "score": 0.232
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 2%",
+        "score": 0.02
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.03",
+        "score": 1.028
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 4%",
+        "score": 0.039
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "0 non-word letter strings, 2 word-like",
+        "score": 0.0
+      }
+    ],
+    "size": [
+      1620,
+      1365
+    ],
+    "upscale_estimate": 1.0,
+    "dominant": [
+      [
+        "#202f3c",
+        0.27464497041420116
+      ],
+      [
+        "#c7cecd",
+        0.2522781065088757
+      ],
+      [
+        "#8f8e7b",
+        0.2503550295857988
+      ],
+      [
+        "#5a4b40",
+        0.22272189349112426
+      ]
+    ],
+    "grain": 3.954,
+    "slop_signals_fired": 0
+  }
+]

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เจ๊หมวย กะเพราไฟแลบ · HOTLINE</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  body { --tarp: var(--tarp-red); }
+  .hero { position: absolute; top: 0; left: 0; width: 100%; height: 226px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 110px;
+    background: linear-gradient(to bottom, rgb(24 22 18 / .78), rgb(24 22 18 / 0)); }
+  .status { color: var(--ink); }
+  .bar-top { position: relative; z-index: 10; display: flex; justify-content: space-between; padding: 2px 16px 0; }
+  .bar-top .r { display: flex; gap: 10px; }
+  .bar-top .btn { background: var(--night); }
+
+  .canopy { position: relative; z-index: 10; margin: 104px 21px 0 16px; background: var(--tarp); color: var(--ink);
+    border: 2px solid var(--cut); border-radius: var(--r-card); box-shadow: 5px 5px 0 var(--cut); padding: 10px 12px 11px; }
+  .canopy h1 { font-family: var(--f-head); font-weight: 600; font-size: 26px; line-height: 1.2; }
+  .canopy p { font-size: 13px; line-height: 1.35; }
+
+  .facts { margin: 14px 16px 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; border: 2px solid var(--rule); border-radius: var(--r-ctl); }
+  .facts div { padding: 7px 8px 6px; border-left: 1px solid var(--rule); line-height: 1.25; }
+  .facts div:first-child { border-left: 0; }
+  .facts .num { font-size: 17px; display: flex; align-items: center; gap: 3px; }
+  .facts small { font-size: 12px; color: var(--ink-2); }
+  .facts .star { width: 14px; height: 14px; color: var(--tungsten); fill: var(--tungsten); }
+
+  .lit { margin: 12px 16px 0; }
+
+  .tabs { display: flex; gap: 20px; margin: 14px 0 0; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+  .tabs a { padding: 8px 0 9px; font-size: 15px; font-weight: 500; color: var(--ink-2); text-decoration: none; position: relative; white-space: nowrap; }
+  .tabs a[aria-current] { color: var(--ink); font-weight: 600; }
+  .tabs a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--tungsten); }
+  .tabs small { color: var(--ink-2); font-weight: 400; font-size: 12px; margin-left: 3px; }
+
+  .menu { list-style: none; padding: 0 16px; }
+  .dish { display: grid; grid-template-columns: clamp(72px, 22.5vw, 88px) minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .dish img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border: 2px solid var(--cut); border-radius: var(--r-tag); display: block; }
+  .dish h3 { font-family: var(--f-ui); font-weight: 600; font-size: 16px; line-height: 1.35; }
+  .dish .en { font-size: 13px; line-height: 1.3; }
+  .dish .sub { overflow: hidden; white-space: nowrap; display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--ink-2); }
+  .dish .price { font-size: 17px; color: var(--ink); }
+  .dish .side { display: grid; justify-items: end; gap: 6px; }
+  .tag { white-space: nowrap; display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: var(--r-tag); font-size: 12px; font-weight: 600; line-height: 1; }
+  .tag.top { background: var(--tungsten); color: var(--on-tungsten); }
+
+  .add { width: 40px; height: 40px; border: 2px solid var(--cut); border-radius: var(--r-ctl); background: var(--stall-2);
+    color: var(--ink); display: grid; place-items: center; box-shadow: 3px 3px 0 var(--tarp); position: relative; }
+  .add::after { content: ""; position: absolute; inset: -4px; } /* 48px hit area */
+  .stepper { display: flex; align-items: center; height: 40px; border: 2px solid var(--cut); border-radius: var(--r-ctl);
+    background: var(--tungsten); color: var(--on-tungsten); box-shadow: 3px 3px 0 var(--tarp); }
+  .stepper button { width: 34px; height: 36px; display: grid; place-items: center; color: var(--on-tungsten); }
+  .stepper .num { min-width: 18px; text-align: center; font-size: 17px; }
+  .soldout img { filter: grayscale(1) brightness(.55); }
+  .soldout h3, .soldout .price { color: var(--ink-2); }
+  .soldout .price { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .out { font-size: 12px; font-weight: 600; color: var(--error); }
+  .add[disabled] { opacity: .45; box-shadow: none; cursor: not-allowed; }
+
+  .cartbar { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px 16px; background: var(--night);
+    border-top: 2px solid var(--cut); box-shadow: 0 -1px 0 var(--rule); z-index: 200; }
+  .cartbar .btn-primary { text-decoration: none; width: 100%; justify-content: space-between; padding: 0 14px 0 8px; font-size: 16px; }
+  .cartbar .count { width: 32px; height: 32px; display: grid; place-items: center; background: var(--on-tungsten); color: var(--tungsten);
+    border-radius: var(--r-tag); font-size: 17px; }
+  .cartbar .lbl { flex: 1; text-align: left; margin-left: 10px; line-height: 1.2; }
+  .cartbar .lbl small { display: block; font-size: 12px; font-weight: 500; }
+  .cartbar .tot { font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="hero"><img src="img/krapao-egg-hero.jpg" width="780" height="580" alt="ข้าวกะเพราหมูสับไข่ดาว จานเด็ดของร้าน"></div>
+{{status:01:40}}
+<div class="bar-top">
+  <a class="btn btn-sq" href="home.html" aria-label="กลับ">{{i:chevron-left}}</a>
+  <div class="r">
+    <button class="btn btn-sq" aria-label="บันทึกร้าน" aria-pressed="false">{{i:heart}}</button>
+    <button class="btn btn-sq" aria-label="แชร์ร้าน">{{i:share}}</button>
+  </div>
+</div>
+
+<header class="canopy">
+  <h1>เจ๊หมวย กะเพราไฟแลบ</h1>
+  <p>Jae Muay Lightning Kra Pao · ตลาดห้วยขวาง</p>
+</header>
+
+<main>
+  <div class="facts" role="list">
+    <div role="listitem"><span class="num">{{i:star:star}}4.8</span><small>1,204 รีวิว</small></div>
+    <div role="listitem"><span class="num">1.2</span><small>กม.</small></div>
+    <div role="listitem"><span class="num">25–35</span><small>นาที</small></div>
+    <div role="listitem"><span class="num">฿19</span><small>ค่าส่ง</small></div>
+  </div>
+  <div class="lit"><span>เปิด <span class="num">19:00–04:00</span></span><span class="bar"><i style="width:62%"></i></span><span>ปิดในอีก <span class="num">2 ชม. 20 น.</span></span></div>
+
+  <nav class="tabs" aria-label="หมวดเมนู">
+    <a href="#" aria-current="true">ขายดี<small>Popular</small></a>
+    <a href="#">ข้าว<small>Rice</small></a>
+    <a href="#">กับข้าว<small>Sides</small></a>
+    <a href="#">เครื่องดื่ม</a>
+  </nav>
+
+  <ul class="menu">
+    <li class="dish">
+      <img src="img/krapao-egg-sq.jpg" width="300" height="300" alt="">
+      <div>
+        <h3>กะเพราหมูสับ <span style="white-space:nowrap">ไข่ดาว</span></h3>
+        <div class="en">Minced pork, fried egg</div>
+        <div class="sub"><span class="tag top">ขายดีสุด</span><span class="spice" aria-label="เผ็ดกลาง"><i class="on"></i><i class="on"></i><i></i></span>เผ็ดกลาง</div>
+      </div>
+      <div class="side"><span class="num price">฿60</span>
+        <div class="stepper" role="group" aria-label="จำนวน กะเพราหมูสับ ไข่ดาว"><button aria-label="ลด">{{i:minus:ic-s}}</button><span class="num" aria-live="polite">2</span><button aria-label="เพิ่ม">{{i:plus:ic-s}}</button></div></div>
+    </li>
+    <li class="dish">
+      <img src="img/krapao-sq.jpg" width="300" height="300" alt="">
+      <div>
+        <h3>กะเพราหมูกรอบ</h3>
+        <div class="en">Basil crispy pork belly</div>
+        <div class="sub"><span class="spice" aria-label="เผ็ดมาก"><i class="on"></i><i class="on"></i><i class="on"></i></span>เผ็ดมาก · ไข่ดาว <span class="num" style="font-size:12px">+฿10</span></div>
+      </div>
+      <div class="side"><span class="num price">฿70</span><button class="add" aria-label="เพิ่ม กะเพราหมูกรอบ ลงตะกร้า">{{i:plus}}</button></div>
+    </li>
+    <li class="dish soldout">
+      <img src="img/krapao-cc0-sq.jpg" width="300" height="300" alt="">
+      <div>
+        <h3>กะเพราไก่ <span style="white-space:nowrap">ไข่ดาว</span></h3>
+        <div class="en">Basil chicken, fried egg</div>
+        <div class="sub"><span class="out">หมดแล้วคืนนี้ · Sold out tonight</span></div>
+      </div>
+      <div class="side"><span class="num price">฿55</span><button class="add" disabled aria-label="กะเพราไก่ หมดแล้ว">{{i:plus}}</button></div>
+    </li>
+  </ul>
+</main>
+
+<div class="cartbar">
+  <a class="btn btn-primary" href="tracking.html"><span class="count num">3</span><span class="lbl">ดูตะกร้า<small>View cart · ส่งถึง ซ.21</small></span><span class="tot num">฿150</span></a>
+</div>
+<div class="home-ind"></div>
+</body>
+</html>

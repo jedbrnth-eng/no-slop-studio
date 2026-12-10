@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+/* Business card 91 x 55 mm + 3 mm bleed each side = 97 x 61 mm at 300 ppi = 1146 x 720 px.
+   1 mm = 11.81 px. Safe zone 5 mm inside trim = 35 + 59 = 94 px from the bleed edge. */
+body { width: 2292px; height: 720px; display: flex; background: #888; }
+.card { width: 1146px; height: 720px; position: relative; overflow: hidden; }
+.front { background: var(--tarp); }
+.front .band { position: absolute; left: 0; right: 0; bottom: 0; height: 160px;
+  background: repeating-linear-gradient(90deg, var(--tarp-white) 0 47.75px, var(--tarp) 47.75px 95.5px); }
+.front .lock { position: absolute; left: 112px; top: 120px; width: 760px; }
+.back { background: var(--tarp-white); color: var(--grease); }
+.back .plate { position: absolute; right: 94px; top: 96px; width: 170px; }
+.back .name { position: absolute; left: 112px; top: 92px; font: 800 64px/1.15 "Kanit"; }
+.back .role { position: absolute; left: 112px; top: 182px; font: 800 30px/1 "Big Shoulders Stencil"; letter-spacing: .08em; color: var(--tarp); }
+.back .phone { position: absolute; left: 108px; top: 268px; font: 900 104px/1 "Kanit"; }
+.back .line { position: absolute; left: 112px; top: 400px; font: 600 34px/1.2 "Bai Jamjuree"; }
+.back .addr { position: absolute; left: 112px; top: 478px; width: 820px; font: 500 28px/1.55 "Bai Jamjuree"; color: #3C4045; }
+.back .open { position: absolute; right: 94px; bottom: 120px; background: var(--hoist); padding: 14px 22px 10px; font: 800 30px/1 "Big Shoulders Stencil"; letter-spacing: .08em; }
+.trim { position: absolute; inset: 35px; outline: 2px dashed rgba(255,0,255,.0); }
+</style></head><body>
+<div class="card front">
+  <img class="lock" src="../../out/logo/variants/primary_tarpwhite_hoist.svg">
+  <div class="band"></div>
+</div>
+<div class="card back">
+  <div class="name">ช่างเล็ก · Lek</div>
+  <div class="role">HEAD MECHANIC · CHAINS + CARBS</div>
+  <div class="phone num">089 000 0000</div>
+  <div class="line">LINE @oonoi.moto · เปิด 08–18 ปิดวันอาทิตย์</div>
+  <div class="addr">41 ซอยวานิช 2 ตลาดน้อย สัมพันธวงศ์ กรุงเทพฯ<br>41 Soi Wanit 2, Talat Noi, Bangkok (fictional)</div>
+    <img class="plate" src="../../out/logo/variants/plate_tarp.svg">
+</div>
+</body></html>

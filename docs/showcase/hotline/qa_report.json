@@ -1,0 +1,453 @@
+[
+  {
+    "file": "out/hero.jpg",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "2400x1500"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (HOTLINE HOTLINE Past stalls still within street food); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (45% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 0.74 DN, grain/edge 0.05",
+        "score": 0.741
+      },
+      {
+        "check": "banding",
+        "level": "WARN",
+        "msg": "8% of sampled area is a stepped gradient with no dither (median step 1 DN, long flat runs). Fix: Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export.",
+        "score": 0.082,
+        "fix": "Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export."
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 5.7%, L/R similarity 0.11",
+        "score": 0.111
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no 3-up equal card row",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.35",
+        "score": 1.348
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 2%",
+        "score": 0.022
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "4 non-word letter strings, 48 word-like",
+        "score": 4.0
+      }
+    ],
+    "size": [
+      2400,
+      1500
+    ],
+    "upscale_estimate": 1.0,
+    "flat_share": 0.415,
+    "dominant": [
+      [
+        "#1a1713",
+        0.5032
+      ],
+      [
+        "#2a1d18",
+        0.2412
+      ],
+      [
+        "#605643",
+        0.17952
+      ],
+      [
+        "#12120f",
+        0.07608
+      ]
+    ],
+    "grain": 0.741,
+    "slop_signals_fired": 1
+  },
+  {
+    "file": "out/home.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "780x1688"
+      },
+      {
+        "check": "upscale",
+        "level": "PASS",
+        "msg": "native detail"
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (HOTLINE Past stalls still within Rice Closing soon); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (36% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.24 DN, grain/edge 0.08",
+        "score": 1.236
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 3.3%",
+        "score": 0.033
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 5.3%, L/R similarity 0.43",
+        "score": 0.434
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.001
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.002
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.20",
+        "score": 1.198
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 3%",
+        "score": 0.03
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "1 non-word letter strings, 15 word-like",
+        "score": 1.0
+      }
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "upscale_estimate": 1.08,
+    "flat_share": 0.706,
+    "dominant": [
+      [
+        "#181612",
+        0.47097826086956524
+      ],
+      [
+        "#2e2a24",
+        0.22532608695652173
+      ],
+      [
+        "#8c7e64",
+        0.2107608695652174
+      ],
+      [
+        "#151310",
+        0.09293478260869566
+      ]
+    ],
+    "grain": 1.236,
+    "slop_signals_fired": 0
+  },
+  {
+    "file": "out/tracking.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "780x1688"
+      },
+      {
+        "check": "upscale",
+        "level": "WARN",
+        "msg": "spectrum estimate ~1.15x, but this is a flat/graphic image (92% flat pixels): crisp type and flat fills hold little mid-band detail, so the estimate is unreliable here and does not block. View edges and type at 100% crop; real softness shows as blurred glyph edges."
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (Arriving about Rain late Paid PromptPay Stall accepted); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (55% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "INFO",
+        "msg": "too little smooth mid-tone shading to judge grain (flat graphic or busy texture)",
+        "score": null,
+        "quiet": true
+      },
+      {
+        "check": "banding",
+        "level": "WARN",
+        "msg": "9% of sampled area is a stepped gradient with no dither (median step 5 DN, long flat runs). Fix: Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export.",
+        "score": 0.089,
+        "fix": "Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export."
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 7.2%, L/R similarity 0.34",
+        "score": 0.341
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.0
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.33",
+        "score": 1.33
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 0%",
+        "score": 0.0
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "1 non-word letter strings, 10 word-like",
+        "score": 1.0
+      }
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "upscale_estimate": 1.15,
+    "flat_share": 0.922,
+    "dominant": [
+      [
+        "#1f1c18",
+        0.3882608695652174
+      ],
+      [
+        "#191612",
+        0.3204347826086957
+      ],
+      [
+        "#3b372e",
+        0.2103804347826087
+      ],
+      [
+        "#151310",
+        0.08092391304347826
+      ]
+    ],
+    "grain": null,
+    "slop_signals_fired": 1
+  },
+  {
+    "file": "out/vendor.png",
+    "checks": [
+      {
+        "check": "resolution",
+        "level": "PASS",
+        "msg": "780x1688"
+      },
+      {
+        "check": "upscale",
+        "level": "WARN",
+        "msg": "spectrum estimate ~2.22x, but this is a flat/graphic image (83% flat pixels): crisp type and flat fills hold little mid-band detail, so the estimate is unreliable here and does not block. View edges and type at 100% crop; real softness shows as blurred glyph edges."
+      },
+      {
+        "check": "text",
+        "level": "WARN",
+        "msg": "readable text found (Muay Lightning Popular Rice Sides Minced fried Basil); fine if this is typeset type; if a generator drew it, replace it with real type"
+      },
+      {
+        "check": "gradient-bg",
+        "level": "PASS",
+        "msg": "no smooth violet/blue/pink field",
+        "score": 0.0
+      },
+      {
+        "check": "glow",
+        "level": "PASS",
+        "msg": "textured frame (34% smooth): blooms read as real light",
+        "score": 0.0
+      },
+      {
+        "check": "grain",
+        "level": "PASS",
+        "msg": "grain 1.48 DN, grain/edge 0.09",
+        "score": 1.483
+      },
+      {
+        "check": "banding",
+        "level": "PASS",
+        "msg": "stepped-gradient area 3.4%",
+        "score": 0.034
+      },
+      {
+        "check": "centre",
+        "level": "PASS",
+        "msg": "centroid off-centre 7.9%, L/R similarity 0.43",
+        "score": 0.434
+      },
+      {
+        "check": "card-grid",
+        "level": "PASS",
+        "msg": "no repeated card edges",
+        "score": 0.0
+      },
+      {
+        "check": "pure-white",
+        "level": "PASS",
+        "msg": "pure white 0%",
+        "score": 0.0
+      },
+      {
+        "check": "house-default",
+        "level": "PASS",
+        "msg": "oatmeal field 0%",
+        "score": 0.001
+      },
+      {
+        "check": "jpeg-blocks",
+        "level": "PASS",
+        "msg": "block ratio 1.21",
+        "score": 1.205
+      },
+      {
+        "check": "sharpen-halo",
+        "level": "PASS",
+        "msg": "edge overshoot 5%",
+        "score": 0.046
+      },
+      {
+        "check": "gibberish",
+        "level": "PASS",
+        "msg": "1 non-word letter strings, 17 word-like",
+        "score": 1.0
+      }
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "upscale_estimate": 2.22,
+    "flat_share": 0.827,
+    "dominant": [
+      [
+        "#15130f",
+        0.3967391304347826
+      ],
+      [
+        "#ae9a6f",
+        0.2236413043478261
+      ],
+      [
+        "#5c3225",
+        0.2165217391304348
+      ],
+      [
+        "#221712",
+        0.16309782608695653
+      ]
+    ],
+    "grain": 1.483,
+    "slop_signals_fired": 0
+  }
+]

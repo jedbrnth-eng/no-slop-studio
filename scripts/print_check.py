@@ -263,14 +263,16 @@ def check_raster(path, a, checks, info):
             f"{over:.2%} of pixels above the {a.ink_limit:.0f}% limit.", max=round(float(tac.max()), 1), over_share=over)
         k = c[..., 3]
         cmy = c[..., :3].sum(-1)
-        rich = (k >= 90) & (cmy >= 30)
+        # Rich black: a dark build with heavy CMY under the K. Either 90K+ or 250%+ total ink, with K 50+
+        # and C+M+Y 60+ (a Generic CMYK conversion of text, C80 M74 Y65 K63 = 282%, is rich black too).
+        rich = (k >= 50) & (cmy >= 60) & ((k >= 90) | (tac >= 250))
         flat = (k >= 95) & (cmy < 10)
         reg = (c[..., :3].min(-1) >= 85) & (k < 20)
         if reg.mean() > 0.001:
             add(checks, "black", "WARN", f"{reg.mean():.1%} of pixels are black built from CMY with little or no K "
                 "(a naive RGB-to-CMYK conversion or 'registration' colour): re-convert with a real ICC profile "
                 "and set type as 100K.", share=round(float(reg.mean()), 4))
-        _black_detail(checks, rich, flat, final_mm, w_img.size, a, cmyk=True)
+        _black_detail(checks, rich, flat, final_mm, w_img.size, a, cmyk=True, cmy=cmy, k=k)
     else:
         add(checks, "ink", "SKIP", "ink limit applies to CMYK data; RGB is limited by the conversion profile.")
 
@@ -340,14 +342,42 @@ def check_raster(path, a, checks, info):
                 "do not stitch: flatten to solid fills).", flat=n_flat, minor_share=round(tail, 3))
 
 
-def _black_detail(checks, rich, flat, final_mm, wsize, a, cmyk, rgb_black=None):
+def box_mean(x, w, r):
+    """Weighted local mean of x (weights w) over a (2r+1)^2 box, via summed-area tables. NaN where no weight."""
+    def boxsum(v):
+        p = np.pad(v, ((r + 1, r), (r + 1, r)), mode="constant")
+        cs = p.cumsum(0).cumsum(1)
+        n = 2 * r + 1
+        return cs[n:, n:] - cs[:-n, n:] - cs[n:, :-n] + cs[:-n, :-n]
+    num, den = boxsum(x * w), boxsum(w.astype(np.float64))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(den > 0, num / np.maximum(den, 1e-9), np.nan)
+
+
+def _black_detail(checks, rich, flat, final_mm, wsize, a, cmyk, rgb_black=None, cmy=None, k=None):
     if final_mm is None:
         return
     mm_per_px = final_mm[0] / wsize[0]
     thin_px = max(3, int(round(5.0 / mm_per_px)) | 1)  # rich black under ~5 mm thick = registration risk
+    over_tint = 0
     if cmyk:
         if rich.any():
             thin = rich & ~opening(rich, min(thin_px, 41))
+            if thin.any():
+                # Detail means thin rich black on a mostly light ground (type, rules). A rich-black field cut
+                # into slivers by thin light knockouts (contour lines, reversed type) is a solid, not detail.
+                rad = max(2, min(thin_px, 41))
+                share_dark = box_mean(rich.astype(np.float64), np.ones(rich.shape, bool), rad)
+                thin = thin & (np.nan_to_num(share_dark, nan=1.0) < 0.5)
+            if cmy is not None and k is not None and thin.any():
+                # 100K type overprinting a tint carries the tint's CMY under it: that is not a rich-black build
+                # and cannot fringe. Only CMY added beyond the surrounding light ground (30%+) counts.
+                light = k < 50
+                bg = box_mean(cmy, light, max(2, min(thin_px, 41)))
+                added = cmy - np.nan_to_num(bg, nan=0.0)
+                keep = thin & (added >= 30)
+                over_tint = int(thin.sum() - keep.sum())
+                thin = keep
             share = float(thin.sum() / max(1, rich.sum()))
             if share > 0.05:
                 add(checks, "black", "WARN", f"{share:.0%} of rich-black pixels are detail under ~5 mm "
@@ -356,7 +386,9 @@ def _black_detail(checks, rich, flat, final_mm, wsize, a, cmyk, rgb_black=None):
             add(checks, "black", "WARN", f"{flat.mean():.0%} of the area is flat 100K: large solids look grey; "
                 "use the printer's rich black (e.g. 60C 40M 40Y 100K, 240%).")
         if not any(c["id"] == "black" for c in checks):
-            add(checks, "black", "PASS", "no rich-black detail or flat-K solids found.")
+            add(checks, "black", "PASS", "no rich-black detail or flat-K solids found." + (
+                f" Dark detail over a tint ({over_tint} px at check scale) is K over the tint's own CMY "
+                "(overprint), not a rich-black build." if over_tint else ""))
     else:
         if rgb_black is not None and rgb_black.any():
             thin = rgb_black & ~opening(rgb_black, min(thin_px, 41))

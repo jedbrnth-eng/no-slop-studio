@@ -131,18 +131,33 @@ def plan_parts(n_items, max_tiles, no_chunk):
     return parts, ("sheet.py: %d tiles > --max-tiles %d: writing %d sheets" % (n_items, max_tiles, len(parts)))
 
 
-def grab_frames(path, times, width, tmp):
+def _grab(cmd, dst):
+    if os.path.exists(dst):
+        os.remove(dst)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode == 0 and os.path.exists(dst), r.stderr.strip()
+
+
+def grab_frames(path, times, width, tmp, fps=None, dur=None):
+    """One PNG per time. Seeks a quarter frame early: a frame time printed as %.4f can round past the
+    frame's own timestamp (13.96667 -> 13.9667), and on the last frame there is nothing after it, so the
+    exact seek returned nothing. Near the end, falls back to the last decodable frame (-sseof)."""
     need("ffmpeg")
     files = []
+    nudge = 0.25 / fps if fps else 0.001
+    scale = ["-vf", "scale=%d:-2:flags=lanczos" % width]
     for i, t in enumerate(times):
         dst = os.path.join(tmp, "f%04d.png" % i)
         # -ss before -i is fast and frame-accurate when re-encoding (ffmpeg >= 2.1)
-        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", "%.4f" % t, "-i", path, "-frames:v", "1",
-               "-vf", "scale=%d:-2:flags=lanczos" % width, dst]
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        if r.returncode != 0 or not os.path.exists(dst):
+        ok, err = _grab(["ffmpeg", "-v", "error", "-y", "-ss", "%.4f" % max(0.0, t - nudge), "-i", path,
+                         "-frames:v", "1", *scale, dst], dst)
+        if not ok and dur and fps and t >= dur - 3.0 / fps:
+            # last frame(s): decode the tail and keep the final frame
+            ok, err = _grab(["ffmpeg", "-v", "error", "-y", "-sseof", "-%.4f" % (3.0 / fps), "-i", path,
+                             *scale, "-update", "1", dst], dst)
+        if not ok:
             files.append(None)
-            print("sheet.py: no frame at %.3fs (%s)" % (t, r.stderr.strip()[:120]), file=sys.stderr)
+            print("sheet.py: no frame at %.3fs (%s)" % (t, err[:120]), file=sys.stderr)
         else:
             files.append(dst)
     return files
@@ -212,7 +227,7 @@ def main():
             if warn:
                 print(warn, file=sys.stderr)
             times = times[parts[0][0]:parts[-1][1]]
-            tiles = grab_frames(first, times, args.width, tmp)
+            tiles = grab_frames(first, times, args.width, tmp, fps=info["fps"], dur=info["dur"])
             labels = ["#%d  %s  f%d" % (i + 1, fmt_t(t), int(round(t * info["fps"]))) for i, t in enumerate(times)]
             mode = ("every %s fps" % args.fps) if args.fps else ("%d frames" % len(times))
             title = "%s  |  %dx%d  %.3g fps  %.2fs  |  %s" % (

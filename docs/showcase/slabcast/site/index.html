@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAOFON SF-1: a rain post you build from blue pipe</title>
+<meta name="description" content="An open-source weather station for rice farmers in Isaan, built from Thai PVC pipe, plant-pot saucers and an ESP32. Fictional design study.">
+<link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="mark" href="#main" aria-label="SAOFON home"><span class="mark-en">SAOFON</span><span class="mark-th" lang="th">เสาฝน</span></a>
+    <nav aria-label="Sections">
+      <a href="#data">Data</a><a href="#hardware">Hardware</a><a href="#spec">Spec</a><a href="#build">Build</a>
+    </nav>
+    <a class="btn btn-primary top-cta" href="#build">Build one</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1"><span class="l">A rain post</span> <span class="l">you build from</span> <span class="l">blue pipe.</span></h1>
+    <p class="lead-th" lang="th">เสาวัดฝนสำหรับนาข้าว <span class="nw">ทำเองได้จากท่อพีวีซีสีฟ้า</span></p>
+    <p class="lead">SAOFON measures rain, wind, air and soil at the edge of a rice field and sends it to a phone in the house over LoRa radio. Twelve parts from the hardware shop and the electronics market, one weekend, every file open.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#build">Build one</a>
+      <a class="link" href="#spec">Read the spec</a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <div class="hero-art-in">
+      <img src="sf1-assembled.webp" width="1217" height="2422" alt="Axonometric drawing of the assembled SF-1 rain post: a blue PVC mast set in a concrete footing, a cross arm with a wind vane and a cup anemometer, a small solar panel on top, a rain gauge and a stack of white saucers on side brackets, and the electronics box at hand height.">
+      <svg class="dims" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="gl" x1="0" x2="100" y1="85.05" y2="85.05"/><line class="ext" x1="5.00" x2="51.73" y1="4.01" y2="4.01"/><line class="dim" x1="7.00" x2="7.00" y1="4.01" y2="85.05"/><line class="dim" x1="5.80" x2="8.20" y1="3.51" y2="4.51"/><line class="dim" x1="5.80" x2="8.20" y1="84.55" y2="85.55"/></svg><span class="dim-label" style="left:7.00%;top:44.53%">2,060</span><span class="gl-label" style="top:85.05%">ground</span>
+    </div>
+    <figcaption>SF-1 assembled. Dimensions in mm.</figcaption>
+  </figure>
+  <aside class="title-block" aria-label="Drawing title block">
+    <table>
+      <tr><th scope="row">Drawing</th><td>SF-1 rain post<span lang="th">เสาฝน รุ่น SF-1</span></td></tr>
+      <tr><th scope="row">Revision</th><td class="num">C, Nov 2026</td></tr>
+      <tr><th scope="row">Parts</th><td class="num">12</td></tr>
+      <tr><th scope="row">Hardware</th><td>CERN-OHL-S-2.0</td></tr>
+      <tr><th scope="row">Firmware</th><td>MIT</td></tr>
+      <tr><th scope="row">Status</th><td>Prototype, design study</td></tr>
+    </table>
+  </aside>
+  <dl class="figures">
+    <div><dt>Rain resolution</dt><dd><span class="num">0.3</span> mm per tip</dd></div>
+    <div><dt>Radio range, open paddy</dt><dd><span class="num">2–4</span> km</dd></div>
+    <div><dt>Logs every</dt><dd><span class="num">10</span> min</dd></div>
+    <div><dt>Runs without sun</dt><dd><span class="num">~3</span> weeks</dd></div>
+  </dl>
+</section>
+
+<section class="data" id="data" aria-labelledby="h-data">
+  <div class="wrap data-grid">
+    <div class="data-head">
+      <h2 id="h-data">Season 2026 at station KS-014, Kalasin</h2>
+      <p class="sample"><strong>Sample data.</strong> Generated for this page, not measured. <span lang="th">ข้อมูลตัวอย่าง</span></p>
+    </div>
+    <div class="chart" id="chart" tabindex="0" role="group" aria-label="Daily rain and soil water, 1 May to 31 October 2026, sample data. Use left and right arrow keys to read each day." aria-describedby="readout">
+      <div class="panel-label"><span>Daily rain, mm</span><span lang="th">ฝนรายวัน (มม.)</span></div>
+      <div class="plot plot-rain">
+        <svg class="chart-svg rain" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+<rect class="spell" x="266.3" y="0" width="92.4" height="200"/>
+<rect class="window" x="418.5" y="0" width="581.5" height="200"/>
+<g class="grid"><line x1="0" x2="1000" y1="150.0" y2="150.0"/><line x1="0" x2="1000" y1="100.0" y2="100.0"/><line x1="0" x2="1000" y1="50.0" y2="50.0"/></g><g class="bars"><rect x="17.28" y="178.25" width="3.48" height="21.75"/><rect x="28.15" y="195.50" width="3.48" height="4.50"/><rect x="33.59" y="185.00" width="3.48" height="15.00"/><rect x="39.02" y="188.75" width="3.48" height="11.25"/><rect x="71.63" y="169.25" width="3.48" height="30.75"/><rect x="87.93" y="198.50" width="3.48" height="1.50"/><rect x="115.11" y="195.50" width="3.48" height="4.50"/><rect x="125.98" y="197.75" width="3.48" height="2.25"/><rect x="131.41" y="192.50" width="3.48" height="7.50"/><rect x="142.28" y="188.00" width="3.48" height="12.00"/><rect x="147.72" y="192.50" width="3.48" height="7.50"/><rect x="169.46" y="199.25" width="3.48" height="0.75"/><rect x="174.89" y="160.25" width="3.48" height="39.75"/><rect x="212.93" y="90.50" width="3.48" height="109.50"/><rect x="218.37" y="198.50" width="3.48" height="1.50"/><rect x="223.80" y="194.00" width="3.48" height="6.00"/><rect x="234.67" y="192.50" width="3.48" height="7.50"/><rect x="245.54" y="159.50" width="3.48" height="40.50"/><rect x="256.41" y="173.00" width="3.48" height="27.00"/><rect x="261.85" y="157.25" width="3.48" height="42.75"/><rect x="272.72" y="198.50" width="3.48" height="1.50"/><rect x="359.67" y="179.00" width="3.48" height="21.00"/><rect x="365.11" y="170.00" width="3.48" height="30.00"/><rect x="370.54" y="166.25" width="3.48" height="33.75"/><rect x="381.41" y="172.25" width="3.48" height="27.75"/><rect x="386.85" y="185.00" width="3.48" height="15.00"/><rect x="397.72" y="179.00" width="3.48" height="21.00"/><rect x="403.15" y="141.50" width="3.48" height="58.50"/><rect x="419.46" y="176.75" width="3.48" height="23.25"/><rect x="424.89" y="188.75" width="3.48" height="11.25"/><rect x="435.76" y="187.25" width="3.48" height="12.75"/><rect x="446.63" y="179.00" width="3.48" height="21.00"/><rect x="452.07" y="198.50" width="3.48" height="1.50"/><rect x="457.50" y="154.25" width="3.48" height="45.75"/><rect x="462.93" y="183.50" width="3.48" height="16.50"/><rect x="473.80" y="152.75" width="3.48" height="47.25"/><rect x="484.67" y="83.00" width="3.48" height="117.00"/><rect x="490.11" y="162.50" width="3.48" height="37.50"/><rect x="495.54" y="196.25" width="3.48" height="3.75"/><rect x="500.98" y="163.25" width="3.48" height="36.75"/><rect x="511.85" y="198.50" width="3.48" height="1.50"/><rect x="517.28" y="124.25" width="3.48" height="75.75"/><rect x="522.72" y="171.50" width="3.48" height="28.50"/><rect x="533.59" y="187.25" width="3.48" height="12.75"/><rect x="539.02" y="143.75" width="3.48" height="56.25"/><rect x="544.46" y="188.00" width="3.48" height="12.00"/><rect x="549.89" y="143.00" width="3.48" height="57.00"/><rect x="555.33" y="117.50" width="3.48" height="82.50"/><rect x="577.07" y="150.50" width="3.48" height="49.50"/><rect x="582.50" y="176.00" width="3.48" height="24.00"/><rect x="587.93" y="198.50" width="3.48" height="1.50"/><rect x="593.37" y="152.00" width="3.48" height="48.00"/><rect x="598.80" y="191.75" width="3.48" height="8.25"/><rect x="609.67" y="194.75" width="3.48" height="5.25"/><rect x="615.11" y="84.50" width="3.48" height="115.50"/><rect x="620.54" y="182.00" width="3.48" height="18.00"/><rect x="642.28" y="198.50" width="3.48" height="1.50"/><rect x="647.72" y="185.00" width="3.48" height="15.00"/><rect x="653.15" y="167.75" width="3.48" height="32.25"/><rect x="658.59" y="171.50" width="3.48" height="28.50"/><rect x="664.02" y="177.50" width="3.48" height="22.50"/><rect x="669.46" y="198.50" width="3.48" height="1.50"/><rect x="674.89" y="165.50" width="3.48" height="34.50"/><rect x="680.33" y="173.00" width="3.48" height="27.00"/><rect x="685.76" y="52.25" width="3.48" height="147.75"/><rect x="691.20" y="176.00" width="3.48" height="24.00"/><rect x="702.07" y="75.50" width="3.48" height="124.50"/><rect x="712.93" y="119.75" width="3.48" height="80.25"/><rect x="734.67" y="197.00" width="3.48" height="3.00"/><rect x="740.11" y="197.75" width="3.48" height="2.25"/><rect x="756.41" y="174.50" width="3.48" height="25.50"/><rect x="761.85" y="25.25" width="3.48" height="174.75"/><rect x="772.72" y="198.50" width="3.48" height="1.50"/><rect x="778.15" y="191.75" width="3.48" height="8.25"/><rect x="789.02" y="56.75" width="3.48" height="143.25"/><rect x="805.33" y="166.25" width="3.48" height="33.75"/><rect x="816.20" y="118.25" width="3.48" height="81.75"/><rect x="827.07" y="185.75" width="3.48" height="14.25"/><rect x="843.37" y="167.00" width="3.48" height="33.00"/><rect x="848.80" y="197.00" width="3.48" height="3.00"/><rect x="914.02" y="142.25" width="3.48" height="57.75"/><rect x="930.33" y="170.75" width="3.48" height="29.25"/><rect x="935.76" y="185.00" width="3.48" height="15.00"/><rect x="946.63" y="199.25" width="3.48" height="0.75"/><rect x="968.37" y="199.25" width="3.48" height="0.75"/><rect x="973.80" y="170.00" width="3.48" height="30.00"/><rect x="979.24" y="186.50" width="3.48" height="13.50"/></g>
+<line class="base" x1="0" x2="1000" y1="200" y2="200"/>
+<line class="cursor" x1="0" x2="0" y1="0" y2="200"/></svg>
+        <span class="ytick" style="top:75%">20</span><span class="ytick" style="top:50%">40</span><span class="ytick" style="top:25%">60</span>
+        <span class="note note-spell" style="left:26.63%">Dry spell, 17 days<i lang="th">ฝนทิ้งช่วง</i></span>
+      </div>
+      <div class="panel-label"><span>Soil water at 15 cm, %</span><span lang="th">ความชื้นในดินที่ 15 ซม.</span></div>
+      <div class="plot plot-soil">
+        <svg class="chart-svg soil" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+<rect class="spell" x="266.3" y="0" width="92.4" height="120"/>
+<rect class="window" x="418.5" y="0" width="581.5" height="120"/>
+<g class="grid"><line x1="0" x2="1000" y1="98.8" y2="98.8"/><line x1="0" x2="1000" y1="63.5" y2="63.5"/><line x1="0" x2="1000" y1="28.2" y2="28.2"/></g>
+<line class="thresh" x1="0" x2="1000" y1="45.9" y2="45.9"/>
+<polyline class="line" points="2.72,112.59 8.15,112.94 13.59,112.94 19.02,106.94 24.46,110.12 29.89,111.18 35.33,108.00 40.76,106.59 46.20,109.76 51.63,112.94 57.07,112.94 62.50,112.94 67.93,112.94 73.37,103.06 78.80,106.24 84.24,109.41 89.67,111.88 95.11,112.94 100.54,112.94 105.98,112.94 111.41,112.94 116.85,112.94 122.28,112.94 127.72,112.94 133.15,112.94 138.59,112.94 144.02,111.18 149.46,111.18 154.89,112.94 160.33,112.94 165.76,112.94 171.20,112.94 176.63,98.82 182.07,101.29 187.50,104.12 192.93,106.59 198.37,109.41 203.80,111.88 209.24,112.94 214.67,69.18 220.11,71.29 225.54,71.29 230.98,74.12 236.41,73.41 241.85,76.24 247.28,61.76 252.72,64.24 258.15,55.41 263.59,39.88 269.02,42.71 274.46,44.47 279.89,47.29 285.33,49.76 290.76,52.59 296.20,55.06 301.63,57.88 307.07,60.35 312.50,63.18 317.93,65.65 323.37,68.47 328.80,70.94 334.24,73.76 339.67,76.24 345.11,79.06 350.54,81.53 355.98,84.35 361.41,78.00 366.85,68.12 372.28,56.47 377.72,58.94 383.15,50.12 388.59,46.24 394.02,49.06 399.46,42.71 404.89,20.47 410.33,28.24 415.76,33.53 421.20,26.82 426.63,27.53 432.07,33.18 437.50,31.06 442.93,35.29 448.37,28.94 453.80,33.18 459.24,17.29 464.67,19.06 470.11,27.53 475.54,12.71 480.98,23.29 486.41,7.06 491.85,7.06 497.28,18.00 502.72,11.29 508.15,22.24 513.59,28.94 519.02,7.06 524.46,7.41 529.89,19.76 535.33,22.59 540.76,7.06 546.20,14.47 551.63,7.06 557.07,7.06 562.50,19.41 567.93,27.88 573.37,33.18 578.80,15.53 584.24,14.82 589.67,24.00 595.11,10.24 600.54,18.35 605.98,26.82 611.41,30.35 616.85,7.06 622.28,12.00 627.72,22.94 633.15,29.65 638.59,34.24 644.02,36.71 649.46,33.18 654.89,22.94 660.33,17.65 665.76,16.94 671.20,25.41 676.63,16.94 682.07,14.47 687.50,7.06 692.93,9.53 698.37,21.18 703.80,7.06 709.24,19.41 714.67,7.06 720.11,19.41 725.54,27.88 730.98,33.18 736.41,35.29 741.85,37.06 747.28,39.53 752.72,42.35 758.15,34.24 763.59,7.06 769.02,19.41 774.46,27.18 779.89,29.29 785.33,33.88 790.76,7.06 796.20,19.41 801.63,27.88 807.07,18.71 812.50,27.18 817.93,7.06 823.37,19.41 828.80,21.53 834.24,29.65 839.67,34.94 845.11,24.00 850.54,30.00 855.98,34.94 861.41,38.12 866.85,41.29 872.28,44.47 877.72,47.65 883.15,50.82 888.59,54.00 894.02,57.18 899.46,60.35 904.89,63.53 910.33,66.71 915.76,45.53 921.20,48.71 926.63,51.88 932.07,42.71 937.50,39.53 942.93,42.71 948.37,45.53 953.80,48.71 959.24,51.88 964.67,55.06 970.11,57.88 975.54,48.35 980.98,45.88 986.41,49.06 991.85,52.24 997.28,55.41"/>
+<line class="cursor" x1="0" x2="0" y1="0" y2="120"/></svg>
+        <span class="ytick" style="top:82.35%">20</span><span class="ytick" style="top:52.94%">30</span><span class="ytick" style="top:23.53%">40</span>
+        <span class="note note-thresh" style="top:38.24%">35 %</span>
+      </div>
+      <div class="months" aria-hidden="true"><span style="left:0.00%">May<i lang="th">พ.ค.</i></span><span style="left:16.85%">Jun<i lang="th">มิ.ย.</i></span><span style="left:33.15%">Jul<i lang="th">ก.ค.</i></span><span style="left:50.00%">Aug<i lang="th">ส.ค.</i></span><span style="left:66.85%">Sep<i lang="th">ก.ย.</i></span><span style="left:83.15%">Oct<i lang="th">ต.ค.</i></span></div>
+      <p class="readout" id="readout" aria-live="polite">Point at the chart, or focus it and use the arrow keys, to read a day.</p>
+    </div>
+    <div class="data-side">
+      <p class="big"><span class="num">1,113</span> mm</p>
+      <p class="big-sub">rain this season, on 87 days. Wettest day 69.9 mm on 18 Sep.</p>
+      <div class="window-status">
+        <p class="ws-head"><span class="swatch" aria-hidden="true"></span>Ready to transplant</p>
+        <p class="ws-date">from <span class="num">17 Jul</span></p>
+        <p class="ws-th" lang="th">ดินพร้อมปักดำ ตั้งแต่ 17 ก.ค.</p>
+        <p class="ws-rule">The rule: soil at 15 cm stays above 35 % for five days in a row. Set your own in the app.</p>
+      </div>
+      <table class="readings">
+        <caption>Last reading, 31 Oct, 18:40</caption>
+        <tr><th scope="row">Air</th><td class="num">27.4 °C</td></tr>
+        <tr><th scope="row">Humidity</th><td class="num">81 %</td></tr>
+        <tr><th scope="row">Pressure</th><td class="num">1,008.6 hPa</td></tr>
+        <tr><th scope="row">Wind</th><td class="num">7 km/h NE</td></tr>
+        <tr><th scope="row">Soil, 15 cm</th><td class="num">38.2 %</td></tr>
+        <tr><th scope="row">Battery</th><td class="num">3.97 V</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="hardware wrap" id="hardware" aria-labelledby="h-hw">
+  <div class="sec-head">
+    <h2 id="h-hw">Twelve parts, pulled apart</h2>
+    <p lang="th" class="th-sub">ชิ้นส่วนทั้ง 12 ชิ้น</p>
+  </div>
+  <figure class="drawing">
+    <div class="sheet">
+      <div class="ticks ticks-x" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <div class="ticks ticks-y" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+      <div class="art">
+        <img src="sf1-exploded.webp" width="1087" height="2678" alt="Exploded axonometric drawing of the SF-1 rain post: solar panel and cup anemometer at the top, wind vane, cross arm, rain gauge, a stack of white saucers as the radiation shield, two lengths of blue PVC pipe with a coupler, the electronics box, a concrete footing and a soil probe.">
+        <svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="axis" x1="48.71" y1="1.25" x2="48.71" y2="97.71"/><line class="move" x1="56.72" y1="65.03" x2="78.91" y2="57.75"/><line class="move" x1="38.23" y1="54.02" x2="13.58" y2="48.97"/><line class="move" x1="61.04" y1="42.20" x2="79.53" y2="23.77"/><line class="move" x1="65.97" y1="82.37" x2="91.86" y2="87.27"/><g class="lead"><line x1="54.10" y1="5.25" x2="63.10" y2="5.25"/><circle cx="54.10" cy="5.25" r="0.45"/><line x1="73.37" y1="7.92" x2="82.37" y2="7.92"/><circle cx="73.37" cy="7.92" r="0.45"/><line x1="19.74" y1="15.41" x2="10.74" y2="15.41"/><circle cx="19.74" cy="15.41" r="0.45"/><line x1="62.27" y1="20.50" x2="71.27" y2="20.50"/><circle cx="62.27" cy="20.50" r="0.45"/><line x1="79.53" y1="23.77" x2="88.53" y2="23.77"/><circle cx="79.53" cy="23.77" r="0.45"/><line x1="13.58" y1="48.97" x2="4.58" y2="48.97"/><circle cx="13.58" cy="48.97" r="0.45"/><line x1="48.71" y1="41.77" x2="39.71" y2="41.77"/><circle cx="48.71" cy="41.77" r="0.45"/><line x1="48.71" y1="57.54" x2="39.71" y2="57.54"/><circle cx="48.71" cy="57.54" r="0.45"/><line x1="78.91" y1="57.75" x2="87.91" y2="57.75"/><circle cx="78.91" cy="57.75" r="0.45"/><line x1="48.71" y1="76.47" x2="39.71" y2="76.47"/><circle cx="48.71" cy="76.47" r="0.45"/><line x1="48.71" y1="91.71" x2="39.71" y2="91.71"/><circle cx="48.71" cy="91.71" r="0.45"/><line x1="91.86" y1="87.27" x2="97.00" y2="87.27"/><circle cx="91.86" cy="87.27" r="0.45"/></g></svg>
+        <span class="balloon" style="left:63.10%;top:5.25%" aria-hidden="true">1</span><span class="balloon" style="left:82.37%;top:7.92%" aria-hidden="true">2</span><span class="balloon" style="left:10.74%;top:15.41%" aria-hidden="true">3</span><span class="balloon" style="left:71.27%;top:20.50%" aria-hidden="true">4</span><span class="balloon" style="left:88.53%;top:23.77%" aria-hidden="true">5</span><span class="balloon" style="left:4.58%;top:48.97%" aria-hidden="true">6</span><span class="balloon" style="left:39.71%;top:41.77%" aria-hidden="true">7</span><span class="balloon" style="left:39.71%;top:57.54%" aria-hidden="true">8</span><span class="balloon" style="left:87.91%;top:57.75%" aria-hidden="true">9</span><span class="balloon" style="left:39.71%;top:76.47%" aria-hidden="true">10</span><span class="balloon" style="left:39.71%;top:91.71%" aria-hidden="true">11</span><span class="balloon" style="left:97.00%;top:87.27%" aria-hidden="true">12</span>
+      </div>
+    </div>
+    <figcaption>SF-1, exploded along each part's mounting axis. Rendered in Blender from the kit's real dimensions.</figcaption>
+  </figure>
+  <div class="parts-wrap"><table class="parts">
+    <caption class="vh">Parts list</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Part</th><th scope="col">Detail</th></tr></thead>
+    <tbody><tr><td class="n">1</td><td><span class="en">Solar panel, 6 V 2 W</span><span class="th" lang="th">แผงโซลาร์เซลล์ 6 V 2 W</span></td><td class="detail">tilted 15° to the south</td></tr><tr><td class="n">2</td><td><span class="en">Cup anemometer</span><span class="th" lang="th">เครื่องวัดความเร็วลมแบบถ้วย</span></td><td class="detail">reed switch, 1 pulse/s = 2.4 km/h</td></tr><tr><td class="n">3</td><td><span class="en">Wind vane</span><span class="th" lang="th">ศรลม</span></td><td class="detail">16 positions, resistor ladder</td></tr><tr><td class="n">4</td><td><span class="en">Cross arm, 20 mm pipe</span><span class="th" lang="th">แขนท่อพีวีซี 20 มม.</span></td><td class="detail">800 mm, glued into the tee</td></tr><tr><td class="n">5</td><td><span class="en">Tipping-bucket rain gauge</span><span class="th" lang="th">เครื่องวัดฝนแบบถังกระดก</span></td><td class="detail">0.3 mm per tip</td></tr><tr><td class="n">6</td><td><span class="en">Radiation shield</span><span class="th" lang="th">ที่บังแดด: จานรองกระถาง 7 ใบ</span></td><td class="detail">7 white plant-pot saucers on M6 rod</td></tr><tr><td class="n">7</td><td><span class="en">Upper mast, 2 in pipe</span><span class="th" lang="th">ท่อพีวีซี 2 นิ้ว ท่อนบน</span></td><td class="detail">900 mm, class 8.5</td></tr><tr><td class="n">8</td><td><span class="en">Straight coupler</span><span class="th" lang="th">ข้อต่อตรง 2 นิ้ว</span></td><td class="detail">solvent-welded</td></tr><tr><td class="n">9</td><td><span class="en">Electronics box, IP65</span><span class="th" lang="th">กล่องกันน้ำ IP65</span></td><td class="detail">ESP32, LoRa, battery, two clamps</td></tr><tr><td class="n">10</td><td><span class="en">Lower mast, 2 in pipe</span><span class="th" lang="th">ท่อพีวีซี 2 นิ้ว ท่อนล่าง</span></td><td class="detail">1,000 mm, 300 mm in the footing</td></tr><tr><td class="n">11</td><td><span class="en">Concrete footing</span><span class="th" lang="th">ฐานปูนหล่อในถัง 20 ลิตร</span></td><td class="detail">cast in a 20 L bucket</td></tr><tr><td class="n">12</td><td><span class="en">Soil moisture probe</span><span class="th" lang="th">หัววัดความชื้นในดิน</span></td><td class="detail">capacitive, 150 mm deep</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="spec wrap" id="spec" aria-labelledby="h-spec">
+  <div class="sec-head">
+    <h2 id="h-spec">What it measures, and how well</h2>
+    <p class="sec-note">Accuracy figures are the sensor makers' datasheet values. Where the kit's own build sets the limit, the figure says estimate.</p>
+  </div>
+  <table class="spec-table">
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Sensor</th><th scope="col">Range</th><th scope="col">Accuracy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rain <span lang="th">ฝน</span></th><td>Tipping bucket, reed switch</td><td class="num">0.3 mm per tip</td><td>±5 % after the 100 mL calibration, estimate</td></tr>
+      <tr><th scope="row">Air temperature <span lang="th">อุณหภูมิ</span></th><td>Sensirion SHT31</td><td class="num">−40 to 125 °C</td><td>±0.2 °C typical</td></tr>
+      <tr><th scope="row">Humidity <span lang="th">ความชื้นอากาศ</span></th><td>Sensirion SHT31</td><td class="num">0 to 100 % RH</td><td>±2 % RH typical</td></tr>
+      <tr><th scope="row">Pressure <span lang="th">ความกดอากาศ</span></th><td>Bosch BMP280</td><td class="num">300 to 1,100 hPa</td><td>±1 hPa</td></tr>
+      <tr><th scope="row">Wind speed <span lang="th">ความเร็วลม</span></th><td>Cup anemometer</td><td class="num">1 pulse/s = 2.4 km/h</td><td>about ±10 %, uncalibrated</td></tr>
+      <tr><th scope="row">Wind direction <span lang="th">ทิศลม</span></th><td>Vane, resistor ladder</td><td class="num">16 positions</td><td>±11.25°</td></tr>
+      <tr><th scope="row">Soil water <span lang="th">ความชื้นในดิน</span></th><td>Capacitive probe v1.2</td><td class="num">0 to 50 % VWC</td><td>±3 % after two-point calibration in your soil, estimate</td></tr>
+    </tbody>
+  </table>
+  <dl class="system">
+    <div><dt>Controller</dt><dd>ESP32-WROOM-32E, asleep between readings</dd></div>
+    <div><dt>Radio</dt><dd>LoRa SX1276, AS923 band, 920–925 MHz</dd></div>
+    <div><dt>Receiver</dt><dd>A second ESP32 in the house serves a page on home Wi-Fi. No cloud account.</dd></div>
+    <div><dt>Power</dt><dd>6 V 2 W panel, CN3065 charger, one 18650 cell, 3,400 mAh</dd></div>
+    <div><dt>Without sun</dt><dd>About 3 weeks, calculated at 4.5 mA average</dd></div>
+    <div><dt>Storage</dt><dd>microSD, one CSV file per day</dd></div>
+    <div><dt>Box</dt><dd>IP65 ABS, 160 × 90 × 200 mm</dd></div>
+    <div><dt>Height</dt><dd>2.0 m to the panel, gauge rim at 1.5 m</dd></div>
+    <div><dt>Licences</dt><dd>CERN-OHL-S-2.0 hardware, MIT firmware, CC BY 4.0 docs</dd></div>
+  </dl>
+</section>
+
+<section class="build" id="build" aria-labelledby="h-build">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-build">Cast it on Saturday, raise it on Sunday</h2>
+      <p lang="th" class="th-sub">หล่อฐานวันเสาร์ ตั้งเสาวันอาทิตย์</p>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n num">1</span><div class="step-t"><h3>Cast the footing</h3><p lang="th">หล่อฐานปูน</p></div><p class="step-need">A 20 L bucket, one bag of premix concrete, the lower mast standing in it as the form.</p><p class="step-time num">40 min + 24 h cure</p></li>
+      <li><span class="step-n num">2</span><div class="step-t"><h3>Cut and glue the pipe</h3><p lang="th">ตัดและทากาวท่อ</p></div><p class="step-need">Hacksaw, PVC solvent cement, one 2 in tee, one coupler, the 20 mm cross arm.</p><p class="step-time num">30 min</p></li>
+      <li><span class="step-n num">3</span><div class="step-t"><h3>Stack the shield</h3><p lang="th">ร้อยจานรองกระถาง</p></div><p class="step-need">Seven white plant-pot saucers, an M6 rod, nuts and 20 mm spacers. White only: colour soaks up sun.</p><p class="step-time num">30 min</p></li>
+      <li><span class="step-n num">4</span><div class="step-t"><h3>Flash the board</h3><p lang="th">แฟลชเฟิร์มแวร์ลงบอร์ด</p></div><p class="step-need">A laptop, a USB cable and the firmware from the repository. One command.</p><p class="step-time num">15 min</p></li>
+      <li><span class="step-n num">5</span><div class="step-t"><h3>Wire the box</h3><p lang="th">เดินสายในกล่อง</p></div><p class="step-need">Screw terminals, two cable glands and the printed wiring card. No soldering.</p><p class="step-time num">60 min</p></li>
+      <li><span class="step-n num">6</span><div class="step-t"><h3>Raise, calibrate, pair</h3><p lang="th">ตั้งเสา ปรับเทียบ จับคู่กับโทรศัพท์</p></div><p class="step-need">A spirit level, 100 mL of water poured slowly into the gauge, and the phone on home Wi-Fi.</p><p class="step-time num">45 min</p></li>
+    </ol>
+    <div class="build-end">
+      <p class="build-files">The kit ships as drawings, firmware, a printed wiring card and a bill of materials, in Thai and English. This page is a design study, so the files are not published.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-mark"><span class="mark-en">SAOFON</span> <span lang="th">เสาฝน</span></p>
+    <p>SAOFON is a fictional project, made to test a design process. The station, its data and its season are imagined. The parts and their datasheet figures are real.</p>
+    <p>Type: Barlow Condensed, IBM Plex Sans Thai, IBM Plex Mono, all SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const D = {"start": "2026-05-01", "rain": [0.0, 0.0, 0.0, 8.7, 0.0, 1.8, 6.0, 4.5, 0.0, 0.0, 0.0, 0.0, 0.0, 12.3, 0.0, 0.0, 0.6, 0.0, 0.0, 0.0, 0.0, 1.8, 0.0, 0.9, 3.0, 0.0, 4.8, 3.0, 0.0, 0.0, 0.0, 0.3, 15.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 43.8, 0.6, 2.4, 0.0, 3.0, 0.0, 16.2, 0.0, 10.8, 17.1, 0.0, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.4, 12.0, 13.5, 0.0, 11.1, 6.0, 0.0, 8.4, 23.4, 0.0, 0.0, 9.3, 4.5, 0.0, 5.1, 0.0, 8.4, 0.6, 18.3, 6.6, 0.0, 18.9, 0.0, 46.8, 15.0, 1.5, 14.7, 0.0, 0.6, 30.3, 11.4, 0.0, 5.1, 22.5, 4.8, 22.8, 33.0, 0.0, 0.0, 0.0, 19.8, 9.6, 0.6, 19.2, 3.3, 0.0, 2.1, 46.2, 7.2, 0.0, 0.0, 0.0, 0.6, 6.0, 12.9, 11.4, 9.0, 0.6, 13.8, 10.8, 59.1, 9.6, 0.0, 49.8, 0.0, 32.1, 0.0, 0.0, 0.0, 1.2, 0.9, 0.0, 0.0, 10.2, 69.9, 0.0, 0.6, 3.3, 0.0, 57.3, 0.0, 0.0, 13.5, 0.0, 32.7, 0.0, 5.7, 0.0, 0.0, 13.2, 1.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 23.1, 0.0, 0.0, 11.7, 6.0, 0.0, 0.3, 0.0, 0.0, 0.0, 0.3, 12.0, 5.4, 0.0, 0.0, 0.0], "soil": [16.1, 16.0, 16.0, 17.7, 16.8, 16.5, 17.4, 17.8, 16.9, 16.0, 16.0, 16.0, 16.0, 18.8, 17.9, 17.0, 16.3, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.0, 16.5, 16.5, 16.0, 16.0, 16.0, 16.0, 20.0, 19.3, 18.5, 17.8, 17.0, 16.3, 16.0, 28.4, 27.8, 27.8, 27.0, 27.2, 26.4, 30.5, 29.8, 32.3, 36.7, 35.9, 35.4, 34.6, 33.9, 33.1, 32.4, 31.6, 30.9, 30.1, 29.4, 28.6, 27.9, 27.1, 26.4, 25.6, 24.9, 24.1, 25.9, 28.7, 32.0, 31.3, 33.8, 34.9, 34.1, 35.9, 42.2, 40.0, 38.5, 40.4, 40.2, 38.6, 39.2, 38.0, 39.8, 38.6, 43.1, 42.6, 40.2, 44.4, 41.4, 46.0, 46.0, 42.9, 44.8, 41.7, 39.8, 46.0, 45.9, 42.4, 41.6, 46.0, 43.9, 46.0, 46.0, 42.5, 40.1, 38.6, 43.6, 43.8, 41.2, 45.1, 42.8, 40.4, 39.4, 46.0, 44.6, 41.5, 39.6, 38.3, 37.6, 38.6, 41.5, 43.0, 43.2, 40.8, 43.2, 43.9, 46.0, 45.3, 42.0, 46.0, 42.5, 46.0, 42.5, 40.1, 38.6, 38.0, 37.5, 36.8, 36.0, 38.3, 46.0, 42.5, 40.3, 39.7, 38.4, 46.0, 42.5, 40.1, 42.7, 40.3, 46.0, 42.5, 41.9, 39.6, 38.1, 41.2, 39.5, 38.1, 37.2, 36.3, 35.4, 34.5, 33.6, 32.7, 31.8, 30.9, 30.0, 29.1, 35.1, 34.2, 33.3, 35.9, 36.8, 35.9, 35.1, 34.2, 33.3, 32.4, 31.6, 34.3, 35.0, 34.1, 33.2, 32.3]};
+  const chart = document.getElementById('chart');
+  const out = document.getElementById('readout');
+  const cursors = chart.querySelectorAll('.cursor');
+  const n = D.rain.length, t0 = new Date(D.start + 'T00:00:00');
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let i = -1;
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    const d = new Date(t0); d.setDate(d.getDate() + i);
+    const x = (i + 0.5) / n * 1000;
+    cursors.forEach(c => { c.setAttribute('x1', x); c.setAttribute('x2', x); c.style.opacity = 1; });
+    out.textContent = d.getDate() + ' ' + M[d.getMonth()] + ': rain ' + D.rain[i].toFixed(1) + ' mm, soil ' + D.soil[i].toFixed(1) + ' %';
+  }
+  chart.addEventListener('pointermove', e => {
+    const r = chart.querySelector('.plot-rain').getBoundingClientRect();
+    show(Math.floor((e.clientX - r.left) / r.width * n));
+  });
+  chart.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show((i < 0 ? n - 1 : i) + (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 7 : 1));
+    }
+  });
+})();
+</script>
+</body>
+</html>

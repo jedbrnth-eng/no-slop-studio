@@ -7,7 +7,7 @@
   blender -b --factory-startup -P scripts/blender_render.py -- --model x.glb --out out/
         [--hdri studio.hdr] [--hdri-strength 1.0] [--hdri-rot 0]
         [--turntable 48] [--res 2048] [--aspect 1:1|4:5|16:9|9:16|3:2]
-        [--engine cycles|eevee] [--samples 128] [--bg "#EDEBE6"] [--transparent]
+        [--engine cycles|eevee] [--samples 128] [--bg "#808080"] [--transparent]
         [--lens 85] [--azimuth 30] [--elevation 12] [--fill 0.8]
         [--look "AgX - Medium High Contrast"] [--exposure 0] [--clay]
         [--lights auto|3point|none] [--shadow 0.7]
@@ -71,7 +71,7 @@ def parse():
     ap.add_argument("--engine", default="cycles", choices=["cycles", "eevee"])
     ap.add_argument("--samples", type=int, default=0, help="0 = engine default (cycles 128, eevee 64)")
     ap.add_argument("--tt-samples", type=int, default=0, help="turntable samples, 0 = 1/4 of hero")
-    ap.add_argument("--bg", default="#EDEBE6")
+    ap.add_argument("--bg", default="#808080", help="backdrop hex; mid grey is the neutral look-dev default, set the brand field for finals")
     ap.add_argument("--transparent", action="store_true", help="only write RGBA outputs")
     ap.add_argument("--lens", type=float, default=85.0)
     ap.add_argument("--azimuth", type=float, default=30.0)

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+/* Hero identity sheet, 2400 x 1600. A workshop wall, not a template grid:
+   tarp-blue field carries the mark, the real painted wall sits beside it, the tarp band cuts across,
+   and the applications hang below on grease like parts on a pegboard. */
+body { width: 2400px; height: 1600px; background: var(--grease); position: relative; overflow: hidden; color: var(--tarp-white); }
+.field { position: absolute; left: 0; top: 0; width: 1500px; height: 880px; background: var(--tarp); }
+.lock { position: absolute; left: 112px; top: 128px; width: 1240px; }
+.concept { position: absolute; left: 116px; top: 660px; width: 1000px; font: 500 34px/1.4 "Bai Jamjuree"; }
+.concept b { font-weight: 700; color: var(--hoist); }
+.kicker { position: absolute; left: 116px; top: 62px; font: 800 30px/1 "Big Shoulders Stencil"; letter-spacing: .1em; color: var(--tarp-white); opacity: .85; }
+.photo { position: absolute; left: 1500px; top: 0; width: 900px; height: 880px; background: url("../mock_wall.jpg") 60% 0 / cover; }
+.cap { position: absolute; font: 800 22px/1.25 "Big Shoulders Stencil"; letter-spacing: .08em; color: var(--zinc); text-transform: uppercase; }
+.photo .cap { left: 24px; bottom: 20px; color: var(--tarp-white); background: rgba(22,24,27,.82); padding: 10px 14px 8px; }
+.band { position: absolute; left: 0; right: 0; top: 880px; height: 48px;
+  background: repeating-linear-gradient(90deg, var(--tarp-white) 0 50px, var(--tarp) 50px 100px); }
+.app { position: absolute; }
+.app img { width: 100%; height: 100%; object-fit: cover; }
+.shutter { left: -30px; top: 990px; width: 900px; height: 650px; overflow: hidden; }
+.shutter img { object-fit: cover; object-position: 0 0; }
+.post { left: 920px; top: 800px; width: 520px; height: 650px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.card1 { left: 1490px; top: 1000px; width: 480px; height: 290px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.card2 { left: 1560px; top: 1320px; width: 480px; height: 290px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.cloth { left: 2010px; top: 990px; width: 420px; height: 330px; background: var(--drum);
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(0,0,0,.06) 0 2px, transparent 2px 6px); }
+.cloth img { position: absolute; left: 50px; top: 72px; width: 300px; height: auto; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.avatar { left: 2120px; top: 1360px; width: 200px; height: 200px; border-radius: 50%; overflow: hidden; }
+.pal { position: absolute; left: 920px; top: 1478px; width: 560px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.pal .row { display: flex; align-items: center; gap: 12px; font: 800 22px/1 "Big Shoulders Stencil"; letter-spacing: .06em; color: var(--tarp-white); margin-bottom: 9px; }
+.pal .sw { width: 40px; height: 22px; flex-shrink: 0; }
+.pal .row span { color: var(--zinc); font-weight: 600; }
+.lab { top: 950px; }
+</style></head><body>
+<div class="field">
+  <div class="kicker">IDENTITY · MOTORBIKE REPAIR + CUSTOM · TALAT NOI, BANGKOK (FICTIONAL)</div>
+  <img class="lock" src="../../out/logo/variants/primary_tarpwhite_hoist.svg">
+  <div class="concept"><b>อู่น้อย, the little garage in the little market.</b> The mark is a chain side-plate: its two pin holes spell OO. The colour is the striped tarp every soi workshop hangs.</div>
+  <div class="cap" style="left:116px; top:812px; color:var(--tarp-white); opacity:.8">Below: shopfront · IG post · card · chest patch · avatar</div>
+</div>
+<div class="photo"><div class="cap">Painted wall sign · mockup on a CC0 photo of Talat Noi by Mussi Katz</div></div>
+<div class="band"></div>
+<div class="app shutter"><img src="../../out/apps/shutter_bay.png"></div>
+<div class="app post"><img src="../../out/apps/ig_post.png"></div>
+<div class="app card1"><img src="../card_front_trim.png"></div>
+<div class="app card2"><img src="../card_back_trim.png"></div>
+<div class="app cloth"><img src="../../out/apps/patch.png"></div>
+<div class="app avatar"><img src="../../out/apps/ig_avatar.png"></div>
+<div class="pal">
+  <div class="row"><i class="sw" style="background:#2D6BB4"></i>TARP <span>REF 10</span></div>
+  <div class="row"><i class="sw" style="background:#E6EFF7"></i>TARP WHITE <span>REF 10</span></div>
+  <div class="row"><i class="sw" style="background:#16181B; outline:2px solid #3C4045"></i>GREASE <span>REF 10</span></div>
+  <div class="row"><i class="sw" style="background:#F7AE2E"></i>HOIST <span>REF 51</span></div>
+  <div class="row"><i class="sw" style="background:#4F5E57"></i>DRUM <span>REF 10 · 44</span></div>
+  <div class="row"><i class="sw" style="background:#8E9690"></i>ZINC <span>REF 10</span></div>
+</div>
+</body></html>

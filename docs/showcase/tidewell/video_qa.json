@@ -1,0 +1,119 @@
+{
+  "overall": "PASS",
+  "videos": [
+    {
+      "file": "out/reel.mp4",
+      "target": "reels",
+      "target_label": "Instagram Reels 9:16",
+      "target_size": "1080x1920",
+      "overall": "PASS",
+      "info": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "duration": 14.0,
+        "vcodec": "h264",
+        "pix_fmt": "yuv420p",
+        "acodec": "aac",
+        "size_mb": 4.86,
+        "rotation": 0,
+        "lufs": -14.0,
+        "lra": 7.7,
+        "true_peak": -2.7,
+        "frame0_words": 3
+      },
+      "checks": [
+        {
+          "check": "probe",
+          "status": "PASS",
+          "value": "h264 yuv420p",
+          "expected": "h264 yuv420p, SAR 1:1, no rotation tag",
+          "detail": ""
+        },
+        {
+          "check": "resolution",
+          "status": "PASS",
+          "value": "1080x1920",
+          "expected": "1080x1920",
+          "detail": ""
+        },
+        {
+          "check": "fps",
+          "status": "PASS",
+          "value": 30.0,
+          "expected": ">= 30, constant",
+          "detail": ""
+        },
+        {
+          "check": "duration",
+          "status": "PASS",
+          "value": 14.0,
+          "expected": "<= 180s",
+          "detail": ""
+        },
+        {
+          "check": "audio",
+          "status": "PASS",
+          "value": "aac 48000Hz 2ch",
+          "expected": "an audio track",
+          "detail": ""
+        },
+        {
+          "check": "loudness",
+          "status": "PASS",
+          "value": -14.0,
+          "expected": "-14.0 +/- 1.5 LUFS",
+          "detail": "LRA 7.7 LU"
+        },
+        {
+          "check": "true-peak",
+          "status": "PASS",
+          "value": -2.7,
+          "expected": "<= -1.0 dBTP",
+          "detail": ""
+        },
+        {
+          "check": "borders",
+          "status": "PASS",
+          "value": "top 0, bottom 0, left 0, right 0 px",
+          "expected": "no bars",
+          "detail": ""
+        },
+        {
+          "check": "black",
+          "status": "PASS",
+          "value": 0,
+          "expected": "no black runs",
+          "detail": ""
+        },
+        {
+          "check": "freeze",
+          "status": "PASS",
+          "value": "0.0s frozen total",
+          "expected": "no frozen run > 2.0s",
+          "detail": ""
+        },
+        {
+          "check": "frame0-text",
+          "status": "PASS",
+          "value": "what's in the",
+          "expected": "<= 8 words, inside the safe zone",
+          "detail": ""
+        }
+      ],
+      "skipped": [],
+      "counts": {
+        "PASS": 11,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "_video": "out/reel.mp4",
+      "_report": "qa/video/01_reel/video_qa.json"
+    }
+  ],
+  "counts": {
+    "PASS": 1,
+    "WARN": 0,
+    "FAIL": 0
+  }
+}

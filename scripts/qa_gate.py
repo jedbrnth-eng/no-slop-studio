@@ -14,7 +14,10 @@ Checks per image (PNG/JPG/WEBP):
                below min-scale x the display size (default 2x; use 1 for exact-size exports)
   upscale      FAIL when the image looks upscaled: the radial FFT power spectrum (centre crop, up to 1024 px)
                drops 0.6 log10 below its fitted power-law slope at frequency fc; estimate = 0.5/fc.
-               FAIL at >=1.3x, WARN at 1.15-1.3x (heavy blur or soft focus reads as upscaled too)
+               FAIL at >=1.3x, WARN at 1.15-1.3x (heavy blur or soft focus reads as upscaled too).
+               With --ui, or on a flat/graphic image (50%+ of neighbouring pixels exactly equal: UI, flat
+               vector art, type on a solid field), the test is unreliable (crisp type and flat fills hold
+               little mid-band power), so >=1.15x is a WARN with the reason, never a FAIL
   violet/neon  WARN when >12% of pixels are AI-default violet/blue-violet, or >8% are neon
                (very high saturation and value); skip with --allow-violet when the brand really uses it
   pure-black   WARN when >25% of pixels are #000-ish (use a tinted near-black)
@@ -37,6 +40,7 @@ Slop signals (scripts/slop_signals.py; WARN unless noted, each with a reason and
   centre       subject centroid within 2% of centre AND left-right mirror similarity 0.85+
   card-grid    three equal cards in a row (the median feature grid), from vertical edge lines
   pure-white   30%+ of the frame is #fff
+  house-default 35%+ warm oatmeal/parchment field (the Claude-style 'tasteful AI' look), clay accent noted
   jpeg-blocks  visible 8x8 compression grid
   sharpen-halo rings on both sides of clean edges (over-sharpened)
   gibberish    tesseract finds confident letter strings that are not words: fake lettering.
@@ -123,6 +127,27 @@ def upscale_factor(img):
     return 1.0
 
 
+# Share of exactly-flat neighbour pairs above which an image counts as flat/graphic (UI, vector art).
+# Photos, renders and upscaled photos sit near 0-0.1; UI screenshots and flat art at 0.5-1.0.
+FLAT_GRAPHIC = 0.5
+
+
+def flat_share(img):
+    """Share of pixels (centre crop, up to 1024 px) whose right and lower neighbours have exactly the
+    same RGB. High on UI, flat vector art and type on solid fields; near zero on photos, even upscaled
+    ones (interpolation never leaves exact plateaus in textured content)."""
+    a = np.asarray(img.convert("RGB"), dtype=np.int16)
+    h, w, _ = a.shape
+    n = min(h, w, 1024)
+    if n < 2:
+        return 0.0
+    y0, x0 = (h - n) // 2, (w - n) // 2
+    c = a[y0:y0 + n, x0:x0 + n]
+    dy = np.abs(np.diff(c, axis=0))[:, :-1].max(axis=2)
+    dx = np.abs(np.diff(c, axis=1))[:-1].max(axis=2)
+    return float(((dx == 0) & (dy == 0)).mean())
+
+
 def hsv_stats(img):
     small = img.convert("RGB")
     small.thumbnail((400, 400))
@@ -197,7 +222,15 @@ def check(path, args, tokens):
     # upscale
     s = upscale_factor(img)
     res["upscale_estimate"] = s
-    if s >= 1.3:
+    flat = flat_share(img)
+    res["flat_share"] = round(flat, 3)
+    graphic = flat >= FLAT_GRAPHIC
+    if s >= 1.15 and (graphic or args.ui):
+        why = (f"flat/graphic image ({flat:.0%} flat pixels)" if graphic else "UI screenshot (--ui)")
+        add("upscale", "WARN", f"spectrum estimate ~{s}x, but this is a {why}: crisp type and flat fills hold "
+            "little mid-band detail, so the estimate is unreliable here and does not block. "
+            "View edges and type at 100% crop; real softness shows as blurred glyph edges.")
+    elif s >= 1.3:
         add("upscale", "FAIL", f"looks upscaled ~{s}x (effective long edge ~{int(long_edge / s)}px). Regenerate or reshoot at size.")
     elif s >= 1.15:
         add("upscale", "WARN", f"possible mild upscale ~{s}x; view at 100% crop")
@@ -285,6 +318,23 @@ def check(path, args, tokens):
     return res
 
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def default_out(paths, cwd=None):
+    """Where reports go without --out: ./qa, unless cwd is this skill's repo root (reports there would land
+    in the repo's own qa/), then next to the first input: a folder's sibling qa/, a file's folder + qa/."""
+    cwd = os.path.abspath(cwd or os.getcwd())
+    if os.path.realpath(cwd) != os.path.realpath(REPO_ROOT):
+        return "qa"
+    first = os.path.abspath(paths[0])
+    base = os.path.dirname(first.rstrip(os.sep)) if os.path.isdir(first) else os.path.dirname(first)
+    out = os.path.join(base, "qa")
+    if os.path.realpath(out) == os.path.realpath(os.path.join(REPO_ROOT, "qa")):
+        raise SystemExit("qa_gate: refusing to write reports into the repo root's qa/; pass --out <job>/qa")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="+")
@@ -299,8 +349,11 @@ def main():
     ap.add_argument("--ui", action="store_true", help="UI screenshots: smooth surfaces are expected (grain is INFO)")
     ap.add_argument("--no-slop", dest="slop", action="store_false", help="skip the slop signals")
     ap.add_argument("--json-only", action="store_true", help="print only the one-line JSON summary")
-    ap.add_argument("--out", default="qa")
+    ap.add_argument("--out", default=None,
+                    help="report folder (default: ./qa, except in the skill's own repo root, where reports go "
+                         "next to the first input: <dir>/../qa for a folder, <file's folder>/qa for a file)")
     args = ap.parse_args()
+    args.out = args.out or default_out(args.paths)
 
     tokens = load_tokens(args.tokens) if args.tokens else None
     files = []
