@@ -39,3 +39,7 @@
   a real room would beat the CC0 laptop.
 - Bowlby One is a good 60s poster grotesque but not a 1966 face; a real Fillmore poster had no "body copy" at all.
 - The slop scores above are for the pre-fix palette.
+
+## NB3 device shot (2026-12-11, round 5b)
+- device_laptop.jpg is now an NB3 gig-bar scene (torn abstract posters, beer, amber/magenta light); deck slide 6 re-shot. slop 0.63 -> 0.55 (still borderline: the orange page dominates). Phone is still CC0.
+- Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.

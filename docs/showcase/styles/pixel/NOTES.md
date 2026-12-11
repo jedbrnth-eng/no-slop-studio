@@ -45,3 +45,7 @@
   glow), but a real photo of the screen would beat it. The NB3 prompt for that is queued.
 - The "applications" slide reuses round-5/6 pieces (CRT banner, amber card) instead of new applications.
 - Deck JPGs show JPEG blocks at q92; the PDF is vector and clean.
+
+## NB3 device shot (2026-12-11, round 5b)
+- device_laptop.jpg is now an NB3 night scene (beige 1984 all-in-one, brass lamp) with the 1440 page (4:3 top crop) on its CRT; shown on deck slide 7. slop 0.89 -> 0.05. device_phone.jpg is still the CC0 stock phone (slide 6).
+- Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.
