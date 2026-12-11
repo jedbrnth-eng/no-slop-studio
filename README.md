@@ -1,4 +1,4 @@
-<h1><img src="docs/brand/banner@2x.png" width="100%" alt="No-Slop Studio. Nothing ships until it passes the gauge. A design-studio skill for AI coding agents."></h1>
+<h1><img src="docs/brand/banner@2x.png" width="100%" alt="No-Slop Studio as tarot card XXII: a deadpan hooded fool pours a bowl of slop out of a red frame, palm up to refuse it. Title box: NO SLOP. Upright: taste. Reversed: slop."></h1>
 
 An agent skill that makes your AI work like a small design studio instead of a prompt box. It pulls real,
 licensed references, picks a named idea, builds the thing with real type and real light, then has to pass
@@ -6,8 +6,69 @@ scripted gates and a scored crit before it is allowed to show you anything.
 
 Works with Claude Code, Hermes Agent, Codex and any agent that reads `SKILL.md` skills.
 
-The mark and banner above were made by running the skill on itself: refs, board, crit log and files in
-[`docs/brand/`](docs/brand/BRAND.md).
+The card above is the studio's own logo, made by running the skill on itself. The major arcana stop at XXI; this
+is card XXII, a deadpan fool pouring the slop out of the frame. The figure is a generated linocut drawing, reduced
+to five inks, re-printed in code and traced; the type is Young Serif (OFL). Idea, inks, crit log, credits and the
+honest status (outside crit still owed) are in
+[`docs/brand/`](docs/brand/BRAND.md). The previous snap-gauge identity is archived in
+[`docs/brand/archive/snap-gauge/`](docs/brand/archive/snap-gauge/BRAND.md).
+
+## Runner-up: the collage identity
+
+<img src="docs/brand/alt-collage/banner@2x.png" width="100%" alt="no slop with a glass eye bead for the o, over a teal collage of CC0 museum scraps, with typed strips reading Wards off the average.">
+
+The eye that wards off slop: the o in "no" is a glass eye bead, and every scrap around it is a CC0 object from The
+Met, the Cleveland Museum of Art or Cooper Hewitt, cut and printed in code, with nothing generated. Banner, wordmark,
+emblem, logo sheet and per-object credits are in [`docs/brand/alt-collage/`](docs/brand/alt-collage/README.md).
+
+## Same studio, eight looks
+
+The skill was also given one brief eight times: a landing page and an 8-slide deck for
+No-Slop Studio itself, each in a different world. Each folder in
+[`docs/showcase/styles/`](docs/showcase/styles) has the cover, the landing page (desktop and phone), the device
+shot, a contact sheet of the deck, the plan and the notes with QA numbers. The weak spot under each one is copied
+from its own notes.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/showcase/styles/groovy/"><img src="docs/showcase/styles/groovy/cover.jpg" alt="noslop in a soft 70s serif, cream on chocolate brown"></a><br>
+<b>Groovy 70s.</b> "Taste is a thing you collect": a record shop in late sun, the method set as the back of the sleeve.<br>
+<sub>Weak spot: Fraunces Soft sits close to the Cooper Black look retro templates overuse.</sub></td>
+<td width="50%" valign="top"><a href="docs/showcase/styles/blackletter/"><img src="docs/showcase/styles/blackletter/cover.jpg" alt="noslop in white blackletter on black"></a><br>
+<b>Blackletter streetwear.</b> "Wear the rule": sold like a drop, the four rules sewn in as a care label.<br>
+<sub>Weak spot: blackletter on a black hoodie is still the genre's median move.</sub></td>
+</tr>
+<tr>
+<td valign="top"><a href="docs/showcase/styles/tag/"><img src="docs/showcase/styles/tag/cover.jpg" alt="noslop as a black marker tag on white"></a><br>
+<b>Graffiti tag.</b> "Study everything. Bite nothing": the street's rule about copying is the skill's rule.<br>
+<sub>Weak spot: the tag still fails OCR, and a generated tag has no writer behind it.</sub></td>
+<td valign="top"><a href="docs/showcase/styles/psych/"><img src="docs/showcase/styles/psych/cover.jpg" alt="noslop warped into a plum circle on orange, beside the line Loud is fine. Unreadable isn't."></a><br>
+<b>Liquid 60s.</b> "Loud is fine. Unreadable isn't": the warped mark never appears without the name in plain type.<br>
+<sub>Weak spot: the mark fails OCR and is a purple blob at 16 px.</sub></td>
+</tr>
+<tr>
+<td valign="top"><a href="docs/showcase/styles/pixel/"><img src="docs/showcase/styles/pixel/cover.jpg" alt="noslop in hand-placed black pixels on white: Every pixel placed on purpose."></a><br>
+<b>Pixel.</b> 63 hand-placed pixels on a 9-row grid; the page is a lit 1-bit 1984 Mac screen, no amber glow.<br>
+<sub>Weak spot: a pixel logo is still the expected answer for a tool for coding agents.</sub></td>
+<td valign="top"><a href="docs/showcase/styles/proof/"><img src="docs/showcase/styles/proof/cover.jpg" alt="A proof sheet: the line Elevate your workflow struck through in red pen, then Most of it gets crossed out."></a><br>
+<b>Proof sheet.</b> "Most of it gets crossed out": the red pen is the crit gate, made visible.<br>
+<sub>Weak spot: big black grotesk on pale paper is close to the type-poster median.</sub></td>
+</tr>
+<tr>
+<td valign="top"><a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/cover.jpg" alt="Red noslop masthead with a pencil for the l, a blue and white robot holding a red pencil"></a><br>
+<b>Newtype, 1993.</b> A 90s anime magazine where every frame is sent back in red pencil until it's right.<br>
+<sub>Weak spot: the robot is generated then traced, and it sits too close to Gundam; it would need redrawing before
+any public use. The Japanese copy is OCR-checked only, not checked by a native reader.
+<a href="docs/showcase/styles/newtype/identity.jpg">Logo sheet</a>.</sub></td>
+<td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover.jpg" alt="Collage on teal: a glass eye bead, a marble head cut-out and typed strips reading Wards off the average."></a><br>
+<b>Collage.</b> "Wards off the average": every scrap a CC0 museum object, no generated pixels.<br>
+<sub>Weak spot: the emblem reads as a bullseye at 16 px and the head cut-out is soft at 100%.
+<a href="docs/showcase/styles/collage/identity.jpg">Logo sheet</a> · <a href="docs/brand/alt-collage/README.md">runner-up identity</a>.</sub></td>
+</tr>
+</table>
+
+Across all eight, the device shots (stock laptop top-down, white-sweep phone) are the weakest frames. The tarot
+card's own logo sheet is [`docs/brand/presentation.jpg`](docs/brand/presentation.jpg).
 
 ## Six jobs, start to finish
 
@@ -344,7 +405,8 @@ A bug fix gets no moodboard; a rebrand gets the whole loop.
 - Gates catch measurable habits, not taste. A clean QA report on a dull idea is still a dull idea.
 - Museum and Commons search is keyword search over catalogue text. Expect to throw most results away.
 - Logged-out inspiration sites change without notice. The site table above was checked live in December 2026.
-- Thai copy written by the agent needs a native reader before it goes public.
+- Thai copy written by the agent needs a native reader before it goes public. The same goes for the Japanese on
+  the Newtype style page, which is OCR-checked only.
 
 ## Tests
 
@@ -353,7 +415,7 @@ uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --w
   python -m pytest tests -q
 ```
 
-274 tests, all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
+383 tests (1 skipped here), all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
 
 ## Credits
 

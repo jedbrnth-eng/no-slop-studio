@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">No-Slop Studio</title>
+  <!-- App icon / avatar: the mark on gauge-yellow #E5B638 (ref 10). Square tile; platforms apply their own mask.
+       Every edge sits on a 64-unit grid, so the 16 px favicon renders on whole pixels (features 2 px or more). -->
+  <rect width="512" height="512" fill="#E5B638"/>
+  <path fill="#0A1112" d="M64 448V160C64 107 107 64 160 64H352C405 64 448 107 448 160V448H368L320 400V192H192V400L144 448Z"/>
+  <rect x="256" y="192" width="64" height="128" fill="#C32025"/>
+</svg>
