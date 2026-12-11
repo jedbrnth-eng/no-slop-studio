@@ -44,3 +44,7 @@
   are drawn.
 - "Proof" and "pixel" share the w2 photo history; this page uses the Swiss mark so the two read as different
   styles, but the w2 image still shows the pixel mark as the kept one.
+
+## NB3 device shot (2026-12-11, round 5b)
+- device_laptop.jpg is now an NB3 print-shop table scene (blank proofs, red pens, loupe, overcast window light); deck slide 6 re-shot. slop 0.30 -> 0.13; slide 6 0.53 -> 0.39. Phone is still the CC0 stock phone.
+- Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.

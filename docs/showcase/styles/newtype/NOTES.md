@@ -39,3 +39,7 @@
 - The masthead itself scores 0.80 generic in brand7 (the real Newtype masthead scores 0.75 on the same bank).
   The page says so in the gate section.
 - Japanese is OCR-checked, not native-checked.
+
+## NB3 device shot (2026-12-11, round 5b)
+- device_laptop.jpg is now an NB3 1990s anime-studio desk (blank-cover magazines, pencil mug, fluorescent + lamp), page at 4:3; deck slide 6 re-shot. slop 0.90 -> 0.29; slide 6 0.49 -> 0.10. Phone still CC0. IP FLAG: the traced robot cel (art-robot-cel.svg, from an mflux draft) reads close to Gundam (white/blue/red armour, face mask, head fin); not quick-fixable by recolour, needs new art (N1 prompt in NB3_QUEUE_r5.md or a commissioned cel) before public use.
+- Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.

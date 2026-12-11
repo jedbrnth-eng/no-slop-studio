@@ -40,3 +40,7 @@
 - Mobile hero scores generic: stacked strips over a big round emblem is the common "zine" phone layout.
 - The lockup scores 0.86 generic in brand7 and the page says so; the emblem carries the brand, not the wordmark.
 - Device shots (stock laptop top-down, white-sweep phone) are the weakest frames in every style; NB3 C1/C2 queued.
+
+## NB3 device shot (2026-12-11, round 5b)
+- device_phone.jpg is now an NB3 hand-held phone over teal felt with museum postcards, notch restored over the page; deck slide 6 re-shot. slop 0.63 -> 0.47 (verdict now 'generic' under the poster discipline). device_laptop.jpg (CC0 overhead MacBook, 0.80) not replaced; slide 6 0.55 -> 0.56. Note the page footer says 'No generated pixels': true of the page, not of this device scene.
+- Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.
