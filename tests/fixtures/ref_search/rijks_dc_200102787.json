@@ -1,0 +1,60 @@
+{
+ "@context": {
+  "@vocab": "http://purl.org/dc/terms/"
+ },
+ "@id": "https://id.rijksmuseum.nl/200102787",
+ "@type": "PhysicalResource",
+ "type": {
+  "@id": "https://id.rijksmuseum.nl/220951",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "photograph"
+   },
+   {
+    "@language": "nl",
+    "@value": "foto"
+   }
+  ]
+ },
+ "coverage": {
+  "@id": "https://id.rijksmuseum.nl/2301668",
+  "title": "Shanghai"
+ },
+ "creator": {
+  "@id": "https://id.rijksmuseum.nl/21050778",
+  "title": [
+   "Vincent Mentzel",
+   "Vincent Samuel Mentzel"
+  ]
+ },
+ "date": "1973-12",
+ "format": {
+  "@id": "https://id.rijksmuseum.nl/2204201",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "baryta paper"
+   },
+   {
+    "@language": "nl",
+    "@value": "barietpapier"
+   }
+  ]
+ },
+ "identifier": "NG-2011-18-18-36",
+ "relation": {
+  "@id": "https://iiif.micr.io/hBftI/full/max/0/default.jpg",
+  "type": {
+   "@id": "http://purl.org/dc/dcmitype/Image"
+  }
+ },
+ "rights": {
+  "@id": "https://rightsstatements.org/vocab/InC/1.0/"
+ },
+ "subject": {
+  "@id": "https://id.rijksmuseum.nl/21066200",
+  "title": "Vladimir Iljitsj Lenin"
+ },
+ "title": "Poster van Vladimir Lenin in Shanghai"
+}

@@ -1,0 +1,65 @@
+{
+ "@context": {
+  "@vocab": "http://purl.org/dc/terms/"
+ },
+ "@id": "https://id.rijksmuseum.nl/20015956",
+ "@type": "PhysicalResource",
+ "type": {
+  "@id": "https://id.rijksmuseum.nl/2208",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "painting"
+   },
+   {
+    "@language": "nl",
+    "@value": "schilderij"
+   }
+  ]
+ },
+ "creator": {
+  "@id": "https://id.rijksmuseum.nl/2102476",
+  "title": "Gerrit Willem Dijsselhof"
+ },
+ "date": "1890 - 1922",
+ "description": "Tulpenvelden. Gezicht over tulpenvelden in de Bollenstreek. In de verte enkele arbeiders, aan de horizon windmolens.",
+ "format": [
+  {
+   "@id": "https://id.rijksmuseum.nl/220116",
+   "title": [
+    {
+     "@language": "en",
+     "@value": "panel"
+    },
+    {
+     "@language": "nl",
+     "@value": "paneel"
+    }
+   ]
+  },
+  {
+   "@id": "https://id.rijksmuseum.nl/2209",
+   "title": [
+    {
+     "@language": "en",
+     "@value": "oil paint (paint)"
+    },
+    {
+     "@language": "nl",
+     "@value": "olieverf"
+    }
+   ]
+  }
+ ],
+ "identifier": "SK-A-2890",
+ "relation": {
+  "@id": "https://iiif.micr.io/KGCgR/full/max/0/default.jpg",
+  "type": {
+   "@id": "http://purl.org/dc/dcmitype/Image"
+  }
+ },
+ "rights": {
+  "@id": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "title": "Tulpenvelden"
+}

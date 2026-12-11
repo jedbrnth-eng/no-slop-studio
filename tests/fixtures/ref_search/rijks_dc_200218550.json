@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "@vocab": "http://purl.org/dc/terms/"
+ },
+ "@id": "https://id.rijksmuseum.nl/200218550",
+ "@type": "PhysicalResource",
+ "type": {
+  "@id": "https://id.rijksmuseum.nl/22040",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "print"
+   },
+   {
+    "@language": "nl",
+    "@value": "prent"
+   }
+  ]
+ },
+ "creator": {
+  "@id": "https://id.rijksmuseum.nl/2102971",
+  "title": "Willem van Leen"
+ },
+ "date": "1804",
+ "description": "Bloemenstudie van een tulp en een iris, links vliegt een vlinder. De prent maakt deel uit van een serie prenten met voorstellingen van diverse bloemen.",
+ "format": {
+  "@id": "https://id.rijksmuseum.nl/22020",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "paper"
+   },
+   {
+    "@language": "nl",
+    "@value": "papier (materiaal)"
+   }
+  ]
+ },
+ "identifier": "RP-P-1936-365",
+ "relation": {
+  "@id": "https://iiif.micr.io/gcvyL/full/max/0/default.jpg",
+  "type": {
+   "@id": "http://purl.org/dc/dcmitype/Image"
+  }
+ },
+ "rights": {
+  "@id": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "title": "Tulp en iris"
+}
