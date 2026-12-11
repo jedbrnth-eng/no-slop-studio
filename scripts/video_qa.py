@@ -360,7 +360,33 @@ def main():
     return finish(args, tgt, checks, skipped, info)
 
 
+def draft_music(video):
+    """Return a reason when the video carries an unlicensed song (music.py mark), else ''."""
+    if ".DRAFT." in os.path.basename(video):
+        return "file name marks it DRAFT"
+    d = os.path.dirname(os.path.abspath(video))
+    for folder in (d, os.path.dirname(d)):
+        p = os.path.join(folder, "provenance.json")
+        if not os.path.isfile(p):
+            continue
+        try:
+            with open(p, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except Exception:
+            continue
+        items = data.get("items", []) if isinstance(data, dict) else data
+        for e in items if isinstance(items, list) else []:
+            f = str(e.get("file", "")) if isinstance(e, dict) else ""
+            if f and os.path.basename(f) == os.path.basename(video) and str(e.get("status", "")).upper() == "DRAFT":
+                return "provenance marks it DRAFT"
+    return ""
+
+
 def finish(args, tgt, checks, skipped, info):
+    why = draft_music(args.video)
+    if why:
+        add(checks, "music-licence", "WARN", "DRAFT", "song attached in-platform when posting",
+            why + ": it has an unlicensed song baked in; preview only, post with the platform's audio library")
     statuses = [c["status"] for c in checks]
     overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
     rep = {"file": os.path.abspath(args.video), "target": args.target, "target_label": tgt["label"],

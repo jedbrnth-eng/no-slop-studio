@@ -57,8 +57,8 @@ t = np.arange(N) / SR
 music = load("572781")[:N]
 music_lp = lowpass("572781", 900)[:N]
 # blend: 1 = full band, 0 = low-passed
-full = ramp(t, [(0, 0), (5.98, 0), (6.0, 1), (12.8, 1), (13.9, 0), (14, 0)])
-level_db = ramp(t, [(0, -7), (3.9, -6), (4.0, -8), (5.45, -9), (5.5, -60), (5.98, -60), (6.0, 0), (12.8, 0), (14, -7)])
+full = ramp(t, [(0, 0), (5.98, 0), (6.0, 1), (13.0, 1), (13.9, 0), (14, 0)])
+level_db = ramp(t, [(0, -7), (3.9, -6), (4.0, -8), (5.45, -9), (5.5, -60), (5.98, -60), (6.0, 0), (13.0, 0), (14, -7)])
 g = 10 ** (level_db / 20)
 mus = (music * full[:, None] + music_lp * (1 - full[:, None])) * g[:, None]
 
@@ -71,6 +71,9 @@ x, o = clip(paper, 27.5, 0.85, fade_out=0.25); place(sfx, x, o, 4.0, -5)     # t
 x, o = clip(snap, 0.0, 0.36, fade_out=0.06); place(sfx, x, o, 5.0, -4)       # snaps shut (sticky)
 x, o = clip(rip, 0.4, 1.15, fade_out=0.35); place(sfx, x, o, 6.0, 0)         # DROP: the pod tears open
 x, o = clip(paper, 42.95, 0.22, fade_out=0.1); place(sfx, x, o, 13.86, -9)   # halves meet again (loop)
+# v2: the three paper wipes (8.0 / 11.5 / 13.0) each get a short paper slide, peaking as the sheet covers the frame
+for (src_t, tt, gdb) in ((9.1, 7.38, -8), (5.7, 10.88, -8), (16.75, 12.88, -10)):
+    x, o = clip(paper, src_t, 0.34, fade_in=0.03, fade_out=0.12); place(sfx, x, o, tt, gdb)
 # normalise SFX peak to the music's body so the burst is the loudest event
 mpk = np.abs(mus[int(6 * SR):int(12 * SR)]).max()
 sfx *= (mpk * 1.25) / max(1e-9, np.abs(sfx).max())

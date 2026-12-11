@@ -28,7 +28,11 @@ QA report, provenance, credits and the source files, so you can check every clai
 - **Aesthetic:** atlas 38, Thai street signage.
 - **Palette:** livery yellow and green sampled from ref 41 (*Thai Taxi*, Peter Zoon, CC BY 2.0), taxi pink from
   ref 40 (*Pink Taxi*, same photographer), cobalt and gold from ref 43 (a benjarong bowl, CC BY 4.0).
-- **Result:** `studio.py status` SHIPPABLE, image gate 13/13 PASS, final crit round 4 on every line.
+- **Result:** `studio.py status` SHIPPABLE, image gate PASS with 0 warnings, house-default 0%.
+- **Second opinion, unedited:** a different model family (Gemini) critiqued the final poster three times and never
+  scored it above 2.7 on average (craft and originality stuck at 2). Its standing asks were real photography and an
+  opened tier full of crispy pork. Our own crit said 4. Both are in CRIT.md, and that gap is why the skill now
+  makes an outside crit mandatory for anything public.
 
 **What happened to v1.** The first version scored colour 5 in our own crit. The owner looked at it and said the
 colour scheme "seems a bit Claude like". He was right: cream paper, a rust serif numeral and mono micro-caps is the
@@ -40,6 +44,8 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 ### HOTLINE · สายด่วน, late-night street-food delivery app
 
 <img src="docs/showcase/hotline/hero.jpg" width="800" alt="HOTLINE: three dark mobile screens on a backdrop of coloured tarp roofs">
+
+<img src="docs/showcase/hotline/preview.gif" width="300" alt="HOTLINE screens sliding past: feed, vendor menu, live tracking">
 
 - **Medium:** app UI, three iPhone screens (home, stall menu, live tracking) at 390 × 844 @2x, built in real
   HTML/CSS and shot headless with Playwright.
@@ -90,6 +96,8 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 
 <img src="docs/showcase/slabcast/hero.jpg" width="800" alt="SAOFON landing page: a technical drawing of a rain post built from blue PVC pipe, desktop and phone">
 
+<img src="docs/showcase/slabcast/preview.gif" width="480" alt="SAOFON season chart: a pointer sweeps across daily rain and soil moisture with a live readout">
+
 - **Medium:** responsive landing page, HTML and CSS, 360 to 1440 px, Thai and English. The product drawing is a
   procedural Blender model with Freestyle lines; its anchor points are exported to the HTML callouts.
 - **Idea:** the landing page is the kit's drawing sheet. A season of sample rain and soil data ends in one green
@@ -103,7 +111,9 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 
 ### SOUR SOI, a 14-second reel for a tamarind soda
 
-<a href="docs/showcase/tidewell/reel.mp4"><img src="docs/showcase/tidewell/hero.jpg" width="800" alt="SOUR SOI reel still: a cut-paper tamarind pod opening on a rose field, the can inside"></a>
+<a href="docs/showcase/tidewell/reel.mp4"><img src="docs/showcase/tidewell/preview.gif" width="360" alt="SOUR SOI reel, 6 s preview: a cut-paper tamarind pod strains, bursts on the drop and reveals the can"></a>
+
+<img src="docs/showcase/tidewell/hero.jpg" width="800" alt="SOUR SOI reel: hook, burst and payoff frames">
 
 [Watch the reel (MP4, 14 s, 1080 × 1920, sound on)](docs/showcase/tidewell/reel.mp4)
 
@@ -114,8 +124,10 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Palette:** rose field from ref 25 (Polish *wycinanki* paper cuts, 1924, public domain); pod cinnamon and pulp
   brown from ref 09 (*Tamarind fruits*, Ivar Leidus, CC BY-SA 4.0); can maroon and sugar from ref 44 (tamarind
   candies, debbietingzon, CC BY 2.0).
-- **Result:** SHIPPABLE; `video_qa --target reels` PASS: 1080 × 1920, 30 fps, -14.0 LUFS, true peak -2.7 dBTP,
-  no borders, no black first frame, no freezes. Crit round 2 scored 4 on every line. Build steps are in
+- **Result:** SHIPPABLE; `video_qa --target reels` PASS 11/11: 1080 × 1920, 30 fps, -14.1 LUFS, true peak
+  -2.4 dBTP, 4.7 MB, seamless loop. The outside crit (Gemini, three rounds) averaged 2.4 to 2.6: it wants the burst
+  inside the first 3 seconds, which means re-cutting to a different track. That is exactly what `music.py` is for, and
+  it is the next pass. Build steps are in
   [`README.md`](docs/showcase/tidewell/README.md) in that folder.
 
 ## How it works
@@ -208,20 +220,54 @@ uv run scripts/ref_search.py --list
 uv run scripts/ref_search.py --query "risograph poster" --source openverse,commons --limit 6 --out jobs/x/refs
 ```
 
-**Look-only inspiration, through `studio.py inspo pull`.** A logged-out headless Chromium opens one public search
-page per site, scrolls twice and keeps the largest result images with a link to the shot or project. Hard cap of 20
-per site, no accounts, no cookies.
+**Look-only inspiration, through `studio.py inspo`.** The site list lives in `scripts/data/inspo_sites.json`, and
+`inspo doctor` re-checks every site live. Checked 2026-12-10, logged out, headless:
 
-| Site | Logged-out result |
+| Route | Sites |
 |---|---|
-| Dribbble, Are.na, Cosmos, Fonts In Use | linked results |
-| Behance | answers 403 but still renders gallery results |
-| Pinterest | renders gated pins with no `/pin/` links, so it usually returns 0 and the script says so |
-| Savee, Mobbin, Awwwards | login wall or 403; `studio.py inspo links --query "..."` prints the search URLs so you can open them in your own browser |
+| Search page in a headless browser | Dribbble, Behance, Are.na, Cosmos, Fonts In Use, Savee (some queries), Refero, Packaging of the World, Brand New, ArtStation, Designspiration |
+| The site's own RSS feed | The Dieline, BP&O, Minimal Gallery |
+| Public API | Sketchfab |
+| Pinterest (opt-in, `--site pinterest`) | public board pins with the outbound source link, board RSS, `--board <url>` for boards you found, `--cdp`/`--profile` to read through your own logged-in browser, or the official API v5 with your own `PINTEREST_TOKEN` |
+| Links you open yourself (`inspo links`) | Mobbin, Page Flows, Nicelydone (login); Awwwards (403); Land-book, One Page Love, Vimeo, Flickr (robots.txt); Godly, Typewolf, It's Nice That, Abduzeedo and others with no usable search page |
+
+```bash
+uv run scripts/studio.py inspo pull --query "coffee packaging" --discipline packaging --limit 5 --out jobs/x/refs
+uv run scripts/studio.py inspo pull --query "risograph poster" --site pinterest --limit 10 --out jobs/x/refs
+uv run scripts/studio.py inspo import ~/Desktop/saved-pins --out jobs/x/refs     # your own screenshots and pins
+uv run scripts/studio.py inspo doctor
+```
+
+Every pull drops ads, promo and category tiles, images under 400 px, blank placeholders and near-duplicates, keeps
+the link to the item page, and records the maker separately from whoever reposted it. It waits at least a second
+between requests, never retries, stops on a 429, caps at 20 per site and respects robots.txt on the automatic routes.
+Pinterest's terms forbid automated access without permission, so it is opt-in and capped; the official API only reads
+your own account.
 
 Look-only means look-only. These refs are saved as `kind: "look-only"`, they can teach a lesson but never supply
-pixels, `board --public` leaves them off anything you publish, and `status` counts them separately. If a site
-serves a login wall or a captcha, the script reports it and moves on; it never tries to get around a block.
+pixels or palette tokens, `board --public` leaves them off anything you publish, and `status` counts them for at most
+a third of the minimum and never as a source family. If a site serves a login wall or a captcha, the script reports
+it and moves on; it never tries to get around a block.
+
+**Competitors.** `scripts/competitors.py find --niche "thai coffee roaster"` lists the leaders in a niche, and
+`teardown <urls> --out jobs/x/` screenshots them and measures palette, fonts and layout rhythm into TEARDOWN.md. The
+agent then writes why each one works, the lesson worth stealing and the gap nobody has taken. Brand and L-size jobs
+start here.
+
+**Music.** `scripts/music.py` picks songs from evidence instead of vibes:
+
+- `trends` reads charts that work logged out: Tokchart (TikTok), Apple Music, Spotify and YouTube via kworb, and
+  YouTube hashtag Shorts through yt-dlp.
+- `search --vibe "70s funk" --niche "thai street food"` reads what the top videos in that niche actually use, ranked
+  by how often a sound appears and how many views it pulled.
+- `analyze` finds BPM, the beat grid and the drops and writes beats.json, so cuts land on the music.
+- If the Instagram **Edits** desktop app has its automation server on, `music.py sources` sees it and the agent adds
+  the chosen song from Instagram's licensed library. It is never required.
+
+Copyrighted songs are for choosing and beat-syncing only. The post gets its song from the platform's own library,
+which is what licenses it. An export with the song baked in is renamed `.DRAFT.mp4`, `music.py check` exits 1 and
+`video_qa` warns. Business accounts and ads use the commercial libraries or CC0 / CC BY tracks (`music.py licensed`:
+Free Music Archive, ccMixter).
 
 **Synthetic refs.** When a board is thin, `studio.py gen ... --synthetic-ref jobs/x/refs` makes style frames and
 material studies through one router: Nano Banana (Gemini API or the `agy` CLI), NVIDIA FLUX, Hugging Face Spaces,
@@ -302,7 +348,7 @@ uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --w
   python -m pytest tests -q
 ```
 
-211 tests, all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
+274 tests, all offline. Tests that need ffmpeg, tesseract or Playwright skip themselves when those are missing.
 
 ## Credits
 

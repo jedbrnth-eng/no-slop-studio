@@ -20,6 +20,12 @@ Each playbook gives the deliverables a real studio ships for that discipline, th
 - **Process:** write the beat sheet first (hook at 0-1 s, payoff, send trigger). One style pack. Every graphic is tied to a word or beat. Caption placement is chosen shot by shot, off faces.
 - **Checks:** frame 0 reads in 1 second on a phone; platform-safe zones; no borders or watermarks; audio levels; the QA gate on the exported frames.
 
+## Poster, cover and thumbnail
+
+- **Deliverables:** the master at print or feed size, crops per placement (4:5, 9:16, 1:1, 320 px thumbnail), and a print PDF if it's printed.
+- **Process:** the idea sheet first (`art-direction.md`); one dominant element at least 3x the next; type set over the image in a layout engine, on space the composition left for it.
+- **Checks:** three reading distances (across the street: the idea; arm's length: what, when, where; close: the detail); readable at 320 px wide; stacked-script headroom (`localisation.md`); bleed and safe zone when printed.
+
 ## Photo and generated imagery
 
 - **Deliverables:** the hero image plus 2-3 alternates, crops per placement, and a provenance file if anything is generated.

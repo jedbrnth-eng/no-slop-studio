@@ -19,12 +19,27 @@ body{position:relative;font-family:Kanit;color:#440A17}
 #s5{top:274px}
 #s5 .in{padding-top:10px;padding-bottom:14px}
 .rose{color:#CF4761}
+.th1{font-weight:600;font-size:52px;line-height:1.3;margin-top:2px}
+/* r3 end card (ext. crit: let the can own the logo; Thai first; clear of the caption zone): the Thai name as the
+   big cut slip, the handle on a maroon tab, landing on the 11.0 s wipe beat by beat (11.05-12.8 s) */
+.end{left:70px}
+#e1{top:300px}
+#e1 .in{rotate:-1.2deg;padding:6px 34px 18px 26px}
+#e1 .k{font-weight:600;font-size:46px;line-height:1.2;margin-bottom:14px}
+#e1 .n{font-weight:900;font-size:172px;line-height:1.18;letter-spacing:-.01em;color:#440A17}
+#e3{top:612px;left:92px;filter:drop-shadow(6px 8px 0 rgba(60,6,18,.3))}
+#e3 .in{background:#440A17;color:#E4DCBB;padding:8px 24px 12px 20px;rotate:1deg}
+#e3 .h{font-weight:600;font-size:48px;line-height:1.2}
+/* r3 send trigger, Thai first */
+#s5 .t{font-weight:900;font-size:70px;line-height:1.34}
 </style></head><body>
-<div class="slip" id="s1"><div class="in"><div class="row"><span class="s">what's in the</span><span class="b rose">pod?</span></div></div></div>
+<div class="slip" id="s1"><div class="in"><div class="row"><span class="s">what's in the</span><span class="b rose">pod?</span></div><span class="th1">ในฝักมีอะไร?</span></div></div>
 <div class="slip" id="s2"><div class="in"><div class="row"><span class="s">sour, sticky,</span><span class="b">stubborn.</span></div></div></div>
 <div class="slip" id="s3"><div class="in"><div class="row"><span class="s">nope.</span><span class="b">too sticky.</span></div></div></div>
 <div class="slip" id="s4"><div class="in"><div class="row"><span class="s">sparkling</span><span class="b rose">tamarind</span></div><span class="s">soda &middot; 330 ml &middot; made in Bangkok</span></div></div>
-<div class="slip" id="s5"><div class="in"><span class="s">for the friend who</span><span class="b m">salts their <span class="rose">fruit.</span></span></div></div>
+<div class="slip end" id="e1"><div class="in"><span class="k">sparkling tamarind · SOUR SOI</span><span class="n">มะขาม<span class="rose">โซดา</span></span></div></div>
+<div class="slip end" id="e3"><div class="in"><span class="h">@soursoi.bkk</span></div></div>
+<div class="slip" id="s5"><div class="in"><span class="t">แท็กเพื่อน<br>สายจิ้ม<span class="rose">พริกเกลือ</span></span><span class="s">for the friend who salts their fruit.</span></div></div>
 <script>
 // scissor-cut slip edges: a seeded irregular polygon per slip (not a rounded pill)
 function cut(el, seed){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
@@ -35,7 +50,9 @@ function cut(el, seed){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2
   for(let i=n-1;i>0;i--)p.push(`${(0.6+j()*0.6).toFixed(2)}% ${(i/n*100).toFixed(2)}%`);
   el.style.clipPath=`polygon(${p.join(',')})`; el.dataset.clip=el.style.clipPath;}
 // timing: [id, in, out]. Holds >= 0.5 s + 0.3 s/word (motion-and-reels.md section 5).
-const T=[["s1",-1,2.45],["s2",2.75,4.05],["s3",4.25,5.45],["s4",6.55,9.25],["s5",9.5,12.45],["s1",13.55,99]];
+// v2: s4 rides across the 8.0 s wipe, s5 sits in the tight can shot, the end card lands on the 11.5 s wipe beat by beat
+const T=[["s1",-1,2.45],["s2",2.75,4.05],["s3",4.25,5.45],["s4",6.4,8.3],["s5",8.5,10.75],
+         ["e1",11.05,12.8],["e3",11.3,12.8],["s1",13.55,99]];
 const outExpo=u=>u>=1?1:1-Math.pow(2,-10*u), inQuart=u=>u*u*u*u, cl=u=>Math.max(0,Math.min(1,u));
 document.querySelectorAll('.slip .in').forEach((e,i)=>cut(e,1234+i*97));
 window.render=function(t){

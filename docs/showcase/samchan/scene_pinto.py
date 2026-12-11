@@ -43,7 +43,7 @@ def principled(name, hexc, rough, metal=0.0, coat=0.0, aniso=0.0, peel=0.0):
     b.inputs["Metallic"].default_value = metal
     if coat:
         b.inputs["Coat Weight"].default_value = coat
-        b.inputs["Coat Roughness"].default_value = 0.04
+        b.inputs["Coat Roughness"].default_value = 0.10   # fired glaze is satin-dense, not a lacquer mirror (ext. crit r1)
     if aniso:
         b.inputs["Anisotropic"].default_value = aniso
     if peel:  # fired enamel: fine orange-peel in the glass, not plastic-smooth
@@ -102,7 +102,7 @@ STEEL = principled("brushed_steel", "#C4C7CA", 0.26, metal=1.0, aniso=0.6)
 IRON = principled("chip_iron", "#1A1C21", 0.45, metal=0.75)          # bare steel under a chip
 GROUND = principled("chip_groundcoat", "#39415A", 0.45)                # dark blue-grey ground coat ringing the chip
 WALL = principled("livery_yellow", "#EBCB2F", 0.85)
-FLOOR = principled("livery_green", "#04652C", 0.88)   # albedo nudged blue so the yellow bounce lands on #17702A
+FLOOR = principled("livery_green", "#02561F", 0.88)   # albedo nudged blue so the yellow bounce lands on #17702A
 
 R, H, GAP = 0.075, 0.064, 0.003
 parts = []
@@ -300,11 +300,12 @@ z = 0.0056          # foot ring (r 2.4 mm at z + 1.2 mm) rests on the cradle bar
 for i in range(3):
     tier_body(z, i * 7.3, DENTS[i])
     ring(R + 0.0008, 0.0036, z + H - 0.0025, COBALT)        # rolled rim
-    ring(R + 0.0002, 0.0009, z + H - 0.0105, GOLD)          # benjarong hairline
-    ring(R - 0.006, 0.0024, z + 0.0012, COBALT)             # foot ring
+    ring(R - 0.0003, 0.0008, z + H - 0.0105, GOLD)          # benjarong hairline, inlaid flush (ext. crit r1: it stood proud)
+    if i > 0:   # no cobalt foot on the bottom tier: under the cradle it read as a stray blue rim (ext. crit r2)
+        ring(R - 0.006, 0.0024, z + 0.0012, COBALT)         # foot ring
     for sx in (-1, 1):
         bracket(sx, z + H * 0.55)
-    if i == 2:                                              # the top tier's rim has taken a few knocks
+    if i == 2 and "--chips" in argv:                        # chips off by default: on a launch packshot they read as dead pixels (ext. crit r1)
         for a_deg, ph, sz in ((-127, 36, 0.0019), (-133, 8, 0.0011)):
             chip(a_deg, ph, sz, z + H - 0.0025, R + 0.0008, 0.0036)
     z += H + GAP
@@ -314,32 +315,53 @@ bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=R, loca
 lid = bpy.context.object
 lid.scale = (1, 1, 0.3)
 finish(lid, ENAMEL)
-ring(R + 0.0008, 0.0036, z - GAP + 0.001, COBALT)
+# (no separate lid rim: the lid seats inside the top tier's rolled rim; two stacked rims read as gaskets, ext. crit r1)
 ring(R * 0.62, 0.0008, z - GAP + R * 0.3 * math.sqrt(1 - 0.62 ** 2) + 0.0004, GOLD)
 cyl(0.011, 0.014, z - GAP + R * 0.3 + 0.006, COBALT, 96, 0.003)
 top = z - GAP + R * 0.3
 
-# ---------------- carry frame: one flat stainless strap per side, rising through the brackets, stepping in over
-# the lid, joined by a grip. Swept as one rectangle-profile path, corners filleted by an angle bevel.
+# ---------------- carry frame: ONE flat stainless bar (17 x 4.4 mm) bent like a real carrier: it runs under the bottom
+# tier as the cradle, up through the ear brackets, steps in over the lid and carries the grip. Every bend is a true
+# bend radius (centreline 13.5 mm, inner face 11.3 mm = 2.6 x the 4.4 mm thickness), not a CAD corner: the polyline
+# is filleted with real arcs, then swept with a rounded-rectangle profile (0.7 mm edge radius = the rolled edge of
+# slit strip). The path starts and ends under the tiffin's foot, so the only seam (the weld) is hidden.
 xs = R + 0.0118
 ht = top + 0.03
-# the strap also runs UNDER the bottom tier as a cradle (the tiers sit on it), like a real pinto carrier,
-# instead of ending as two legs on the floor (external crit, round 6). The sweep stays an open path (a cyclic
-# path flips the profile's twist), and the cradle is a matching bar welded across the leg feet below.
-pts = [(-xs, BAR), (-xs, ht), (-R * 0.5, ht), (-R * 0.5, ht + 0.032), (R * 0.5, ht + 0.032),
-       (R * 0.5, ht), (xs, ht), (xs, BAR)]
+STEP, RS, RB = 0.032, R * 0.62, 0.0135      # grip step height, half-width of the grip bar, bend radius (centreline)
+w, t = 0.0085, 0.0022                       # half width, half thickness
+corners = [(0.0, BAR), (-xs, BAR), (-xs, ht), (-RS, ht), (-RS, ht + STEP), (RS, ht + STEP), (RS, ht), (xs, ht),
+           (xs, BAR), (0.0, BAR)]
+
+
+def fillet_path(P, r, n=14):
+    """Polyline with 90-degree corners -> dense path with circular arcs of radius r at every interior corner."""
+    out = [Vector((P[0][0], 0, P[0][1]))]
+    for i in range(1, len(P) - 1):
+        A, Pc, B = (Vector((q[0], 0, q[1])) for q in (P[i - 1], P[i], P[i + 1]))
+        d1, d2 = (Pc - A).normalized(), (B - Pc).normalized()
+        Cc = Pc - d1 * r + d2 * r
+        for k in range(n + 1):
+            ph = (math.pi / 2) * k / n
+            out.append(Cc - d2 * r * math.cos(ph) + d1 * r * math.sin(ph))
+    out.append(Vector((P[-1][0], 0, P[-1][1])))
+    return out
+
+
+path = fillet_path(corners, RB)
+path[0].x -= 0.0004       # the two cut ends overlap by a hair at the hidden weld
+path[-1].x += 0.0004
 cu = bpy.data.curves.new("strap", "CURVE")
 cu.dimensions = "3D"
 sp = cu.splines.new("POLY")
-sp.points.add(len(pts) - 1)
-for p, (x, zz) in zip(sp.points, pts):
-    p.co = (x, 0, zz, 1)
+sp.points.add(len(path) - 1)
+for p, v in zip(sp.points, path):
+    p.co = (v.x, v.y, v.z, 1)
 prof = bpy.data.curves.new("strap_profile", "CURVE")
 psp = prof.splines.new("POLY")
-w, t = 0.0085, 0.0022
-psp.points.add(3)
-for p, (a, b) in zip(psp.points, [(-t, -w), (t, -w), (t, w), (-t, w)]):
-    p.co = (a, b, 0, 1)
+ppts = rrect(2 * w, 2 * t, 0.0007, 4)   # u = depth (17 mm), v = in-plane thickness (4.4 mm) for this path start
+psp.points.add(len(ppts) - 1)
+for p, (a_, b_) in zip(psp.points, ppts):
+    p.co = (a_, b_, 0, 1)
 psp.use_cyclic_u = True
 prof_ob = bpy.data.objects.new("strap_profile", prof)
 scene.collection.objects.link(prof_ob)
@@ -352,35 +374,53 @@ bpy.context.view_layer.objects.active = strap
 strap.select_set(True)
 bpy.ops.object.convert(target="MESH")
 strap = bpy.context.object
-mod = strap.modifiers.new("fillet", "BEVEL")
-mod.width = 0.006
-mod.segments = 8
-mod.limit_method = "ANGLE"
-mod.angle_limit = math.radians(60)
-mod.affect = "EDGES"
-mod2 = strap.modifiers.new("edge", "BEVEL")
-mod2.width = 0.0005
-mod2.segments = 2
-mod2.limit_method = "ANGLE"
 strap.data.materials.append(STEEL)
 parts.append(strap)
-bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
 strap.select_set(False)
 bpy.data.objects.remove(prof_ob)
-# grip: a cobalt enamel sleeve on the top bar
-box((0, 0, BAR), (2 * xs + 2 * t, 2 * w, 2 * t), STEEL, 0.0005)   # the cradle bar, same 17 x 4.4 mm section
-# a sleeve that wraps the 17 x 4.4 mm bar (round 5 had a thin rod hanging under the strap)
-bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.0108, depth=R * 0.82, location=(0, 0, ht + 0.032),
+# grip: an oval cobalt enamel sleeve around the straight run of the top bar (66 mm between the bends; sleeve 58 mm)
+bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.0108, depth=0.058, location=(0, 0, ht + STEP),
                                     rotation=(0, math.radians(90), 0))
 grip = bpy.context.object
 grip.scale = (0.56, 1, 1)   # local x of the rotated cylinder = world z: an oval 12 x 21.6 mm
 finish(grip, COBALT, 0.003, 4)
+# crimped steel ferrules where the bar enters the sleeve (ext. crit r1: the bar "clipped" into the grip)
+for sx in (-1, 1):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.0118, depth=0.0042, location=(sx * 0.0305, 0, ht + STEP),
+                                        rotation=(0, math.radians(90), 0))
+    fer = bpy.context.object
+    fer.scale = (0.56, 1, 1)
+    finish(fer, STEEL, 0.0009, 3)
+
+# lid latch (ext. crit r1: a real pinto locks its lid): a flat steel bar hinged on the left leg, crossing the lid
+# just above the dome, a pressed ring around the knob, and a hooked tab clipped round the right leg
+LZ = top + 0.0012        # the pressed ring rests on the dome round the knob
+lw_, lt_ = 0.0055, 0.0011         # 11 x 2.2 mm bar
+ring_r = 0.0138
+for sx in (-1, 1):
+    x0, x1 = sx * (xs - t - 0.0008), sx * (ring_r + 0.0012)
+    box(((x0 + x1) / 2, 0, LZ), (abs(x1 - x0), 2 * lw_, 2 * lt_), STEEL, 0.0005)
+bpy.ops.mesh.primitive_torus_add(major_radius=ring_r, minor_radius=0.0022, location=(0, 0, LZ), major_segments=96, minor_segments=16)
+tor = bpy.context.object
+tor.scale = (1, 1, 0.55)
+finish(tor, STEEL)
+# hinge barrel on the left leg, rivet pin through it
+bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.0032, depth=0.016, location=(-(xs - t - 0.0028), 0, LZ),
+                                    rotation=(math.radians(90), 0, 0))
+finish(bpy.context.object, STEEL, 0.0006, 2)
+# hooked catch: wraps over the outside of the right leg
+box((xs, 0, LZ + 0.0012), (2 * t + 0.0034, 2 * lw_, 0.0016), STEEL, 0.0005)
+box((xs + t + 0.0014, 0, LZ - 0.0012), (0.0014, 2 * lw_, 0.0062), STEEL, 0.0005)
 
 # ---------------- the set: livery wall + floor meeting in a hard line (the split), lights, camera
 bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 1.5, 0))
 floor = bpy.context.object
 floor.data.materials.append(FLOOR)
-bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0.42, 3), rotation=(math.radians(90), 0, 0))
+# the wall is turned square to the lens so the wall/floor split is a level line, not a 3-degree accident (ext. crit r2)
+YAW = math.radians(float(arg("--wallyaw", -19.85)))
+bpy.ops.mesh.primitive_plane_add(size=6, location=(-0.42 * math.sin(YAW), 0.42 * math.cos(YAW), 3),
+                                 rotation=(math.radians(90), 0, YAW))
 wall = bpy.context.object
 wall.data.materials.append(WALL)
 
@@ -407,7 +447,7 @@ def area(name, loc, target, size, power, color=(1, 1, 1), shape="RECTANGLE", siz
 C = (0, 0, 0.13)
 WASH = arg("--wash", [0.0, -2.6, 1.0, 72.0], 4, float)
 area("wallwash", tuple(WASH[:3]), (-0.15, 0.42, 0.32), 5.0, WASH[3])        # far, broad wash: even paint, no hot spot
-area("key", (-0.75, -0.7, 0.95), C, 0.9, 16, size_y=0.6)                 # big softbox, upper left front
+area("key", (-0.75, -0.7, 0.95), C, float(arg("--keysize", 0.9)), 16, size_y=0.6 * float(arg("--keysize", 0.9)) / 0.9)                 # big softbox, upper left front
 area("fill", (0.9, -0.5, 0.25), C, 1.2, 2.5, color=(1.0, 0.97, 0.92))       # low right fill
 rim = area("rim", (0.35, 0.32, 0.55), C, 0.35, 5)                        # behind-right rim on the steel
 strip = area("strip", (-0.32, -0.25, 0.18), C, 0.06, 2.5, size_y=0.5)       # thin strip: a long highlight on the enamel

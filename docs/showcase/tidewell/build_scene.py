@@ -98,7 +98,7 @@ PAPER_N.colorspace_settings.name = "Non-Color"
 PAPER_C = bpy.data.images.load(os.path.join(HERE, "assets/Paper005/Paper005_2K-JPG_Color.jpg"))
 PAPER_C.colorspace_settings.name = "Non-Color"
 
-def paper_mat(name, hexs, rough=0.85, scale=6.0, nstr=0.35, gloss=False, sat=1.0, val=1.12):
+def paper_mat(name, hexs, rough=0.85, scale=6.0, nstr=0.35, gloss=False, sat=1.0, val=1.12, grain=0.22, coat=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; n = nt.nodes; l = nt.links
     p = n["Principled BSDF"]
@@ -114,7 +114,7 @@ def paper_mat(name, hexs, rough=0.85, scale=6.0, nstr=0.35, gloss=False, sat=1.0
     tcol = n.new("ShaderNodeTexImage"); tcol.image = PAPER_C; tcol.projection = "BOX"
     l.new(mp.outputs["Vector"], tcol.inputs["Vector"])
     mix = n.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.22
+    mix.inputs["Factor"].default_value = grain
     mix.inputs["A"].default_value = lin(hexs)
     l.new(tcol.outputs["Color"], mix.inputs["B"])
     # bring the multiply back up so the mean stays near the token
@@ -124,6 +124,9 @@ def paper_mat(name, hexs, rough=0.85, scale=6.0, nstr=0.35, gloss=False, sat=1.0
     l.new(br.outputs["Color"], hsv.inputs["Color"]); l.new(hsv.outputs["Color"], p.inputs["Base Color"])
     if gloss:
         p.inputs["Roughness"].default_value = 0.32
+    if coat:   # sticky pulp: a wet clear coat over the paper
+        p.inputs["Coat Weight"].default_value = coat
+        p.inputs["Coat Roughness"].default_value = 0.18
     return m
 
 M = {k: paper_mat(k, v) for k, v in TOK.items()}
@@ -132,6 +135,22 @@ M["patch"] = paper_mat("patch", "#8C5A36", val=0.9)
 M["seed"] = paper_mat("seedgloss", TOK["seed"], gloss=True)
 M["vein"] = paper_mat("vein", "#6E4227", val=0.9)
 M["rose"] = paper_mat("rose", TOK["rose"], scale=3.0, nstr=0.5, sat=1.25)
+# v2 pod: three paper tones from the tamarind refs (ref 09 shell: lit ridge / body / shade) + the pale torn core
+M["shell"] = paper_mat("shell", TOK["shell"], val=0.80, sat=1.05, scale=4.0, nstr=0.9, grain=0.38)
+M["shell_lt"] = paper_mat("shell_lt", "#C99660", val=0.95, sat=1.0, scale=4.5, nstr=0.9, grain=0.38)
+M["shell_dk"] = paper_mat("shell_dk", "#6B4126", val=0.9, sat=1.05, scale=4.5, nstr=0.9, grain=0.34)
+M["torn"] = paper_mat("torn", "#DCC6A0", val=0.95, sat=0.9, scale=5.0, nstr=1.2, grain=0.45)
+M["pulp"] = paper_mat("pulp", TOK["pulp"], val=1.0, scale=4.0, nstr=0.6, grain=0.3, coat=0.6)
+M["fibre"] = paper_mat("fibre", "#96603A", val=0.95, scale=5.0, nstr=0.6, grain=0.3, coat=0.4)
+def string_mat():
+    m = bpy.data.materials.new("string"); m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = lin("#7A4220"); p.inputs["Roughness"].default_value = 0.55
+    p.inputs["Coat Weight"].default_value = 0.25; p.inputs["Coat Roughness"].default_value = 0.3   # r3: tacky, not wet plastic
+    try: p.inputs["Subsurface Weight"].default_value = 0.25; p.inputs["Subsurface Radius"].default_value = (0.004, 0.002, 0.001)
+    except KeyError: pass
+    return m
+M["string"] = string_mat()
 
 def can_label_mat():
     m = bpy.data.materials.new("label"); m.use_nodes = True
@@ -222,7 +241,7 @@ zs, xc, hw = pod_profile()
 seam = []
 r = random.Random(5)
 for i in range(N + 1):
-    zz = 0.0028 * (1 if i % 2 else -1) * r.uniform(0.4, 1.0) if 3 < i < N - 3 else 0.0
+    zz = 0.0013 * (1 if i % 2 else -1) * r.uniform(0.2, 1.0) if 3 < i < N - 3 else 0.0   # v2: finer tear, no zipper
     seam.append(xc[i] + zz)
 left_poly = [(xc[i] - hw[i][0], zs[i]) for i in range(N + 1)] + [(seam[i], zs[i]) for i in range(N, -1, -1)]
 right_poly = [(seam[i], zs[i]) for i in range(N + 1)] + [(xc[i] + hw[i][1], zs[i]) for i in range(N, -1, -1)]
@@ -248,9 +267,6 @@ hingeL.parent = podroot; hingeL.location = (-W / 2, Y_SHELL, 0)
 hingeR = bpy.data.objects.new("hingeR", None); sc.collection.objects.link(hingeR)
 hingeR.parent = podroot; hingeR.location = (W / 2, Y_SHELL, 0)
 def shift(poly, dx): return [(x + dx, z) for x, z in poly]
-shellL = card("shellL", shift(left_poly, W / 2), M["shell"], 0.0, 0.0022, hingeL)
-shellR = card("shellR", shift(right_poly, -W / 2), M["shell"], 0.0, 0.0022, hingeR)
-# cut veins on the shell: thin darker strips pasted on top (front layer, -y)
 def strip(x0, z0, x1, z1, w, seed):
     n = 24; ww = wobble(n, w * 0.25, w * 0.08, seed)
     a = []; b = []
@@ -270,15 +286,6 @@ def curved_strip(xoff, z0, z1, w, seed):
         tw = w * (0.3 + 0.7 * math.sin(math.pi * t)) / 2 + ww[i]
         a.append((x - tw, z)); b.append((x + tw, z))
     return a + b[::-1]
-for k, x in enumerate((-0.024, -0.010, 0.012, 0.025)):
-    hinge = hingeL if x < 0 else hingeR
-    dx = W / 2 if x < 0 else -W / 2
-    card(f"vein{k}", shift(curved_strip(x, -0.15 + 0.02 * k, 0.14 - 0.015 * k, 0.0034, 30 + k), dx), M["vein"], -0.0013, 0.0008, hinge)
-
-# pulp card behind the can, with seeds and fibres
-zs2, xc2, hw2 = pod_profile(0.93, seed=9)
-pulp_poly = dedupe([(xc2[i] - hw2[i][0], zs2[i]) for i in range(N + 1)] + [(xc2[i] + hw2[i][1], zs2[i]) for i in range(N, -1, -1)])
-card("pulp", pulp_poly, M["pulp"], 0.040, 0.002, podroot)
 def ellipse(cx, cz, rx, rz, n=40, seed=0, rot=0.0):
     ww = wobble(n, min(rx, rz) * 0.06, min(rx, rz) * 0.02, seed)
     c, s = math.cos(rot), math.sin(rot)
@@ -288,21 +295,107 @@ def ellipse(cx, cz, rx, rz, n=40, seed=0, rot=0.0):
         x, z = (rx + ww[i]) * math.cos(a), (rz + ww[i]) * math.sin(a)
         pts.append((cx + x * c - z * s, cz + x * s + z * c))
     return pts
+def outward(poly):
+    """per-vertex outward unit normals of a closed 2D polygon (x, z)"""
+    area_ = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
+    sgn = 1.0 if area_ > 0 else -1.0
+    out = []
+    n = len(poly)
+    for i in range(n):
+        x0, z0 = poly[i - 1]; x1, z1 = poly[(i + 1) % n]
+        tx, tz = x1 - x0, z1 - z0; L_ = math.hypot(tx, tz) or 1.0
+        out.append((sgn * tz / L_, -sgn * tx / L_))
+    return out
+
+def torn(poly, lo, hi, seed, sub=3):
+    """Densify a closed outline and push each vertex out by a ragged amount: a hand-torn paper edge
+    (low-frequency wander + high-frequency fibre teeth). Negative lo/hi tears inward."""
+    dense = []
+    for i in range(len(poly)):
+        x0, z0 = poly[i]; x1, z1 = poly[(i + 1) % len(poly)]
+        for k in range(sub):
+            f = k / sub; dense.append((x0 + (x1 - x0) * f, z0 + (z1 - z0) * f))
+    nrm = outward(dense); r = random.Random(seed)
+    wl = wobble(len(dense), 1.0, 0.0, seed)
+    out = []
+    for (x, z), (nx, nz), w_ in zip(dense, nrm, wl):
+        d = lo + (hi - lo) * (0.5 + 0.35 * w_ + 0.35 * r.uniform(-1, 1))
+        if r.random() < 0.08: d += (hi - lo) * r.uniform(0.4, 1.0)    # the odd long fibre tooth
+        out.append((x + nx * d, z + nz * d))
+    return out
+
+halves = {}
+for side, poly, hinge, dx in (("L", left_poly, hingeL, W / 2), ("R", right_poly, hingeR, -W / 2)):
+    sp_ = shift(poly, dx)
+    # pale torn core behind the body (paper torn by hand shows its white-ish fibre edge), on a 3 mm foam step
+    card(f"torn{side}", torn(sp_, 0.0010, 0.0032, 600 + len(side) * 7 + (side == "R")), M["torn"], 0.0030, 0.0012, hinge)
+    body_ = card(f"shell{side}", torn(sp_, -0.0002, 0.0004, 610 + (side == "R")), M["shell"], 0.0, 0.0022, hinge)
+    halves[side] = body_
+shellL, shellR = halves["L"], halves["R"]
+
+# tone bands that follow the lobes: a lit band down the left half (key light side) and a shade band down the
+# right half, each a torn strip raised on a foam step so it casts its own paper shadow. Together with the body and
+# the pale torn core that is three paper tones plus the core.
+def band(side, f_out, f_in, seed, i0=5, i1=N - 5):
+    r = wobble(N + 1, 0.10, 0.03, seed)
+    if side == "L":
+        outer = [(xc[i] - hw[i][0] * f_out, zs[i]) for i in range(i0, i1 + 1)]
+        inner = [(xc[i] - hw[i][0] * (f_in + r[i]), zs[i]) for i in range(i1, i0 - 1, -1)]
+    else:
+        outer = [(xc[i] + hw[i][1] * f_out, zs[i]) for i in range(i0, i1 + 1)]
+        inner = [(xc[i] + hw[i][1] * (f_in + r[i]), zs[i]) for i in range(i1, i0 - 1, -1)]
+    return outer + inner
+card("litband", shift(torn(band("L", 0.90, 0.38, 720), -0.0003, 0.0005, 721, 2), W / 2), M["shell_lt"], -0.0035, 0.0008, hingeL)
+card("shadeband", shift(torn(band("R", 0.92, 0.50, 760), -0.0003, 0.0005, 761, 2), -W / 2), M["shell_dk"], -0.0028, 0.0008, hingeR)
+# a narrow second lit sliver on the right half along the seam, so the right lobes read round too
+card("litR", shift(torn(band("R", 0.05, 0.22, 740, 12, N - 12), -0.0002, 0.0004, 741, 2), -W / 2), M["shell_lt"], -0.0030, 0.0007, hingeR)
+# the necks between lobes: a dark torn sliver across each half
+for k in range(1, BULGES):
+    tc_ = k / BULGES
+    zc = (tc_ - 0.5) * H
+    i = int(tc_ * N)
+    for side, hinge, dx, x0, x1 in (("L", hingeL, W / 2, xc[i] - hw[i][0] * 0.92, seam[i] - 0.002),
+                                     ("R", hingeR, -W / 2, seam[i] + 0.002, xc[i] + hw[i][1] * 0.92)):
+        pts = strip(x0, zc + 0.003, x1, zc - 0.003, 0.0034, 780 + k * 2 + (side == "R"))
+        card(f"neck{side}{k}", shift(pts, dx), M["shell_dk"], -0.0042, 0.0006, hinge)
+
+# pulp card behind the can, with seeds and curling fibres (tamarind strings, not sticks)
+zs2, xc2, hw2 = pod_profile(0.93, seed=9)
+pulp_poly = dedupe([(xc2[i] - hw2[i][0], zs2[i]) for i in range(N + 1)] + [(xc2[i] + hw2[i][1], zs2[i]) for i in range(N, -1, -1)])
+card("pulp", torn(pulp_poly, -0.0006, 0.0010, 66, 2), M["pulp"], 0.040, 0.002, podroot)
 for k, (cx_, cz_) in enumerate(((0.016, 0.088), (0.020, 0.170), (0.022, -0.090), (0.016, -0.172))):
     card(f"seed{k}", ellipse(cx_, cz_, 0.012, 0.0085, seed=70 + k, rot=0.3 * (k % 2 * 2 - 1)), M["seed"], 0.036, 0.003, podroot)
-for k, x in enumerate((0.000, 0.012, 0.030, 0.040)):
-    card(f"fibre{k}", strip(x, -0.15, x + 0.004, 0.15, 0.0022, 90 + k), M["patch"], 0.0375, 0.0006, podroot)
-# torn darker patches on the brittle shell (ref 09): irregular scraps pasted on each half
-br_ = random.Random(31)
-for k in range(10):
-    side = -1 if k % 2 == 0 else 1
-    zc = -0.18 + 0.36 * (k // 2) / 4 + br_.uniform(-0.03, 0.03)
-    tt = zc / H + 0.5
-    xc_ = BEND * math.sin(math.pi * tt) + side * br_.uniform(0.012, 0.026)
-    pts = ellipse(xc_, zc, br_.uniform(0.004, 0.007), br_.uniform(0.022, 0.040), n=22, seed=400 + k, rot=br_.uniform(-0.12, 0.12))
-    hinge = hingeL if side < 0 else hingeR
-    dx = W / 2 if side < 0 else -W / 2
-    card(f"patch{k}", shift(pts, dx), M["patch"], -0.0011, 0.0006, hinge)
+def curl(x0, z0, z1, amp, freq, ph, w, seed):
+    """a sinuous, tapering fibre following the pod bend: two wavelengths, the width breathes along it"""
+    n = 90; a = []; b = []; r = random.Random(seed)
+    for i in range(n):
+        u = i / (n - 1); z = z0 + (z1 - z0) * u
+        tt = z / H + 0.5
+        x = x0 + BEND * math.sin(math.pi * tt) + amp * math.sin(freq * u * 2 * math.pi + ph) + 0.4 * amp * math.sin(2.7 * freq * u * 2 * math.pi + 2 * ph)
+        tw = w * (0.25 + 0.75 * math.sin(math.pi * u) ** 0.6) * (0.75 + 0.25 * math.sin(9 * u + ph)) / 2
+        # tangent-normal offset so the curls keep their width
+        dz = (z1 - z0) / (n - 1)
+        a.append((x - tw, z)); b.append((x + tw, z))
+    return a + b[::-1]
+fr_ = random.Random(91)
+for k in range(6):
+    x0 = -0.030 + 0.060 * k / 5 + fr_.uniform(-0.003, 0.003)
+    z0 = -0.19 + fr_.uniform(0, 0.05); z1 = 0.19 - fr_.uniform(0, 0.05)
+    card(f"fibre{k}", curl(x0, z0, z1, fr_.uniform(0.002, 0.005), fr_.uniform(1.2, 2.6), fr_.uniform(0, 6.28),
+                          fr_.uniform(0.0008, 0.0014), 90 + k), M["fibre"], 0.0375 - 0.0004 * (k % 3), 0.0005, podroot)
+
+# sticky strings: glossy pulp threads that stretch across the crack while the halves pull apart (rebuilt per frame)
+STRINGS = []
+for k, tz in enumerate((0.14, 0.24, 0.33, 0.45, 0.55, 0.66, 0.76, 0.87)):
+    i = int(tz * N)
+    cu_ = bpy.data.curves.new(f"string{k}", "CURVE"); cu_.dimensions = "3D"
+    cu_.bevel_depth = 0.0028; cu_.bevel_resolution = 4; cu_.use_fill_caps = True
+    sp_ = cu_.splines.new("POLY"); sp_.points.add(11)
+    ob = bpy.data.objects.new(f"string{k}", cu_); sc.collection.objects.link(ob)
+    ob.data.materials.append(M["string"])
+    STRINGS.append(dict(ob=ob, sp=sp_, zL=zs[i] + random.Random(k).uniform(-0.008, 0.008),
+                        zR=zs[i] + random.Random(k + 9).uniform(-0.012, 0.012), xs=seam[i],
+                        th=random.Random(k + 3).uniform(0.7, 1.25), sag=random.Random(k + 5).uniform(0.18, 0.4), snap=random.Random(k + 7).uniform(0.07, 0.15)))
 
 # stem from the pod tip up to the branch
 card("stem", strip(0.0, 0.205, 0.004, PIVOT_Z + 0.02, 0.007, 3), M["branch"], 0.042, 0.002, podroot)
@@ -390,8 +483,8 @@ for k in range(60):
         pts.append((rr * math.cos(a_) * stretch, rr * math.sin(a_)))
     ob = card(f"flake{k}", pts, mat, 0.0, 0.0008)
     side_ = -1 if k % 2 else 1
-    fx = BEND + side_ * fr.uniform(0.042, 0.10) if k % 7 else BEND + fr.uniform(-0.03, 0.03)
-    FLAKES.append(dict(ob=ob, x=fx, y=fr.uniform(-0.075, -0.045), t0=9.3 + fr.uniform(0, 1.6),
+    fx = BEND + side_ * fr.uniform(0.036, 0.058) if k % 7 else BEND + fr.uniform(-0.03, 0.03)   # inside the tight frame
+    FLAKES.append(dict(ob=ob, x=fx, y=fr.uniform(-0.075, -0.045), t0=8.5 + fr.uniform(0, 1.6),
                        v=fr.uniform(0.11, 0.17), ph=fr.uniform(0, 6.28), w=fr.uniform(2, 5), spin=fr.uniform(-6, 6)))
 
 # ------------------------------------------------------------------ light
@@ -417,6 +510,34 @@ def cam_pose(vis_h, centre_px, subject_z):
     return d, z
 WIDE = cam_pose(WIDE_H, 1000, 0.0)
 CLOSE = cam_pose(CLOSE_H, 890, 0.0)
+# v2 payoff framings, cut behind paper wipes on the beat: TIGHT (can 58% -> 61% of frame height, 8.0-11.5 s)
+# and END (can low and big under the end-card slips, 11.5-13.0 s)
+TIGHT_H0, TIGHT_H1, TIGHT_PX = 0.199, 0.188, 1140   # can top clears the 2-row slip
+END_H0, END_H1, END_PX = 0.270, 0.262, 1115   # r3: can above the IG caption zone, type in the upper third
+
+# ------------------------------------------------------------------ paper wipes (foreground, ride with the camera)
+WIPE_D = 0.12                     # distance in front of the lens
+def wipe_set(name, cols, seed):
+    """one wipe = a big torn sheet + two thinner torn strips running ahead of it; built in frame-width units
+    (leading edge at x=0, sheet to -x) and scaled to the frame each frame"""
+    obs = []
+    r = random.Random(seed)
+    for k, (col, x0, x1, dy) in enumerate(((cols[0], -2.4, 0.0, 0.0), (cols[1], 0.05, 0.20, -0.0012), (cols[2], 0.27, 0.33, -0.0024))):
+        n = 40
+        left = [(x0 + 0.03 * r.uniform(-1, 1) + 0.02 * math.sin(i * 0.7 + seed), 1.15 - 2.3 * i / (n - 1)) for i in range(n)]
+        right = [(x1 + 0.03 * r.uniform(-1, 1) + 0.025 * math.sin(i * 0.45 + seed * 2), -1.15 + 2.3 * i / (n - 1)) for i in range(n)]
+        ob = card(f"{name}{k}", left + right, M[col], 0.0, 0.0005)
+        obs.append((ob, dy))
+    return obs
+WIPES = [dict(tc=7.5, dirn=1, tilt=4.0, obs=wipe_set("wipeA", ("maroon", "chili", "sugar"), 3)),
+         dict(tc=11.0, dirn=-1, tilt=-5.0, obs=wipe_set("wipeB", ("pulp", "sugar", "chili"), 5)),
+         dict(tc=13.0, dirn=1, tilt=3.0, obs=wipe_set("wipeC", ("leaf", "sugar", "chili"), 8))]
+WIPE_LEN = 0.48
+# a small softbox that rides with the camera and only switches on while a wipe crosses, so the wipe paper is lit
+# the same in every framing (the set lights sit behind the lens in the wide shot)
+wl_ = bpy.data.lights.new("wipelight", "AREA"); wl_.size = 0.06; wl_.color = (1.0, 0.95, 0.88)
+WIPE_LIGHT = bpy.data.objects.new("wipelight", wl_); sc.collection.objects.link(WIPE_LIGHT)
+WIPE_LIGHT_E = float(arg("--wipe-e", "0.35"))
 
 # ------------------------------------------------------------------ animation as a function of t
 T_END = 14.0
@@ -429,8 +550,11 @@ def state(t):
     phase = 0.6
     s["swing"] = A * (env_in * math.sin(2 * math.pi * t / T + phase) + env_out * math.sin(2 * math.pi * (t - T_END) / T + phase))
     # half-open angle of the doors (degrees) before the drop: tugs then the setback crack
-    tugk = pulse(t, 1.0, 0.12, 0.35) * 0.4 + pulse(t, 2.0, 0.12, 0.35) * 0.7 + pulse(t, 3.0, 0.12, 0.4) * 1.0
-    tug = 6 * tugk
+    # r3 (ext. crit: "static hook"): the pod strains on every beat from 0.5 s, harder each bar
+    tugk = (pulse(t, 0.5, 0.10, 0.3) * 0.25 + pulse(t, 1.0, 0.12, 0.35) * 0.45 + pulse(t, 1.5, 0.10, 0.3) * 0.4
+            + pulse(t, 2.0, 0.12, 0.35) * 0.7 + pulse(t, 2.5, 0.10, 0.3) * 0.6 + pulse(t, 3.0, 0.12, 0.4) * 1.0
+            + pulse(t, 3.5, 0.10, 0.3) * 0.8)
+    tug = 9 * tugk
     if 4.0 <= t < 5.0:
         crack = 28 * ease_out_cubic((t - 4.0) / 0.9)
     elif 5.0 <= t < 6.0:
@@ -442,8 +566,8 @@ def state(t):
     if t >= 6.0:
         u = ease_out_cubic((t - 6.0) / 0.9)
         door = 32 * u; slide = 0.36 * u
-        if t >= 12.8:
-            v = ease_inout_quart((t - 12.8) / 1.2)
+        if t >= 12.4:   # halves start home behind the end card, arrive on frame 0
+            v = ease_inout_quart((t - 12.4) / 1.6)
             door = 32 * (1 - v); slide = 0.36 * (1 - v)
     s["door"], s["slide"] = math.radians(door), slide
     # can spin: one turn out of the burst, then a slow drift
@@ -454,15 +578,20 @@ def state(t):
         if t > 12.8:
             spin += 0.0
     s["spin"] = spin
-    # camera push in at the drop, pull back into the loop
-    if t < 6.0:
-        k = 0.0
-    elif t < 12.8:
-        k = ease_inout_quart((t - 6.0) / 1.6) + 0.06 * smooth((t - 8.0) / 4.8)   # slow creep closer
+    # camera: push in at the drop (6.0-7.6), then hard cuts hidden under paper wipes on 8.0 / 11.5 / 13.0
+    s["cam_x"] = 0.0
+    if t < 6.0 or t >= 13.0:
+        d, z = WIDE; s["cam_x"] = 0.0
+    elif t < 7.5:
+        k = ease_inout_quart((t - 6.0) / 1.45)
+        d = WIDE[0] + (CLOSE[0] - WIDE[0]) * k; z = WIDE[1] + (CLOSE[1] - WIDE[1]) * k; s["cam_x"] = BEND * k
+    elif t < 11.0:
+        u = smooth((t - 7.5) / 3.5)
+        d, z = cam_pose(TIGHT_H0 + (TIGHT_H1 - TIGHT_H0) * u, TIGHT_PX, 0.0); s["cam_x"] = BEND
     else:
-        k = 1 - ease_inout_quart((t - 12.8) / 1.2)
-    s["cam_d"] = WIDE[0] + (CLOSE[0] - WIDE[0]) * k
-    s["cam_z"] = WIDE[1] + (CLOSE[1] - WIDE[1]) * k
+        u = smooth((t - 11.0) / 2.0)
+        d, z = cam_pose(END_H0 + (END_H1 - END_H0) * u, END_PX, 0.0); s["cam_x"] = BEND
+    s["cam_d"], s["cam_z"] = d, z
     return s
 
 def apply(t):
@@ -472,12 +601,49 @@ def apply(t):
     hingeL.rotation_euler = (0, -tilt, s["door"]); hingeL.location.x = -W / 2 - s["slide"]
     hingeR.rotation_euler = (0, tilt, -s["door"]); hingeR.location.x = W / 2 + s["slide"]
     canroot.rotation_euler = (0, 0, s["spin"])
-    kx = (WIDE[0] - s["cam_d"]) / (WIDE[0] - CLOSE[0])
-    cam.location = (BEND * kx, -s["cam_d"], s["cam_z"])
+    # r4 (ext. crit: the setback spoiled the reveal): the can is not in the pod until the drop; the crack shows pulp
+    canroot.scale = (1, 1, 1) if t >= 6.0 else (0.001, 0.001, 0.001)
+    cam.location = (s["cam_x"], -s["cam_d"], s["cam_z"])
+    vis_h = VFOV_K * WIPE_D; fw = vis_h * RW / RH
+    WIPE_LIGHT.location = cam.location + Vector((-0.05, 0.03, 0.06))
+    tgt = cam.location + Vector((0, WIPE_D, 0))
+    WIPE_LIGHT.rotation_euler = (tgt - WIPE_LIGHT.location).to_track_quat("-Z", "Y").to_euler()
+    active = any(abs(t - wp["tc"]) < WIPE_LEN / 2 for wp in WIPES)
+    wl_.energy = WIPE_LIGHT_E if active else 0.0
+    for wp in WIPES:
+        u = (t - (wp["tc"] - WIPE_LEN / 2)) / WIPE_LEN
+        for ob, dy in wp["obs"]:
+            if u <= 0 or u >= 1:
+                ob.location = (0, 5, 0); continue
+            lead = -0.9 + 3.9 * smooth(u)       # frame = [-0.5, 0.5]; fully covered while lead is in [0.5, 1.9]
+            ob.scale = (fw * wp["dirn"], 1, fw)
+            ob.rotation_euler = (0, math.radians(wp["tilt"]), 0)
+            ob.location = (cam.location.x + wp["dirn"] * lead * fw, cam.location.y + WIPE_D + dy, cam.location.z)
+    # sticky strings between the seam edges while the halves pull apart (tugs, the setback, the first frames of the burst)
+    bpy.context.view_layer.update()
+    opening = (s["door"] > math.radians(0.6)) and t < 6.5
+    for k, st in enumerate(STRINGS):
+        if not opening:
+            st["ob"].location = (0, 5, 0); st["ob"].hide_render = True; continue
+        st["ob"].hide_render = False; st["ob"].location = (0, 0, 0)
+        A = hingeL.matrix_world @ Vector((st["xs"] + W / 2 - 0.0012, 0.0011, st["zL"]))
+        B = hingeR.matrix_world @ Vector((st["xs"] - W / 2 + 0.0012, 0.0011, st["zR"]))
+        L_ = (B - A).length
+        if L_ > st["snap"]:              # each string lets go at its own length during the burst
+            st["ob"].location = (0, 5, 0); st["ob"].hide_render = True; continue
+        stretch = clamp01(L_ / 0.04)
+        for j, pt in enumerate(st["sp"].points):
+            u = j / 11
+            P = A.lerp(B, u)
+            P.z -= st["sag"] * L_ * 4 * u * (1 - u) * (0.6 + 0.4 * stretch)
+            P.y += 0.004 * math.sin(math.pi * u)
+            pt.co = (P.x, P.y, P.z, 1)
+            # thick blobs at the walls, necking thin in the middle as it stretches
+            pt.radius = st["th"] * (1.0 - (0.55 * stretch + 0.1) * math.sin(math.pi * u) ** 0.8)
     for fl in FLAKES:
         dt = t - fl["t0"]
         top = 0.20
-        if dt < 0 or t > 12.75:
+        if dt < 0 or t >= 11.0:
             fl["ob"].location = (0, 5, 0); continue   # parked out of view
         z = top - fl["v"] * dt - 0.02 * dt * dt
         fl["ob"].location = (fl["x"] + 0.008 * math.sin(fl["w"] * dt + fl["ph"]), fl["y"], z)

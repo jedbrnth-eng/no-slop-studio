@@ -5,7 +5,7 @@
       {
         "check": "resolution",
         "level": "PASS",
-        "msg": "2160x2700 covers 2.0x of 1080x1350"
+        "msg": "2160x2700"
       },
       {
         "check": "upscale",
@@ -21,26 +21,26 @@
       {
         "check": "glow",
         "level": "PASS",
-        "msg": "textured frame (62% smooth): blooms read as real light",
+        "msg": "textured frame (60% smooth): blooms read as real light",
         "score": 0.0
       },
       {
         "check": "grain",
         "level": "PASS",
-        "msg": "grain 1.24 DN, grain/edge 0.15",
+        "msg": "grain 1.24 DN, grain/edge 0.16",
         "score": 1.235
       },
       {
         "check": "banding",
         "level": "PASS",
-        "msg": "stepped-gradient area 0.5%",
-        "score": 0.005
+        "msg": "stepped-gradient area 0.6%",
+        "score": 0.006
       },
       {
         "check": "centre",
         "level": "PASS",
-        "msg": "centroid off-centre 15.6%, L/R similarity 0.21",
-        "score": 0.207
+        "msg": "centroid off-centre 15.5%, L/R similarity 0.24",
+        "score": 0.243
       },
       {
         "check": "card-grid",
@@ -52,25 +52,25 @@
         "check": "pure-white",
         "level": "PASS",
         "msg": "pure white 0%",
-        "score": 0.004
+        "score": 0.0
       },
       {
         "check": "house-default",
         "level": "PASS",
         "msg": "oatmeal field 0%",
-        "score": 0.001
+        "score": 0.0
       },
       {
         "check": "jpeg-blocks",
         "level": "PASS",
-        "msg": "block ratio 1.15",
-        "score": 1.146
+        "msg": "block ratio 1.05",
+        "score": 1.051
       },
       {
         "check": "sharpen-halo",
         "level": "PASS",
         "msg": "edge overshoot 1%",
-        "score": 0.008
+        "score": 0.013
       },
       {
         "check": "gibberish",
@@ -83,24 +83,24 @@
       2160,
       2700
     ],
-    "upscale_estimate": 1.0,
-    "flat_share": 0.106,
+    "upscale_estimate": 1.05,
+    "flat_share": 0.084,
     "dominant": [
       [
-        "#dbc23c",
-        0.33121875
+        "#eccf42",
+        0.31965625
       ],
       [
-        "#eacf44",
-        0.24259375
+        "#ddc23d",
+        0.24121875
       ],
       [
-        "#8e3e57",
-        0.2184375
+        "#767541",
+        0.229625
       ],
       [
-        "#7c8046",
-        0.20775
+        "#83394d",
+        0.2095
       ]
     ],
     "grain": 1.235,

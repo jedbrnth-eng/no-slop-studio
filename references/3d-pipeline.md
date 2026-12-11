@@ -183,6 +183,39 @@ Gotchas:
 - **EEVEE** for previews, clay passes, stylised looks and long turntables: the same shot rendered in ~2 s at 768². It has no shadow catcher; the script builds the floor shadow from three passes instead.
 - Cycles finds the GPU itself (Metal, OptiX, CUDA, HIP, oneAPI) and falls back to CPU.
 
+### 7b. Product craft rules (what makes a render pass as a photo)
+
+Realism is rarely lost on the big shapes. It's lost on edges, surfaces, scale and light (UFO3D; studiokalex). Check
+each rule on the clay pass and again on the lit render.
+
+1. **Bevel or fillet every hard edge.** Nothing manufactured has a zero-radius edge: moulding, machining and casting
+   all leave a radius, and that radius catches a thin line of highlight. Typical sizes: 0.3-1 mm on small electronics
+   and caps, 1-2 mm on boxes and housings, larger on cast or moulded parts. In Blender: a Bevel modifier (2-3
+   segments, limit by angle ~30°) plus weighted or hardened normals; or the Bevel shader node for renders only (it
+   doesn't export to GLB). Curved parts (straps, handles, tubes) get fillets sized to the real part: SAMCHAN's final
+   crit still flagged "tight CAD corners" on the strap bends.
+2. **Real-world scale, everywhere.** Model in metres at true size (`--height`), and keep texture scale true: wood
+   grain or knit twice too big reads as a toy. Light falloff, depth of field and shadow softness all depend on it.
+3. **Material imperfection, felt not seen.** Roughness varies: duller where hands touch, a faint fingerprint layer
+   on gloss, dust on upward faces, micro-scratches on metal, slight colour variation across a large painted panel.
+   The right amount is one a viewer wouldn't notice until told.
+4. **Physically right materials.** Metals take their look from what they reflect: give them an environment or cards.
+   Glass and liquid need real thickness and IOR (single-plane glass never works). Wax, skin, soap and thin plastic
+   need subsurface scattering. Fabric needs sheen.
+5. **Contact shadow and occlusion.** The object sits at z = 0 with a soft contact shadow and darker occlusion where
+   it touches, plus a little colour bounce from the surface under it. A floating object or a hard black blob reads
+   pasted (§9).
+6. **Light like a photographer.** A large soft key close for soft shadows, a fill that doesn't erase the shadow side
+   (3:1-4:1), a rim to separate; let shadows fall unevenly and let a coloured card out of frame tint one side.
+   Asymmetry reads real; a preset HDRI alone reads preset.
+7. **Light linking for control** (Blender 4.0+ Cycles): link a rim or a reflection card to the product only so it
+   doesn't light the set, and use shadow linking so set pieces don't block the product's key. Keep the light tree on
+   for speed; shadow linking traces extra rays, so expect slower renders.
+8. **A camera that acts like a camera.** 50-105 mm, a little depth of field where it helps, highlights that roll off
+   (AgX), and fine grain added in comp. Perfect sharpness and zero noise read as CG.
+
+The plastic-CG slop list in §10 is the review side of the same rules.
+
 ## 8. Turntables
 
 - `--turntable 48` renders 48 frames of a full turn about the floor centre; frames go to `out/turntable/tt_0001.png...`; with ffmpeg on PATH and 24+ frames it also writes `turntable.mp4` at 24 fps.
@@ -266,3 +299,5 @@ Result: a 27k-tri camera, real size 21 x 26 x 8 cm, hero at 2048² in ~45 s on M
 - ambientCG API v3 and licence: https://docs.ambientcg.com
 - Blender agent skills (blender-core, blender-asset-qa, blender-workflow-recipes; MIT): https://github.com/EL4CTEO/blender-skills
 - Local companion skills (not public) on game-asset sourcing, archviz walkthroughs, character art and photo edits: community harvest, decimation budgets, face QA, Meshy input-image lessons
+- Product realism (§7b): UFO3D, "Photorealistic 3D product rendering", https://ufo3d.com/photorealistic-rendering ; studiokalex, "Why do 3D renders look fake?" (Aug 2026), https://kalex.studio/blog/why-3d-renders-look-fake-photorealism-fixes
+- Light and shadow linking: Blender Manual 4.0, https://docs.blender.org/manual/en/4.0/render/cycles/object_settings/light_linking.html

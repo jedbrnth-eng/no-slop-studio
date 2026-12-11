@@ -1,0 +1,59 @@
+{
+  "_about": "Image tiles as COLLECT_JS returns them, shaped from live logged-out probes on 2026-12-10 (real URL patterns, trimmed). Each site lists the hrefs a real result must keep and the junk that must go.",
+  "savee": {
+    "found": [
+      {"src": "https://m.savee-cdn.com/img/default-avatar-1.jpg", "w": 256, "h": 256, "alt": "", "href": "", "hrefs": ["https://savee.com/i/NEMvCgZ/"]},
+      {"src": "https://dm.savee-cdn.com/asset-image/w420/66276552654cfc1a6513426e.avif", "w": 420, "h": 315, "alt": "Financial Dashboard", "href": "", "hrefs": ["https://savee.com/login/", "https://savee.com/i/NEMvCgZ/"]},
+      {"src": "https://m.savee-cdn.com/img/new-home/grid/045.avif", "w": 400, "h": 500, "alt": "", "href": "", "hrefs": []}
+    ],
+    "want": ["https://savee.com/i/NEMvCgZ/"],
+    "src_has": "/asset-image/original/"
+  },
+  "refero": {
+    "found": [
+      {"src": "https://images.refero.design/screenshots/tealhq.com/desktop/04e3b27d_thumb.jpg", "w": 800, "h": 449, "alt": "Teal  web screenshot. ", "href": "https://refero.design/pages/8e77b307-43e9-402d-8864-c22abcfc10d2?q=fintech%20dashboard&source=search", "hrefs": []},
+      {"src": "https://images.refero.design/favicon/tealhq.com/70d1450d.jpg", "w": 1000, "h": 1000, "alt": "Teal ", "href": "https://refero.design/websites/106", "hrefs": ["https://refero.design/websites/106"]}
+    ],
+    "want": ["https://refero.design/pages/8e77b307-43e9-402d-8864-c22abcfc10d2"]
+  },
+  "packagingoftheworld": {
+    "found": [
+      {"src": "https://i0.wp.com/packagingoftheworld.com/wp-content/uploads/2026/12/project-thumbnail-34.jpg?fit=720%2C540&quality=90&ssl=1", "w": 720, "h": 540, "alt": "Two Roads Coffee Packaging", "href": "https://packagingoftheworld.com/2026/12/two-roads-coffee.html", "hrefs": ["https://packagingoftheworld.com/category/beverages/coffee"]},
+      {"src": "https://i0.wp.com/packagingoftheworld.com/wp-content/uploads/2026/11/cat.jpg", "w": 720, "h": 540, "alt": "Coffee", "href": "https://packagingoftheworld.com/category/beverages/coffee", "hrefs": []}
+    ],
+    "want": ["https://packagingoftheworld.com/2026/12/two-roads-coffee.html"],
+    "src_has": "fit=1440%2C1080"
+  },
+  "brandnew": {
+    "found": [
+      {"src": "https://www.underconsideration.com/brandnew/archives/peace_coffee_logo_before_after.png", "w": 2000, "h": 832, "alt": "New Logo, Identity, and Packaging for Peace Coffee", "href": "https://www.underconsideration.com/brandnew/archives/new_logo_identity_and_packaging_for_peace_coffee.php", "hrefs": []},
+      {"src": "https://www.underconsideration.com/brandnew/wp/wp-content/themes/make/_images/BN_V6_Swag.jpg", "w": 3000, "h": 1154, "alt": "", "href": "https://brandnewshop.underconsideration.com/", "hrefs": ["https://brandnewshop.underconsideration.com/"]}
+    ],
+    "want": ["https://www.underconsideration.com/brandnew/archives/new_logo_identity_and_packaging_for_peace_coffee.php"]
+  },
+  "artstation": {
+    "found": [
+      {"src": "https://cdnb.artstation.com/p/assets/covers/images/032/170/075/smaller_square/bell.jpg?1605", "w": 400, "h": 400, "alt": "Bell Coffee Roasters | Case Study", "href": "https://www.artstation.com/artwork/xNGkkY", "hrefs": [], "maker": "Ronan Mahon"},
+      {"src": "https://cdnb.artstation.com/p/users/avatars/000/1/medium/a.jpg", "w": 300, "h": 300, "alt": "", "href": "https://www.artstation.com/ronan", "hrefs": []}
+    ],
+    "want": ["https://www.artstation.com/artwork/xNGkkY"],
+    "src_has": "/small_square/",
+    "maker": "Ronan Mahon"
+  },
+  "designspiration": {
+    "found": [
+      {"src": "https://dspncdn.com/a1/media/236x/64/37/32/643732e9b179b4784b73aaee3f8780f6.jpg", "w": 236, "h": 199, "alt": "", "href": "https://www.designspiration.com/save/843511979/", "hrefs": []},
+      {"src": "https://dspncdn.com/a1/media/236x/56/9a/e0/569ae0.jpg", "w": 236, "h": 162, "alt": "", "href": "https://www.designspiration.com/search/saves/?q=coffee", "hrefs": []}
+    ],
+    "want": ["https://www.designspiration.com/save/843511979/"],
+    "src_has": "/media/originals/"
+  },
+  "fontsinuse": {
+    "found": [
+      {"src": "https://assets.fontsinuse.com/static/samples/9/8980/528/3/61657ffa/clarendon-ornamented.png", "w": 459, "h": 180, "alt": "Clarendon Ornamented", "href": "https://fontsinuse.com/typefaces/8980/clarendon-ornamented", "hrefs": []},
+      {"src": "https://assets.fontsinuse.com/static/use-media-items/305/304562/thumb/6ad13423/__-24.webp", "w": 220, "h": 220, "alt": "", "href": "https://fontsinuse.com/uses/61234/workshop-coffee", "hrefs": []}
+    ],
+    "want": ["https://fontsinuse.com/uses/61234/workshop-coffee"],
+    "src_has": "/use-media-items/305/304562/large/6ad13423/__-24.jpeg"
+  }
+}

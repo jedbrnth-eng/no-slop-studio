@@ -1,0 +1,97 @@
+{
+ "status": "success",
+ "code": 0,
+ "message": "ok",
+ "endpoint_name": "v3_pin_info",
+ "data": [
+  {
+   "embed": {
+    "src": "https://i.pinimg.com/originals/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.gif",
+    "height": 1132,
+    "width": 1700,
+    "type": "gif"
+   },
+   "dominant_color": "#ffffee",
+   "link": "https://www.behance.net/gallery/140523787/Risograph-Brushes-Cover-Art/modules/794055945",
+   "domain": "behance.net",
+   "board": {
+    "image_thumbnail_url": "https://i.pinimg.com/upload/368380513210132100_board_thumbnail_2025-07-11-17-11-00_17396_60.jpg",
+    "name": "Risograph Poster",
+    "id": "368380513210132100",
+    "pin_count": 12,
+    "follower_count": 192,
+    "url": "/samrichco/risograph-poster/",
+    "description": ""
+   },
+   "is_video": false,
+   "native_creator": null,
+   "images": {
+    "236x": {
+     "width": 236,
+     "height": 157,
+     "url": "https://i.pinimg.com/236x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+    },
+    "237x": {
+     "width": 236,
+     "height": 157,
+     "url": "https://i.pinimg.com/236x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+    },
+    "564x": {
+     "width": 564,
+     "height": 375,
+     "url": "https://i.pinimg.com/564x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+    }
+   },
+   "videos": null,
+   "attribution": {
+    "author_name": "Julia Schimautz",
+    "author_url": "http://www.behance.net/juliaschim4d1d",
+    "title": "Risograph Brushes - Cover Art",
+    "url": "https://www.behance.net/gallery/140523787/Risograph-Brushes-Cover-Art",
+    "provider_name": "behance",
+    "provider_icon_url": "https://s.pinimg.com/images/api/attrib/behance@2x.png"
+   },
+   "rich_metadata": {
+    "type": "richpindataview",
+    "favicon_link": "https://s.pinimg.com/images/default_rich_pin_favicon.png",
+    "link_status": 0,
+    "id": "32c2bfc9d0859de3d64a3bd407f59ece",
+    "apple_touch_icon_link": null,
+    "tracker": null,
+    "apple_touch_icon_images": null,
+    "has_price_drop": false,
+    "canonical_url": null,
+    "favicon_images": {
+     "orig": "https://s.pinimg.com/images/default_rich_pin_favicon.png"
+    },
+    "url": "https://www.behance.net/gallery/140523787/Risograph-Brushes-Cover-Art/modules/794055945",
+    "amp_valid": false,
+    "amp_url": "",
+    "description": "A cover art and riso printer animation I created on commission for Retro Supply,&#160;using their stunning new brushes.&#160;",
+    "locale": "en_US",
+    "title": "Risograph Brushes - Cover Art - Julia Schimautz",
+    "site_name": "Behance",
+    "is_accessible_for_free": null
+   },
+   "pinner": {
+    "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+    "about": "",
+    "profile_url": "https://www.pinterest.com/samrichco/",
+    "full_name": "Samantha Richardson",
+    "follower_count": 210,
+    "pin_count": 7205,
+    "id": "368380581928510261"
+   },
+   "id": "368380444544234480",
+   "aggregated_pin_data": {
+    "aggregated_stats": {
+     "saves": 17,
+     "done": 0
+    }
+   },
+   "repin_count": 14,
+   "story_pin_data": null,
+   "description": "Risograph Brushes - Cover Art :: Behance"
+  }
+ ]
+}

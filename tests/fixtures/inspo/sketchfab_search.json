@@ -1,0 +1,481 @@
+{
+ "cursors": {
+  "next": "3",
+  "previous": null
+ },
+ "next": "https://api.sketchfab.com/v3/search?count=3&cursor=3&q=coffee+packaging&type=models",
+ "previous": null,
+ "results": [
+  {
+   "uri": "https://api.sketchfab.com/v3/models/62e5f2ddf6f1437db4da89791a3200eb",
+   "uid": "62e5f2ddf6f1437db4da89791a3200eb",
+   "name": "Coffee Packaging",
+   "staffpickedAt": null,
+   "viewCount": 23628,
+   "likeCount": 217,
+   "animationCount": 0,
+   "viewerUrl": "https://sketchfab.com/3d-models/none-62e5f2ddf6f1437db4da89791a3200eb",
+   "embedUrl": "https://sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/embed",
+   "commentCount": 2,
+   "isDownloadable": true,
+   "publishedAt": "2021-06-03T21:15:31.372305",
+   "tags": [
+    {
+     "name": "coffee",
+     "slug": "coffee",
+     "uri": "https://api.sketchfab.com/v3/tags/coffee"
+    },
+    {
+     "name": "packaging",
+     "slug": "packaging",
+     "uri": "https://api.sketchfab.com/v3/tags/packaging"
+    },
+    {
+     "name": "mockup",
+     "slug": "mockup",
+     "uri": "https://api.sketchfab.com/v3/tags/mockup"
+    },
+    {
+     "name": "mockup3d",
+     "slug": "mockup3d",
+     "uri": "https://api.sketchfab.com/v3/tags/mockup3d"
+    },
+    {
+     "name": "3dsmax",
+     "slug": "3dsmax",
+     "uri": "https://api.sketchfab.com/v3/tags/3dsmax"
+    },
+    {
+     "name": "3dsmaxpublisher",
+     "slug": "3dsmaxpublisher",
+     "uri": "https://api.sketchfab.com/v3/tags/3dsmaxpublisher"
+    }
+   ],
+   "categories": [
+    {
+     "name": "food-drink"
+    }
+   ],
+   "thumbnails": {
+    "images": [
+     {
+      "uid": "34d15ed17bb84773a7abd4cf5955d030",
+      "size": 1044,
+      "width": 64,
+      "url": "https://media.sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/thumbnails/e4dda4208a8347cc8a501fb5ed731103/197cbd5d24b44792be0282d87d30693d.jpeg",
+      "height": 36
+     },
+     {
+      "uid": "7b8754e04e1d473fa38e27f1bd5c2521",
+      "size": 4515,
+      "width": 256,
+      "url": "https://media.sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/thumbnails/e4dda4208a8347cc8a501fb5ed731103/2e1bf7d3ea3a4545b7439083f25b2081.jpeg",
+      "height": 144
+     },
+     {
+      "uid": "346d2fe207bc4269b2e0227e29916fe6",
+      "size": 28506,
+      "width": 720,
+      "url": "https://media.sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/thumbnails/e4dda4208a8347cc8a501fb5ed731103/cc764699faa54d81becefe72dfbabb1a.jpeg",
+      "height": 405
+     },
+     {
+      "uid": "63d1adb1316d457cbc03cd7c339f3639",
+      "size": 60690,
+      "width": 1024,
+      "url": "https://media.sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/thumbnails/e4dda4208a8347cc8a501fb5ed731103/21dd8fe77af14b55872cc4cc810013cc.jpeg",
+      "height": 576
+     },
+     {
+      "uid": "85d636835cfe464caccedb7d8c53677c",
+      "size": 291841,
+      "width": 1920,
+      "url": "https://media.sketchfab.com/models/62e5f2ddf6f1437db4da89791a3200eb/thumbnails/e4dda4208a8347cc8a501fb5ed731103/68b7aa48622e4fbc8fbcb66d712da918.jpeg",
+      "height": 1080
+     }
+    ]
+   },
+   "user": {
+    "uid": "50168b0f28794305aa40850f4cf18da7",
+    "username": "walteraraujo",
+    "displayName": "Walter Araujo",
+    "profileUrl": "https://sketchfab.com/walteraraujo",
+    "account": "basic",
+    "avatar": {
+     "uri": "https://api.sketchfab.com/v3/avatars/7f14eca6d11e4109a670a6f2523b2316",
+     "images": [
+      {
+       "size": 10930,
+       "width": 100,
+       "url": "https://media.sketchfab.com/avatars/7f14eca6d11e4109a670a6f2523b2316/a29e3e3359a84d2dbb82ff49bfb45b40.png",
+       "height": 100
+      },
+      {
+       "size": 9122,
+       "width": 90,
+       "url": "https://media.sketchfab.com/avatars/7f14eca6d11e4109a670a6f2523b2316/89067b80f0444b6bbc67aa868c6d32c7.png",
+       "height": 90
+      },
+      {
+       "size": 3234,
+       "width": 48,
+       "url": "https://media.sketchfab.com/avatars/7f14eca6d11e4109a670a6f2523b2316/b3e9f491e08b4ff09d6e232fdcceaf52.png",
+       "height": 48
+      },
+      {
+       "size": 1711,
+       "width": 32,
+       "url": "https://media.sketchfab.com/avatars/7f14eca6d11e4109a670a6f2523b2316/baf13b28c59940a79ec5ddeff4a669de.png",
+       "height": 32
+      }
+     ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/50168b0f28794305aa40850f4cf18da7"
+   },
+   "description": "Coffee packaging for Mockup in 3ds Max, developed by Graphic Designer Walter Araujo",
+   "faceCount": 502,
+   "createdAt": "2021-06-03T21:04:40.271796",
+   "vertexCount": 249,
+   "isAgeRestricted": false,
+   "archives": {
+    "glb": {
+     "textureCount": 1,
+     "size": 832144,
+     "type": "glb",
+     "textureMaxResolution": 2048,
+     "faceCount": 494,
+     "vertexCount": 419
+    },
+    "gltf": {
+     "textureCount": 1,
+     "size": 762675,
+     "type": "gltf",
+     "textureMaxResolution": 2048,
+     "faceCount": 494,
+     "vertexCount": 419
+    },
+    "source": {
+     "textureCount": null,
+     "size": 964351,
+     "type": "source",
+     "textureMaxResolution": null,
+     "faceCount": null,
+     "vertexCount": null
+    },
+    "usdz": {
+     "textureCount": null,
+     "size": 825420,
+     "type": "usdz",
+     "textureMaxResolution": null,
+     "faceCount": null,
+     "vertexCount": null
+    }
+   },
+   "license": {
+    "uid": "322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution"
+   }
+  },
+  {
+   "uri": "https://api.sketchfab.com/v3/models/75366eb3d6c2487b9c449a76e89e5ca3",
+   "uid": "75366eb3d6c2487b9c449a76e89e5ca3",
+   "name": "Coffee Packaging",
+   "staffpickedAt": null,
+   "viewCount": 2994,
+   "likeCount": 42,
+   "animationCount": 0,
+   "viewerUrl": "https://sketchfab.com/3d-models/none-75366eb3d6c2487b9c449a76e89e5ca3",
+   "embedUrl": "https://sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/embed",
+   "commentCount": 0,
+   "isDownloadable": false,
+   "publishedAt": "2024-10-06T14:25:45.854896",
+   "tags": [
+    {
+     "name": "packaging",
+     "slug": "packaging",
+     "uri": "https://api.sketchfab.com/v3/tags/packaging"
+    },
+    {
+     "name": "productdesign",
+     "slug": "productdesign",
+     "uri": "https://api.sketchfab.com/v3/tags/productdesign"
+    },
+    {
+     "name": "blender",
+     "slug": "blender",
+     "uri": "https://api.sketchfab.com/v3/tags/blender"
+    },
+    {
+     "name": "coffeepackage",
+     "slug": "coffeepackage",
+     "uri": "https://api.sketchfab.com/v3/tags/coffeepackage"
+    }
+   ],
+   "categories": [
+    {
+     "name": "characters-creatures"
+    },
+    {
+     "name": "food-drink"
+    }
+   ],
+   "thumbnails": {
+    "images": [
+     {
+      "uid": "7ed78db5e2fc4cadafc1cca606d63aa2",
+      "size": 965,
+      "width": 64,
+      "url": "https://media.sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/thumbnails/a2da59c720174315b5f5b239eb2b658f/d6dadd4ff929494c97a6ca664722d55c.jpeg",
+      "height": 36
+     },
+     {
+      "uid": "1b9e3e0b906447f38522e290ce3de048",
+      "size": 3471,
+      "width": 256,
+      "url": "https://media.sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/thumbnails/a2da59c720174315b5f5b239eb2b658f/f633c64fc4434a708cb11bf9a22359b0.jpeg",
+      "height": 144
+     },
+     {
+      "uid": "ab47038b0e8346d795f273e85b13f24c",
+      "size": 15152,
+      "width": 720,
+      "url": "https://media.sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/thumbnails/a2da59c720174315b5f5b239eb2b658f/29731d3ad28f4a37bc3aeae5778bb0be.jpeg",
+      "height": 405
+     },
+     {
+      "uid": "b07c5dbd10ca45548cb7822944e83f86",
+      "size": 25809,
+      "width": 1024,
+      "url": "https://media.sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/thumbnails/a2da59c720174315b5f5b239eb2b658f/15d60ce9a1974b0a8517c72c199758ab.jpeg",
+      "height": 576
+     },
+     {
+      "uid": "7698a1746bb84fd099e889ccfb0e53f1",
+      "size": 74021,
+      "width": 1920,
+      "url": "https://media.sketchfab.com/models/75366eb3d6c2487b9c449a76e89e5ca3/thumbnails/a2da59c720174315b5f5b239eb2b658f/a76856721ae24be4b80ccbb098c8f94f.jpeg",
+      "height": 1080
+     }
+    ]
+   },
+   "user": {
+    "uid": "d65c7629000042938b53bd395604ebb6",
+    "username": "ihzaem",
+    "displayName": "Em",
+    "profileUrl": "https://sketchfab.com/ihzaem",
+    "account": "basic",
+    "avatar": {
+     "uri": "https://api.sketchfab.com/v3/avatars/ddbb3b505345437ebd4217edcdb539ce",
+     "images": [
+      {
+       "size": 3169,
+       "width": 100,
+       "url": "https://media.sketchfab.com/avatars/ddbb3b505345437ebd4217edcdb539ce/4a590b87c5c1470ea73536b13db39c7c.jpeg",
+       "height": 100
+      },
+      {
+       "size": 2757,
+       "width": 90,
+       "url": "https://media.sketchfab.com/avatars/ddbb3b505345437ebd4217edcdb539ce/f66ec4d2889b4cbb8f964c7ab0147d30.jpeg",
+       "height": 90
+      },
+      {
+       "size": 1409,
+       "width": 48,
+       "url": "https://media.sketchfab.com/avatars/ddbb3b505345437ebd4217edcdb539ce/a373a3e91c9343a59e79ee27328dbe8e.jpeg",
+       "height": 48
+      },
+      {
+       "size": 1051,
+       "width": 32,
+       "url": "https://media.sketchfab.com/avatars/ddbb3b505345437ebd4217edcdb539ce/ec7b93c0abc9421293a9c3e8b42499b4.jpeg",
+       "height": 32
+      }
+     ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/d65c7629000042938b53bd395604ebb6"
+   },
+   "description": "Coffee packaging made in blender",
+   "faceCount": 13824,
+   "createdAt": "2024-10-06T14:17:27.270449",
+   "vertexCount": 6914,
+   "isAgeRestricted": false,
+   "archives": {},
+   "license": null
+  },
+  {
+   "uri": "https://api.sketchfab.com/v3/models/c200124f089e4201bcc6131cb35f3d08",
+   "uid": "c200124f089e4201bcc6131cb35f3d08",
+   "name": "Lowpoly Cake Pack",
+   "staffpickedAt": "2023-07-20T10:07:12.372054",
+   "viewCount": 6063,
+   "likeCount": 105,
+   "animationCount": 0,
+   "viewerUrl": "https://sketchfab.com/3d-models/none-c200124f089e4201bcc6131cb35f3d08",
+   "embedUrl": "https://sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/embed",
+   "commentCount": 3,
+   "isDownloadable": false,
+   "publishedAt": "2023-05-29T21:45:32.177468",
+   "tags": [
+    {
+     "name": "tea",
+     "slug": "tea",
+     "uri": "https://api.sketchfab.com/v3/tags/tea"
+    },
+    {
+     "name": "food",
+     "slug": "food",
+     "uri": "https://api.sketchfab.com/v3/tags/food"
+    },
+    {
+     "name": "toon",
+     "slug": "toon",
+     "uri": "https://api.sketchfab.com/v3/tags/toon"
+    },
+    {
+     "name": "cute",
+     "slug": "cute",
+     "uri": "https://api.sketchfab.com/v3/tags/cute"
+    },
+    {
+     "name": "cake",
+     "slug": "cake",
+     "uri": "https://api.sketchfab.com/v3/tags/cake"
+    },
+    {
+     "name": "assets",
+     "slug": "assets",
+     "uri": "https://api.sketchfab.com/v3/tags/assets"
+    },
+    {
+     "name": "coffee",
+     "slug": "coffee",
+     "uri": "https://api.sketchfab.com/v3/tags/coffee"
+    },
+    {
+     "name": "b3d",
+     "slug": "b3d",
+     "uri": "https://api.sketchfab.com/v3/tags/b3d"
+    },
+    {
+     "name": "pie",
+     "slug": "pie",
+     "uri": "https://api.sketchfab.com/v3/tags/pie"
+    },
+    {
+     "name": "snack",
+     "slug": "snack",
+     "uri": "https://api.sketchfab.com/v3/tags/snack"
+    },
+    {
+     "name": "props",
+     "slug": "props",
+     "uri": "https://api.sketchfab.com/v3/tags/props"
+    },
+    {
+     "name": "assetpack",
+     "slug": "assetpack",
+     "uri": "https://api.sketchfab.com/v3/tags/assetpack"
+    },
+    {
+     "name": "stylized",
+     "slug": "stylized",
+     "uri": "https://api.sketchfab.com/v3/tags/stylized"
+    },
+    {
+     "name": "noai",
+     "slug": "noai",
+     "uri": "https://api.sketchfab.com/v3/tags/noai"
+    }
+   ],
+   "categories": [
+    {
+     "name": "food-drink"
+    }
+   ],
+   "thumbnails": {
+    "images": [
+     {
+      "uid": "0e10f8e3105a4e6d82beaad21b18d4a0",
+      "size": 1424,
+      "width": 64,
+      "url": "https://media.sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/thumbnails/0c1fefc17b4a4288a935f59f65052b03/af3626c99c6b496ab63218993b67cd53.jpeg",
+      "height": 36
+     },
+     {
+      "uid": "15ff8a1043434c9b91661b693820c5c4",
+      "size": 8732,
+      "width": 256,
+      "url": "https://media.sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/thumbnails/0c1fefc17b4a4288a935f59f65052b03/47ac08997e004946bd68154d2e548c00.jpeg",
+      "height": 144
+     },
+     {
+      "uid": "6bc5378e527c44efa206ac901af4e9d1",
+      "size": 43124,
+      "width": 720,
+      "url": "https://media.sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/thumbnails/0c1fefc17b4a4288a935f59f65052b03/9bdc6afbea6a41439612d3e94b91d4ad.jpeg",
+      "height": 405
+     },
+     {
+      "uid": "4fde25285dac4d33b9bf9cd9a85a8bcc",
+      "size": 71846,
+      "width": 1024,
+      "url": "https://media.sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/thumbnails/0c1fefc17b4a4288a935f59f65052b03/151b01ed88804cecaf9b0d02847fbc50.jpeg",
+      "height": 576
+     },
+     {
+      "uid": "95e6c70903a044e0a704a1e8b11e304c",
+      "size": 185121,
+      "width": 1920,
+      "url": "https://media.sketchfab.com/models/c200124f089e4201bcc6131cb35f3d08/thumbnails/0c1fefc17b4a4288a935f59f65052b03/72ca95df8c204f03ab9c42a305bf0aff.jpeg",
+      "height": 1080
+     }
+    ]
+   },
+   "user": {
+    "uid": "86aa5b41f6494f2182402d58f0ca2667",
+    "username": "JVintonjek",
+    "displayName": "Jacky Vintonjek",
+    "profileUrl": "https://sketchfab.com/JVintonjek",
+    "account": "basic",
+    "avatar": {
+     "uri": "https://api.sketchfab.com/v3/avatars/c44c5f04beae412e8b1b37818618a664",
+     "images": [
+      {
+       "size": 4548,
+       "width": 100,
+       "url": "https://media.sketchfab.com/avatars/c44c5f04beae412e8b1b37818618a664/14642268c2dc48cb937836fa674a0e8f.png",
+       "height": 100
+      },
+      {
+       "size": 3921,
+       "width": 90,
+       "url": "https://media.sketchfab.com/avatars/c44c5f04beae412e8b1b37818618a664/0becd886539b4efba16d13ecb5ffbe3e.png",
+       "height": 90
+      },
+      {
+       "size": 1656,
+       "width": 48,
+       "url": "https://media.sketchfab.com/avatars/c44c5f04beae412e8b1b37818618a664/8565bafcefc94c1280a95d99006e6dcb.png",
+       "height": 48
+      },
+      {
+       "size": 967,
+       "width": 32,
+       "url": "https://media.sketchfab.com/avatars/c44c5f04beae412e8b1b37818618a664/cd3f958f79074201b25f48700289f4d2.png",
+       "height": 32
+      }
+     ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/86aa5b41f6494f2182402d58f0ca2667"
+   },
+   "description": "A big collection of colorful cakes, pies, teas and coffee props. Perfect for a caf\u00e9 setting! This package contains 220+ Assets\n\nTris: 420tris average Texture: 512x512px\n\nThese are part of >Jacky\u2019s Lowpoly Cake Pack< on the Unity Assetstore.",
+   "faceCount": 13496,
+   "createdAt": "2023-05-29T21:36:47.983199",
+   "vertexCount": 8354,
+   "isAgeRestricted": false,
+   "archives": {},
+   "license": null
+  }
+ ]
+}

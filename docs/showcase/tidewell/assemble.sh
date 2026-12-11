@@ -15,8 +15,8 @@ G2=$(python3 -c "print(-14.0-($I1))")
 ffmpeg -v error -y -i audio/mix_g.wav -af "volume=${G2}dB,aresample=192000,alimiter=limit=0.72:attack=1:release=40:level=disabled,aresample=48000" -ar 48000 -c:a pcm_f32le audio/mix_norm.wav
 echo "loudness: in $I0 -> $(meas audio/mix_norm.wav) LUFS"
 # picture: plate frames + transparent type frames, both 30 fps, frame-exact
-ffmpeg -v error -y -framerate 30 -i frames/f%04d.png -framerate 30 -i overlay/o%04d.png -i audio/mix_norm.wav \
+ffmpeg -v error -y -framerate 30 -i ${FR:-frames}/f%04d.png -framerate 30 -i ${OV:-overlay}/o%04d.png -i audio/mix_norm.wav \
   -filter_complex "[0:v]setpts=N/30/TB[p];[1:v]setpts=N/30/TB[o];[p][o]overlay=0:0:format=auto,format=yuv420p[v]" \
-  -map "[v]" -map 2:a -c:v libx264 -preset slow -crf ${CRF:-21} -r 30 -pix_fmt yuv420p -profile:v high \
+  -map "[v]" -map 2:a -c:v libx264 -preset slow -crf ${CRF:-22} -r 30 -pix_fmt yuv420p -profile:v high \
   -c:a aac -b:a 160k -ar 48000 -movflags +faststart -t 14 "$OUT/reel.mp4"
 ls -l "$OUT/reel.mp4"
