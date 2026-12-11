@@ -9,6 +9,14 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import studio  # noqa: E402
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _isolated(tmp_path_factory, monkeypatch):
+    """Never touch the machine's real slop banks, and never sit in the real load brake."""
+    monkeypatch.setenv("NO_SLOP_CACHE", str(tmp_path_factory.mktemp("nocache")))
+    monkeypatch.setenv("NSS_LOAD_MAX", "0")
 
 CRIT_ROUND = ("\n## Round {n} · 2026-12-11 · out/hero.png\n"
               "Scores: concept 4 · hierarchy 5 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · "
@@ -453,3 +461,91 @@ def test_research_links_outside_best_work_do_not_count(tmp_path):
     text = research_md(2, 1) + "\n## Sources\n" + "\n".join(f"- https://x{i}.com/a" for i in range(9))
     st, detail = _research(tmp_path / "o", "M", text)
     assert st == "FAIL" and "2/8" in detail
+
+
+# ---------------------------------------------------------------- slop score: qa info + status gate
+
+def _slop_job(tmp_path, size="M", discipline="banner"):
+    d = tmp_path / "sj"
+    studio.cmd_init([str(d), "--size", size])
+    job = json.loads((d / "job.json").read_text())
+    job["discipline"] = discipline
+    (d / "job.json").write_text(json.dumps(job))
+    (d / "out" / "hero.png").write_bytes(b"x")
+    return d
+
+
+def _no_brake(monkeypatch):
+    calls = []
+    monkeypatch.setattr(studio.load_brake, "wait_for_load", lambda *a, **k: calls.append("brake") or 0)
+    return calls
+
+
+def test_qa_slop_score_without_bank_is_info_never_pass(tmp_path, monkeypatch):
+    d = _slop_job(tmp_path)
+    monkeypatch.setenv("NO_SLOP_CACHE", str(tmp_path / "cache"))
+    _no_brake(monkeypatch)
+    calls = []
+    monkeypatch.setattr(studio, "run_tool", lambda name, args: calls.append(name) or 0)
+    assert studio.cmd_qa([str(d)]) == 0
+    assert "slop" not in calls  # no torch/CLIP load without a bank
+    rep = json.loads((d / "qa" / "slop_score.json").read_text())
+    assert rep["status"] == "INFO" and rep["verdict"] == "no bank"
+    steps, _ = _steps(d)
+    assert steps["8b slop"][0] == "INFO" and "no bank" in steps["8b slop"][1]
+
+
+def test_qa_slop_score_runs_with_bank_after_the_brake(tmp_path, monkeypatch):
+    d = _slop_job(tmp_path, discipline="ui")
+    bank = tmp_path / "cache" / "banks" / "clip-l14"
+    bank.mkdir(parents=True)
+    for f in ("emb.npy", "items.json", "calibration.json"):
+        (bank / f).write_text("x")
+    monkeypatch.setenv("NO_SLOP_CACHE", str(tmp_path / "cache"))
+    order = _no_brake(monkeypatch)
+    seen = {}
+
+    def tool(name, args):
+        order.append(name)
+        seen[name] = args
+        return 1 if name == "slop" else 0  # a slop exit code never fails qa: it is information
+    monkeypatch.setattr(studio, "run_tool", tool)
+    assert studio.cmd_qa([str(d)]) == 0
+    a = seen["slop"]
+    assert a[0] == "score" and str(d / "out" / "hero.png") in a
+    assert a[a.index("--discipline") + 1] == "ui"
+    assert a[a.index("--json") + 1] == str(d / "qa" / "slop_score.json")
+    assert a[a.index("--sheet") + 1] == str(d / "qa" / "slop_sheet.jpg")
+    assert order.index("brake") < order.index("slop")
+
+
+def _slop_rep(d, verdict, discipline):
+    (d / "qa" / "slop_score.json").write_text(json.dumps(
+        {"tool": "slop_score", "results": [{"image": str(d / "out" / "hero.png"), "discipline": discipline,
+                                            "slop_score": 0.8, "verdict": verdict}]}))
+
+
+def test_status_generic_banner_blocks_m_until_external_crit_explains(tmp_path):
+    d = _slop_job(tmp_path, "M", "banner")
+    _slop_rep(d, "generic", "banner")
+    st, detail = _steps(d)[0]["8b slop"]
+    assert st == "FAIL" and "generic" in detail
+    with open(d / "CRIT.md", "a") as f:
+        f.write("\n## Round 2 · external, Gemini via agy\nReviewer: Gemini\n"
+                "Slop: opened qa/slop_sheet.jpg; the neighbours are gradient app icons, this is a hand-cut map\n"
+                "Scores: concept 4\nBeat-the-ref: yes\n")
+    st, detail = _steps(d)[0]["8b slop"]
+    assert st == "WARN", detail
+
+
+def test_status_generic_logo_warns_and_small_banner_warns(tmp_path):
+    d = _slop_job(tmp_path / "a", "L", "logo")
+    _slop_rep(d, "generic", "logo")
+    assert _steps(d)[0]["8b slop"][0] == "WARN"
+    d = _slop_job(tmp_path / "b", "S", "banner")
+    _slop_rep(d, "generic", "banner")
+    assert _steps(d)[0]["8b slop"][0] == "WARN"
+    d = _slop_job(tmp_path / "c", "M", "banner")
+    _slop_rep(d, "distinct", "banner")
+    st, detail = _steps(d)[0]["8b slop"]
+    assert st == "INFO" and "never a pass" in detail

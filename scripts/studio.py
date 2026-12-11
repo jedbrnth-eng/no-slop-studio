@@ -58,7 +58,7 @@ TOOLS = {
     "sheet": "sheet.py", "brand": "brand_check.py", "match": "refmatch.py", "prov": "provenance.py",
     "gate": "qa_gate.py", "vqa": "video_qa.py",
     "logo": "logo_check.py", "vector": "vectorize.py", "palette": "palette.py",
-    "print": "print_check.py", "mockup": "mockup.py",
+    "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
@@ -671,6 +671,8 @@ def job_status(d):
         rows.append(("8 QA gate", status, " ".join(detail) if detail else
                      "no FAIL (" + ", ".join(sorted(kinds)) + ")"))
 
+    rows.append(("8b slop", *slop_status(d, job, outs)))
+
     crit_p = os.path.join(d, "CRIT.md")
     st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1,
                             need_external=needs_external(job), maker=job.get("maker"))
@@ -690,6 +692,61 @@ def job_status(d):
 
     ok = not any(s == "FAIL" for _, s, _ in rows)
     return rows, ok
+
+
+def slop_explained(crit_text, maker=None):
+    """An external crit round that saw the slop sheet and wrote why the piece is not median
+    (a `Slop:` line, or it names slop_sheet)."""
+    for r in crit_rounds(crit_text):
+        if is_external_round(r, maker) and (re.search(r"(?mi)^Slop:\s*\S", r) or "slop_sheet" in r):
+            return True
+    return False
+
+
+def slop_status(d, job, outs):
+    """references/slop-score.md gate. Banner/UI `generic` blocks M/L and public work until an external crit
+    explains it; logo/poster `generic` and any `borderline` warn; distinct/unclear/no bank are INFO."""
+    p = os.path.join(d, "qa", "slop_score.json")
+    rep = _load_json(p, None)
+    if not isinstance(rep, dict):
+        return "INFO", "no slop_score.json (studio.py qa writes it; INFO, never a pass)"
+    if rep.get("verdict") == "no bank":
+        return "INFO", "slop score: no bank (INFO, never a pass)"
+    res = [r for r in rep.get("results") or [] if isinstance(r, dict)]
+    if not res:
+        return "INFO", "slop score: no results (INFO, never a pass)"
+    stale = [o for o in outs if _kind_of(o) == "image" and os.path.getmtime(o) > os.path.getmtime(p)]
+    disc_default = str(job.get("discipline") or "").lower()
+    generic = [r for r in res if r.get("verdict") == "generic"]
+    hard = [r for r in generic if str(r.get("discipline") or disc_default).lower() in ("banner", "ui")]
+    soft = [r for r in generic if r not in hard]
+    border = [r for r in res if r.get("verdict") == "borderline"]
+
+    def names(rs):
+        return ", ".join(os.path.basename(str(r.get("image"))) for r in rs[:3])
+    explained = slop_explained(_read(os.path.join(d, "CRIT.md")), job.get("maker"))
+    detail = []
+    st = "INFO"
+    if hard:
+        if needs_external(job) and not explained:
+            st = "FAIL"
+            detail.append(f"generic banner/UI ({names(hard)}): blocks M/L/public until an external crit round "
+                          "opens qa/slop_sheet.jpg and writes a `Slop:` line on why it is not median, or redo it")
+        else:
+            st = "WARN"
+            detail.append(f"generic banner/UI ({names(hard)})" + ("; external crit explained it" if explained else ""))
+    if soft:
+        st = "WARN" if st == "INFO" else st
+        detail.append(f"generic logo/poster ({names(soft)}): answer it in CRIT.md (weak evidence on these)")
+    if border:
+        st = "WARN" if st == "INFO" else st
+        detail.append(f"borderline ({names(border)}): read qa/slop_sheet.jpg")
+    if stale:
+        st = "WARN" if st == "INFO" else st
+        detail.append("stale: images changed after slop_score.json; rerun studio.py qa")
+    if not detail:
+        detail.append(f"{len(res)} scored, none generic (INFO, never a pass)")
+    return st, "; ".join(detail)
 
 
 def cmd_status(argv):
@@ -883,7 +940,7 @@ VQA_VALUED = {"--target", "--lufs", "--lufs-tol", "--tp-max", "--max-duration", 
 VQA_BOOL = {"--allow-silent", "--no-ocr"}
 PRINT_VALUED = {"--min-ppi", "--ink-limit", "--gamut-de", "--cmyk-profile", "--min-line-mm", "--max-threads"}
 STUDIO_VALUED = {"--out", "--job"}
-STUDIO_BOOL = {"--strict-fonts"}
+STUDIO_BOOL = {"--strict-fonts", "--no-slop-score"}
 PRINT_EXT = {".pdf", ".tif", ".tiff"}
 
 
@@ -1047,6 +1104,43 @@ def expand_job_dirs(paths):
     return out
 
 
+SLOP_DISCIPLINES = ("logo", "banner", "poster", "ui")
+SLOP_MODEL = "clip-l14"
+
+
+def slop_bank_ready(model=SLOP_MODEL):
+    """Is a built slop_score bank on disk? Checked by file, so qa never loads torch/CLIP without one."""
+    root = os.path.expanduser(os.environ.get("NO_SLOP_CACHE") or "~/.cache/no-slop-studio")
+    b = os.path.join(root, "banks", model)
+    return all(os.path.exists(os.path.join(b, f)) for f in ("emb.npy", "items.json", "calibration.json"))
+
+
+def _write_slop_info(out, verdict, note):
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "slop_score.json"), "w") as f:
+        json.dump({"tool": "slop_score", "status": "INFO", "verdict": verdict, "note": note, "results": []}, f,
+                  indent=2)
+
+
+def slop_score_qa(imgs, out, job):
+    """references/slop-score.md: score out/ images against the local banks as INFORMATION. Writes
+    <out>/slop_score.json (+ slop_sheet.jpg). Missing bank = INFO 'no bank', never a pass. Never fails qa."""
+    disc = str(job.get("discipline") or "").lower()
+    disc = disc if disc in SLOP_DISCIPLINES else "auto"
+    if not slop_bank_ready():
+        note = ("no built bank: slop_score.py bank pull-pro, bank gen-slop, bank build (local only). "
+                "INFO, not a pass.")
+        _write_slop_info(out, "no bank", note)
+        print(f"  slop score: no bank (INFO, not a pass) -> {os.path.join(out, 'slop_score.json')}")
+        return
+    load_brake.wait_for_load(label="slop_score (CLIP)")
+    rc = run_tool("slop", ["score", *imgs, "--discipline", disc, "--sheet", os.path.join(out, "slop_sheet.jpg"),
+                           "--json", os.path.join(out, "slop_score.json")])
+    if rc == 3:
+        _write_slop_info(out, "no bank", "slop_score.py found no usable bank. INFO, not a pass.")
+    print(f"  slop score ({disc}): information for the crit, not a pass -> {os.path.join(out, 'slop_score.json')}")
+
+
 def cmd_qa(argv):
     if any(a in ("-h", "--help") for a in argv):
         print(QA_HELP)
@@ -1075,6 +1169,10 @@ def cmd_qa(argv):
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
         rc |= run_tool("gate", [*imgs, "--out", out, *gate])
+        if not opts.get("--no-slop-score"):
+            print(f"== slop score ({len(imgs)} files, information)")
+            slop_score_qa(imgs, out, _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"),
+                                                {}))
     if vids:
         print(f"== video gate ({len(vids)} files)")
         per = []
