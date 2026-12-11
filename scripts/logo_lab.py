@@ -916,8 +916,9 @@ def write_svg(doc, out=None, comment=None):
     if comment:
         parts.append("  <!-- %s -->" % comment.replace("--", "-"))
     for i, s in enumerate(doc["shapes"]):
-        parts.append('  <path id="%s" fill="%s" fill-rule="evenodd" d="%s"/>'
-                     % (s.get("id") or "shape-%d" % (i + 1), s["fill"], subs_to_d(s["subs"])))
+        parts.append('  <path id="%s" fill="%s" fill-rule="%s" d="%s"/>'
+                     % (s.get("id") or "shape-%d" % (i + 1), s["fill"], s.get("rule") or "evenodd",
+                        subs_to_d(s["subs"])))
     parts.append("</svg>\n")
     text = "\n".join(parts)
     if out:
@@ -969,19 +970,25 @@ def hex_rgb(h):
 
 
 def shape_mask(shape, vb, size, ss=3):
-    """Boolean mask of one shape (even-odd over its subpaths) at size (W, H)."""
+    """Boolean mask of one shape at size (W, H), honouring its fill-rule: even-odd, or nonzero (the SVG
+    default) as a winding count over its subpaths, so overlapping contours (letter joins, script
+    connections) stay solid instead of cutting a sliver where they cross."""
     W, H = size
     sx, sy = W * ss / vb[2], H * ss / vb[3]
     im = Image.new("1", (W * ss, H * ss), 0)
-    acc = np.zeros((H * ss, W * ss), bool)
+    nonzero = shape.get("rule", "evenodd") == "nonzero"
+    acc = np.zeros((H * ss, W * ss), np.int16 if nonzero else bool)
     for sub in shape["subs"]:
         pts = [((x - vb[0]) * sx, (y - vb[1]) * sy) for x, y in flatten(sub, tol=0.3 / max(sx, 1e-6))]
         if len(pts) < 3:
             continue
         im.paste(0, (0, 0, W * ss, H * ss))
         ImageDraw.Draw(im).polygon(pts, fill=1)
-        acc ^= np.asarray(im, bool)
-    return acc
+        if nonzero:
+            acc += np.asarray(im, np.int16) * (1 if poly_area(pts) >= 0 else -1)
+        else:
+            acc ^= np.asarray(im, bool)
+    return acc != 0 if nonzero else acc
 
 
 def render(doc, size, bg=(255, 255, 255), recolor=None, pad=0.0, ss=3):
@@ -1811,7 +1818,10 @@ def clean_doc(doc, opt=None, overshoot=0.0, grid=0.0, min_area=0.0):
     for sh, cs in zip(doc["shapes"], shapes_nodes):
         subs_ = [from_nodes(c) if kind == "nodes" else c for kind, c in cs]
         if subs_:
-            out["shapes"].append({"fill": sh["fill"], "rule": "evenodd", "subs": subs_, "id": sh.get("id")})
+            # Keep the input's fill-rule: forcing even-odd turns every overlap of two contours (a letter
+            # join, a script connection) into a hairline notch.
+            out["shapes"].append({"fill": sh["fill"], "rule": sh.get("rule") or "evenodd", "subs": subs_,
+                                  "id": sh.get("id")})
     rep = {"nodes_before": before, "nodes_after": node_count(out), "axis_handles": axis_handle_share(contours),
            "corners": sum(1 for c in contours for n in c if n.get("corner")),
            "overshoot_moved": moved, "overshoot_note": note, "specks_dropped": dropped}
@@ -1819,15 +1829,37 @@ def clean_doc(doc, opt=None, overshoot=0.0, grid=0.0, min_area=0.0):
     b = ink_mask(out, 512, pad=0.04)
     rep["iou_vs_input"] = iou(a, b)
     rep["fidelity_1px"] = fidelity(a, b)
+    rep["hairline_px"] = int(hairline_cuts(a, b).sum())
     return out, rep
 
 
+def disk_erode(mask, r):
+    return ~disk_dilate(~mask, r)
+
+
+def hairline_cuts(a, b, r=2):
+    """Thin cuts the cleanup made into the ink: pixels inked in `a` (input), empty in `b` (clean), that a
+    morphological closing of `b` (radius r) fills back in. A cut narrower than ~2r px (a notch at a letter
+    join, a sliver between overlapping contours) closes; an honest 1 px edge shift on an outline does not."""
+    return a & ~b & disk_erode(disk_dilate(b, r), r)
+
+
+# A cleanup that cuts this many hairline pixels into the ink (at the 512 px check render) is a fidelity
+# failure, however small its area: at 16 px it reads as a broken join, at 2 m as a visible white seam.
+HAIRLINE_PX = 6
+
+
 def fidelity(a, b, r=1):
-    """1 - (pixels that differ by more than r px) / union. Plain IoU punishes thin line art for sub-pixel shifts;
-    this counts only real departures from the drawing."""
+    """1 - (pixels that differ by more than r px) / union, capped below the 0.97 warning when the cleanup
+    cut hairline notches into the ink. Plain IoU punishes thin line art for sub-pixel shifts; this counts
+    only real departures from the drawing, and a 1 px notch at a join is one even though its area is tiny."""
     err = (a & ~disk_dilate(b, r)) | (b & ~disk_dilate(a, r))
     u = (a | b).sum()
-    return float(1 - err.sum() / u) if u else 1.0
+    f = float(1 - err.sum() / u) if u else 1.0
+    cuts = int(hairline_cuts(a, b).sum())
+    if cuts >= HAIRLINE_PX:
+        f = min(f, 0.96 - min(0.5, cuts / max(u, 1) * 10))
+    return f
 
 
 def poly_area(poly):
@@ -1851,6 +1883,9 @@ def print_clean_report(rep, label=""):
                                                       if rep["specks_dropped"] else ""))
     if rep.get("fidelity_1px", 1.0) < 0.97:
         print("  WARN: the cleanup moved the drawing (fidelity < 0.97). Lower --tol or check corners.")
+    if rep.get("hairline_px", 0) >= HAIRLINE_PX:
+        print("  WARN: %d px of hairline notches cut into the ink (letter joins / overlapping contours). "
+              "Check the joins at 100%%; keep the input's fill-rule or union the overlaps." % rep["hairline_px"])
 
 
 def cmd_clean(a):
