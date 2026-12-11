@@ -6,7 +6,7 @@
 """No-Slop Studio video gate. Nothing exported gets called "ready to post" until this passes.
 
 Usage:
-  video_qa.py <video> [--out DIR] [--target reels|tiktok|shorts|feed45|square|youtube]
+  video_qa.py <video> [--out DIR] [--target reels|tiktok|shorts|stories|canvas|feed45|square|youtube]
               [--lufs -14] [--lufs-tol 1.5] [--tp-max -1.0] [--allow-silent] [--max-duration S]
               [--freeze-warn 2.0] [--no-ocr]
 
@@ -15,13 +15,17 @@ literal string PASS, WARN or FAIL. Exit code 1 if any check FAILs, else 0.
 
 Checks (ffprobe + ffmpeg filters, no other deps):
   probe        the file decodes; video codec, pixel format (yuv420p expected), SAR 1:1, no rotation tag
-  resolution   size and aspect vs the target (9:16 1080x1920 for reels/tiktok/shorts, 4:5 1080x1350,
+  resolution   size and aspect vs the target (9:16 1080x1920 for reels/tiktok/shorts/stories, 9:16 720x1280
+               for a Spotify Canvas, 4:5 1080x1350,
                1:1 1080x1080, 16:9 1920x1080). Wrong aspect = FAIL; right aspect but under the target = WARN
                (under 720 on the short side = FAIL)
   fps          >= 30 PASS, 24-29.9 WARN (Instagram asks for 30+), < 24 FAIL; variable frame rate = WARN
   duration     over the platform's hard limit = FAIL; over its reach limit (e.g. 3 min for non-follower
-               Reels reach) = WARN; under 1 s = FAIL
-  audio        no audio stream = FAIL (muted reels are shown less; --allow-silent makes it WARN)
+               Reels reach) = WARN; under 1 s = FAIL (canvas: 3-8 s, outside = FAIL)
+  audio        no audio stream = FAIL (muted reels are shown less; --allow-silent makes it WARN);
+               stories may be silent (PASS); a Spotify Canvas must have no audio track (FAIL if present)
+  loop-seam    canvas only: the last frame against the first, as a multiple of the median frame-to-frame
+               change. <= 2.5x PASS, <= 5x WARN, else FAIL (a visible jump every loop)
   loudness     ebur128 integrated loudness: within --lufs +/- --lufs-tol PASS, within 2x tol WARN, else FAIL;
                below -50 LUFS = FAIL (effectively silent)
   true-peak    ebur128 true peak <= --tp-max (default -1.0 dBTP) PASS, else FAIL (AAC re-encode clips it)
@@ -49,6 +53,11 @@ TARGETS = {
     "reels":   {"w": 1080, "h": 1920, "max": 20 * 60, "reach": 180, "label": "Instagram Reels 9:16"},
     "tiktok":  {"w": 1080, "h": 1920, "max": 60 * 60, "reach": None, "label": "TikTok 9:16"},
     "shorts":  {"w": 1080, "h": 1920, "max": 180, "reach": None, "label": "YouTube Shorts 9:16"},
+    # Stories: each card up to 60 s; often watched muted, so silence is fine.
+    "stories": {"w": 1080, "h": 1920, "max": 60, "reach": None, "label": "Stories 9:16", "audio": "optional"},
+    # Spotify Canvas: 9:16, 720x1280 or more, 3-8 s, loops behind the track, no audio track.
+    "canvas":  {"w": 720, "h": 1280, "max": 8, "min": 3, "reach": None, "label": "Spotify Canvas 9:16",
+                "audio": "forbidden", "loop": True},
     "feed45":  {"w": 1080, "h": 1350, "max": 60 * 60, "reach": 180, "label": "Instagram feed 4:5"},
     "square":  {"w": 1080, "h": 1080, "max": 60 * 60, "reach": 180, "label": "Square 1:1"},
     "youtube": {"w": 1920, "h": 1080, "max": None, "reach": None, "label": "YouTube 16:9"},
@@ -247,8 +256,9 @@ def main():
         ("variable frame rate (r=%.3f avg=%.3f): re-encode with -r 30 / fps=30" % (rfps, fps)) if vfr else "")
 
     # duration
-    if dur < 1.0:
-        add(checks, "duration", "FAIL", round(dur, 2), ">= 1 s", "too short to be a video")
+    if dur < tgt.get("min", 1.0):
+        add(checks, "duration", "FAIL", round(dur, 2), ">= %g s" % tgt.get("min", 1.0),
+            "too short for %s" % tgt["label"] if tgt.get("min") else "too short to be a video")
     elif tgt["max"] and dur > tgt["max"]:
         add(checks, "duration", "FAIL", round(dur, 2), "<= %ds" % tgt["max"], "over the %s limit" % tgt["label"])
     elif tgt["reach"] and dur > tgt["reach"]:
@@ -259,7 +269,20 @@ def main():
             "<= %ss" % (tgt["reach"] or tgt["max"]) if (tgt["reach"] or tgt["max"]) else "any")
 
     # audio + loudness
-    if not aus:
+    audio_rule = tgt.get("audio", "required")
+    if audio_rule == "forbidden":
+        if aus:
+            add(checks, "audio", "FAIL", "%s track" % aus[0].get("codec_name"), "no audio track",
+                "%s plays muted under the song: strip the track (ffmpeg -an)" % tgt["label"])
+        else:
+            add(checks, "audio", "PASS", "none", "no audio track")
+        skipped.append({"check": "loudness", "reason": "%s has no audio by spec" % tgt["label"]})
+        skipped.append({"check": "true-peak", "reason": "%s has no audio by spec" % tgt["label"]})
+    elif not aus and audio_rule == "optional":
+        add(checks, "audio", "PASS", "none", "audio optional", "%s may be silent" % tgt["label"])
+        skipped.append({"check": "loudness", "reason": "no audio stream"})
+        skipped.append({"check": "true-peak", "reason": "no audio stream"})
+    elif not aus:
         add(checks, "audio", "WARN" if args.allow_silent else "FAIL", "none", "an audio track",
             "no audio: muted videos are recommended less; add sound from frame 0")
         skipped.append({"check": "loudness", "reason": "no audio stream"})
@@ -335,6 +358,19 @@ def main():
     else:
         add(checks, "freeze", "PASS", "%.1fs frozen total" % frozen_total, "no frozen run > %.1fs" % args.freeze_warn)
 
+    # loop seam (looping targets)
+    if tgt.get("loop"):
+        seam = loop_seam(args.video)
+        if seam is None:
+            skipped.append({"check": "loop-seam", "reason": "could not decode frames"})
+        else:
+            info["loop_seam"] = seam
+            r = seam["ratio"]
+            st = "PASS" if r <= 2.5 else ("WARN" if r <= 5 else "FAIL")
+            add(checks, "loop-seam", st, "%.1fx" % r, "<= 2.5x the median frame step",
+                "" if st == "PASS" else "last frame -> first frame jumps %.1fx a normal frame step: "
+                "end on the frame before frame 0 (cycle the motion, or crossfade the tail into the head)" % r)
+
     # frame-0 text
     if args.no_ocr:
         skipped.append({"check": "frame0-text", "reason": "--no-ocr"})
@@ -358,6 +394,27 @@ def main():
             info["frame0_words"] = len(words)
 
     return finish(args, tgt, checks, skipped, info)
+
+
+def loop_seam(path, width=32):
+    """Last-frame -> first-frame change against the median frame-to-frame change, on tiny grey frames.
+    {'seam': mean abs diff, 'step': median step, 'ratio': seam / step} or None when decoding fails."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "scale=%d:%d,format=gray" % (width, width * 16 // 9),
+                        "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+    n = width * (width * 16 // 9)
+    data = r.stdout
+    frames = [data[i:i + n] for i in range(0, len(data) - n + 1, n)]
+    if r.returncode != 0 or len(frames) < 3:
+        return None
+
+    def diff(a, b):
+        return sum(abs(x - y) for x, y in zip(a, b)) / n
+    steps = sorted(diff(frames[i], frames[i + 1]) for i in range(len(frames) - 1))
+    step = steps[len(steps) // 2]
+    seam = diff(frames[-1], frames[0])
+    # a floor of 0.5 grey levels keeps near-static loops from turning sensor noise into a huge ratio
+    return {"seam": round(seam, 3), "step": round(step, 3), "ratio": round(seam / max(step, 0.5), 2),
+            "frames": len(frames)}
 
 
 def draft_music(video):
