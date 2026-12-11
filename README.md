@@ -111,7 +111,7 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 
 ### SOUR SOI, a 14-second reel for a tamarind soda
 
-<a href="docs/showcase/tidewell/reel.mp4"><img src="docs/showcase/tidewell/preview.gif" width="360" alt="SOUR SOI reel, 6 s preview: a cut-paper tamarind pod strains, bursts on the drop and reveals the can"></a>
+<a href="docs/showcase/tidewell/reel.mp4"><img src="docs/showcase/tidewell/preview.gif" width="360" alt="SOUR SOI reel, 6 s preview: a cut-paper tamarind pod strains, bursts on the beat at 2 s and reveals the can"></a>
 
 <img src="docs/showcase/tidewell/hero.jpg" width="800" alt="SOUR SOI reel: hook, burst and payoff frames">
 
@@ -124,10 +124,12 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Palette:** rose field from ref 25 (Polish *wycinanki* paper cuts, 1924, public domain); pod cinnamon and pulp
   brown from ref 09 (*Tamarind fruits*, Ivar Leidus, CC BY-SA 4.0); can maroon and sugar from ref 44 (tamarind
   candies, debbietingzon, CC BY 2.0).
-- **Result:** SHIPPABLE; `video_qa --target reels` PASS 11/11: 1080 × 1920, 30 fps, -14.1 LUFS, true peak
-  -2.4 dBTP, 4.7 MB, seamless loop. The outside crit (Gemini, three rounds) averaged 2.4 to 2.6: it wants the burst
-  inside the first 3 seconds, which means re-cutting to a different track. That is exactly what `music.py` is for, and
-  it is the next pass. Build steps are in
+- **Result:** `video_qa --target reels` PASS 11/11: 1080 × 1920, 30 fps, 14.0 s, -14.1 LUFS, true peak -3.0 dBTP,
+  4.4 MB, seamless loop. v5 re-cut it to the loop's measured beat grid so the burst lands at 2.0 s (it was 6.0 s); the
+  same scripts cut an owner draft to a Thai chart song's grid, which stays off the repo because the song is
+  copyrighted. The outside crit (Gemini, five rounds) still scores it 2.4 to 2.6: concept 4, craft, hook, pacing and
+  type 2. By the studio's own ship rule that means `studio.py status` says **not shippable** (crit), and this
+  showcase says so rather than hide it. Next pass: stop-motion craft and a shorter cut. Build steps are in
   [`README.md`](docs/showcase/tidewell/README.md) in that folder.
 
 ## How it works

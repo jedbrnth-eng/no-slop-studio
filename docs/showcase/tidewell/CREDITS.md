@@ -45,7 +45,7 @@ Loaded logged-out on 2026-12-10/11, in my own browser session and with `studio.p
 ## Sound (all CC0, licence read on each sound's own Freesound page on 2026-12-11; HQ previews downloaded)
 | Use | Title | Author | Licence | URL |
 |---|---|---|---|---|
-| music bed | Disco funk loops 001 remix 1 long loop 120 bpm | josefpres | CC0 1.0 | https://freesound.org/people/josefpres/sounds/572781/ |
+| music bed | Disco funk loops 001 remix 1 long loop 120 bpm (v5: played from 0 so its bar-1 downbeat, measured at 1.997 s by `music.py analyze`, carries the burst at 2.0 s) | josefpres | CC0 1.0 | https://freesound.org/people/josefpres/sounds/572781/ |
 | tugs, crack, close | Paper Tear | DaleT92 | CC0 1.0 | https://freesound.org/people/DaleT92/sounds/244100/ |
 | burst on the drop | paper tearing rip | Mikes-MultiMedia | CC0 1.0 | https://freesound.org/people/Mikes-MultiMedia/sounds/349702/ |
 | snap shut | Packaging Paper Tear Short | afleetingspeck | CC0 1.0 | https://freesound.org/people/afleetingspeck/sounds/140461/ |
@@ -54,7 +54,7 @@ Real-vs-synthetic was not checked with earshot (not run); all are field/studio r
 
 ## 3D assets
 - HDRI `studio_small_03` (1k), Poly Haven, CC0 (reflections only). `make/assets/studio_small_03/provenance.json`.
-- Paper005 (2K) normal + colour maps, ambientCG, CC0. `make/assets/Paper005/provenance.json`.
+- Paper005 (2K) normal + colour maps, ambientCG, CC0. `make/assets/Paper005/provenance.json`. v5 also uses the colour map as the fibre on the type slips (overlay.html).
 - Everything else (pod, leaves, can, flakes) is procedural in `build_scene.py`. The label is `label.html` rendered to `label.png`.
 
 ## Tools

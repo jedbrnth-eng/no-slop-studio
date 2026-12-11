@@ -17,10 +17,13 @@
 - **Acceptance:** studio status PASS, QA gate PASS, crit 4+ on every line, beat-the-ref line every round
 - **Refs plan:** families: Wikimedia Commons, Openverse, Met Open Access. Hunt: real tamarind (pod form, pulp, shell colour, Thai market), real paper-cut (wycinanki, Reynders, silhouettes, collage dioramas), psychedelic/concert posters for type-fills-form, Thai hand-painted type, real aluminium cans. Look-only: Art of the Title (Bass), Dribbble soda cans, Are.na paper cut, Wes Wilson, Fonts In Use.
 - **Tools route:** 3D: Blender 5.2 headless (procedural build, EEVEE); label + on-screen type: HTML/CSS + Playwright with Kanit (OFL); sound: CC0 Freesound recordings (music loop + SFX) mixed in ffmpeg; QA: studio.py qa / sheet.
-- **Reel spine:**
-  - Q: what's inside the tamarind pod? (planted 0.0-2.0 s by the swinging pod + hook text)
-  - A: at 0:06.0, on the music's drop: the pod bursts open and the can is the seed
-  - Setback: 0:04.0-0:05.2 the pod opens a crack and snaps shut again (sticky)
-  - Send trigger: niche identity, "for the friend who salts their fruit" (the Thai habit of eating sour fruit with chili salt), lands 0:09.5-0:12.0
-  - Loop: the halves swing shut in the last second back into frame 0
+- **Reel spine (v5, early burst, after the external crit asked three times for the payoff inside 3 s):**
+  - Q: what's inside the tamarind pod? (planted on frame 0: the pod is already straining, Thai hook ในฝักมีอะไร?)
+  - A: at 0:02.0 (public cut, CC0 loop's bar-1 downbeat) / 0:01.74 (owner draft, the song's drop): the pod bursts
+    and the can is the seed
+  - Setback: 0:01.5-0:02.0 the seam cracks, strings stretch, it squeezes shut for 3 frames, then the hit
+  - Send trigger: แท็กเพื่อน สายจิ้มพริกเกลือ (tag your chili-salt friend) over chili and salt falling, 0:06.0-0:10.0
+  - Loop: from 0:13.0 the camera pulls back and the halves swing shut over the can into frame 0
+  - Music: cut to the measured grid (`music.py analyze`). Public: josefpres CC0 loop, 120 BPM. Owner draft: a
+    trending Thai chart song (138 BPM), DRAFT only, the song attached in-app when posting (`out_v4/POSTING.md`)
 - **Owner decisions needed:** (1) name: SOUR SOI over TIDEWELL (recommend SOUR SOI); (2) the Thai line มะขามโซดา needs a native reader before anything ships (recommend: owner checks it; it was not native-checked here).

@@ -9,13 +9,8 @@
       },
       {
         "check": "upscale",
-        "level": "WARN",
-        "msg": "spectrum estimate ~1.37x, but this is a flat/graphic image (51% flat pixels): crisp type and flat fills hold little mid-band detail, so the estimate is unreliable here and does not block. View edges and type at 100% crop; real softness shows as blurred glyph edges."
-      },
-      {
-        "check": "text",
-        "level": "WARN",
-        "msg": "readable text found (Sticky friend salts their fruit SPARKLING TAMARIND); fine if this is typeset type; if a generator drew it, replace it with real type"
+        "level": "PASS",
+        "msg": "native detail"
       },
       {
         "check": "gradient-bg",
@@ -26,7 +21,7 @@
       {
         "check": "glow",
         "level": "PASS",
-        "msg": "textured frame (49% smooth): blooms read as real light",
+        "msg": "textured frame (54% smooth): blooms read as real light",
         "score": 0.0
       },
       {
@@ -37,21 +32,20 @@
       },
       {
         "check": "banding",
-        "level": "WARN",
-        "msg": "8% of sampled area is a stepped gradient with no dither (median step 1 DN, long flat runs). Fix: Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export.",
-        "score": 0.08,
-        "fix": "Render or export at 16-bit, or add 1-2% noise/dither before the 8-bit export."
+        "level": "PASS",
+        "msg": "stepped-gradient area 3.0%",
+        "score": 0.03
       },
       {
         "check": "centre",
         "level": "PASS",
-        "msg": "centroid off-centre 7.7%, L/R similarity 0.27",
-        "score": 0.265
+        "msg": "centroid off-centre 11.1%, L/R similarity 0.10",
+        "score": 0.098
       },
       {
         "check": "card-grid",
         "level": "PASS",
-        "msg": "no 3-up equal card row",
+        "msg": "no repeated card edges",
         "score": 0.0
       },
       {
@@ -63,54 +57,54 @@
       {
         "check": "house-default",
         "level": "PASS",
-        "msg": "oatmeal field 4%",
-        "score": 0.043
+        "msg": "oatmeal field 0%",
+        "score": 0.001
       },
       {
         "check": "jpeg-blocks",
         "level": "PASS",
-        "msg": "block ratio 1.41",
-        "score": 1.411
+        "msg": "block ratio 1.32",
+        "score": 1.324
       },
       {
         "check": "sharpen-halo",
         "level": "PASS",
-        "msg": "edge overshoot 6%",
-        "score": 0.065
+        "msg": "edge overshoot 4%",
+        "score": 0.043
       },
       {
         "check": "gibberish",
         "level": "PASS",
-        "msg": "1 non-word letter strings, 6 word-like",
-        "score": 1.0
+        "msg": "0 non-word letter strings, 0 word-like",
+        "score": 0.0
       }
     ],
     "size": [
       2400,
       1422
     ],
-    "upscale_estimate": 1.37,
-    "flat_share": 0.507,
+    "upscale_estimate": 1.0,
+    "flat_share": 0.412,
     "dominant": [
       [
-        "#bf5859",
-        0.363781512605042
+        "#d46167",
+        0.38046218487394956
       ],
       [
-        "#631f24",
-        0.2838655462184874
+        "#ce4957",
+        0.2541596638655462
       ],
       [
-        "#bc3447",
-        0.18382352941176472
+        "#7f3533",
+        0.20983193277310924
       ],
       [
-        "#c19178",
-        0.16852941176470587
+        "#c78d75",
+        0.15554621848739497
       ]
     ],
     "grain": 0.741,
-    "slop_signals_fired": 1
+    "slop_signals_fired": 0
   },
   {
     "file": "out/label.png",
@@ -152,14 +146,14 @@
       {
         "check": "banding",
         "level": "PASS",
-        "msg": "stepped-gradient area 0.6%",
-        "score": 0.006
+        "msg": "stepped-gradient area 0.5%",
+        "score": 0.005
       },
       {
         "check": "centre",
         "level": "PASS",
-        "msg": "centroid off-centre 4.8%, L/R similarity 0.54",
-        "score": 0.542
+        "msg": "centroid off-centre 4.8%, L/R similarity 0.53",
+        "score": 0.534
       },
       {
         "check": "card-grid",
@@ -182,8 +176,8 @@
       {
         "check": "jpeg-blocks",
         "level": "PASS",
-        "msg": "block ratio 1.46",
-        "score": 1.464
+        "msg": "block ratio 0.00",
+        "score": 0.0
       },
       {
         "check": "sharpen-halo",
@@ -211,15 +205,15 @@
       ],
       [
         "#924345",
-        0.16035
+        0.1605
       ],
       [
         "#410715",
-        0.0447
+        0.04525
       ],
       [
         "#430a17",
-        0.0262
+        0.0255
       ]
     ],
     "grain": null,
@@ -241,7 +235,7 @@
       {
         "check": "text",
         "level": "WARN",
-        "msg": "readable text found (every tamarind Bangkok made Bangkok friend salts their); fine if this is typeset type; if a generator drew it, replace it with real type"
+        "msg": "readable text found (every sparkling sparkling sparkling tamarind tamarind tamarind Bangkok); fine if this is typeset type; if a generator drew it, replace it with real type"
       },
       {
         "check": "gradient-bg",
@@ -252,7 +246,7 @@
       {
         "check": "glow",
         "level": "PASS",
-        "msg": "textured frame (33% smooth): blooms read as real light",
+        "msg": "textured frame (29% smooth): blooms read as real light",
         "score": 0.0
       },
       {
@@ -264,14 +258,14 @@
       {
         "check": "banding",
         "level": "PASS",
-        "msg": "stepped-gradient area 3.7%",
-        "score": 0.037
+        "msg": "stepped-gradient area 2.2%",
+        "score": 0.022
       },
       {
         "check": "centre",
         "level": "PASS",
-        "msg": "centroid off-centre 5.5%, L/R similarity 0.60",
-        "score": 0.598
+        "msg": "centroid off-centre 2.7%, L/R similarity 0.45",
+        "score": 0.453
       },
       {
         "check": "card-grid",
@@ -288,26 +282,26 @@
       {
         "check": "house-default",
         "level": "PASS",
-        "msg": "oatmeal field 2%",
-        "score": 0.017
+        "msg": "oatmeal field 0%",
+        "score": 0.001
       },
       {
         "check": "jpeg-blocks",
         "level": "PASS",
         "msg": "block ratio 1.25",
-        "score": 1.25
+        "score": 1.252
       },
       {
         "check": "sharpen-halo",
         "level": "PASS",
-        "msg": "edge overshoot 16%",
-        "score": 0.156
+        "msg": "edge overshoot 10%",
+        "score": 0.097
       },
       {
         "check": "gibberish",
         "level": "PASS",
-        "msg": "2 non-word letter strings, 25 word-like",
-        "score": 2.0
+        "msg": "0 non-word letter strings, 15 word-like",
+        "score": 0.0
       }
     ],
     "size": [
@@ -315,23 +309,23 @@
       1171
     ],
     "upscale_estimate": 1.0,
-    "flat_share": 0.303,
+    "flat_share": 0.261,
     "dominant": [
       [
-        "#b15453",
-        0.34425925925925926
+        "#9b373e",
+        0.31407407407407406
       ],
       [
-        "#3f2421",
-        0.24726851851851853
+        "#c97d75",
+        0.2748611111111111
       ],
       [
-        "#a72a3e",
-        0.22402777777777777
+        "#412424",
+        0.22611111111111112
       ],
       [
-        "#af8464",
-        0.18444444444444444
+        "#b15554",
+        0.1849537037037037
       ]
     ],
     "grain": 0.741,

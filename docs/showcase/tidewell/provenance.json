@@ -1,60 +1,60 @@
 [
   {
     "file": "label.png",
-    "sha256": "f29b2dcf7ded496b43d8324a29454b3adae8fde2d24caafb17931cdc649d630e",
+    "sha256": "496bd58cb9061dd97138e9e27a471d2ae464645a4faeca8eca08b21ffb954448",
     "model": "HTML/CSS + Playwright Chromium (Kanit OFL)",
     "provider": "manual",
-    "date": "2026-12-10T14:57:02-08:00",
+    "date": "2026-12-10T20:28:53-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "manual",
-    "notes": "make/label.html rendered by make/shoot.py at 4096x2058; flat print file UV-wrapped on the can in build_scene.py; no generator"
+    "notes": "v5: make/label.html rendered by make/shoot.py at 4096x2058; side panels moved out to u 0.09-0.24 / 0.76-0.91 so no back copy shows at the can's edge in a front view (ext crit r3/r5); no generator"
   },
   {
     "file": "reel.mp4",
-    "sha256": "108059d9c0e41932a58b3955dfc7c8666f638222fbfd576ac9b1e2b1b5768ffd",
+    "sha256": "9f57730898c237d27f9864def3ed8ff6deb0f2989677c9fde68dfee132f644fe",
     "model": "Blender 5.2.3 EEVEE + Playwright type frames + ffmpeg",
     "provider": "manual",
-    "date": "2026-12-10T19:18:21-08:00",
+    "date": "2026-12-10T20:28:53-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "manual",
-    "notes": "v2 (r2-r4 after external crit): make/build_scene.py (420 frames 1080x1920, 32 samples; layered paper pod: pale torn core + body + lit/shade bands on foam steps + dark necks, torn edges, paper grain; tacky pulp strings stretching across the crack and snapping on the burst; curling pulp fibres; can hidden until the drop; camera push 6.0-7.5 then hard cuts under torn-paper wipes at 7.5 / 11.0 / 13.0 into a tight can (58-61% of frame height) and an end framing) + make/overlay.html (bilingual slips, Thai-first send trigger + end card) via render_overlay.py + make/mix.py (CC0 Freesound 572781, 244100, 349702, 140461; wipe slides added) + make/assemble.sh (FR=frames_v3 OV=overlay_v3 CRF=22); no generated images or audio"
+    "notes": "v5 early burst (after 5 external crit rounds): make/build_scene.py --ev ev_pub.json (420 frames 1080x1920, 32 samples; hook strains from frame 0 with a 12 fps stepped tremble, tugs on every beat and a bulge; crack + 3-frame squeeze; HIT at 2.0 s on the CC0 loop's measured bar-1 downbeat: halves blow out, 62 torn shell shards + fizz bits, can pops in front-facing; 0.8 s push to the hero can; torn-paper wipes on bars 3 (6.0 s) and 5 (10.0 s); chili-salt shot rolled 6 deg; whip pull-back from 13.0 s while the halves shut over the can into frame 0; rim light linked to the can only; rose bounce) + make/overlay.html (Thai-first slips with paper grain, SOUR SOI end lockup) via render_overlay.py --ev + make/mix.py --ev (CC0 Freesound 572781 music, 244100, 349702, 140461 SFX) + make/assemble.sh (FR=frames_v5_pub OV=overlay_v5_pub MIX=audio/mix_v5_pub.wav CRF=22); no generated images or audio"
   },
   {
     "file": "hero.jpg",
-    "sha256": "e8f9b4f1c1e4236d6b13ee20e57c6c055a963f2bc0827940982d390b2bb95aa1",
+    "sha256": "c8c77f36420a9a0746fe724d7211547c70dc8bc98b6e8ea3c46fa89ec2e5297d",
     "model": "ffmpeg frame grabs",
     "provider": "manual",
-    "date": "2026-12-10T19:18:21-08:00",
+    "date": "2026-12-10T20:28:53-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "edit",
     "derived_from": "reel.mp4",
-    "notes": "frames at 0.0, 4.6, 9.5 s hstacked, scaled to 2400 px"
+    "notes": "3 frames of reel.mp4 at 0.0 / 2.13 / 11.5 s, 800x1422 each, hstack, JPEG q88"
   },
   {
     "file": "sheet.jpg",
-    "sha256": "3840fc653d78aaf44882b95a4286412044452fa0627fb678f9313224359793e9",
+    "sha256": "b075d22b5cdd28d0f5942c59e84a5e2d346a08aa9c56e6149a4ae17895cdb394",
     "model": "scripts/sheet.py",
     "provider": "manual",
-    "date": "2026-12-10T19:18:21-08:00",
+    "date": "2026-12-10T20:28:53-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "edit",
     "derived_from": "reel.mp4",
-    "notes": "1 fps contact sheet of reel.mp4"
+    "notes": "scripts/sheet.py reel.mp4 --fps 1 --cols 7 --width 300, JPEG q85"
   },
   {
     "file": "preview.gif",
-    "sha256": "f79ffc67feb54e4478e0b9c2dfe3c83395cc942e2f045aa8b6fcd70cd84cc342",
+    "sha256": "76a8ffb6daadf1e97cb809a517b3c19bf8b126b6f6325a34e461eb82040e3e63",
     "model": "ffmpeg palettegen/paletteuse",
     "provider": "manual",
-    "date": "2026-12-10T19:22:55-08:00",
+    "date": "2026-12-10T20:28:53-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "edit",
     "derived_from": "reel.mp4",
-    "notes": "inline README preview: reel 3.9-8.4 s + 10.85-12.6 s, 12 fps, 480 px wide, hqdn3d, 96-colour palette, no dither, loop"
+    "notes": "reel.mp4 0.5-6.5 s at 10 fps, 480 wide, 72-colour palette, bayer dither, loops; burst at 1.5 s of the gif"
   }
 ]
