@@ -43,3 +43,17 @@
 ## NB3 device shot (2026-12-11, round 5b)
 - device_laptop.jpg is now an NB3 1990s anime-studio desk (blank-cover magazines, pencil mug, fluorescent + lamp), page at 4:3; deck slide 6 re-shot. slop 0.90 -> 0.29; slide 6 0.49 -> 0.10. Phone still CC0. IP FLAG: the traced robot cel (art-robot-cel.svg, from an mflux draft) reads close to Gundam (white/blue/red armour, face mask, head fin); not quick-fixable by recolour, needs new art (N1 prompt in NB3_QUEUE_r5.md or a commissioned cel) before public use.
 - Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.
+
+## N1 art swap (2026-12-11, round 5c): the robot is retired
+- The traced mflux robot read too close to an existing mecha design (white/blue/red armour, face mask, head fin), so it
+  is gone from the landing, banner and deck. New art: an original brass diving-helmet robot holding the red pencil
+  like a sword, generated in Gemini.app (Nano Banana 3, chat "Hand-painted 1993 anime production cel...", prompt
+  N1 in `NB3_QUEUE_r5.md`, rewritten as a wide 2:1 cel without the words that pull in existing designs), raw sha256
+  7834219cea187f65aa7aea76aa29d76eab5524697aa685b3917e9af2ae83c97e.
+- Code after the generator: `work/n1/compose.py` (place in the 1280x640 art frame), `work/posterize_n1.py` (key the
+  paper, snap to the job palette plus brass tones in Lab, re-cut the brass as three hard cel bands from smoothed
+  lightness, ink line re-laid), vtracer (`brand7/newtype/make/trace_art.py`) -> `landing/img/art-diver-cel.svg`.
+- The deck's application slide no longer shows the brand7 banner and folio (both had the old robot); it shows the
+  new 1280 banner and the phone hero. The brand7 logo sheet is no longer copied into the README showcase.
+- Weak spots: the posterize flattens the generator's painted metal into bands that are cleaner than a real 1993 cel,
+  and the rivets become outline rings. Hand clean-up of the SVG would lift it. Not checked by an outside reviewer.
