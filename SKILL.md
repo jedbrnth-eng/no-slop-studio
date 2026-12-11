@@ -78,7 +78,15 @@ checker treats any left as unfinished. Print jobs add `--print-size 105x148mm --
 `qa` can preflight PDFs and TIFFs. `studio.py status jobs/<name>` names the next missing step at any time. It
 wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEARDOWN.md`) for L.
 
-1. **Brief (strategist).** Fill `BRIEF.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
+0. **Niche research (strategist + researcher), every job.** Expand the owner's one line into a real brief,
+   research the niche (audience, competitors, category codes and clichés), and find the highest-quality, most
+   renowned work in it (D&AD, ADC, TDC, Cannes Lions, Brand New, Communication Arts, Awwwards, named studios; for
+   reels and scripts the most-praised pieces), each linked with one line on why it is good. Use it for the idea,
+   the script and copy, and the prompt design, not only the look. Write `RESEARCH.md` from `templates/RESEARCH.md`
+   with the sections `## Best work` (>= 8 works from >= 3 domains; >= 3 on S/XS), `## Insights` and
+   `## How this brief uses it`. Why: starting from the one-line ask gives the median result; this is what a human
+   studio does first. Cost: 15-30 min (`references/niche-research.md`).
+1. **Brief (strategist).** Fill `BRIEF.md` from the expanded brief in `RESEARCH.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
    line and 4+ on every crit line; "less AI" = passes `references/anti-slop.md` and the gate). If the ask is a
    prompt to improve, use `references/prompt-craft.md` and show the improved brief before running it. Every brand
    and art job starts with a **competitor teardown**: why the best competitors' design works, the one lesson to
@@ -206,6 +214,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/companions.md`: which installed skills, plugins and MCP servers to load at each step, with fallbacks
 - `references/aesthetics-atlas.md`: named aesthetics with origins, moves, palettes, fonts, slop versions, real-ref sources
 - `references/brand-craft.md`: building a brand from zero, logo construction, colour and type systems, worked example
+- `references/niche-research.md`: step 0, expand the ask, research the niche, the renowned best work, RESEARCH.md sections
 - `references/presentation.md`: range first, the logofolio card recipe, readable at 880/440 px, landing page + deck per style
 - `references/style-from-reference.md`: working from an owner's reference: method not pixels, side-by-side internal only, sacred imagery
 - `references/human-craft.md`: why a logofolio or case study reads as a talented human team; 30 checkable tells, the presentation recipe, the originality method and a pre-show checklist
@@ -222,4 +231,4 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
   `video_qa`, `brand_check`, `refmatch`
-- `templates/`: brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`
+- `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`

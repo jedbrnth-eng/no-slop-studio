@@ -5,6 +5,7 @@
 - **Audience:** who exactly, where they'll see it, on what device, under what light
 - **The one thing:** what they should feel or do in the first second
 - **Proposition:** one sentence (the idea, not a description)
+- **Niche research:** `RESEARCH.md` done (step 0) · the 2-3 benchmark works · the insight this brief applies (`references/niche-research.md`)
 - **Competitor teardown:** 3-5 rivals · why the best one's design works · the lesson to steal · the median move we refuse · the gap (`references/competitor-teardown.md`)
 - **Idea sheet:** idea · tension ("A but B") · world (ref) · rut / its opposite · signature · where the boldness goes (`references/art-direction.md`)
 - **Tests:** only-us · opposite · name-removed · mirror · first-palette-spent (PASS/FAIL each)
