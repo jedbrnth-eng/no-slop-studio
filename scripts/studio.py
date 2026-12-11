@@ -59,6 +59,7 @@ TOOLS = {
     "gate": "qa_gate.py", "vqa": "video_qa.py",
     "logo": "logo_check.py", "vector": "vectorize.py", "palette": "palette.py",
     "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
+    "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
@@ -1109,6 +1110,17 @@ SLOP_DISCIPLINES = ("logo", "banner", "poster", "ui")
 SLOP_MODEL = "clip-l14"
 
 
+READ_DISCIPLINES = {"banner", "slides", "slide", "deck", "presentation", "social"}
+
+
+def readability_targets(imgs, job):
+    """Banners and slides are read small (README column, phone feed): the whole job when its discipline says so,
+    else only files whose name says banner/slide."""
+    if str(job.get("discipline") or "").lower() in READ_DISCIPLINES:
+        return list(imgs)
+    return [f for f in imgs if re.search(r"banner|slide|deck", os.path.basename(f), flags=re.I)]
+
+
 def slop_bank_ready(model=SLOP_MODEL):
     """Is a built slop_score bank on disk? Checked by file, so qa never loads torch/CLIP without one."""
     root = os.path.expanduser(os.environ.get("NO_SLOP_CACHE") or "~/.cache/no-slop-studio")
@@ -1170,6 +1182,11 @@ def cmd_qa(argv):
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
         rc |= run_tool("gate", [*imgs, "--out", out, *gate])
+        job_q = _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"), {})
+        small = readability_targets(imgs, job_q)
+        if small:
+            print(f"== readability at 880/440 px ({len(small)} banner/slide files)")
+            rc |= run_tool("read", [*small, "--out", out])
         if not opts.get("--no-slop-score"):
             print(f"== slop score ({len(imgs)} files, information)")
             slop_score_qa(imgs, out, _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"),

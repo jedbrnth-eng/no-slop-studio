@@ -549,3 +549,21 @@ def test_status_generic_logo_warns_and_small_banner_warns(tmp_path):
     _slop_rep(d, "distinct", "banner")
     st, detail = _steps(d)[0]["8b slop"]
     assert st == "INFO" and "never a pass" in detail
+
+
+def test_qa_runs_readability_on_banners_and_slides_only(tmp_path, monkeypatch):
+    d = _slop_job(tmp_path, "S", "logo")
+    for n in ("mark.png", "slide_01.png", "x_banner_1280.jpg"):
+        (d / "out" / n).write_bytes(b"x")
+    seen = {}
+    monkeypatch.setattr(studio, "run_tool", lambda name, args: seen.setdefault(name, args) and 0 or
+                        (1 if name == "read" else 0))
+    assert studio.cmd_qa([str(d), "--no-slop-score"]) == 1  # a readability FAIL fails qa
+    files = [a for a in seen["read"] if a.endswith((".png", ".jpg"))]
+    assert sorted(os.path.basename(f) for f in files) == ["slide_01.png", "x_banner_1280.jpg"]
+    assert seen["read"][seen["read"].index("--out") + 1] == str(d / "qa")
+    assert "slop" not in seen
+    d2 = _slop_job(tmp_path / "b", "S", "banner")
+    seen.clear()
+    studio.cmd_qa([str(d2), "--no-slop-score"])
+    assert [os.path.basename(a) for a in seen["read"] if a.endswith(".png")] == ["hero.png"]
