@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["pillow", "numpy", "playwright"]
+# dependencies = ["pillow", "numpy", "playwright==1.65.3"]
 # ///
 """refmatch: score how closely a build matches a reference, per screen width.
 
@@ -10,7 +10,7 @@ compare the build with the original at several widths, list what doesn't match y
 and let the builder loop until it's close. Our own code; no code copied.
 
 Usage (run with uv so deps resolve):
-  uv run -q --with playwright --with pillow --with numpy python refmatch.py REF BUILD \
+  uv run -q --with playwright==1.65.3 --with pillow --with numpy python refmatch.py REF BUILD \
       [--widths 360,390,768,1440] [--height 2400] [--min 0] [--out DIR]
 
 REF / BUILD: http(s) URL, local file:// URL, or an image path (PNG/JPG mockup or board).

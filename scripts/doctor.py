@@ -328,9 +328,9 @@ def routes(keys, hf_file, clis, mods, browsers, skills, mcp, agy=None):
     qa = []
     qa.append("qa_gate OCR: %s" % ("tesseract" if has("tesseract") else "no tesseract -> text checks off"))
     if mods["playwright"] or (has("uv") and browsers):
-        qa.append("refmatch/screens: playwright%s" % ("" if mods["playwright"] else " via `uv run --with playwright`"))
+        qa.append("refmatch/screens: playwright%s" % ("" if mods["playwright"] else " via `uv run --with playwright==1.65.3`"))
     elif has("uv"):
-        qa.append("playwright: `uv run --with playwright playwright install chromium` first")
+        qa.append("playwright: `uv run --with playwright==1.65.3 playwright install chromium` first")
     else:
         qa.append("no playwright -> refmatch unavailable")
     r["QA"] = qa
