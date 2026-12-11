@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["playwright"]
+# dependencies = ["playwright==1.65.3"]
 # ///
 """typeset: set REAL type over or beside an image and export an exact-size PNG.
 
@@ -44,7 +44,7 @@ import re
 import sys
 import urllib.parse
 
-INSTALL_PW = "uv run --with playwright playwright install chromium"
+INSTALL_PW = "uv run --with playwright==1.65.3 playwright install chromium"
 INSTALL_HINT = ("playwright is not importable here. Run this script with uv so the PEP 723 header installs it:\n"
                 "  uv run scripts/typeset.py ...\n"
                 "or install it into your python:  pip install playwright && python -m playwright install chromium\n"

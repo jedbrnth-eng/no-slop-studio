@@ -31,7 +31,7 @@ Automated signals (thresholds tuned on test marks; they flag, a human still look
   token_contrast   main ink colour vs each token background. < 3:1 noted (WCAG 1.4.11 graphics minimum)
 
 SVG rendering order: cairosvg (needs the cairo C library; on macOS Homebrew's is found automatically),
-rsvg-convert, inkscape, Playwright headless Chromium (`uv run --with playwright ...`). If none work you get a
+rsvg-convert, inkscape, Playwright headless Chromium (`uv run --with playwright==1.65.3 ...`). If none work you get a
 clear error; pass a PNG instead. Pin one with env NO_SLOP_SVG_RENDERER=cairosvg|rsvg-convert|inkscape|playwright.
 Exit 1 on any FAIL (any WARN too with --strict).
 """
@@ -102,7 +102,7 @@ class SvgRenderer:
         if not self.backend:
             raise RuntimeError("no SVG renderer worked:\n  " + "\n  ".join(self.errors) +
                                "\nFix one of: brew/apt install cairo (for cairosvg), librsvg (rsvg-convert), "
-                               "inkscape; or `uv run --with playwright playwright install chromium`; "
+                               "inkscape; or `uv run --with playwright==1.65.3 playwright install chromium`; "
                                "or export a 1024 px PNG and pass that.")
 
     def _tmp(self):

@@ -8,6 +8,8 @@
   uv run scripts/studio.py doctor                      what this machine can do (keys present, CLIs, companions)
   uv run scripts/studio.py init jobs/rave-poster --size M --brand "Night Shift"
   uv run scripts/studio.py status jobs/rave-poster     which studio-loop step is missing; exit 1 until shippable
+                                                       (step 0: RESEARCH.md, 8+ linked works from 3+ sites
+                                                       on M/L, 3+ on S/XS, plus Insights and How this brief uses it)
                                                        (M/L or job.json public:true: needs an external crit round;
                                                        own last-round scores capped at external + 1 per line)
   uv run scripts/studio.py crit-external jobs/rave-poster --image out/hero.png [--ref refs/04.jpg]
@@ -23,7 +25,9 @@
   uv run scripts/studio.py meshy ...                   Meshy 3D generation (dry-run by default)  (meshy.py)
   uv run scripts/studio.py render -- --model m.glb --out out/   Blender headless look-dev  (blender_render.py)
   uv run scripts/studio.py sheet ...                   contact sheet of images or video frames (sheet.py)
-  uv run scripts/studio.py qa <paths...> [--out qa]    images -> qa_gate, video -> video_qa (one merged video_qa.json),
+  uv run scripts/studio.py qa <paths...> [--out qa]    a job folder = its out/ only (qa --help for flags)
+                                                       images -> qa_gate, video -> video_qa (one merged video_qa.json),
+                                                       banners/slides -> readability, images -> slop score (info),
                                                        code/svg -> fonts audit (qa/type_audit.json),
                                                        pdf/tif -> print_check when job.json has print_size
   uv run scripts/studio.py brand ...                   contrast / clash / palette / retired    (brand_check.py)
@@ -34,6 +38,11 @@
   uv run scripts/studio.py vector ...                  raster sketch -> starting SVG           (vectorize.py)
   uv run scripts/studio.py print ...                   print preflight: ppi, bleed, gamut      (print_check.py)
   uv run scripts/studio.py mockup ...                  design onto a product photo             (mockup.py)
+  uv run scripts/studio.py read ...                    text height at 880/440 px wide + sheet  (readability.py)
+  uv run scripts/studio.py device ...                  screenshot into a device photo (corners/auto) (device_shot.py)
+  uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
+  uv run scripts/studio.py brake [-- cmd]              wait while the 1-min load is high       (load_brake.py)
+  uv run scripts/studio.py slop ...                    slop score vs local banks (info)        (slop_score.py)
 
 Each tool keeps its own PEP 723 header, so with uv on PATH every subcommand resolves its own dependencies.
 """
@@ -47,6 +56,8 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import load_brake  # noqa: E402  (same folder; stdlib only)
 
 TOOLS = {
     "doctor": "doctor.py", "refs": "ref_search.py", "inspo": "inspo.py", "board": "make_board.py", "gen": "gen_image.py",
@@ -54,7 +65,8 @@ TOOLS = {
     "sheet": "sheet.py", "brand": "brand_check.py", "match": "refmatch.py", "prov": "provenance.py",
     "gate": "qa_gate.py", "vqa": "video_qa.py",
     "logo": "logo_check.py", "vector": "vectorize.py", "palette": "palette.py",
-    "print": "print_check.py", "mockup": "mockup.py",
+    "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
+    "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
@@ -100,6 +112,7 @@ def run_render(args):
     if not blender:
         print("studio: Blender not found. Install it (blender.org, free) or put `blender` on PATH.", file=sys.stderr)
         return 2
+    load_brake.wait_for_load(label="Blender render")  # never stack a render on a loaded machine
     return subprocess.call(render_cmd(blender, args))
 
 
@@ -126,6 +139,22 @@ BRIEF = """# Creative brief: {name}
 - **Refs plan:** <<fill: families to search, what we're hunting for>>
 - **Tools route:** <<fill: from `studio.py doctor`: image gen, 3D, motion, type>>
 - **Owner decisions needed:** <<fill: each with a recommendation>>
+"""
+
+RESEARCH = """# Niche research: {name}
+
+Step 0, before the brief is final: what the best work in this niche looks like, and why it wins.
+Link renowned work only (awards, studios, Fonts In Use, It's Nice That, museum collections): M/L need 8+ links
+from 3+ sites, S/XS 3+. Replace every <<fill...>> marker; studio.py status counts links under Best work only.
+
+## Best work
+- <<fill: work, studio, year: https://... (why it is renowned)>>
+
+## Insights
+<<fill: what the winners share, what the median does, the gap>>
+
+## How this brief uses it
+<<fill: which insight drives which decision here>>
 """
 
 DIRECTION_BLOCK = """## Direction {n}: <<fill: name>>
@@ -170,7 +199,7 @@ Scores are `name N` pairs, 1-5, or `name n/a`. Your own last-round score per lin
 ## Round 1 · 2026-12-11 · out/hero.png
 Weakest: type (3) - headline tracking too loose at 9:16, crowds the safe zone
 Fix: -2% tracking, move to row 2 of the grid
-Scores: concept 4 · hierarchy 4 · type 3 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a
+Scores: concept 4 · hierarchy 4 · type 3 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a · benchmark 4
 Beat-the-ref: better than ref 07 at palette restraint; still worse at type texture
 QA gate: PASS
 -->
@@ -207,6 +236,7 @@ def cmd_init(argv):
     if a.size == "L":
         put("TEARDOWN.md", TEARDOWN.format(name=name))
     put("CRIT.md", CRIT.format(name=name))
+    put("RESEARCH.md", RESEARCH.format(name=name))
     put("refs/refs.json", "[]\n")
     put("provenance.json", "[]\n")
     job = {"name": name, "size": a.size, "brand": a.brand, "created": date.today().isoformat()}
@@ -498,12 +528,60 @@ def needs_external(job):
     return job.get("size", "M") in ("M", "L") or pub is True
 
 
+# Step 0 niche research minimums per size: (linked works under "Best work", distinct sites).
+RESEARCH_RULES = {"XS": (3, 1), "S": (3, 1), "M": (8, 3), "L": (8, 3)}
+RESEARCH_HINT = ("write RESEARCH.md: '## Best work' with {works}+ linked renowned works from {doms}+ sites, "
+                 "'## Insights', '## How this brief uses it' (references/niche-research.md)")
+
+
+def _md_sections(text):
+    """{lowercased '## heading': body} for every level-2 heading."""
+    out = {}
+    for block in re.split(r"(?m)^(?=##\s)", _strip_comments(text)):
+        m = re.match(r"##\s+(.+?)\s*$", block.splitlines()[0]) if block.startswith("##") else None
+        if m:
+            out[m.group(1).strip().lower()] = block.split("\n", 1)[1] if "\n" in block else ""
+    return out
+
+
+def check_research(d, size):
+    """Step 0: RESEARCH.md has enough linked renowned works from enough sites, plus Insights and
+    'How this brief uses it'. Returns (status, detail)."""
+    from urllib.parse import urlparse
+    works, doms = RESEARCH_RULES.get(size, RESEARCH_RULES["M"])
+    hint = RESEARCH_HINT.format(works=works, doms=doms)
+    path = os.path.join(d, "RESEARCH.md")
+    if not os.path.exists(path):
+        return "FAIL", "RESEARCH.md missing: " + hint
+    secs = _md_sections(_read(path))
+
+    def body(name):
+        key = next((k for k in secs if k.startswith(name)), None)
+        return None if key is None else FILL_RE.sub("", secs[key]).strip()
+    best = body("best work") or ""
+    links = re.findall(r"https?://[^\s)\]>\"']+", best)
+    urls = list(dict.fromkeys(links))
+    sites = {re.sub(r"^www\.", "", urlparse(u).netloc.lower()) for u in urls} - {""}
+    bad = []
+    if len(urls) < works:
+        bad.append(f"{len(urls)}/{works} linked works under Best work")
+    if len(sites) < doms:
+        bad.append(f"{len(sites)}/{doms} distinct sites")
+    for name, label in (("insights", "Insights"), ("how this brief uses it", "How this brief uses it")):
+        b = body(name)
+        if not b or not re.sub(r"[\s\-*#]+", "", b):
+            bad.append(f"empty '{label}'" if b is not None else f"no '{label}' section")
+    if bad:
+        return "FAIL", "; ".join(bad) + " -> " + hint
+    return "PASS", f"{len(urls)} works from {len(sites)} sites"
+
+
 def job_status(d):
     """Return (rows, ok). rows = [(step, PASS|FAIL|WARN|SKIP, detail)]."""
     job = _load_json(os.path.join(d, "job.json"), {})
     size = job.get("size", "M")
     need_refs, need_fams = SIZE_RULES.get(size, SIZE_RULES["M"])
-    rows = []
+    rows = [("0 research", *check_research(d, size))]
 
     brief_p = os.path.join(d, "BRIEF.md")
     if os.path.exists(brief_p):
@@ -601,6 +679,8 @@ def job_status(d):
         rows.append(("8 QA gate", status, " ".join(detail) if detail else
                      "no FAIL (" + ", ".join(sorted(kinds)) + ")"))
 
+    rows.append(("8b slop", *slop_status(d, job, outs)))
+
     crit_p = os.path.join(d, "CRIT.md")
     st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1,
                             need_external=needs_external(job), maker=job.get("maker"))
@@ -620,6 +700,61 @@ def job_status(d):
 
     ok = not any(s == "FAIL" for _, s, _ in rows)
     return rows, ok
+
+
+def slop_explained(crit_text, maker=None):
+    """An external crit round that saw the slop sheet and wrote why the piece is not median
+    (a `Slop:` line, or it names slop_sheet)."""
+    for r in crit_rounds(crit_text):
+        if is_external_round(r, maker) and (re.search(r"(?mi)^Slop:\s*\S", r) or "slop_sheet" in r):
+            return True
+    return False
+
+
+def slop_status(d, job, outs):
+    """references/slop-score.md gate. Banner/UI `generic` blocks M/L and public work until an external crit
+    explains it; logo/poster `generic` and any `borderline` warn; distinct/unclear/no bank are INFO."""
+    p = os.path.join(d, "qa", "slop_score.json")
+    rep = _load_json(p, None)
+    if not isinstance(rep, dict):
+        return "INFO", "no slop_score.json (studio.py qa writes it; INFO, never a pass)"
+    if rep.get("verdict") == "no bank":
+        return "INFO", "slop score: no bank (INFO, never a pass)"
+    res = [r for r in rep.get("results") or [] if isinstance(r, dict)]
+    if not res:
+        return "INFO", "slop score: no results (INFO, never a pass)"
+    stale = [o for o in outs if _kind_of(o) == "image" and os.path.getmtime(o) > os.path.getmtime(p)]
+    disc_default = str(job.get("discipline") or "").lower()
+    generic = [r for r in res if r.get("verdict") == "generic"]
+    hard = [r for r in generic if str(r.get("discipline") or disc_default).lower() in ("banner", "ui")]
+    soft = [r for r in generic if r not in hard]
+    border = [r for r in res if r.get("verdict") == "borderline"]
+
+    def names(rs):
+        return ", ".join(os.path.basename(str(r.get("image"))) for r in rs[:3])
+    explained = slop_explained(_read(os.path.join(d, "CRIT.md")), job.get("maker"))
+    detail = []
+    st = "INFO"
+    if hard:
+        if needs_external(job) and not explained:
+            st = "FAIL"
+            detail.append(f"generic banner/UI ({names(hard)}): blocks M/L/public until an external crit round "
+                          "opens qa/slop_sheet.jpg and writes a `Slop:` line on why it is not median, or redo it")
+        else:
+            st = "WARN"
+            detail.append(f"generic banner/UI ({names(hard)})" + ("; external crit explained it" if explained else ""))
+    if soft:
+        st = "WARN" if st == "INFO" else st
+        detail.append(f"generic logo/poster ({names(soft)}): answer it in CRIT.md (weak evidence on these)")
+    if border:
+        st = "WARN" if st == "INFO" else st
+        detail.append(f"borderline ({names(border)}): read qa/slop_sheet.jpg")
+    if stale:
+        st = "WARN" if st == "INFO" else st
+        detail.append("stale: images changed after slop_score.json; rerun studio.py qa")
+    if not detail:
+        detail.append(f"{len(res)} scored, none generic (INFO, never a pass)")
+    return st, "; ".join(detail)
 
 
 def cmd_status(argv):
@@ -674,7 +809,8 @@ def build_external_prompt(job_dir, files, refs=(), market=None, language=None):
     tmpl = m.group(1).strip() if m else (
         "You are a strict senior art director in <market> reviewing work for <audience>. You did not make it.\n"
         "Brief: <one line>. Refs it must beat: <2 files>. Files: <list>.\nScore 1-5 on: concept, hierarchy, type, "
-        "colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social),\nusing these anchors: "
+        "colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social), benchmark (against the "
+        "best renowned work in the niche),\nusing these anchors: "
         "<paste the anchors>. A 4 means you would ship it unchanged.\nThen: the three worst problems, each with "
         "where it is and the fix. Then: would a native <language> reader\nflag anything? No praise.")
     anchors = _md_section(crit_md, "## The lines, with anchors", ["### Discipline checks", "## The external crit"])
@@ -698,7 +834,7 @@ def build_external_prompt(job_dir, files, refs=(), market=None, language=None):
             "or delete anything; no browser, no URLs.\nEnd your reply with exactly these two lines, scores as "
             "`name N` pairs separated by ` · ` (n/a allowed):\n"
             "Scores: concept N · hierarchy N · type N · colour N · space N · craft N · originality N · fit N · "
-            "scroll-stop N · reach N\nBeat-the-ref: better or worse than which ref at what, or `none named`\n")
+            "scroll-stop N · reach N · benchmark N\nBeat-the-ref: better or worse than which ref at what, or `none named`\n")
 
 
 def parse_external_reply(reply):
@@ -813,7 +949,7 @@ VQA_VALUED = {"--target", "--lufs", "--lufs-tol", "--tp-max", "--max-duration", 
 VQA_BOOL = {"--allow-silent", "--no-ocr"}
 PRINT_VALUED = {"--min-ppi", "--ink-limit", "--gamut-de", "--cmyk-profile", "--min-line-mm", "--max-threads"}
 STUDIO_VALUED = {"--out", "--job"}
-STUDIO_BOOL = {"--strict-fonts"}
+STUDIO_BOOL = {"--strict-fonts", "--no-slop-score"}
 PRINT_EXT = {".pdf", ".tif", ".tiff"}
 
 
@@ -945,7 +1081,90 @@ def default_qa_out(paths, job=None, cwd=None):
     return None if os.path.realpath(out) == os.path.realpath(os.path.join(ROOT, "qa")) else out
 
 
+QA_HELP = """usage: studio.py qa <paths...> [--out DIR] [--job DIR] [flags]
+
+Routes every file to its checker: images -> qa_gate.py (qa/qa_report.json), video -> video_qa.py (one merged
+qa/video_qa.json), code/svg -> fonts audit (qa/type_audit.json), pdf/tif -> print_check.py when job.json has
+print_size. A job folder (has job.json) scans only its out/ folder; refs/, make/ and qa/ are never gated.
+
+  --out DIR            report folder (default: the job's qa/, else ./qa)
+  --job DIR            the job folder, when the paths are outside it
+  --strict-fonts       type audit WARNs fail
+image gate:  --display WxH --min-scale N --tokens F --min-long N --sold --allow-violet --no-ocr --generated
+             --ui --no-slop --json-only
+video:       --target T --lufs N --lufs-tol N --tp-max N --max-duration S --freeze-warn S --allow-silent
+print:       --min-ppi N --ink-limit N --gamut-de N --cmyk-profile P --min-line-mm N --max-threads N
+pass-through: --gate-arg X, --vqa-arg X, --print-arg X hand any other flag to that checker verbatim.
+"""
+
+
+def expand_job_dirs(paths):
+    """A job folder (has job.json) means its out/ folder: refs, drafts in make/ and qa sheets are not
+    deliverables. Other paths pass through unchanged."""
+    out = []
+    for p in paths:
+        if os.path.isdir(p) and os.path.exists(os.path.join(p, "job.json")):
+            o = os.path.join(p, "out")
+            print(f"studio qa: {p} is a job folder; checking {o} only")
+            if os.path.isdir(o):
+                out.append(o)
+        else:
+            out.append(p)
+    return out
+
+
+SLOP_DISCIPLINES = ("logo", "banner", "poster", "ui")
+SLOP_MODEL = "clip-l14"
+
+
+READ_DISCIPLINES = {"banner", "slides", "slide", "deck", "presentation", "social"}
+
+
+def readability_targets(imgs, job):
+    """Banners and slides are read small (README column, phone feed): the whole job when its discipline says so,
+    else only files whose name says banner/slide."""
+    if str(job.get("discipline") or "").lower() in READ_DISCIPLINES:
+        return list(imgs)
+    return [f for f in imgs if re.search(r"banner|slide|deck", os.path.basename(f), flags=re.I)]
+
+
+def slop_bank_ready(model=SLOP_MODEL):
+    """Is a built slop_score bank on disk? Checked by file, so qa never loads torch/CLIP without one."""
+    root = os.path.expanduser(os.environ.get("NO_SLOP_CACHE") or "~/.cache/no-slop-studio")
+    b = os.path.join(root, "banks", model)
+    return all(os.path.exists(os.path.join(b, f)) for f in ("emb.npy", "items.json", "calibration.json"))
+
+
+def _write_slop_info(out, verdict, note):
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "slop_score.json"), "w") as f:
+        json.dump({"tool": "slop_score", "status": "INFO", "verdict": verdict, "note": note, "results": []}, f,
+                  indent=2)
+
+
+def slop_score_qa(imgs, out, job):
+    """references/slop-score.md: score out/ images against the local banks as INFORMATION. Writes
+    <out>/slop_score.json (+ slop_sheet.jpg). Missing bank = INFO 'no bank', never a pass. Never fails qa."""
+    disc = str(job.get("discipline") or "").lower()
+    disc = disc if disc in SLOP_DISCIPLINES else "auto"
+    if not slop_bank_ready():
+        note = ("no built bank: slop_score.py bank pull-pro, bank gen-slop, bank build (local only). "
+                "INFO, not a pass.")
+        _write_slop_info(out, "no bank", note)
+        print(f"  slop score: no bank (INFO, not a pass) -> {os.path.join(out, 'slop_score.json')}")
+        return
+    load_brake.wait_for_load(label="slop_score (CLIP)")
+    rc = run_tool("slop", ["score", *imgs, "--discipline", disc, "--sheet", os.path.join(out, "slop_sheet.jpg"),
+                           "--json", os.path.join(out, "slop_score.json")])
+    if rc == 3:
+        _write_slop_info(out, "no bank", "slop_score.py found no usable bank. INFO, not a pass.")
+    print(f"  slop score ({disc}): information for the crit, not a pass -> {os.path.join(out, 'slop_score.json')}")
+
+
 def cmd_qa(argv):
+    if any(a in ("-h", "--help") for a in argv):
+        print(QA_HELP)
+        return 0
     try:
         paths, opts, gate, vqa, prn = split_qa_args(argv)
     except ValueError as e:
@@ -954,13 +1173,14 @@ def cmd_qa(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)  # headers print before each child's output, not after
     imgs, vids, code, prints = [], [], [], []
+    out = opts.get("--out") or default_qa_out(paths, opts.get("--job"))
+    paths = expand_job_dirs(paths)
     for p in paths:
         walk = [p] if os.path.isfile(p) else sorted(os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs)
         for f in walk:
             ext = os.path.splitext(f)[1].lower()
             (imgs if ext in IMG else vids if ext in VID else code if ext in CODE
              else prints if ext in PRINT_EXT else []).append(f)
-    out = opts.get("--out") or default_qa_out(paths, opts.get("--job"))
     if out is None:
         print("studio qa: pass --out <job>/qa (refusing to write reports into the skill repo's own qa/)",
               file=sys.stderr)
@@ -969,6 +1189,15 @@ def cmd_qa(argv):
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
         rc |= run_tool("gate", [*imgs, "--out", out, *gate])
+        job_q = _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"), {})
+        small = readability_targets(imgs, job_q)
+        if small:
+            print(f"== readability at 880/440 px ({len(small)} banner/slide files)")
+            rc |= run_tool("read", [*small, "--out", out])
+        if not opts.get("--no-slop-score"):
+            print(f"== slop score ({len(imgs)} files, information)")
+            slop_score_qa(imgs, out, _load_json(os.path.join(find_job(paths, opts.get("--job")) or "", "job.json"),
+                                                {}))
     if vids:
         print(f"== video gate ({len(vids)} files)")
         per = []

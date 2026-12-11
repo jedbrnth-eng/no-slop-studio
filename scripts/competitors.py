@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.9"
-# dependencies = ["playwright", "pillow"]
+# dependencies = ["playwright==1.65.3", "pillow"]
 # ///
 """competitors: find the brands that win in a niche, then measure WHY their design works.
 

@@ -141,3 +141,49 @@ def test_sheet_video_and_images(vids, tmp_path):
     r = subprocess.run([sys.executable, SHEET, str(imgs), "--out", str(tmp_path / "i.png")],
                        capture_output=True, text=True)
     assert r.returncode == 0 and "(3 tiles" in r.stdout, r.stdout + r.stderr
+
+
+# ---------------------------------------------------------------- stories + Spotify Canvas targets
+
+def _wave(path, dur, period, size="720x1280", audio=False):
+    """A drifting sine pattern; it loops seamlessly when dur is a multiple of period."""
+    small = "72x128" if size == "720x1280" else "108x192"
+    args = ["-f", "lavfi", "-i",
+            f"color=gray:s={small}:r=30:d={dur},format=gray,"
+            f"geq=lum='128+90*sin(2*PI*(X/24+T/{period}))',scale={size.replace('x', ':')},format=yuv420p"]
+    if audio:
+        args += ["-f", "lavfi", "-i", f"sine=f=440:d={dur}", "-c:a", "aac", "-shortest"]
+    ff(*args, "-c:v", "libx264", "-pix_fmt", "yuv420p", path)
+    return path
+
+
+@pytest.fixture(scope="module")
+def canv(tmp_path_factory):
+    d = tmp_path_factory.mktemp("canvas")
+    return {"loop": _wave(str(d / "loop.mp4"), 6, 3), "jump": _wave(str(d / "jump.mp4"), 6, 14),
+            "audio": _wave(str(d / "audio.mp4"), 6, 3, audio=True), "long": _wave(str(d / "long.mp4"), 10, 5),
+            "short": _wave(str(d / "short.mp4"), 2, 1),
+            "story": _wave(str(d / "story.mp4"), 5, 5, size="1080x1920")}
+
+
+def test_canvas_seamless_loop_passes(canv, tmp_path):
+    code, rep, st = qa(canv["loop"], str(tmp_path / "q"), "--target", "canvas", "--no-ocr")
+    assert rep["target_size"] == "720x1280"
+    assert st["audio"] == "PASS" and st["duration"] == "PASS" and st["loop-seam"] == "PASS", rep
+    assert st["resolution"] == "PASS" and code == 0, rep
+
+
+def test_canvas_loop_jump_audio_and_duration_fail(canv, tmp_path):
+    _, rep, st = qa(canv["jump"], str(tmp_path / "j"), "--target", "canvas", "--no-ocr")
+    assert st["loop-seam"] in ("WARN", "FAIL") and rep["info"]["loop_seam"]["ratio"] > 2, rep
+    code, _, st = qa(canv["audio"], str(tmp_path / "a"), "--target", "canvas", "--no-ocr")
+    assert st["audio"] == "FAIL" and code == 1
+    for k in ("long", "short"):
+        code, _, st = qa(canv[k], str(tmp_path / k), "--target", "canvas", "--no-ocr")
+        assert st["duration"] == "FAIL" and code == 1, k
+
+
+def test_stories_may_be_silent(canv, tmp_path):
+    code, rep, st = qa(canv["story"], str(tmp_path / "s"), "--target", "stories", "--no-ocr")
+    assert st["audio"] == "PASS" and "loop-seam" not in st and code == 0, rep
+    assert rep["target_size"] == "1080x1920"

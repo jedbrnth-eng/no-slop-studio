@@ -88,12 +88,16 @@ class RequestBuildTest(unittest.TestCase):
         self.assertTrue(r["url"].endswith("/black-forest-labs/flux.2-klein-4b"))
         self.assertEqual(r["headers"]["Authorization"], "Bearer K")
 
-    def test_nvidia_dev_square_default(self):
-        r = g.build_request("nvidia", "flux.1-dev", "p", [], None, None, 2, 5, None, None)
+    def test_nvidia_flux3_square_default(self):
+        r = g.build_request("nvidia", "flux.3-image-klein", "p", [], None, None, 2, 5, None, None)
         self.assertEqual((r["json"]["width"], r["json"]["height"]), (1344, 1344))
-        self.assertEqual(r["json"]["mode"], "base")
         self.assertEqual(r["calls"], 2)
         self.assertEqual(r["json"]["seed"], 5)
+
+    def test_nvidia_klein_never_sends_seed(self):
+        for seed in (None, 0, 7):
+            r = g.build_request("nvidia", "flux.2-klein-4b", "p", [], None, "1:1", 1, seed, None, None)
+            self.assertNotIn("seed", r["json"])
 
     def test_gemini_inline_refs_and_image_config(self):
         r = g.build_request("gemini", "gemini-nano-banana-3", "p", [self.ref], None, "4:5", 1, None, "2K", None)
@@ -231,8 +235,65 @@ class CliTest(unittest.TestCase):
                 mock.patch.object(g, "run_provider", side_effect=fake):
             code, _, err = quiet(g.main, ["--prompt", "p", "--out", os.path.join(self.tmp, "o")])
         self.assertEqual(code, 0)
-        self.assertEqual(calls, ["nvidia", "nvidia", "hf"])  # dev -> klein on the same key, then next route
+        self.assertEqual(calls, ["nvidia", "hf"])  # nvidia's default is klein (flux.1-dev is dead), then next route
         self.assertIn("switching route", err)
+
+
+class DeadModelTest(unittest.TestCase):
+    """NVIDIA retired flux.1-dev and flux.1-schnell on 2026-12-06 (HTTP 410)."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def test_dead_models_marked_and_not_defaults(self):
+        for m in ("flux.1-dev", "flux.1-schnell"):
+            self.assertIn(("nvidia", m), g.DEAD_MODELS)
+            self.assertIn("410", g.DEAD_MODELS[("nvidia", m)])
+            self.assertNotIn(m, g.PROVIDERS["nvidia"]["models"])
+        self.assertNotIn(("nvidia", g.PROVIDERS["nvidia"]["default"]), g.DEAD_MODELS)
+        self.assertEqual(g.PROVIDERS["nvidia"]["default"], "flux.2-klein-4b")
+
+    def test_explicit_dead_model_refuses_without_sending(self):
+        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "k"}), \
+                mock.patch.object(g, "run_provider") as rp:
+            code, _, err = quiet(g.main, ["--provider", "nvidia", "--model", "flux.1-dev", "--prompt", "p",
+                                          "--out", self.tmp])
+        self.assertEqual(code, 2)
+        rp.assert_not_called()
+        self.assertIn("end of life", err)
+        self.assertIn("flux.2-klein-4b", err)
+
+    def test_auto_skips_dead_model_route_with_message(self):
+        calls = []
+        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "k"}), \
+                mock.patch.object(g, "available", lambda p: p in ("nvidia", "hf")), \
+                mock.patch.object(g, "run_provider", side_effect=lambda p, *a: calls.append(p) or [(PNG, {})]):
+            code, _, err = quiet(g.main, ["--model", "flux.1-schnell", "--prompt", "p",
+                                          "--out", os.path.join(self.tmp, "o")])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, ["hf"])
+        self.assertIn("skipping nvidia/flux.1-schnell", err)
+
+    def test_http_410_is_a_dead_route_and_auto_moves_on(self):
+        import urllib.error
+        e = urllib.error.HTTPError("u", 410, "Gone", {}, io.BytesIO(b'{"detail":"model reached end of life"}'))
+        with mock.patch.object(g.urllib.request, "urlopen", side_effect=e):
+            with self.assertRaises(g.DeadRouteError):
+                g.http("https://x", {"a": 1})
+        calls = []
+
+        def fake(provider, model, req, timeout):
+            calls.append(provider)
+            if provider == "nvidia":
+                raise g.DeadRouteError("HTTP 410 gone")
+            return [(PNG, {})]
+        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "k"}), \
+                mock.patch.object(g, "available", lambda p: p in ("nvidia", "hf")), \
+                mock.patch.object(g, "run_provider", side_effect=fake):
+            code, _, err = quiet(g.main, ["--prompt", "p", "--out", os.path.join(self.tmp, "o2")])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, ["nvidia", "hf"])
+        self.assertIn("retired", err)
 
 
 class AgyTest(unittest.TestCase):

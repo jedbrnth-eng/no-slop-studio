@@ -507,3 +507,52 @@ def test_letter_glyph_surgery_via_uv(tmp):
         pytest.skip("fonttools/skia-pathops not cached for offline uv: %s" % r.stderr[-200:])
     assert r.returncode == 0, r.stderr[-1500:]
     assert "LETTER_OK" in r.stdout
+
+
+# ------------------------------------------------------------------ clean: hairline notches at letter joins
+
+JOIN_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+<path fill="#000" d="M20 40 L80 40 L80 160 L20 160 Z M79 90 L200 90 L200 110 L79 110 Z
+M199.5 40 C240 40 280 70 280 100 C280 130 240 160 199.5 160 Z"/>
+</svg>"""
+
+
+def test_fidelity_catches_a_hairline_notch():
+    a = np.zeros((200, 200), bool)
+    a[40:160, 40:160] = True
+    b = a.copy()
+    b[40:100, 99] = False          # a 1 px cut into the ink: tiny area, broken join
+    assert L.fidelity(a, a) == 1.0
+    assert (b != a).sum() / a.sum() < 0.01
+    assert L.fidelity(a, b) < 0.97
+    c = a.copy()
+    c[40:160, 40] = False          # an honest 1 px edge shift is not a notch
+    assert L.fidelity(a, c) > 0.97
+
+
+def test_nonzero_overlaps_render_solid(tmp):
+    p = os.path.join(tmp, "join.svg")
+    open(p, "w").write(JOIN_SVG)
+    doc = L.read_svg(p)
+    m = L.ink_mask(doc, 512, pad=0.04)
+    # the bar crosses into the stem and the bowl: no white seam at either join
+    ys, xs = np.nonzero(m)
+    row = m[(ys.min() + ys.max()) // 2]
+    first, last = np.nonzero(row)[0][[0, -1]]
+    assert row[first:last + 1].all(), "seam in the overlap"
+
+
+def test_clean_keeps_letter_joins_solid(tmp):
+    p = os.path.join(tmp, "join.svg")
+    open(p, "w").write(JOIN_SVG)
+    doc = L.read_svg(p)
+    out, rep = L.clean_doc(doc)
+    assert rep["hairline_px"] < L.HAIRLINE_PX and rep["fidelity_1px"] >= 0.97, rep
+    a, b = L.ink_mask(doc, 512, pad=0.04), L.ink_mask(out, 512, pad=0.04)
+    assert (a & ~b).sum() < 20
+    o = os.path.join(tmp, "join.clean.svg")
+    L.write_svg(out, o)
+    assert 'fill-rule="nonzero"' in open(o).read()
+    # forcing even-odd (the old behaviour) cuts the joins, and fidelity now says so
+    forced = {"viewbox": out["viewbox"], "shapes": [dict(sh, rule="evenodd") for sh in out["shapes"]]}
+    assert L.fidelity(a, L.ink_mask(forced, 512, pad=0.04)) < 0.97

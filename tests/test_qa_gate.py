@@ -360,3 +360,66 @@ def test_cli_without_out_from_repo_root_writes_next_to_input(tmp_path):
     assert r.returncode == 0, r.stderr
     assert (tmp_path / "job" / "qa" / "qa_report.json").exists()
     assert os.path.exists(os.path.join(qa_gate.REPO_ROOT, "qa")) == before
+
+
+# ---------------------------------------------------------------- upscale vs low-texture frames
+
+def _fblur(a, sigma):
+    h, w = a.shape
+    fy, fx = np.fft.fftfreq(h)[:, None], np.fft.fftfreq(w)[None, :]
+    return np.real(np.fft.ifft2(np.fft.fft2(a) * np.exp(-2 * (np.pi * sigma) ** 2 * (fx ** 2 + fy ** 2))))
+
+
+def _grain_jpeg(a, path, sd=1.5, q=92):
+    rng = np.random.default_rng(7)
+    to_img(a + rng.normal(0, sd, a.shape)).save(path, "JPEG", quality=q)
+    return path
+
+
+def blank_wall(w=1600, h=1200):
+    """A soft, featureless wall: low-frequency blotches, blurred, then sensor grain + JPEG."""
+    rng = np.random.default_rng(5)
+    small = rng.normal(0, 1, (h // 40 + 2, w // 40 + 2))
+    lf = np.asarray(Image.fromarray(((small - small.min()) / np.ptp(small) * 255).astype(np.uint8))
+                    .resize((w, h), Image.BICUBIC), dtype=np.float64)
+    a = _fblur(205 + lf * 0.06, 1.5)
+    return np.stack([a, a * 0.96, a * 0.9], axis=2)
+
+
+def dark_page(w=1600, h=1200):
+    """A flat near-black page with a faint vignette."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    a = _fblur(14 + 6 * (1 - np.hypot(xx / w - 0.5, yy / h - 0.5)), 1.2)
+    return np.stack([a, a * 0.95, a * 1.1], axis=2)
+
+
+def denoised_render(w=1600, h=1200):
+    """Two smooth shaded spheres on a gradient backdrop, heavily denoised (blurred)."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+    a = 60 + 80 * yy / h
+    for cx, cy, r in ((0.3, 0.55, 0.18), (0.68, 0.5, 0.22)):
+        d = np.hypot(xx / w - cx, (yy / h - cy) * h / w * 1.33)
+        shade = 230 * np.clip(1 - d / r, 0, 1) ** 0.5
+        a = np.where(d < r, shade, a)
+    a = _fblur(a, 4.0)
+    return np.stack([a, a * 0.9, a * 0.8], axis=2)
+
+
+@pytest.mark.parametrize("make", [blank_wall, dark_page, denoised_render])
+def test_upscale_low_texture_warns_not_fails(tmp_path, make):
+    p = _grain_jpeg(make(), str(tmp_path / f"{make.__name__}.jpg"))
+    c, rep, r = upscale_level(p, tmp=tmp_path / "qa")
+    assert rep["texture_share"] < 0.15, rep
+    assert c["level"] != "FAIL" and r.returncode == 0, (c, rep.get("upscale_estimate"), rep.get("flat_share"))
+    if rep["upscale_estimate"] >= 1.15:
+        assert c["level"] == "WARN" and "too little texture" in c["msg"]
+
+
+def test_low_texture_fixture_did_trip_the_old_rule(tmp_path):
+    """Guard the fixture: the wall really reads as upscaled by the spectrum alone (the old false FAIL)."""
+    sys.path.insert(0, SCRIPTS)
+    import qa_gate
+    p = _grain_jpeg(blank_wall(), str(tmp_path / "w.jpg"))
+    im = Image.open(p)
+    assert qa_gate.upscale_factor(im) >= 1.3 and qa_gate.flat_share(im) < 0.5
+    assert qa_gate.texture_share(photo_like(1600, 1200).resize((800, 600)).resize((1600, 1200))) > 0.5
