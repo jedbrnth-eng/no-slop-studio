@@ -143,6 +143,24 @@ reads the last round's Scores line, so the external round counts toward the gate
 - Disagree with the reviewer in writing, not by quietly ignoring it. SAMCHAN's log keeps "not taken: pick cream as
   the backdrop" with its reason (the house default the job existed to avoid). That's the format.
 
+## Judge independence (final and external judges)
+
+Why: in our blind A/B the judge was the model family the makers used for crit while working. It rewarded the work
+it had steered and scored a polished plain landing page "human 1/5", which the owner, a designer, rejected outright
+(`ab-testing.md`). A judge that shaped the work is grading its own notes. Cost: a second CLI or account and 2-4x the
+judge calls; worth it whenever a result is claimed or the work is public.
+
+- **The final or external judge is never the model used for crit during making**, and ideally not the same family.
+  If only that family is available, say so in the round header and treat its scores as indicative.
+- **Report which model judged**, by name and version, in the `## Round N · external, <model>` header and in any
+  summary.
+- **Claiming a result** (this beats that, the skill wins, ready to ship on M/L) needs **two judges from different
+  families**. Where they split, the split is the finding; do not average it away.
+- **Head-to-head judgments run both left/right orders.** A judge that picks the same position both times has
+  position bias on that pair; the pair counts as a tie for that judge. `scripts/abtest.py` does this and flags it.
+- **The owner's (human's) verdict outranks every model** and is recorded alongside the model scores, never instead
+  of them, so the disagreement itself is visible and teaches the next rule.
+
 ## Crit format
 
 ```
@@ -178,4 +196,6 @@ QA gate: PASS (or the FAIL lines)
 - impeccable `reference/critique.md` (specificity verdict first; isolated assessments; "a 4 means genuinely
   excellent"; github.com/pbakaus/impeccable, Apache-2.0), paraphrased.
 - huashu-motion (a separate agent reviews the film cold before delivery; github.com/alchaincyf/huashu-motion).
+- Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023 (position bias; swap
+  orders): https://arxiv.org/abs/2306.05685
 - SAMCHAN crit log in this repo: `docs/showcase/samchan/CRIT.md`.

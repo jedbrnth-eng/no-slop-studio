@@ -139,6 +139,15 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    Every non-Latin string and every name goes to a native reader before it ships, logged
    (`references/localisation.md`). Fonts: OFL files
    can ship anywhere; Fontshare (ITF) fonts may be used but never committed to a public repo or handed off.
+7b. **Finish pass (senior designer).** Once the idea is locked, make the plain competent version of the same
+   brief, the obvious clean answer a good generalist would ship (S: describe it concretely in `CRIT.md`; M/L: build
+   it fast), and compare side by side at 100% and at 880/440 px. The piece must match or beat it on type, spacing
+   and grid, hierarchy, alignment and finish; where the plain one is cleaner, borrow that finish and keep the idea.
+   Checks: no empty dead bands, the full frame used on purpose, wordmarks with at least one drawn move or a premium
+   face chosen for a reason, a mark that reads at a glance with no accidental reading (ours read as "?"), UI that
+   looks like a shipped product (nav, CTA, proof, real content density). Why: in a blind A/B the skill won on ideas
+   and the owner still judged the plain agent's logo and landing page as clean or cleaner; ideas never excuse rough
+   craft. Cost: 2-5 min on S, 15-30 on M/L (`references/finish-pass.md`).
 8. **QA gate (QA desk).** `studio.py qa jobs/<name>/out --out jobs/<name>/qa [--display 1080x1350] [--tokens ...]`
    routes images to `qa_gate.py` (add `--generated` for generator output, `--ui` for screenshots), video to
    `video_qa.py` (`--target reels|tiktok|shorts|...`, `--lufs`; all videos land in one `video_qa.json`), code and
@@ -153,7 +162,11 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    every round. Fix the weakest line first. **M, L and anything public need an external round**: a different model
    family, the owner, or at least a fresh context that never saw the making, given the brief, the files and the
    anchors but not your scores. Its scores decide shipping; disagree in writing, never by ignoring it
-   (`references/critique.md`, "The external crit").
+   (`references/critique.md`, "The external crit"). The final judge is never the model that critted during
+   making (ideally another family); name it; claims need two judges from different families, head-to-heads run
+   both left/right orders, and the owner's verdict outranks every model and is logged beside them. Why: a judge
+   that steered the work rewards it (ours scored a polished plain page "human 1/5"). Cost: more judge calls
+   (`references/critique.md`, "Judge independence").
 10. **Present (account lead).** Only after `studio.py status` says SHIPPABLE. Lead with the hero image, the concept
     in one line, the refs and principle behind it, what you rejected and why, the scores, QA results and the one
     decision the owner needs to make. 2-3 strong options, not 8 weak ones. Write like a person, no hype words.
@@ -209,6 +222,8 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/art-direction.md`: the idea sheet (idea, tension, world, rut, signature), the five tests, naming rules
 - `references/anti-slop.md`: diagnose then treat, the house default, slop tells and pro tells per discipline
 - `references/critique.md`: anchored 1-5 scores, the external crit protocol and its ship rule
+- `references/finish-pass.md`: step 7b, beat the plain competent version on finish; dead bands, wordmarks, marks, UI density
+- `references/ab-testing.md`: "Does it actually work?": a fair A/B vs a plain agent, independent judges, both orders, owner verdict
 - `references/localisation.md`: native-reader check, transcreation, script-aware type (Thai headroom, line height)
 - `references/competitor-teardown.md`, `references/music-sourcing.md`: the teardown method; niche music research and beat grids
 - `references/companions.md`: which installed skills, plugins and MCP servers to load at each step, with fallbacks
@@ -230,5 +245,5 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/studio.py`: front door, `init`, `status` (loop checker), `qa` router, and every tool below
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
-  `video_qa`, `brand_check`, `refmatch`
+  `video_qa`, `brand_check`, `refmatch`, `abtest` (blind A/B of two arms, both orders, judge splits flagged)
 - `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`
