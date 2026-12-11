@@ -21,6 +21,12 @@ STYLES = ["groovy", "blackletter", "tag", "psych", "pixel", "proof", "newtype", 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_PDF = 3 * 1024 * 1024
 Q = 82
+# The deck covers of these three carry a 12 px running head and folio that are unreadable at README size (~400 px
+# wide). On a flat field they are blanked for cover.jpg only; the deck sheet keeps them.
+TRIM_COVER = {"groovy", "blackletter", "tag"}
+TRIM_BOXES = [(50, 35, 720, 112), (1490, 800, 1570, 875)]  # in 1600x900 cover px
+# Logo sheets that show retired art (the first newtype robot read too close to an existing mecha design).
+NO_SHEET = {"newtype"}
 
 
 def first(root, *rels):
@@ -38,6 +44,25 @@ def save_jpg(src, dst, width, max_h=None):
     if max_h and im.height > max_h:
         im = im.crop((0, 0, im.width, max_h))
     im.save(dst, "JPEG", quality=Q, optimize=True, progressive=True)
+
+
+def trim_cover(path):
+    im = Image.open(path).convert("RGB")
+    if im.size != (1600, 900):
+        return
+    px = im.load()
+    for x0, y0, x1, y1 in TRIM_BOXES:
+        ring = [px[x, y0] for x in range(x0, x1)] + [px[x, y1 - 1] for x in range(x0, x1)]
+        ring += [px[x0, y] for y in range(y0, y1)] + [px[x1 - 1, y] for y in range(y0, y1)]
+        bg = max(set(ring), key=ring.count)
+        # only blank a box whose whole border is flat field, so no artwork is ever cut
+        if sum(1 for c in ring if sum(abs(a - b) for a, b in zip(c, bg)) > 24) > len(ring) // 50:
+            print(f"  {os.path.basename(os.path.dirname(path))}: box {x0, y0, x1, y1} not on a flat field, kept")
+            continue
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                px[x, y] = bg
+    im.save(path, "JPEG", quality=Q, optimize=True, progressive=True)
 
 
 def contact(slides, dst, width=1600, cols=2, gap=12, bg=(24, 24, 24)):
@@ -69,6 +94,8 @@ def build(src_root, style):
     if not slides:
         sys.exit(f"{style}: no slides under {deck}")
     save_jpg(slides[0], os.path.join(out, "cover.jpg"), 1600)
+    if style in TRIM_COVER:
+        trim_cover(os.path.join(out, "cover.jpg"))
     # slide 6 is the landing-on-device slide in every deck
     save_jpg(slides[5] if len(slides) > 5 else slides[-1], os.path.join(out, "device.jpg"), 1600)
     contact(slides, os.path.join(out, "deck.jpg"))
@@ -78,7 +105,10 @@ def build(src_root, style):
     save_jpg(mob, os.path.join(out, "landing-mobile.jpg"), 780)
     # brand7 logo sheet (newtype, collage), the sibling of brand9 in the work dir
     sheet = os.path.join(os.path.dirname(os.path.abspath(src_root)), "brand7", style, "presentation.jpg")
-    if os.path.exists(sheet):
+    if style in NO_SHEET:
+        if os.path.exists(os.path.join(out, "identity.jpg")):
+            os.remove(os.path.join(out, "identity.jpg"))
+    elif os.path.exists(sheet):
         save_jpg(sheet, os.path.join(out, "identity.jpg"), 1600)
     pdf = first(s, "deck/out/deck.pdf", "deck/deck.pdf")
     dst_pdf = os.path.join(out, "deck.pdf")
