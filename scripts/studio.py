@@ -531,7 +531,7 @@ def needs_external(job):
 # Step 0 niche research minimums per size: (linked works under "Best work", distinct sites).
 RESEARCH_RULES = {"XS": (3, 1), "S": (3, 1), "M": (8, 3), "L": (8, 3)}
 RESEARCH_HINT = ("write RESEARCH.md: '## Best work' with {works}+ linked renowned works from {doms}+ sites, "
-                 "'## Insights', '## How this brief uses it' (SKILL.md step 0, niche research)")
+                 "'## Insights', '## How this brief uses it' (references/niche-research.md)")
 
 
 def _md_sections(text):
