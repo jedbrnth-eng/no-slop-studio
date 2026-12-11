@@ -69,3 +69,19 @@ def test_studio_render_brakes_first(monkeypatch):
     monkeypatch.setattr(studio.subprocess, "call", lambda cmd: order.append("blender") or 0)
     assert studio.run_render(["--", "--model", "m.glb"]) == 0
     assert order == ["brake", "blender"]
+
+
+def test_logo_lab_mflux_batch_brakes_first(tmp_path, monkeypatch):
+    import logo_lab as L
+    order = []
+    monkeypatch.setattr(L, "mflux_python", lambda: "/x/python")
+    monkeypatch.setattr(lb, "wait_for_load", lambda *a, **k: order.append("brake") or 0)
+
+    def popen(*a, **k):
+        order.append("mflux")
+        raise RuntimeError("stop here")
+    monkeypatch.setattr(L.subprocess, "Popen", popen)
+    plan = [{"n": 1, "gen_seed": 1, "prompt": "p"}]
+    with pytest.raises(RuntimeError):
+        L.run_mflux_batch(plan, str(tmp_path), None, "512x512", lambda *a: None)
+    assert order == ["brake", "mflux"]

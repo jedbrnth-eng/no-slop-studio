@@ -265,6 +265,9 @@ def run_mflux_batch(plan, sk_dir, model, size, on_done, steps=9):
     jf = os.path.join(sk_dir, ".mflux_jobs.json")
     json.dump(jobs, open(jf, "w"))
     by_n = {it["n"]: it for it in plan}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import load_brake
+    load_brake.wait_for_load(label="mflux batch (local model)")
     p = subprocess.Popen([py, "-c", MFLUX_RUNNER, jf], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     log = []
     for line in p.stdout:
