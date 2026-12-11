@@ -14,6 +14,8 @@
 
 Providers (keys from env only, never printed):
   nvidia   FREE with NVIDIA_API_KEY (build.nvidia.com trial, ~40 req/min). FLUX text-to-image. No reference images.
+           flux.2-klein-4b (default, no seed) and flux.3-image-klein. flux.1-dev and flux.1-schnell are dead
+           (end of life 2026-12-06, HTTP 410): asking for them exits 2; auto skips them; any 410 skips the route.
   hf       FREE: a public Hugging Face ZeroGPU Space over the Gradio REST API. Keyless works (small anonymous
            quota); HF_TOKEN raises the quota. Default Space black-forest-labs/FLUX.1-schnell. No reference images.
   mflux    FREE local (Apple Silicon, `uv tool install mflux`). First run downloads model weights (GBs).
@@ -65,8 +67,8 @@ UA = "no-slop-studio/1.0 gen_image"
 # ---------------------------------------------------------------------------------------------- provider table
 # cost per image in USD (checked on the providers' pricing pages 2026-12-11); None = see the page.
 PROVIDERS = {
-    "nvidia": {"env": ["NVIDIA_API_KEY"], "paid": False, "refs": False, "default": "flux.1-dev",
-               "models": ["flux.1-dev", "flux.2-klein-4b", "flux.1-schnell", "flux.3-image-klein"]},
+    "nvidia": {"env": ["NVIDIA_API_KEY"], "paid": False, "refs": False, "default": "flux.2-klein-4b",
+               "models": ["flux.2-klein-4b", "flux.3-image-klein"]},
     "hf": {"env": [], "opt_env": ["HF_TOKEN"], "paid": False, "refs": False,
            "default": "black-forest-labs/FLUX.1-schnell",
            "models": ["black-forest-labs/FLUX.1-schnell", "black-forest-labs/FLUX.1-dev", "Tongyi-MAI/Z-Image-Turbo"]},
@@ -87,6 +89,11 @@ PROVIDERS = {
     "fal": {"env": ["FAL_KEY"], "paid": True, "refs": True, "max_refs": 10, "default": "fal-ai/flux/dev",
             "models": ["fal-ai/flux/dev", "fal-ai/flux/schnell", "fal-ai/nano-banana-pro", "fal-ai/nano-banana-pro/edit",
                        "fal-ai/recraft/v4/pro/text-to-image", "fal-ai/bytedance/seedream/v4/edit", "fal-ai/qwen-image"]},
+}
+# Retired models: never sent. Asking for one explicitly exits 2 with this reason; auto skips the route.
+DEAD_MODELS = {
+    ("nvidia", "flux.1-dev"): "NVIDIA ended flux.1-dev on 2026-12-06 (end of life, HTTP 410 Gone)",
+    ("nvidia", "flux.1-schnell"): "NVIDIA ended flux.1-schnell on 2026-12-06 (end of life, HTTP 410 Gone)",
 }
 FREE_ORDER = ["agy", "nvidia", "hf"]
 PAID_ORDER = ["gemini", "openai", "fal"]
@@ -110,7 +117,8 @@ FAL_COST = {"fal-ai/flux/dev": ("per_mp", 0.025), "fal-ai/nano-banana-pro": ("pe
 
 NVIDIA_DIMS = list(range(768, 1345, 64))      # enum on the NIM reference page
 NVIDIA_PIXEL_CAP = {"flux.2-klein-4b": 1062400}  # HTTP 422 above this
-NVIDIA_STEPS = {"flux.1-dev": 30, "flux.2-klein-4b": 4, "flux.1-schnell": 4, "flux.3-image-klein": 16}
+NVIDIA_STEPS = {"flux.2-klein-4b": 4, "flux.3-image-klein": 16}
+NVIDIA_NO_SEED = {"flux.2-klein-4b"}  # rejects any `seed` field (HTTP 422), even 0
 
 
 class QuotaError(Exception):
@@ -119,6 +127,10 @@ class QuotaError(Exception):
 
 class GenError(Exception):
     pass
+
+
+class DeadRouteError(GenError):
+    """HTTP 410 Gone: the model was retired. Skip the route; retrying never helps."""
 
 
 # ---------------------------------------------------------------------------------------------- helpers
@@ -265,6 +277,8 @@ def http(url, body=None, headers=None, timeout=300, method=None, raw=False):
             return payload if raw else json.loads(payload.decode() or "{}")
     except urllib.error.HTTPError as e:
         msg = e.read()[:400].decode("utf-8", "ignore")
+        if e.code == 410:
+            raise DeadRouteError("HTTP 410 Gone (model retired): %s" % msg)
         if e.code == 429 or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower() or (
                 e.code == 404 and "Function" in msg):
             raise QuotaError("HTTP %s %s" % (e.code, msg))
@@ -278,10 +292,9 @@ def build_request(provider, model, prompt, refs, wh, aspect, n, seed, image_size
     """Return a dict describing the HTTP call(s). Pure: no network (tested offline)."""
     if provider == "nvidia":
         w, h = nvidia_dims(model, wh, aspect)
-        body = {"prompt": prompt, "width": w, "height": h, "steps": NVIDIA_STEPS.get(model, 20),
-                "seed": seed or 0}
-        if model == "flux.1-dev":
-            body.update({"mode": "base", "cfg_scale": 3.5})
+        body = {"prompt": prompt, "width": w, "height": h, "steps": NVIDIA_STEPS.get(model, 20)}
+        if model not in NVIDIA_NO_SEED:
+            body["seed"] = seed or 0
         return {"url": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/" + model, "method": "POST",
                 "headers": {"Authorization": "Bearer " + key, "Accept": "application/json",
                             "Content-Type": "application/json"},
@@ -359,7 +372,7 @@ def build_request(provider, model, prompt, refs, wh, aspect, n, seed, image_size
     if provider == "agy":
         return agy_request(model, prompt, refs, wh, aspect, n)
     if provider == "mflux":
-        w, h = wh or nvidia_dims("flux.1-dev", None, aspect)
+        w, h = wh or nvidia_dims("mflux", None, aspect)
         cmd = ["mflux-generate-" + model, "--prompt", prompt, "--width", str(w), "--height", str(h),
                "--seed", str(seed or int(time.time()) % 100000), "-q", "8"]
         if model == "z-image-turbo":
@@ -737,6 +750,8 @@ def list_routes():
                                                 usable, s["default"] or "(CLI's own default; `agy models` lists names)",
                                                 ", ".join(s["models"])))
     print("auto order: %s (paid ones only with --yes-spend)" % " -> ".join(AUTO_ORDER))
+    for (p, m), why in DEAD_MODELS.items():
+        print("dead:   %s/%s: %s" % (p, m, why))
 
 
 # ---------------------------------------------------------------------------------------------- main
@@ -779,7 +794,17 @@ def main(argv=None):
         ap.error("-n must be 1-8")
     wh, aspect = parse_size(a.size, a.aspect)
 
+    if a.provider != "auto" and a.model and (a.provider, a.model) in DEAD_MODELS:
+        print("%s/%s is dead: %s. Use --model %s (or --provider auto)." % (
+            a.provider, a.model, DEAD_MODELS[(a.provider, a.model)], PROVIDERS[a.provider]["default"]),
+            file=sys.stderr)
+        return 2
     routes = choose_routes(a.provider, a.ref, a.yes_spend)
+    if a.provider == "auto" and a.model:
+        for p in list(routes):
+            if (p, a.model) in DEAD_MODELS:
+                print("skipping %s/%s: dead (%s)" % (p, a.model, DEAD_MODELS[(p, a.model)]), file=sys.stderr)
+                routes.remove(p)
     if not routes:
         if a.ref:
             print("no route that takes reference images is usable. Free routes (nvidia, hf) are text-only. "
@@ -831,17 +856,14 @@ def main(argv=None):
         except QuotaError as e:
             last_err = str(e)
             print("quota/availability on %s/%s: %s -> switching route" % (provider, model, e), file=sys.stderr)
-            if provider == "nvidia" and model == "flux.1-dev" and a.provider in ("auto", "nvidia"):
-                try:  # same free key, other model, before leaving the route
-                    req2 = build_request(provider, "flux.2-klein-4b", prompt, [], wh, aspect, a.n, a.seed, None,
-                                         None, key=key)
-                    imgs = run_provider(provider, "flux.2-klein-4b", req2, a.timeout)
-                    model, req = "flux.2-klein-4b", req2
-                except (QuotaError, GenError) as e2:
-                    print("flux.2-klein-4b also failed: %s" % e2, file=sys.stderr)
-                    continue
-            else:
+            continue
+        except DeadRouteError as e:
+            last_err = str(e)
+            print("%s/%s is retired (%s): skipping this route; add it to DEAD_MODELS in gen_image.py"
+                  % (provider, model, e), file=sys.stderr)
+            if a.provider == "auto":
                 continue
+            return 1
         except GenError as e:
             last_err = str(e)
             print("failed on %s/%s: %s" % (provider, model, e), file=sys.stderr)
