@@ -43,6 +43,8 @@
   uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
   uv run scripts/studio.py brake [-- cmd]              wait while the 1-min load is high       (load_brake.py)
   uv run scripts/studio.py slop ...                    slop score vs local banks (info)        (slop_score.py)
+  uv run scripts/studio.py abtest run A/ B/ --out ab/ --judge gemini=M1 --judge gpt=M2
+                                                       blind A/B of two arms, both orders, 2 judges (abtest.py)
 
 Each tool keeps its own PEP 723 header, so with uv on PATH every subcommand resolves its own dependencies.
 """
@@ -67,6 +69,7 @@ TOOLS = {
     "logo": "logo_check.py", "vector": "vectorize.py", "palette": "palette.py",
     "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
     "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
+    "abtest": "abtest.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
