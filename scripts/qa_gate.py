@@ -15,6 +15,8 @@ Checks per image (PNG/JPG/WEBP):
   upscale      FAIL when the image looks upscaled: the radial FFT power spectrum (centre crop, up to 1024 px)
                drops 0.6 log10 below its fitted power-law slope at frequency fc; estimate = 0.5/fc.
                FAIL at >=1.3x, WARN at 1.15-1.3x (heavy blur or soft focus reads as upscaled too).
+               WARN only (never FAIL) on flat/graphic art, --ui, and frames with too little texture
+               to estimate (texture_share < 0.15: flat dark pages, blank walls, denoised renders).
                With --ui, or on a flat/graphic image (50%+ of neighbouring pixels exactly equal: UI, flat
                vector art, type on a solid field), the test is unreliable (crisp type and flat fills hold
                little mid-band power), so >=1.15x is a WARN with the reason, never a FAIL
@@ -148,6 +150,27 @@ def flat_share(img):
     return float(((dx == 0) & (dy == 0)).mean())
 
 
+# Share of textured pixels (see texture_share) below which the upscale estimate is not trusted:
+# flat dark pages, blank walls and denoised renders sit near 0-0.15, photos (upscaled or not) near 0.6-0.95.
+LOW_TEXTURE = 0.15
+
+
+def texture_share(img, width=512, thresh=3.0):
+    """Share of pixels with a visible luminance step (gradient >= thresh levels) after scaling to `width`
+    px wide. Measured at a coarse scale so upscaling (which only removes fine detail) barely moves it,
+    while near-featureless frames (dark pages, walls, denoised renders) read near zero: there the
+    spectrum's 'cut-off' is just compression and noise floor, not lost detail."""
+    g = img.convert("L")
+    if g.width > width:
+        g = g.resize((width, max(1, round(g.height * width / g.width))), Image.LANCZOS)
+    a = np.asarray(g, dtype=np.float64)
+    if a.shape[0] < 2 or a.shape[1] < 2:
+        return 0.0
+    gx = np.abs(np.diff(a, axis=1))[:-1]
+    gy = np.abs(np.diff(a, axis=0))[:, :-1]
+    return float((np.hypot(gx, gy) >= thresh).mean())
+
+
 def hsv_stats(img):
     small = img.convert("RGB")
     small.thumbnail((400, 400))
@@ -225,7 +248,13 @@ def check(path, args, tokens):
     flat = flat_share(img)
     res["flat_share"] = round(flat, 3)
     graphic = flat >= FLAT_GRAPHIC
-    if s >= 1.15 and (graphic or args.ui):
+    tex = texture_share(img)
+    res["texture_share"] = round(tex, 3)
+    if s >= 1.15 and tex < LOW_TEXTURE and not (graphic or args.ui):
+        add("upscale", "WARN", f"spectrum estimate ~{s}x, but the image has too little texture to estimate "
+            f"({tex:.0%} textured pixels; flat page, blank wall or denoised render): the high-band cut-off is "
+            "compression and noise floor, not lost detail. Not blocking; check any type or edges at 100% crop.")
+    elif s >= 1.15 and (graphic or args.ui):
         why = (f"flat/graphic image ({flat:.0%} flat pixels)" if graphic else "UI screenshot (--ui)")
         add("upscale", "WARN", f"spectrum estimate ~{s}x, but this is a {why}: crisp type and flat fills hold "
             "little mid-band detail, so the estimate is unreliable here and does not block. "
