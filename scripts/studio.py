@@ -945,7 +945,42 @@ def default_qa_out(paths, job=None, cwd=None):
     return None if os.path.realpath(out) == os.path.realpath(os.path.join(ROOT, "qa")) else out
 
 
+QA_HELP = """usage: studio.py qa <paths...> [--out DIR] [--job DIR] [flags]
+
+Routes every file to its checker: images -> qa_gate.py (qa/qa_report.json), video -> video_qa.py (one merged
+qa/video_qa.json), code/svg -> fonts audit (qa/type_audit.json), pdf/tif -> print_check.py when job.json has
+print_size. A job folder (has job.json) scans only its out/ folder; refs/, make/ and qa/ are never gated.
+
+  --out DIR            report folder (default: the job's qa/, else ./qa)
+  --job DIR            the job folder, when the paths are outside it
+  --strict-fonts       type audit WARNs fail
+image gate:  --display WxH --min-scale N --tokens F --min-long N --sold --allow-violet --no-ocr --generated
+             --ui --no-slop --json-only
+video:       --target T --lufs N --lufs-tol N --tp-max N --max-duration S --freeze-warn S --allow-silent
+print:       --min-ppi N --ink-limit N --gamut-de N --cmyk-profile P --min-line-mm N --max-threads N
+pass-through: --gate-arg X, --vqa-arg X, --print-arg X hand any other flag to that checker verbatim.
+"""
+
+
+def expand_job_dirs(paths):
+    """A job folder (has job.json) means its out/ folder: refs, drafts in make/ and qa sheets are not
+    deliverables. Other paths pass through unchanged."""
+    out = []
+    for p in paths:
+        if os.path.isdir(p) and os.path.exists(os.path.join(p, "job.json")):
+            o = os.path.join(p, "out")
+            print(f"studio qa: {p} is a job folder; checking {o} only")
+            if os.path.isdir(o):
+                out.append(o)
+        else:
+            out.append(p)
+    return out
+
+
 def cmd_qa(argv):
+    if any(a in ("-h", "--help") for a in argv):
+        print(QA_HELP)
+        return 0
     try:
         paths, opts, gate, vqa, prn = split_qa_args(argv)
     except ValueError as e:
@@ -954,13 +989,14 @@ def cmd_qa(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)  # headers print before each child's output, not after
     imgs, vids, code, prints = [], [], [], []
+    out = opts.get("--out") or default_qa_out(paths, opts.get("--job"))
+    paths = expand_job_dirs(paths)
     for p in paths:
         walk = [p] if os.path.isfile(p) else sorted(os.path.join(r, f) for r, _, fs in os.walk(p) for f in fs)
         for f in walk:
             ext = os.path.splitext(f)[1].lower()
             (imgs if ext in IMG else vids if ext in VID else code if ext in CODE
              else prints if ext in PRINT_EXT else []).append(f)
-    out = opts.get("--out") or default_qa_out(paths, opts.get("--job"))
     if out is None:
         print("studio qa: pass --out <job>/qa (refusing to write reports into the skill repo's own qa/)",
               file=sys.stderr)

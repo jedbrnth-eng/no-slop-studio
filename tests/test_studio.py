@@ -369,3 +369,28 @@ def test_qa_default_out_is_the_job_qa_never_repo_root(tmp_path):
     assert studio.default_qa_out([str(loose)], cwd=str(tmp_path)) == "qa"
     assert studio.default_qa_out([str(loose)], cwd=studio.ROOT) == str(tmp_path / "qa")
     assert studio.default_qa_out([os.path.join(studio.ROOT, "docs")], cwd=studio.ROOT) is None
+
+
+def test_cmd_qa_help_prints_usage(capsys):
+    for flag in ("--help", "-h"):
+        assert studio.cmd_qa([flag]) == 0
+        out = capsys.readouterr().out
+        assert "usage: studio.py qa" in out and "--gate-arg" in out and "unknown flag" not in out
+
+
+def test_cmd_qa_job_folder_scans_only_out(tmp_path, monkeypatch):
+    d = tmp_path / "job"
+    studio.cmd_init([str(d), "--size", "S"])
+    (d / "out" / "hero.png").write_bytes(b"x")
+    (d / "refs" / "r1.jpg").write_bytes(b"x")
+    (d / "make" / "draft.png").write_bytes(b"x")
+    (d / "board.png").write_bytes(b"x")
+    (d / "qa" / "sheet.png").write_bytes(b"x")
+    calls = []
+    monkeypatch.setattr(studio, "run_tool", lambda name, args: calls.append((name, args)) or 0)
+    assert studio.cmd_qa([str(d)]) == 0
+    gate = [a for n, a in calls if n == "gate"]
+    assert len(gate) == 1
+    files = [a for a in gate[0] if a.endswith((".png", ".jpg"))]
+    assert files == [str(d / "out" / "hero.png")], files
+    assert gate[0][gate[0].index("--out") + 1] == str(d / "qa")
