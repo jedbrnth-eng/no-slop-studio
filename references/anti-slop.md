@@ -113,6 +113,8 @@ headline fails the swap test for every competitor. Detail and numbers: `ui-craft
 | A logo made by an image model | Sketch with the model if you like; redraw as vector, test in one colour |
 | Wordmark in an untouched default font | Kerned by hand in threes; one modification at most |
 | Three routes that are three colourways | Three different idea sentences (`art-direction.md` §4) |
+| Logofolio cover is a chrome/inflated 3D object or a gradient | A typographic idea or one physical artefact (human-craft.md §6) |
+| Every mockup shares the same glossy flash light | Vary light per scene, use real photos first, disclose generated scenes |
 
 **Pro tells (brand):** the mark works at 16 px and in one colour; optical corrections are visible on inspection
 (overshoot, thinner horizontals, ink traps); a small-size variant exists; clear space and minimum sizes are written
@@ -142,7 +144,7 @@ arm's length. Detail: `print-and-merch.md`.
 | Three or four elements of equal size competing | One dominant element (image or type) at least 3x the next; a reading order of primary, secondary, detail |
 | Credibility wallpaper: spec tables, footers, tiny labels nobody can read at the display size | Cut anything that doesn't read at the real display size, or give it its own frame |
 | Text centred over a busy photo with a drop shadow | Type on space left for it in the composition, or a scrim of the background colour |
-| Generated lettering, fake posters inside the poster | Real type set after; type zones left empty in the image |
+| Garbled or misspelled generated lettering, fake posters inside the poster | Real type set after, or generated words the OCR check reads letter for letter (`generators.md` §0); a typeset master of every wordmark either way |
 | A layout every stock template has (photo top, title band, three-line details block) | A named grid from a real ref family; scale contrast with a reason |
 | Thai or other stacked scripts crammed against the top edge or a rule | Headroom for stacked marks (`localisation.md` §3) |
 
@@ -188,7 +190,7 @@ the real object; grain and highlight roll-off like a real camera. Detail: `3d-pi
 
 | Slop tell | Fix |
 |---|---|
-| Fake lettering, pseudo-logos, warped hands, melted jewellery, extra teeth | Regenerate, edit only that region, or crop and composite; real type later |
+| Fake or misspelled lettering, pseudo-logos, warped hands, melted jewellery, extra teeth | Regenerate, edit only that region, or crop and composite; words either OCR-verified letter for letter or set in real type later |
 | Plastic skin, airbrushed symmetric faces, the "AI stare", lifeless eyes | Real photos of the subject; or film stock, grain, natural skin texture, off-axis gaze |
 | Lighting too uniform, the "Disney" polish; shadows that disagree with the light | Name one light source, its direction and time of day; check every shadow points away from it |
 | Noise absent, or uniform digital noise everywhere | Real grain matched to the stated stock or sensor; or shoot it |

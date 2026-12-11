@@ -33,7 +33,7 @@ Exclude: <text, logos, extra fingers, plastic skin, glow, bokeh orbs, gradient m
 Rules:
 - Name movements, eras, techniques, film stocks and printing processes. Don't name living artists.
 - Put the style ref first and identity refs after, labelled.
-- Leave words, logos and UI out of the generated frame. Set real type afterwards in a layout engine (HTML/CSS, Figma, a type-aware renderer). Generated lettering and text drawn by PIL or ffmpeg have no kerning, and both read as fake.
+- By default, leave words, logos and UI out of the generated frame: generate the scene or illustration blank, then composite the real vector mark and set copy in real type (HTML/CSS, Figma, a type-aware renderer). Why: the mark stays exact and the copy stays editable, and text drawn by PIL or ffmpeg has no kerning. The trade-off: some looks (hand-lettering, a painted sign) only read as real when the lettering is part of the image. Generated lettering is allowed when it passes OCR letter for letter and a 100% crop, and is then vectorized or kept beside a typeset master (`generators.md` §0). Small print under ~24 px still garbles on most models, so set that in real type.
 - Make 3-4 variants that differ on purpose (lens, light, composition), not 4 rerolls of the same prompt.
 - View every variant at a 100% crop. Regenerate anything with fake lettering, warped hands, melted jewellery, logo-like marks, plastic skin or symmetric "AI faces".
 - Real photos of the real subject (the owner's own shots, product photos) as inputs beat a generated person or product every time.
