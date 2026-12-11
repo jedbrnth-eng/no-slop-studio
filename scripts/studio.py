@@ -8,6 +8,8 @@
   uv run scripts/studio.py doctor                      what this machine can do (keys present, CLIs, companions)
   uv run scripts/studio.py init jobs/rave-poster --size M --brand "Night Shift"
   uv run scripts/studio.py status jobs/rave-poster     which studio-loop step is missing; exit 1 until shippable
+                                                       (step 0: RESEARCH.md, 8+ linked works from 3+ sites
+                                                       on M/L, 3+ on S/XS, plus Insights and How this brief uses it)
                                                        (M/L or job.json public:true: needs an external crit round;
                                                        own last-round scores capped at external + 1 per line)
   uv run scripts/studio.py crit-external jobs/rave-poster --image out/hero.png [--ref refs/04.jpg]
@@ -131,6 +133,22 @@ BRIEF = """# Creative brief: {name}
 - **Owner decisions needed:** <<fill: each with a recommendation>>
 """
 
+RESEARCH = """# Niche research: {name}
+
+Step 0, before the brief is final: what the best work in this niche looks like, and why it wins.
+Link renowned work only (awards, studios, Fonts In Use, It's Nice That, museum collections): M/L need 8+ links
+from 3+ sites, S/XS 3+. Replace every <<fill...>> marker; studio.py status counts links under Best work only.
+
+## Best work
+- <<fill: work, studio, year: https://... (why it is renowned)>>
+
+## Insights
+<<fill: what the winners share, what the median does, the gap>>
+
+## How this brief uses it
+<<fill: which insight drives which decision here>>
+"""
+
 DIRECTION_BLOCK = """## Direction {n}: <<fill: name>>
 - Concept (one line you could see in the work): <<fill>>
 - Aesthetic + twist: <<fill>>
@@ -210,6 +228,7 @@ def cmd_init(argv):
     if a.size == "L":
         put("TEARDOWN.md", TEARDOWN.format(name=name))
     put("CRIT.md", CRIT.format(name=name))
+    put("RESEARCH.md", RESEARCH.format(name=name))
     put("refs/refs.json", "[]\n")
     put("provenance.json", "[]\n")
     job = {"name": name, "size": a.size, "brand": a.brand, "created": date.today().isoformat()}
@@ -501,12 +520,60 @@ def needs_external(job):
     return job.get("size", "M") in ("M", "L") or pub is True
 
 
+# Step 0 niche research minimums per size: (linked works under "Best work", distinct sites).
+RESEARCH_RULES = {"XS": (3, 1), "S": (3, 1), "M": (8, 3), "L": (8, 3)}
+RESEARCH_HINT = ("write RESEARCH.md: '## Best work' with {works}+ linked renowned works from {doms}+ sites, "
+                 "'## Insights', '## How this brief uses it' (SKILL.md step 0, niche research)")
+
+
+def _md_sections(text):
+    """{lowercased '## heading': body} for every level-2 heading."""
+    out = {}
+    for block in re.split(r"(?m)^(?=##\s)", _strip_comments(text)):
+        m = re.match(r"##\s+(.+?)\s*$", block.splitlines()[0]) if block.startswith("##") else None
+        if m:
+            out[m.group(1).strip().lower()] = block.split("\n", 1)[1] if "\n" in block else ""
+    return out
+
+
+def check_research(d, size):
+    """Step 0: RESEARCH.md has enough linked renowned works from enough sites, plus Insights and
+    'How this brief uses it'. Returns (status, detail)."""
+    from urllib.parse import urlparse
+    works, doms = RESEARCH_RULES.get(size, RESEARCH_RULES["M"])
+    hint = RESEARCH_HINT.format(works=works, doms=doms)
+    path = os.path.join(d, "RESEARCH.md")
+    if not os.path.exists(path):
+        return "FAIL", "RESEARCH.md missing: " + hint
+    secs = _md_sections(_read(path))
+
+    def body(name):
+        key = next((k for k in secs if k.startswith(name)), None)
+        return None if key is None else FILL_RE.sub("", secs[key]).strip()
+    best = body("best work") or ""
+    links = re.findall(r"https?://[^\s)\]>\"']+", best)
+    urls = list(dict.fromkeys(links))
+    sites = {re.sub(r"^www\.", "", urlparse(u).netloc.lower()) for u in urls} - {""}
+    bad = []
+    if len(urls) < works:
+        bad.append(f"{len(urls)}/{works} linked works under Best work")
+    if len(sites) < doms:
+        bad.append(f"{len(sites)}/{doms} distinct sites")
+    for name, label in (("insights", "Insights"), ("how this brief uses it", "How this brief uses it")):
+        b = body(name)
+        if not b or not re.sub(r"[\s\-*#]+", "", b):
+            bad.append(f"empty '{label}'" if b is not None else f"no '{label}' section")
+    if bad:
+        return "FAIL", "; ".join(bad) + " -> " + hint
+    return "PASS", f"{len(urls)} works from {len(sites)} sites"
+
+
 def job_status(d):
     """Return (rows, ok). rows = [(step, PASS|FAIL|WARN|SKIP, detail)]."""
     job = _load_json(os.path.join(d, "job.json"), {})
     size = job.get("size", "M")
     need_refs, need_fams = SIZE_RULES.get(size, SIZE_RULES["M"])
-    rows = []
+    rows = [("0 research", *check_research(d, size))]
 
     brief_p = os.path.join(d, "BRIEF.md")
     if os.path.exists(brief_p):

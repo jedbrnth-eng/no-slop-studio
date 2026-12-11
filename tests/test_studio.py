@@ -37,7 +37,16 @@ def _ready_job(tmp_path, size="S", n_refs=5):
                      "lesson": "grid", "group": "Avoid" if i == 0 else "Steal"})
     (d / "refs" / "refs.json").write_text(json.dumps(refs))
     (d / "board.png").write_bytes(b"x")
+    (d / "RESEARCH.md").write_text(research_md(8 if size in ("M", "L") else 3, 3 if size in ("M", "L") else 1))
     return d
+
+
+def research_md(n_links, n_domains, insights="Winners keep one idea per frame.", uses="We take the cropping."):
+    doms = ["www.itsnicethat.com", "fontsinuse.com", "www.behance.net", "dribbble.com", "www.awwwards.com"]
+    works = "\n".join(f"- Work {i}: https://{doms[i % n_domains]}/work/{i} (why it is renowned)"
+                      for i in range(n_links))
+    return (f"# Niche research\n\n## Best work\n{works}\n\n## Insights\n{insights}\n\n"
+            f"## How this brief uses it\n{uses}\n")
 
 
 def test_init_creates_job(tmp_path):
@@ -394,3 +403,53 @@ def test_cmd_qa_job_folder_scans_only_out(tmp_path, monkeypatch):
     files = [a for a in gate[0] if a.endswith((".png", ".jpg"))]
     assert files == [str(d / "out" / "hero.png")], files
     assert gate[0][gate[0].index("--out") + 1] == str(d / "qa")
+
+
+
+# ---------------------------------------------------------------- step 0: niche research
+
+def _research(tmp_path, size, text):
+    d = tmp_path / f"r_{size}"
+    studio.cmd_init([str(d), "--size", size])
+    if text is None:
+        (d / "RESEARCH.md").unlink(missing_ok=True)
+    else:
+        (d / "RESEARCH.md").write_text(text)
+    rows, _ = studio.job_status(str(d))
+    assert rows[0][0] == "0 research", rows[0]
+    return rows[0][1], rows[0][2]
+
+
+def test_research_m_needs_8_works_3_domains_and_sections(tmp_path):
+    assert _research(tmp_path / "a", "M", research_md(8, 3))[0] == "PASS"
+    st, detail = _research(tmp_path / "b", "M", research_md(7, 3))
+    assert st == "FAIL" and "7/8" in detail
+    st, detail = _research(tmp_path / "c", "M", research_md(9, 2))
+    assert st == "FAIL" and "2/3" in detail
+    st, detail = _research(tmp_path / "d", "L", research_md(8, 3, insights=""))
+    assert st == "FAIL" and "Insights" in detail
+    st, detail = _research(tmp_path / "e", "M", research_md(8, 3, uses="<<fill: how>>"))
+    assert st == "FAIL" and "How this brief uses it" in detail
+
+
+def test_research_s_and_xs_need_3_works_1_domain(tmp_path):
+    for size in ("S", "XS"):
+        assert _research(tmp_path / f"ok{size}", size, research_md(3, 1))[0] == "PASS"
+        st, detail = _research(tmp_path / f"short{size}", size, research_md(2, 1))
+        assert st == "FAIL" and "2/3" in detail
+
+
+def test_research_missing_or_template_fails_with_hint(tmp_path):
+    st, detail = _research(tmp_path / "m", "M", None)
+    assert st == "FAIL" and "RESEARCH.md" in detail
+    d = tmp_path / "t"
+    studio.cmd_init([str(d), "--size", "M"])
+    assert (d / "RESEARCH.md").exists()  # init scaffolds the template
+    steps, ok = _steps(d)
+    assert steps["0 research"][0] == "FAIL" and not ok
+
+
+def test_research_links_outside_best_work_do_not_count(tmp_path):
+    text = research_md(2, 1) + "\n## Sources\n" + "\n".join(f"- https://x{i}.com/a" for i in range(9))
+    st, detail = _research(tmp_path / "o", "M", text)
+    assert st == "FAIL" and "2/8" in detail
