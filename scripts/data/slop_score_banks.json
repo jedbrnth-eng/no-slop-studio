@@ -1,0 +1,172 @@
+{
+  "_note": "Recipes for the two local calibration banks used by scripts/slop_score.py. The banks themselves (images, thumbnails, embeddings) live under ~/.cache/no-slop-studio/banks/ and are never committed: the PRO bank is other people's copyrighted work (look-only), the SLOP bank is generated stand-ins. Edit the recipes, not the cache.",
+  "disciplines": {
+    "logo": {
+      "inspo_discipline": "brand"
+    },
+    "banner": {
+      "inspo_discipline": "brand"
+    },
+    "poster": {
+      "inspo_discipline": "poster"
+    },
+    "ui": {
+      "inspo_discipline": "ui"
+    }
+  },
+  "pro": {
+    "_why": "Award-level human work from the places designers curate, not page one of a stock site. Dribbble and Designspiration are left out on purpose: their default search is the human median, which is the thing we are trying to tell apart from pro work.",
+    "logo": {
+      "sites": "brandnew,bpando,fontsinuse,behance,savee,cosmos,arena",
+      "queries": [
+        "identity",
+        "logo",
+        "wordmark",
+        "monogram",
+        "logofolio",
+        "logos and marks"
+      ],
+      "_owner_picks": "Owner's target-quality examples (2026-12-11): behance.net/gallery/243538069, /223965577, /247830779, /213379613. Pull them with `uv run -q --with playwright==1.65.3 scripts/slop_score.py bank add-behance 243538069,223965577,247830779,213379613 --discipline logo --source owner-pick` (look-only, local only)."
+    },
+    "banner": {
+      "sites": "behance,savee,cosmos,arena,fontsinuse",
+      "queries": [
+        "key visual",
+        "campaign identity",
+        "brand guidelines",
+        "billboard typography"
+      ]
+    },
+    "poster": {
+      "sites": "fontsinuse,savee,cosmos,arena,behance",
+      "queries": [
+        "poster",
+        "typographic poster",
+        "exhibition poster"
+      ]
+    },
+    "ui": {
+      "sites": "refero,minimalgallery,savee,cosmos,arena",
+      "queries": [
+        "website",
+        "landing page",
+        "web design",
+        "app interface"
+      ]
+    }
+  },
+  "slop": {
+    "_why": "Median prompts: the words a busy person or an agent types when nobody has an idea yet. Several free generators so the bank learns 'median', not one model's fingerprint. The mockup prompts cover the confound that pro case studies are often photographed applications.",
+    "routes": [
+      {
+        "provider": "mflux",
+        "cmd": "mflux-generate-z-image-turbo",
+        "model": "mflux-community/z-image-turbo-mflux-q4",
+        "steps": 7,
+        "per_prompt": 2,
+        "note": "Z-Image-Turbo (Tongyi), 4-bit community checkpoint, ~6 GB",
+        "long_side": 512
+      },
+      {
+        "provider": "mflux",
+        "cmd": "mflux-generate-flux2",
+        "model": "Runpod/FLUX.2-klein-4B-mflux-4bit",
+        "base_model": "flux2-klein-4b",
+        "steps": 4,
+        "per_prompt": 2,
+        "note": "FLUX.2 klein 4B (BFL), 4-bit, ~4.6 GB",
+        "long_side": 512
+      },
+      {
+        "provider": "agy",
+        "model": "agy",
+        "per_prompt": 0,
+        "note": "Gemini image via the Antigravity CLI subscription quota; off by default (slow, small quota): run `bank gen-slop --route agy --per-route 1` to add the current commercial median",
+        "ledger_model": "gemini-image via agy (unverified id)"
+      },
+      {
+        "provider": "nvidia",
+        "model": "flux.2-klein-4b",
+        "per_prompt": 0,
+        "note": "free NVIDIA route; off: on 2026-12-11 flux.1-dev/schnell were end-of-life (HTTP 410) and klein returned CONTENT_FILTERED for every median prompt"
+      }
+    ],
+    "logo": {
+      "aspect": "1:1",
+      "prompts": [
+        "minimal modern logo for a design studio",
+        "logo for a tech startup, clean and modern, vector",
+        "abstract geometric logo mark with gradient",
+        "app icon, rounded square, gradient, modern",
+        "minimalist logo for a coffee brand",
+        "modern logo for an AI company",
+        "flat vector logo, simple icon, white background",
+        "creative agency logo, bold and memorable",
+        "logo for a developer tool, minimal line icon",
+        "professional logo for a fintech company",
+        "elegant luxury brand logo, gold on black",
+        "playful mascot logo for a gaming brand",
+        "monogram logo, two letters, minimal",
+        "logo for an open source project, friendly",
+        "brand identity mockup, logo on business cards and stationery, modern",
+        "logo design presentation on a dark background, sleek"
+      ]
+    },
+    "banner": {
+      "aspect": "2:1",
+      "prompts": [
+        "tech startup banner",
+        "github readme banner for a developer tool, modern, dark",
+        "social media banner for a design studio, minimal",
+        "linkedin banner for a creative agency",
+        "website hero banner, abstract gradient waves, futuristic",
+        "twitter header for an AI product",
+        "youtube channel banner, bold and modern",
+        "banner with glowing neon shapes on a dark background, tech",
+        "product launch banner, sleek 3d shapes",
+        "minimal banner, soft pastel gradient, abstract shapes",
+        "saas banner with isometric illustration",
+        "conference banner, modern geometric pattern",
+        "brand banner with logo and tagline, clean modern design",
+        "header image for a design tool, warm minimal aesthetic"
+      ],
+      "_aspect_note": "2:1 = the GitHub/README social-preview shape (1280x640). The first bank build generated these at 3:1; slop_score sees every banner-discipline image through the same 2:1 window, so mixed shapes are compared like for like."
+    },
+    "poster": {
+      "aspect": "3:4",
+      "prompts": [
+        "modern minimalist poster design",
+        "music festival poster, vibrant colors",
+        "swiss style poster",
+        "retro vintage poster",
+        "concert poster with bold typography",
+        "movie poster, cinematic, dramatic lighting",
+        "exhibition poster for an art gallery, minimal",
+        "event poster for a tech conference",
+        "abstract geometric poster, bauhaus",
+        "travel poster, flat illustration",
+        "coffee shop promotional poster",
+        "inspirational quote poster, modern",
+        "poster mockup on a concrete wall, modern design"
+      ]
+    },
+    "ui": {
+      "aspect": "4:3",
+      "prompts": [
+        "modern saas landing page design",
+        "dashboard ui design, dark mode, analytics",
+        "mobile app ui design, clean and modern",
+        "website homepage for a design agency",
+        "fintech app interface, glassmorphism",
+        "AI startup website hero section",
+        "e-commerce website ui",
+        "crypto dashboard ui, neon",
+        "fitness app mobile screens",
+        "portfolio website design, minimal",
+        "productivity app ui, clean",
+        "website mockup on a laptop screen, modern startup"
+      ]
+    },
+    "_routes_why": "Local first: on 2026-12-11 the free hosted routes were dead (NVIDIA flux.1-dev 410 end-of-life, klein filtered everything, HF anonymous ZeroGPU returned errors). Two model families so the bank learns 'median', not one model's fingerprint; `bank build` reports a leave-one-generator-out AUC to check."
+  }
+}
