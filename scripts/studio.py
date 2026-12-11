@@ -191,7 +191,7 @@ Scores are `name N` pairs, 1-5, or `name n/a`. Your own last-round score per lin
 ## Round 1 · 2026-12-11 · out/hero.png
 Weakest: type (3) - headline tracking too loose at 9:16, crowds the safe zone
 Fix: -2% tracking, move to row 2 of the grid
-Scores: concept 4 · hierarchy 4 · type 3 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a
+Scores: concept 4 · hierarchy 4 · type 3 · colour 4 · space 4 · craft 4 · originality 4 · fit 5 · scroll-stop 4 · reach n/a · benchmark 4
 Beat-the-ref: better than ref 07 at palette restraint; still worse at type texture
 QA gate: PASS
 -->
@@ -801,7 +801,8 @@ def build_external_prompt(job_dir, files, refs=(), market=None, language=None):
     tmpl = m.group(1).strip() if m else (
         "You are a strict senior art director in <market> reviewing work for <audience>. You did not make it.\n"
         "Brief: <one line>. Refs it must beat: <2 files>. Files: <list>.\nScore 1-5 on: concept, hierarchy, type, "
-        "colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social),\nusing these anchors: "
+        "colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social), benchmark (against the "
+        "best renowned work in the niche),\nusing these anchors: "
         "<paste the anchors>. A 4 means you would ship it unchanged.\nThen: the three worst problems, each with "
         "where it is and the fix. Then: would a native <language> reader\nflag anything? No praise.")
     anchors = _md_section(crit_md, "## The lines, with anchors", ["### Discipline checks", "## The external crit"])
@@ -825,7 +826,7 @@ def build_external_prompt(job_dir, files, refs=(), market=None, language=None):
             "or delete anything; no browser, no URLs.\nEnd your reply with exactly these two lines, scores as "
             "`name N` pairs separated by ` · ` (n/a allowed):\n"
             "Scores: concept N · hierarchy N · type N · colour N · space N · craft N · originality N · fit N · "
-            "scroll-stop N · reach N\nBeat-the-ref: better or worse than which ref at what, or `none named`\n")
+            "scroll-stop N · reach N · benchmark N\nBeat-the-ref: better or worse than which ref at what, or `none named`\n")
 
 
 def parse_external_reply(reply):

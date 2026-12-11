@@ -250,3 +250,32 @@ def test_main_routes_crit_external(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["studio.py", "crit-external", "job", "--image", "x.png"])
     assert studio.main() == 0 and seen == [["job", "--image", "x.png"]]
 
+
+
+# ---------------------------------------------------------------- crit line 11: benchmark
+
+def test_external_prompt_asks_for_benchmark(tmp_path):
+    d = _ext_job(tmp_path)
+    p = studio.build_external_prompt(str(d), ["hero.png"], [], market="Bangkok")
+    scores_line = next(l for l in p.splitlines() if l.startswith("Scores: concept N"))
+    assert "benchmark N" in scores_line and "reach N" in scores_line
+
+
+def test_external_prompt_fallback_template_has_benchmark(tmp_path, monkeypatch):
+    d = _ext_job(tmp_path)
+    monkeypatch.setattr(studio, "ROOT", str(tmp_path / "no-repo"))  # critique.md absent -> built-in shape
+    p = studio.build_external_prompt(str(d), ["hero.png"], [])
+    assert "scroll-stop, reach (n/a if not social), benchmark" in p
+
+
+def test_benchmark_line_parses_and_stays_optional():
+    reply = "Worst: x\nScores: concept 4 · type 4 · reach n/a · benchmark 3\nBeat-the-ref: worse than ref 1\n"
+    s, _ = studio.parse_external_reply(reply)
+    assert "benchmark 3" in s
+    with_b = "## Round 1 · x\nScores: concept 4 · type 4 · benchmark 4\nBeat-the-ref: better than ref 1\n"
+    without = "## Round 1 · x\nScores: concept 4 · type 4\nBeat-the-ref: better than ref 1\n"
+    assert studio.check_crit(with_b, 1)[0] == "PASS"
+    assert studio.check_crit(without, 1)[0] == "PASS"  # older rounds have no benchmark line
+    low = with_b.replace("benchmark 4", "benchmark 2")
+    st, detail = studio.check_crit(low, 1)
+    assert st == "FAIL" and "benchmark 2" in detail
