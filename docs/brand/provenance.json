@@ -1,0 +1,148 @@
+[
+ {
+  "file": "icon.svg",
+  "sha256": "1f4d629fe9ecdffed21b0bc7fe3db75ababc2227c99f6cb907fb61a888b418d8",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "notes": "Hand-built SVG on an 8-unit grid (u=64 of 512): snap-gauge frame read as a lowercase n, 48-unit lead-in chamfers, red NO-GO anvil 1u x 2u, on gauge-yellow. Construction script: make/mark/mark.py in the work dir; final path hand-cleaned. Mechanics from refs 04, 07, 17."
+ },
+ {
+  "file": "mark.svg",
+  "sha256": "ef89f87d0ef5bad76af063e20a1b910c7c365fba2c641c23307520ccfae80128",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "notes": "Same mark, transparent ground."
+ },
+ {
+  "file": "mark-one-colour.svg",
+  "sha256": "8aa91c5fce622bfe846a0b8340eec11a76eaebaa91c36f66d611c7499399a46c",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "notes": "One-colour / reversed version: the NO-GO anvil joins the frame; the stepped throat carries the gauge."
+ },
+ {
+  "file": "icon-512.png",
+  "sha256": "9c5245dc1f94dac0b5b60a195a062a0bd428a6d73db710219999ce8be1f5c481",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "icon.svg, rasterised with cairosvg at 512 px"
+ },
+ {
+  "file": "icon-1024.png",
+  "sha256": "6012b9da8a03f074992f17cdd9a91ee0374a2a0eee441190a8788f319cc81b68",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "icon.svg, rasterised with cairosvg at 1024 px"
+ },
+ {
+  "file": "icon-128.png",
+  "sha256": "9cfee800790efc8640fc0e192f273e37ea36a05131d89c273075940fb9254c3f",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "icon.svg, rasterised with cairosvg at 128 px (favicon-size check)"
+ },
+ {
+  "file": "favicon-32.png",
+  "sha256": "d016119d453f8a7b2ae0f8b59cc841f98c7b3e3f4709b0967a2bc9491e073b78",
+  "kind": "manual",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "icon.svg, rasterised with cairosvg at 32 px"
+ },
+ {
+  "file": "banner.png",
+  "sha256": "9f02fc7b65d75a6b8b11dc34771231762bc77a29e254e957572731d7c406fcd3",
+  "kind": "render",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "src/banner.html rendered in headless Chromium (Playwright 1.65.3) at 1280x640, device scale 1",
+  "notes": "Type is Archivo (OFL) set by the browser's text engine; no generated pixels. The round-1 banner used a grain plate taken from the Nano Banana enamel study (studies/s2); it was removed after the external crit (tiling seams), so no generated pixels remain in the final."
+ },
+ {
+  "file": "banner@2x.png",
+  "sha256": "8db7d03e56513c0ce3d97205dd2fe1b6a58b2a6f3076042397ec888e4f2e53cc",
+  "kind": "render",
+  "provider": "local",
+  "model": "none (no image generation)",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "src/banner.html rendered in headless Chromium at 1280x640, device scale 2 (2560x1280)"
+ },
+ {
+  "file": "board.jpg",
+  "sha256": "f2ee94c18d347d3d6986baef2461767a332f8bd0a86272b87a0de175718b5c19",
+  "kind": "render",
+  "provider": "local",
+  "model": "none",
+  "date": "2026-12-10T21:20:00-08:00",
+  "derived_from": "make_board.py --public over the work dir's refs/ (look-only refs left out), resized to 1600 px wide",
+  "notes": "Contains licensed real refs (see CREDITS.md) and the four labelled synthetic studies below."
+ },
+ {
+  "file": "studies/s1-snap-gauge-style-frame.jpg",
+  "sha256": "b6061f6c645422842672a8a61d203134d6c916c3c3d2c790db7c3798efe8728a",
+  "kind": "synthetic-ref",
+  "provider": "agy",
+  "model": "gemini-image via agy (unverified id)",
+  "date": "2026-12-10T20:51:19-08:00",
+  "prompt": "Style frame, product macro photograph. Subject: a vintage machinist's snap gauge, a heavy C-shaped cast frame finished in chipped gauge-yellow baked enamel (close to #E5B638), with two ground bright-steel anvils inside the jaw; the inner NO-GO anvil has a band of red paint (close to #C8262C). It lies flat on a dark grey granite surface plate. Camera: 100 mm macro, 30 degrees above, the gauge fills the left 55% of a 16:9 frame, right side is empty granite (space reserved for type). Light: hard raking window light from upper left, one soft fill, real dust and fine scratches, honest workshop wear. Palette only: gauge yellow, red, steel grey, granite grey, near-black. Style reference image: copy the enamel finish and tool form only. Absolutely no text, letters, numbers, engraving, logos or watermarks anywhere.",
+  "refs": [
+   "10_commons_snap-gages-jpg.jpg"
+  ],
+  "derived_from": "raw output s1-snapgauge_agy_20261210-205119_01.jpg (sha256 4681a1f67be14e04343ac073557540adf5eea730490f885bf20d9553a727e592), resized to 800 px for the repo",
+  "notes": "Nano Banana (Gemini image) through the owner's Google AI subscription via the agy CLI (gen_image.py --provider agy --synthetic-ref). A study for the board, never part of a final; the image model id is not reported by agy."
+ },
+ {
+  "file": "studies/s2-enamel-material-study.jpg",
+  "sha256": "6fda4a365f5693d91f2a75f66fceffd24b5a9220602ede9f3fa4b9947bdd220f",
+  "kind": "synthetic-ref",
+  "provider": "agy",
+  "model": "gemini-image via agy (unverified id)",
+  "date": "2026-12-10T20:52:55-08:00",
+  "prompt": "Material study, flat lay, square crop that fills the whole frame with one surface and no object edges: gauge-yellow baked enamel paint (close to #E5B638) on cast iron, fine orange-peel texture, two or three tiny chips at the edges showing bare grey steel, a faint wipe of machine oil. Even soft overhead light, no vignette, no gradient, no glare hotspot. Photographic, 1:1 macro detail at true scale. No text, letters, numbers, logos, symbols or patterns.",
+  "refs": [],
+  "derived_from": "raw output s2-enamel_agy_20261210-205255_01.jpg (sha256 1585ee4646124e75f2f6c99630dd5d4b6023d3993c7ffe8405f3677eac256257), resized to 800 px for the repo",
+  "notes": "Nano Banana (Gemini image) through the owner's Google AI subscription via the agy CLI (gen_image.py --provider agy --synthetic-ref). A study for the board, never part of a final; the image model id is not reported by agy."
+ },
+ {
+  "file": "studies/s3-intaglio-study.jpg",
+  "sha256": "b9e806067460f3babc7304a89635142165b38a040ef194a5aae1ad938c585801",
+  "kind": "synthetic-ref",
+  "provider": "agy",
+  "model": "gemini-image via agy (unverified id)",
+  "date": "2026-12-10T20:54:55-08:00",
+  "prompt": "Material study for a second direction: an extreme close-up of an engraved intaglio security print, like a 19th-century revenue stamp: fine guilloche line patterns and cross-hatching in a single steel-blue ink (close to #2D4E8A) on white wove paper, perforated edge crossing the bottom of the frame. Raking light shows the raised ink ridges. No portrait, no text, letters, numbers or symbols, only line pattern. Square.",
+  "refs": [
+   "24_commons_gas-inspection-stamp-jpg.jpg"
+  ],
+  "derived_from": "raw output s3-intaglio_agy_20261210-205455_01.jpg (sha256 31d965c69570a0130e3e3937a986534ccc1ac51dc3cb88c68124e5fd91e3edda), resized to 800 px for the repo",
+  "notes": "Nano Banana (Gemini image) through the owner's Google AI subscription via the agy CLI (gen_image.py --provider agy --synthetic-ref). A study for the board, never part of a final; the image model id is not reported by agy."
+ },
+ {
+  "file": "studies/s4-gauge-bench-style-frame.jpg",
+  "sha256": "fec0e5db1715e3fb65b42aa0b90fed30c95cbac2209a42698411ae72880694c1",
+  "kind": "synthetic-ref",
+  "provider": "agy",
+  "model": "gemini-image via agy (unverified id)",
+  "date": "2026-12-10T20:56:20-08:00",
+  "prompt": "Style frame, overhead flat lay on a dark grey granite inspection surface plate: three snap gauges and two go/no-go plug gauges laid in a strict row, each plug gauge has a green GO band and a red NO-GO band on bright steel, the snap gauges are yellow enamel and black enamel. Hard top light, crisp contact shadows, a few scratches. Large empty granite area in the top half reserved for type. 16:9. No text, letters, numbers, engraving, logos or labels anywhere.",
+  "refs": [
+   "13_openverse_go-nogo-plug-gauge.jpg"
+  ],
+  "derived_from": "raw output s4-bench_agy_20261210-205620_01.jpg (sha256 572e08f28212c9656f219a6b8b95bd09db3cee7a69bc7691e2607cd2d253cfe2), resized to 800 px for the repo",
+  "notes": "Nano Banana (Gemini image) through the owner's Google AI subscription via the agy CLI (gen_image.py --provider agy --synthetic-ref). A study for the board, never part of a final; the image model id is not reported by agy."
+ }
+]
