@@ -77,7 +77,7 @@ Examples in `brand-memory.md`: a radio dial, a flight recorder, a grow tent, a c
 **Pick the type of mark for the job.** Wordmark (name is distinctive, needs recognition), lettermark (long name), symbol plus wordmark (needs an app icon or a stamp), emblem (heritage or badge use; fails small). Most new brands need a wordmark and a simple symbol that also works as the avatar.
 
 **Process.**
-1. Sketch 30+ thumbnails at 2-3 cm, fast. Image models can help sketch, but the mark is redrawn as vector by hand.
+1. Sketch 30+ thumbnails at 2-3 cm, fast. Image models can help sketch, but the mark is redrawn as vector by hand: the SVG is the master.
 2. Pick 3 per route, then build the best on a construction grid: choose a unit (often the main stroke width), and make every stroke, gap and radius a multiple or simple fraction of it.
 3. Apply optical corrections. A geometrically perfect mark looks wrong:
    - Round forms overshoot the baseline and cap height by about 1-3% so they look the same size as flat ones.
@@ -95,6 +95,7 @@ Examples in `brand-memory.md`: a radio dial, a flight recorder, a grow tent, a c
 5. Set clear space (usually the cap height or a mark unit) and minimum sizes (print in mm, screen in px).
 6. Lockups: horizontal, stacked, symbol only, and a bilingual lockup if the brand uses two scripts.
 7. Deliver: SVG (outlined), PDF, PNG at 1x/2x/3x, favicon (SVG + 32 px ICO), app icon master at 1024 px, one-colour and reversed versions.
+8. **Presentation imagery comes from the user's generator, the mark from the vector.** Application scenes, banners and poster heroes are made with the user's preferred image generator (`generators.md` §0: `image_generator` in `job.json` or the house file, else ask once; fallback Nano Banana 3 / Pro, GPT Image, FLUX). The method that worked best: generate the scene or illustration with no text and no logo (a blank shopfront, a blank cup, an empty wall in one named light), then composite the real vector mark onto it and set copy in real OFL type in HTML. Why: the mark stays exact at every size and the scene still gets the generator's material and light. The trade-off: a composite can look pasted on, so match perspective, light and surface (multiply on paper, a slight emboss on card) and check it at a 100% crop. Passing the SVG render as `--ref` and letting the generator draw the mark is fine for exploration; if the shape drifts at all, composite the real vector instead. Hand-lettering may be generated when OCR and a 100% crop read it letter for letter, then vectorized. Avoid the literal "photograph the object" render (the mark extruded into chrome on a plinth): the owner rejected it as slop; the scene should show the brand in use, not the logo as a sculpture. Vary the light per scene and disclose generated scenes (`human-craft.md` §6, `presentation.md`).
 
 ## 6. Wordmark kerning
 

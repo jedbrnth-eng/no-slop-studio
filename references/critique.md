@@ -38,9 +38,12 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
    - 2: describes a style or layout ("bold editorial poster"); passes the swap test for a competitor.
    - 4: the idea line from `art-direction.md` is visible in one named element; fails the swap test.
    - 5: the idea is the first thing a stranger would describe, and it holds a tension ("A but B").
-2. **Hierarchy:** the eye lands where it should within 1 second; one primary action.
-   - 2: three or more elements of similar weight; the squint test shows a parking lot.
-   - 4: one dominant element, a clear second and third read; one primary action.
+2. **Hierarchy:** the eye lands where it should within 1 second; one primary action; it reads at the size people
+   see it.
+   - 2: three or more elements of similar weight; the squint test shows a parking lot; the headline or captions
+     can't be read when the file is shown 880 or 440 px wide.
+   - 4: one dominant element, a clear second and third read; one primary action; headline, secondary line and
+     captions all readable at 880 and 440 wide (`presentation.md` §3 minimums).
    - 5: the reading order is designed into the composition (scale jump, crop, direction) and works at thumbnail size.
 3. **Type:** deliberate face(s), a real scale, measure and leading, real kerning, set in a real layout engine.
    - 2: default or saturated face as the voice with no reason (Inter, Poppins, Kanit Black by reflex); one weight;
@@ -63,8 +66,10 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
    - 5: a detail nobody asked for that a specialist would notice (ink traps, an edge highlight, a hit on the
      landing frame).
 7. **Originality:** the beat-the-ref line names what is better than the best *real* reference.
-   - 2: you could swap in the best ref and lose nothing; or it's a known calibration look.
-   - 4: better than the best ref on one named line, and the mirror test passes.
+   - 2: you could swap in the best ref and lose nothing; or it's a known calibration look; or a logo/brand first
+     round showed variants of one idea instead of range.
+   - 4: better than the best ref on one named line, and the mirror test passes; on a brand or logo first round,
+     8-12 distinct style worlds were shown on one card template before refining (`presentation.md` §1).
    - 5: better than the best ref on a line that matters to the idea, and still clearly this brand.
 8. **Fit:** the brand book, the taste log, the owner's culture, the native reader's notes.
    - 2: off-brand tokens, a retired look, or copy a native reader would flag.
@@ -85,6 +90,8 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
 - **UI:** every state seen; 360/390/768/1440; contrast in both modes; keyboard path (`ui-craft.md` §14).
 - **Brand:** 16 px, one colour, reversed, busy photo, physical use (`brand-craft.md` §5).
 - **Poster and packaging:** three reading distances; the phone-size thumbnail test; bleed and safe zones.
+- **Banners, slides, landing pages:** downscale to 880 and 440 wide and read every line; headline >= 64 px,
+  secondary >= 26 px, captions >= 18 px on a 1280-wide canvas (`presentation.md` §3).
 - **Motion:** a 1 fps sheet for rhythm, 8 fps for any AI clip, frame 0 at full size, loop seam tile, LUFS.
 - **3D:** clay render (form), then lit render (material and light), then a 100% crop of every face, hand, label and
   bevel. Plastic CG, floating objects with no contact shadow, sharp edges and default grey studio light score 2.
@@ -150,6 +157,9 @@ QA gate: PASS (or the FAIL lines)
 - Run at least two make-crit-fix rounds on M and L work, one of them external.
 - Before passing on a worker's claims, check them: open the files they name and rerun the gate yourself.
 - A score with no named reason is not a score. Every 2 names the element; every 5 names why a designer would save it.
+- Once an outside crit exists, your own score on any line is capped at the external score plus one. Why: the
+  maker's eye agrees with itself (above). And never call a piece shipped, done or final while the gate fails on it;
+  say "draft, gate fails on X". The trade-off is a less flattering report; the owner trusts the next one.
 
 ## Sources
 

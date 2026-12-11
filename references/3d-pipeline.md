@@ -15,7 +15,7 @@ Decide this before sourcing anything, because it sets the polycount, texture siz
 | Brand mascot / character still | stills in 2-4 poses | 30-150k | 2-4K | face and hands checked at full size (section 9) |
 | Mascot that animates | rigged GLB/FBX + clips | 15-60k tris | 2K | A-pose or T-pose at source; rig verified in file |
 | Props for a reel or scene | GLB per prop | handheld 3-8k, furniture 15-60k, trees ~100k | 1-2K | decimate scans; cap textures before long renders |
-| 3D type / logo extrusion | Blender-built, never generated | n/a | procedural | generated lettering is always wrong; build from the real font outlines |
+| 3D type / logo extrusion | Blender-built from the real outlines | n/a | procedural | generated 3D lettering drifts from the real font and mark, so build from the real outlines; a generated version is a look study unless OCR and a 100% crop pass |
 | Merch / packaging mockup | stills on real-looking materials | low | 2-4K | the artwork goes on as a texture from the real print file |
 | Web / AR viewer | GLB under 5 MB, USDZ for iOS | under 30k, 1-2 materials | 1-2K, WebP/KTX2 | test in `<model-viewer>` or Quick Look |
 | Game or app asset | engine format (Godot GLB, Unity/Unreal FBX) | hero 15-30k, NPC 5-15k, prop 300-3k | 1-2K | not "game-ready" until LODs, collision, pivot and scale are done |
@@ -111,7 +111,7 @@ Materials: matte glazed stoneware, slightly speckled, unglazed foot ring
 Detail: crisp rim edge, one 4 mm drip hole, no text, no logo
 Style: realistic product, not stylised, not cartoon
 ```
-Leave out lighting, camera, background and adjectives like "beautiful". Ask for "no text, no logo": generated lettering is garbage and you will set real type later.
+Leave out lighting, camera, background and adjectives like "beautiful". Ask for "no text, no logo": mesh generators can't hold letterforms in geometry, and the real mark goes on later as a texture or a composite from the vector master.
 
 **Image to 3D: the input image decides the result.** Generate or shoot the input deliberately:
 - One object, full silhouette in frame with ~10% margin, nothing cropped, nothing overlapping it.

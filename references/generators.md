@@ -8,8 +8,9 @@ Order of authority: the house file's tool routes (what the owner actually pays f
 
 1. Run `uv run scripts/doctor.py` once per session. It lists which keys are PRESENT (never their values), which CLIs and companion skills exist, and prints the routes this machine really has. Plan around that, not around this whole atlas.
 2. Ask: does this need generation at all? Real photos of the real subject, licensed stock, CC0 museum scans (`scripts/ref_search.py`), community 3D models and code-made motion beat a generated stand-in for anything with a real product, place or person in it.
-3. Text never goes into the generated frame. Set type afterwards in a real layout engine (`prompt-craft.md`). The one exception is a type *exploration* sketch (Ideogram, GPT Image), which is a reference, not the deliverable.
-4. Free first, then paid within the job's size. Anything paid needs the owner's yes; `gen_image.py` refuses paid routes without `--yes-spend` and prints the estimate first.
+3. **Use the user's generator for final brand imagery.** Logo presentations, banners, posters and product shots default to the user's preferred image generator. Read `image_generator` from the job's `job.json` (e.g. `"image_generator": "agy"`) or the house file's "Tools and routes"; if neither names one, ask once and write the answer to `job.json`. Fallback order when the user has no preference: **Nano Banana 3 / Pro** (`--provider agy` on a Google AI subscription, or `--provider gemini` with a key and a yes to spend) → **GPT Image** (`--provider openai`, paid) → **FLUX** (`--provider nvidia` / `hf` / `mflux`, free). SVG and code stay the tool for vector masters, icons that must scale to 16 px, UI, mockups and exact type. The pattern that works best: generate the scene or illustration with no text and no logo, then composite the real vector mark and set copy in real type in HTML (`brand-craft.md` §5 step 8). Passing the SVG render as `--ref` so the generator draws the mark in the scene is fine for exploration, but composite the real vector the moment the shape drifts.
+4. **Text in the frame is allowed when it comes out right.** Current Nano Banana 3 / Pro and GPT Image can often spell short display words; treat that as unproven per image. Keep words few and short, quote them exactly in the prompt, then OCR-check the spelling (`qa_gate.py` runs tesseract; also read it at 100% crop) and regenerate or edit-chain any wrong letter. Never ship misspelled or garbled lettering. Keep a typeset or vector master of every wordmark: the generated frame is a presentation, the SVG is the source of truth. Small print (legal lines, captions under ~24 px) still garbles on most models, so set it in a real layout engine.
+5. Free first, then paid within the job's size. Anything paid needs the owner's yes; `gen_image.py` refuses paid routes without `--yes-spend` and prints the estimate first.
 
 ## 1. Quick routing table
 
@@ -20,7 +21,8 @@ Order of authority: the house file's tool routes (what the owner actually pays f
 | Style match from 1-3 reference images | Nano Banana Pro (3 style-ref slots) | GPT Image 2.6 edit | `agy` subscription CLI (section 13), else the owner pastes into the Gemini app |
 | Character consistency across frames | Nano Banana 3 (4 characters) / Pro (5) | Seedream edit on fal | none reliable |
 | Type-heavy sketch (poster lockup idea, sign) | Ideogram 4.5 | GPT Image 2.6 Sunburst | none reliable |
-| Vector / icon / brand-style illustration | Recraft (vector models, style_id) | Nano Banana 3 `svg_layering` | Recraft has no free API tier (unverified) |
+| Vector / icon / brand-style illustration | hand-coded SVG (exact, scales to 16 px) | Recraft (vector models, style_id), Nano Banana 3 `svg_layering` | SVG by hand is free |
+| Logo presentation, brand banner, poster hero | the user's preferred generator for a blank scene, real vector composited (§0) | Nano Banana 3 / Pro, then GPT Image | `agy` subscription CLI (section 13); FLUX for mood only |
 | Transparent cut-out asset | Nano Banana 3 `background: transparent` | Ideogram remove-background | `rembg` locally (unverified) |
 | Upscale a keeper | Nano Banana 3 `task: upscale` (2K/4K/8K) | Recraft crisp upscale | Real-ESRGAN ncnn locally |
 | Image-to-video from a real still | Gemini Omni Flash / Seedance 2.x | Kling v3 (fal) | HF ZeroGPU LTX Space (daily quota) |
@@ -175,6 +177,7 @@ Rules: image-to-video from a real frame beats text-to-video for anything that mu
 - **On a quota error, switch models. Don't sleep until the reset.** 429, `RESOURCE_EXHAUSTED`, a ZeroGPU "exceeded your quota" message or a NVIDIA 404 `Function ... not found`: move to the next route at once (`gen_image.py --provider auto` does this) and tell the owner which model made what.
 - Stop a batch at the first 429; don't retry every image into the same wall. If the better model is worth waiting for, read the reset time and schedule one job after it, and keep delivering from the fallback meanwhile.
 - A timeout is "unproven", not "unavailable". Retry once, then switch.
+- **One route failing is not the generator being out.** A model usually has several routes: the API key, a subscription CLI (`agy`), the subscription's own app or web page the owner drives by hand, a free Space. A 429 on the API or an exhausted `agy` pool says nothing about the subscription app, which often has a separate and bigger pool. Before telling the owner "Nano Banana is out" (or any model), list each route you tried with its result, and name the routes you didn't try, including "you can paste this prompt into your subscription app". Why: an owner who pays for a plan reads "out" as "my plan doesn't work" and may stop using the right tool. The trade-off: hand-driven routes cost the owner's time, so offer them, don't assume them. Record the owner's routes in the house file's "Tools and routes" (no personal paths, no keys).
 - Content filter: shorten the prompt, drop brand, platform and celebrity names, describe gear generically. One reword, then route to a provider whose policy fits the content. Never route around a filter that exists for a real safety reason.
 - Run parallel jobs only where the provider allows it (one active task per account on some video front-ends). Collect outputs by job or session id, never by "newest file".
 
@@ -198,7 +201,7 @@ Rules: image-to-video from a real frame beats text-to-video for anything that mu
 
 | Failure | Where it shows | Fix |
 |---|---|---|
-| Fake lettering, pseudo-logos | signs, labels, screens, tees | regenerate with "blank sign"/"plain label", set real type later |
+| Fake or misspelled lettering, pseudo-logos | signs, labels, screens, tees | OCR + 100% crop; wrong letters: edit-chain or regenerate; small print or a model that can't spell: "blank label", set real type later |
 | Hands, jewellery, teeth | any person | crop, edit-chain that region only, or use a real photo |
 | Plastic skin, symmetrical "AI face" | portraits | lower stylisation, real identity refs, film stock + grain words |
 | Geometry drift in edits | rooms, products | "KEEP the exact camera angle and every window/door", counts in words |
@@ -222,6 +225,17 @@ uv run scripts/provenance.py verify make/
 ```
 
 ## 13. Subscription CLIs (Nano Banana without an API key)
+
+**Routes to one model, and what each failure means.** Check them in this order before reporting a model as out (§8):
+
+| Route | Who drives it | Quota | A failure here means |
+|---|---|---|---|
+| Gemini API key (`--provider gemini`) | the agent, paid, `--yes-spend` | API billing | the API route only |
+| `agy` subscription CLI (`--provider agy`) | the agent, headless | the subscription's agent image pool, small, shared by every agy caller | the agy pool only; the app may still work |
+| The subscription's own app or web page | the owner, by hand (the agent writes the prompt) | the app's own pool, often bigger | the plan's daily limit is really spent |
+| Free Spaces / other providers (`hf`, `nvidia`) | the agent | per-day free quota | that free route only |
+
+Other subscriptions (ChatGPT, Midjourney) follow the same pattern: a CLI or API route the agent drives, and an app the owner drives. Write the owner's real routes in the house file, never a personal path or key.
 
 A Google AI plan (Pro/Ultra) has no Gemini API image quota, but the **Google Antigravity CLI** (`agy`) runs an agent that owns a built-in Nano Banana `generate_image` tool. `gen_image.py --provider agy` drives it headless: no window, no browser, no focus change. `auto` tries it right after a paid Gemini key (which needs `--yes-spend`), so on a subscription-only machine it is the first route and the only free one that takes reference images.
 

@@ -37,6 +37,13 @@ Every worker reads one file before starting:
 
 ## Budget and recovery
 
+- **Machine load.** Run one local GPU job at a time (local image models, Blender, video encodes) and one headless
+  browser at a time, even when workers run in parallel. Before each heavy step check `uptime`; if the 1-minute load
+  is above about 1.5x the core count (14 on a 10-core laptop), wait 60 s and check again. Commit and push after
+  each milestone, not at the end. Why: parallel GPU jobs have frozen the owner's laptop hard enough to need a
+  forced restart, which kills every worker's unpushed work and whatever the owner was doing. The trade-off: the
+  brake costs minutes and serialises the heavy steps; a freeze costs the whole night. Cloud and API generation
+  doesn't load the machine, so route bulk generation there when the owner allows it.
 - Plan the image quota up front, and split generators so that one quota error doesn't stall every department.
 - If a worker dies mid-job, read what it wrote (files and git state). Continue in the same place with a CONTINUE brief that states the exact state. Don't redo finished work.
 - A recovery round reuses round 1's research and boards and makes no new images unless they're needed.
