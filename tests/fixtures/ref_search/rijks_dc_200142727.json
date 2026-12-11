@@ -1,0 +1,78 @@
+{
+ "@context": {
+  "@vocab": "http://purl.org/dc/terms/"
+ },
+ "@id": "https://id.rijksmuseum.nl/200142727",
+ "@type": "PhysicalResource",
+ "type": {
+  "@id": "https://id.rijksmuseum.nl/220363",
+  "title": [
+   {
+    "@language": "en",
+    "@value": "drawing"
+   },
+   {
+    "@language": "nl",
+    "@value": "tekening"
+   }
+  ]
+ },
+ "creator": {
+  "@id": "https://id.rijksmuseum.nl/2102710",
+  "title": "Jacob Marrel"
+ },
+ "date": "ca. 1640",
+ "description": "Bloemen waren kostbaar, en tulpen waren de kostbaarste. Tulpenbollen werden in de 17de eeuw gretig verzameld. Voor bijzondere exemplaren werden grote sommen geld betaald. Het blad met vier tulpen maakte oorspronkelijk deel uit van een tulpenboek. Wat precies de functie van tulpenboeken was, is onbekend. Het kunnen catalogi zijn geweest waaruit een belangstellende koper een keuze kon maken, of getekende<BR />inventarissen van tulpencollecties.",
+ "format": [
+  {
+   "@id": "https://id.rijksmuseum.nl/220381",
+   "title": [
+    {
+     "@language": "en",
+     "@value": "parchment (animal material)"
+    },
+    {
+     "@language": "nl",
+     "@value": "perkament"
+    }
+   ]
+  },
+  {
+   "@id": "https://id.rijksmuseum.nl/220462",
+   "title": [
+    {
+     "@language": "en",
+     "@value": "watercolor (paint)"
+    },
+    {
+     "@language": "nl",
+     "@value": "waterverf"
+    }
+   ]
+  },
+  {
+   "@id": "https://id.rijksmuseum.nl/220774",
+   "title": [
+    {
+     "@language": "en",
+     "@value": "gouache (paint)"
+    },
+    {
+     "@language": "nl",
+     "@value": "gouache (waterverf)"
+    }
+   ]
+  }
+ ],
+ "identifier": "RP-T-1967-86",
+ "relation": {
+  "@id": "https://iiif.micr.io/oSnri/full/max/0/default.jpg",
+  "type": {
+   "@id": "http://purl.org/dc/dcmitype/Image"
+  }
+ },
+ "rights": {
+  "@id": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "title": "Blad uit een tulpenboek"
+}

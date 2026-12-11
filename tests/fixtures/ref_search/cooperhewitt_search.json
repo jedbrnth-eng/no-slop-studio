@@ -1,0 +1,1162 @@
+{
+ "data": {
+  "object": [
+   {
+    "id": "object-291560",
+    "summary": {
+     "title": "Movements (Wallpaper)"
+    },
+    "date": [
+     {
+      "from": "2019",
+      "to": "2019",
+      "value": "2019"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "s-e-3288",
+      "type": "accession number"
+     },
+     {
+      "value": "291560",
+      "type": "tms id"
+     },
+     {
+      "value": "2318793740",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": false,
+      "id": "media-359544",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 501
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 105974
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/359/544/large_CHSDM_291560_01.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 349
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 171
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 43868
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/359/544/preview_CHSDM_291560_01.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": [
+     {
+      "name": [
+       {
+        "forename": "Gloria",
+        "surname": "Cortina",
+        "value": "Gloria Cortina"
+       }
+      ],
+      "role": null
+     },
+     {
+      "name": [
+       {
+        "forename": "Gloria",
+        "surname": "Cortina",
+        "value": "Gloria Cortina"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Designer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "object-189815",
+    "summary": {
+     "title": "Textile Design: Klaudia (wallpaper)"
+    },
+    "date": [
+     {
+      "from": "1910",
+      "to": "1932",
+      "value": "1910–32"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "1988-62-1489",
+      "type": "accession number"
+     },
+     {
+      "value": "189815",
+      "type": "tms id"
+     },
+     {
+      "value": "18629949",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": true,
+      "id": "media-122230",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 646
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 71894
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/122/230/large_CHSDM_622CAEAE82932_000001.jpg"
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 3000
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1892
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 1518765
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/122/230/CHSDM_622CAEAE82932_000001.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 221
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 13741
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/122/230/preview_CHSDM_622CAEAE82932_000001.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": [
+     {
+      "name": [
+       {
+        "value": "Wiener Werkstätte"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "other",
+        "value": "For"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "object-225884",
+    "summary": {
+     "title": "Sea Beauties (Scenic wallpaper)"
+    },
+    "date": [
+     {
+      "from": "1920",
+      "to": "1935",
+      "value": "1920–1935"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "2004-16-1",
+      "type": "accession number"
+     },
+     {
+      "value": "225884",
+      "type": "tms id"
+     },
+     {
+      "value": "18700487",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": true,
+      "id": "media-20070",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1942
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 194079
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/70/large_CHSDM_CHP4696.jpg"
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1318
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 2500
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 650507
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/70/CHSDM_CHP4696.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 664
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 31294
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/70/preview_CHSDM_CHP4696.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": true,
+      "id": "media-20071",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 680
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 74946
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/71/large_CHSDM_CHP4697.jpg"
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 2500
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1659
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 782216
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/71/CHSDM_CHP4697.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 232
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 14243
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/20/71/preview_CHSDM_CHP4697.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": true,
+      "id": "media-90149",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1901
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 188281
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/149/large_2004_16_1_2_3_Matt_Flynn_fix.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "Cooper-Hewitt, National Design Museum, Smithsonian Institution",
+         "type": "copyright"
+        }
+       ]
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 6714
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 12462
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 70578642
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/149/2004_16_1_2_3_Matt_Flynn_fix.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 650
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 47454
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/149/preview_2004_16_1_2_3_Matt_Flynn_fix.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": true,
+      "id": "media-90163",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 648
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 60915
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/163/large_CHSDM_2004_16_1MattFlynn.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "Cooper-Hewitt, National Design Museum, Smithsonian Institution",
+         "type": "copyright"
+        }
+       ]
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 3000
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1897
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 1206581
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/163/CHSDM_2004_16_1MattFlynn.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 349
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 221
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 10143
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/90/163/preview_CHSDM_2004_16_1MattFlynn.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": [
+     {
+      "name": [
+       {
+        "value": "Ideal Wall Decoration"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Maker"
+       }
+      ]
+     },
+     {
+      "name": [
+       {
+        "value": "The Prager Company, Inc."
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Distributor"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "object-72480",
+    "summary": {
+     "title": "Wallpaper Design (Drawing)"
+    },
+    "date": [
+     {
+      "from": "1840",
+      "to": "1860",
+      "value": "1840–60"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "1940-120-29",
+      "type": "accession number"
+     },
+     {
+      "value": "72480",
+      "type": "tms id"
+     },
+     {
+      "value": "18558559",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": true,
+      "id": "media-226398",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 708
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 157910
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/226/398/large_CHSDM_D41E5233847C2_000001.jpg"
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 4182
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 2892
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 8497456
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/226/398/CHSDM_D41E5233847C2_000001.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 242
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 25191
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/226/398/preview_CHSDM_D41E5233847C2_000001.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": true,
+      "id": "media-63502",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 665
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 188997
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/63/502/large_CHSDM_1940_120_29MattFlynn.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "Cooper-Hewitt, National Design Museum, Smithsonian Institution",
+         "type": "copyright"
+        }
+       ]
+      },
+      "original": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 3000
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1949
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 1722275
+        }
+       },
+       "processed": true,
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/63/502/CHSDM_1940_120_29MattFlynn.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 349
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 227
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 51954
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/63/502/preview_CHSDM_1940_120_29MattFlynn.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": null
+   },
+   {
+    "id": "object-242506",
+    "summary": {
+     "title": "Design for Logo Wallpaper"
+    },
+    "date": [
+     {
+      "from": "2006",
+      "to": "2006",
+      "value": "2006"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "2009-39-9",
+      "type": "accession number"
+     },
+     {
+      "value": "242506",
+      "type": "tms id"
+     },
+     {
+      "value": "18732769",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": false,
+      "id": "media-31215",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 694
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 300462
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/31/215/large_CHSDM_CHP6939.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "Cooper-Hewitt, National Design Museum, Smithsonian Institution",
+         "type": "copyright"
+        }
+       ]
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 237
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 39550
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/31/215/preview_CHSDM_CHP6939.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": false,
+      "id": "media-268915",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 699
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 261820
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/268/915/large_CHSDM_88C54473F07C2_000001.jpg"
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 239
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 35776
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/268/915/preview_CHSDM_88C54473F07C2_000001.jpg"
+      },
+      "type": "image"
+     },
+     {
+      "cc0": false,
+      "id": "media-82373",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 689
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 301002
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/82/373/large_CHSDM_2009_39_9MattFlynn.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "Cooper-Hewitt, National Design Museum, Smithsonian Institution",
+         "type": "copyright"
+        }
+       ]
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 349
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 235
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 63425
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/82/373/preview_CHSDM_2009_39_9MattFlynn.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": [
+     {
+      "name": [
+       {
+        "forename": "Mieke",
+        "surname": "Gerritzen",
+        "value": "Mieke Gerritzen"
+       }
+      ],
+      "role": null
+     },
+     {
+      "name": [
+       {
+        "forename": "Mieke",
+        "surname": "Gerritzen",
+        "value": "Mieke Gerritzen"
+       }
+      ],
+      "role": null
+     },
+     {
+      "name": [
+       {
+        "forename": "Mieke",
+        "surname": "Gerritzen",
+        "value": "Mieke Gerritzen"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Designer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "object-282878",
+    "summary": {
+     "title": "from Archives collection (Wallpaper)"
+    },
+    "date": [
+     {
+      "from": "2014",
+      "to": "2014",
+      "value": "2014"
+     }
+    ],
+    "identifier": [
+     {
+      "value": "s-e-1736",
+      "type": "accession number"
+     },
+     {
+      "value": "282878",
+      "type": "tms id"
+     },
+     {
+      "value": "69155057",
+      "type": "legacy collections online id"
+     }
+    ],
+    "multimedia": [
+     {
+      "cc0": false,
+      "id": "media-265761",
+      "large": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 1024
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 1108
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 536663
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/265/761/large_CHSDM_282878.jpg"
+      },
+      "legal": {
+       "rights": [
+        {
+         "holder": "© Studio Job for NLXL",
+         "type": "copyright"
+        }
+       ]
+      },
+      "preview": {
+       "format": "jpeg",
+       "measurements": {
+        "dimensions": [
+         {
+          "dimension": "height",
+          "units": "pixels",
+          "value": 350
+         },
+         {
+          "dimension": "width",
+          "units": "pixels",
+          "value": 379
+         }
+        ],
+        "filesize": {
+         "units": "bytes",
+         "value": 107029
+        }
+       },
+       "url": "https://ciim-static-media.s3.us-east-1.amazonaws.com/265/761/preview_CHSDM_282878.jpg"
+      },
+      "type": "image"
+     }
+    ],
+    "agent": [
+     {
+      "name": [
+       {
+        "institution": "Studio Job",
+        "value": "Studio Job, Dutch, founded 1998"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Designer"
+       }
+      ]
+     },
+     {
+      "name": [
+       {
+        "value": "NLXL"
+       }
+      ],
+      "role": null
+     },
+     {
+      "name": [
+       {
+        "forename": "Job",
+        "institution": "Studio Job",
+        "surname": "Smeets",
+        "value": "Job Smeets"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Designer"
+       }
+      ]
+     },
+     {
+      "name": [
+       {
+        "forename": "Nynke",
+        "institution": "Studio Job",
+        "surname": "Tynagel",
+        "value": "Nynke Tynagel"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Designer"
+       }
+      ]
+     },
+     {
+      "name": [
+       {
+        "value": "NLXL"
+       }
+      ],
+      "role": [
+       {
+        "relationship": "maker",
+        "value": "Manufacturer"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "extensions": {
+  "pagination": {
+   "hits": 2644,
+   "per_page": 100,
+   "current_page": 0,
+   "number_of_pages": 27
+  }
+ }
+}

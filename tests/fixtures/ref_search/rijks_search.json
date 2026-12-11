@@ -1,0 +1,36 @@
+{
+ "@context": "https://linked.art/ns/v1/search.json",
+ "id": "https://data.rijksmuseum.nl/search/collection?title=tulip&imageAvailable=true",
+ "type": "OrderedCollectionPage",
+ "partOf": {
+  "id": "https://data.rijksmuseum.nl/search/collection?title=tulip&imageAvailable=true",
+  "type": "OrderedCollection",
+  "totalItems": 26,
+  "first": {
+   "id": "https://data.rijksmuseum.nl/search/collection?title=tulip&imageAvailable=true",
+   "type": "OrderedCollectionPage"
+  },
+  "last": {
+   "id": "https://data.rijksmuseum.nl/search/collection?title=tulip&imageAvailable=true",
+   "type": "OrderedCollectionPage"
+  }
+ },
+ "orderedItems": [
+  {
+   "id": "https://id.rijksmuseum.nl/200142727",
+   "type": "HumanMadeObject"
+  },
+  {
+   "id": "https://id.rijksmuseum.nl/200102787",
+   "type": "HumanMadeObject"
+  },
+  {
+   "id": "https://id.rijksmuseum.nl/20015956",
+   "type": "HumanMadeObject"
+  },
+  {
+   "id": "https://id.rijksmuseum.nl/200218550",
+   "type": "HumanMadeObject"
+  }
+ ]
+}

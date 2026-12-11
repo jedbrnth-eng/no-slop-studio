@@ -1,0 +1,259 @@
+{
+ "type": "ResultList",
+ "pageSize": 40,
+ "totalPages": 111,
+ "totalResults": 4427,
+ "results": [
+  {
+   "locations": [
+    {
+     "url": "https://iiif.wellcomecollection.org/image/L0011861/info.json",
+     "credit": "Wellcome Collection",
+     "license": {
+      "id": "pdm",
+      "type": "License",
+      "label": "Public Domain Mark",
+      "url": "https://creativecommons.org/share-your-work/public-domain/pdm/"
+     },
+     "accessConditions": [
+      {
+       "method": {
+        "id": "view-online",
+        "type": "AccessMethod",
+        "label": "View online"
+       },
+       "status": {
+        "id": "open",
+        "type": "AccessStatus",
+        "label": "Open"
+       },
+       "type": "AccessCondition"
+      }
+     ],
+     "locationType": {
+      "id": "iiif-image",
+      "type": "LocationType",
+      "label": "IIIF Image API"
+     },
+     "type": "DigitalLocation"
+    }
+   ],
+   "source": {
+    "id": "dze9tnju",
+    "title": "Sketches of anatomy",
+    "type": "Work",
+    "contributors": []
+   },
+   "aspectRatio": 0.705,
+   "thumbnail": {
+    "url": "https://iiif.wellcomecollection.org/image/L0011861/info.json",
+    "credit": "Wellcome Collection",
+    "license": {
+     "id": "pdm",
+     "type": "License",
+     "label": "Public Domain Mark",
+     "url": "https://creativecommons.org/share-your-work/public-domain/pdm/"
+    },
+    "accessConditions": [
+     {
+      "method": {
+       "id": "view-online",
+       "type": "AccessMethod",
+       "label": "View online"
+      },
+      "status": {
+       "id": "open",
+       "type": "AccessStatus",
+       "label": "Open"
+      },
+      "type": "AccessCondition"
+     }
+    ],
+    "locationType": {
+     "id": "iiif-image",
+     "type": "LocationType",
+     "label": "IIIF Image API"
+    },
+    "type": "DigitalLocation"
+   },
+   "averageColor": "#cacaca",
+   "id": "avd5pgjb",
+   "type": "Image"
+  },
+  {
+   "locations": [
+    {
+     "url": "https://iiif.wellcomecollection.org/image/L0032306/info.json",
+     "credit": "Wellcome Collection",
+     "license": {
+      "id": "cc-by",
+      "type": "License",
+      "label": "Attribution 4.0 International (CC BY 4.0)",
+      "url": "http://creativecommons.org/licenses/by/4.0/"
+     },
+     "accessConditions": [
+      {
+       "method": {
+        "id": "view-online",
+        "type": "AccessMethod",
+        "label": "View online"
+       },
+       "status": {
+        "id": "open",
+        "type": "AccessStatus",
+        "label": "Open"
+       },
+       "type": "AccessCondition"
+      }
+     ],
+     "locationType": {
+      "id": "iiif-image",
+      "type": "LocationType",
+      "label": "IIIF Image API"
+     },
+     "type": "DigitalLocation"
+    }
+   ],
+   "source": {
+    "id": "bkbszkpz",
+    "title": "R. Carswell, Pathological anatomy",
+    "type": "Work",
+    "contributors": []
+   },
+   "aspectRatio": 0.7,
+   "thumbnail": {
+    "url": "https://iiif.wellcomecollection.org/image/L0032306/info.json",
+    "credit": "Wellcome Collection",
+    "license": {
+     "id": "cc-by",
+     "type": "License",
+     "label": "Attribution 4.0 International (CC BY 4.0)",
+     "url": "http://creativecommons.org/licenses/by/4.0/"
+    },
+    "accessConditions": [
+     {
+      "method": {
+       "id": "view-online",
+       "type": "AccessMethod",
+       "label": "View online"
+      },
+      "status": {
+       "id": "open",
+       "type": "AccessStatus",
+       "label": "Open"
+      },
+      "type": "AccessCondition"
+     }
+    ],
+    "locationType": {
+     "id": "iiif-image",
+     "type": "LocationType",
+     "label": "IIIF Image API"
+    },
+    "type": "DigitalLocation"
+   },
+   "averageColor": "#c3c3c3",
+   "id": "kpq3magw",
+   "type": "Image"
+  },
+  {
+   "locations": [
+    {
+     "url": "https://iiif.wellcomecollection.org/image/A0000412/info.json",
+     "credit": "Royal Veterinary College",
+     "license": {
+      "id": "cc-by-nc",
+      "type": "License",
+      "label": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+     },
+     "accessConditions": [
+      {
+       "method": {
+        "id": "view-online",
+        "type": "AccessMethod",
+        "label": "View online"
+       },
+       "status": {
+        "id": "open",
+        "type": "AccessStatus",
+        "label": "Open"
+       },
+       "type": "AccessCondition"
+      }
+     ],
+     "locationType": {
+      "id": "iiif-image",
+      "type": "LocationType",
+      "label": "IIIF Image API"
+     },
+     "type": "DigitalLocation"
+    }
+   ],
+   "source": {
+    "id": "zaqes3gr",
+    "title": "Drawing: detailed anatomy horse's forelimb",
+    "type": "Work",
+    "contributors": [
+     {
+      "agent": {
+       "id": "rwt7whcb",
+       "label": "ROYAL VETERINARY COLLEGE",
+       "identifiers": [
+        {
+         "value": "royal veterinary college",
+         "type": "Identifier",
+         "identifierType": {
+          "id": "label-derived",
+          "type": "IdentifierType",
+          "label": "Identifier derived from the label of the referent"
+         }
+        }
+       ],
+       "type": "Agent"
+      },
+      "roles": [],
+      "primary": true,
+      "type": "Contributor"
+     }
+    ]
+   },
+   "aspectRatio": 1.509433962264151,
+   "thumbnail": {
+    "url": "https://iiif.wellcomecollection.org/image/A0000412/info.json",
+    "credit": "Royal Veterinary College",
+    "license": {
+     "id": "cc-by-nc",
+     "type": "License",
+     "label": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+     "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "accessConditions": [
+     {
+      "method": {
+       "id": "view-online",
+       "type": "AccessMethod",
+       "label": "View online"
+      },
+      "status": {
+       "id": "open",
+       "type": "AccessStatus",
+       "label": "Open"
+      },
+      "type": "AccessCondition"
+     }
+    ],
+    "locationType": {
+     "id": "iiif-image",
+     "type": "LocationType",
+     "label": "IIIF Image API"
+    },
+    "type": "DigitalLocation"
+   },
+   "averageColor": "#131789",
+   "id": "cbdf9m75",
+   "type": "Image"
+  }
+ ],
+ "nextPage": "https://api.wellcomecollection.org/catalogue/v2/images?include=source.contributors&pageSize=40&query=anatomy&page=2"
+}

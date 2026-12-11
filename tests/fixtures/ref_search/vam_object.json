@@ -1,0 +1,35 @@
+{
+ "meta": {
+  "version": "2.1",
+  "_links": {
+   "self": {
+    "href": "https://api.vam.ac.uk/v2/object/O1275009"
+   },
+   "collection_page": {
+    "href": "https://collections.vam.ac.uk/item/O1275009/"
+   }
+  },
+  "images": {
+   "_primary_thumbnail": "https://framemark.vam.ac.uk/collections/2014GW4708/full/!100,100/0/default.jpg",
+   "_iiif_image": "https://framemark.vam.ac.uk/collections/2014GW4708/",
+   "_alt_iiif_image": [],
+   "imageResolution": "low",
+   "_images_meta": [
+    {
+     "assetRef": "2014GW4708",
+     "copyright": "©Victoria and Albert Museum, London",
+     "sensitiveImage": false
+    },
+    {
+     "assetRef": "2015HK1159",
+     "copyright": "©Victoria and Albert Museum, London",
+     "sensitiveImage": false
+    }
+   ]
+  },
+  "see_also": null
+ },
+ "record": {
+  "systemNumber": "O1275009"
+ }
+}
