@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No-Slop Studio banner</title>
+<style>
+  /* Archivo, OFL 1.1 (Omnibus-Type), variable wdth 62-125, wght 100-900. Fetch it next to this file: uv run scripts/fonts.py get Archivo --dest docs/brand/src/fonts (not committed) */
+  @font-face { font-family: "Archivo"; src: url("fonts/Archivo/Archivo[wdth,wght].ttf") format("truetype");
+               font-weight: 100 900; font-stretch: 62% 125%; }
+  :root {
+    --gauge-yellow: #E5B638;  /* ref 10: snap-gauge baked enamel */
+    --enamel-black: #0A1112;  /* ref 10: black snap-gauge frame */
+    --no-go-red:    #C32025;  /* ref 06: NO-GO band, V .74-.80 tone (3.1:1 on yellow and on black) */
+    --u: 80px;                /* one mark unit; the banner grid is the mark's grid (margins = 1u) */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: var(--gauge-yellow); color: var(--enamel-black); position: relative;
+         font-family: "Archivo", sans-serif; font-kerning: normal; font-feature-settings: "kern", "liga";
+         -webkit-font-smoothing: antialiased; }
+  /* mark: 512-unit master (ink 64..448 = 6 units), 1 unit = var(--u); ink box 80..560 both ways */
+  .mark { position: absolute; left: 0; top: 0; width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+  .stamp { font-family: "Archivo"; font-weight: 700; font-stretch: 112%; letter-spacing: .06em; fill: var(--gauge-yellow); }
+  .copy { position: absolute; left: 640px; top: 0; width: 580px; }
+  h1 { position: absolute; top: 69.8px; left: 0; white-space: nowrap;
+       font-weight: 800; font-stretch: 125%; font-size: 93px; line-height: 93px; letter-spacing: -0.015em; }
+  h1 span { display: block; }
+  h1 .l1 { margin-left: -7.4px; } h1 .l2 { margin-left: -4.6px; }
+  .line { position: absolute; top: 269.6px; left: -3.5px; white-space: nowrap;
+          font-weight: 600; font-stretch: 100%; font-size: 40px; line-height: 52px; letter-spacing: .005em; }
+  .what { position: absolute; top: 535.4px; left: 0px; white-space: nowrap;
+          font-weight: 500; font-stretch: 100%; font-size: 26px; line-height: 32px; letter-spacing: .005em; }
+</style>
+</head>
+<body>
+  <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+    <path fill="var(--enamel-black)" d="M64 448V160C64 107 107 64 160 64H352C405 64 448 107 448 160V448H368L320 400V192H192V400L144 448Z"/>
+    <rect x="256" y="192" width="64" height="128" fill="var(--no-go-red)"/>
+    <!-- stamped markings, as on the frame of a real gauge (refs 04, 05) -->
+    <text class="stamp" x="384" y="263.5" font-size="21" text-anchor="middle">NO GO</text>
+    <text class="stamp" x="384" y="375.5" font-size="21" text-anchor="middle">GO</text>
+  </svg>
+  <div class="copy">
+    <h1><span class="l1">No-Slop</span><span class="l2">Studio</span></h1>
+    <p class="line">Nothing ships until<br>it passes the gauge.</p>
+    <p class="what">A design-studio skill for AI coding agents</p>
+  </div>
+</body>
+</html>

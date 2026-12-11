@@ -1,10 +1,13 @@
-# No-Slop Studio
+<h1><img src="docs/brand/banner@2x.png" width="100%" alt="No-Slop Studio. Nothing ships until it passes the gauge. A design-studio skill for AI coding agents."></h1>
 
 An agent skill that makes your AI work like a small design studio instead of a prompt box. It pulls real,
 licensed references, picks a named idea, builds the thing with real type and real light, then has to pass
 scripted gates and a scored crit before it is allowed to show you anything.
 
 Works with Claude Code, Hermes Agent, Codex and any agent that reads `SKILL.md` skills.
+
+The mark and banner above were made by running the skill on itself: refs, board, crit log and files in
+[`docs/brand/`](docs/brand/BRAND.md).
 
 ## Six jobs, start to finish
 

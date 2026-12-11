@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">No-Slop Studio (one colour)</title>
+  <!-- One-colour and reversed version: the NO-GO anvil joins the frame, so the stepped throat alone carries the gauge.
+       Set it in any single ink; reversed, fill it with gauge-yellow or white on enamel-black. -->
+  <path fill="#0A1112" d="M64 448V160C64 107 107 64 160 64H352C405 64 448 107 448 160V448H368L320 400V320H256V192H192V400L144 448Z"/>
+</svg>
