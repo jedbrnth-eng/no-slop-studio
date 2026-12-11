@@ -15,12 +15,12 @@
         "vcodec": "h264",
         "pix_fmt": "yuv420p",
         "acodec": "aac",
-        "size_mb": 4.66,
+        "size_mb": 4.41,
         "rotation": 0,
         "lufs": -14.1,
-        "lra": 7.7,
-        "true_peak": -2.4,
-        "frame0_words": 1
+        "lra": 1.1,
+        "true_peak": -3.0,
+        "frame0_words": 0
       },
       "checks": [
         {
@@ -63,12 +63,12 @@
           "status": "PASS",
           "value": -14.1,
           "expected": "-14.0 +/- 1.5 LUFS",
-          "detail": "LRA 7.7 LU"
+          "detail": "LRA 1.1 LU"
         },
         {
           "check": "true-peak",
           "status": "PASS",
-          "value": -2.4,
+          "value": -3.0,
           "expected": "<= -1.0 dBTP",
           "detail": ""
         },
@@ -96,7 +96,7 @@
         {
           "check": "frame0-text",
           "status": "PASS",
-          "value": "pod?",
+          "value": "(no text)",
           "expected": "<= 8 words, inside the safe zone",
           "detail": ""
         }
@@ -108,7 +108,7 @@
         "FAIL": 0
       },
       "_video": "out/reel.mp4",
-      "_report": "out/../qa/video/01_reel/video_qa.json"
+      "_report": "qa/video/01_reel/video_qa.json"
     }
   ],
   "counts": {

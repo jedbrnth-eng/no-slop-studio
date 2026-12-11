@@ -62,3 +62,29 @@ Fix: shipped as is; the external scores above are kept, not averaged away
 Scores: concept 4 · hierarchy 4 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 4 · scroll-stop 4 · reach 4
 Beat-the-ref: better than ref 34 at layered paper with real shadows and a beat-cut payoff; worse than ref 09 at sticky material truth, and an outside motion lead scored scroll-stop 2 three times
 QA gate: PASS (video_qa --target reels: 1080x1920, 30 fps, 14.0 s, -14.1 LUFS, LRA 7.7, TP -2.4 dBTP, 4.66 MB, frame-0 text in safe zone; image gate 3 WARN = OCR of real typeset type)
+
+## Round 5x · 2026-12-11 · external crit 4 (Gemini via `agy`, fresh scratch dir: 2 fps sheet + frames 0.0 / 2.13 / 8.5 / 12.6 s) on reel v5a, the first early-burst cut · its scores, not ours
+SCORES (verbatim): concept 4, hook 2, pacing 2, type 2, colour 3, craft 2, originality 3, fit 3, scroll-stop 2 (avg 2.56)
+Its top 3: (1) the hook barely moves, the can is tiny at the burst, then 9 s of the same static can chopped by wipes; make the pod really strain (bulge, 12 fps tremble), punch in to a hero can right after the hit, give the middle a real chili-salt beat, fewer wipes, hold the handle 1.5-2 s, and close the pod over the can on camera instead of the olive seam wipe; (2) paper craft and can lighting (deckle edges, unified light, rim light between maroon can and brown pulp, fix the can UV so side copy stops showing, condensation); (3) drop the literal English under the Thai, fix the "sparkling / tamarind / soda" line break, give the slips paper texture and shadow
+Fix (taken, v5b): 12 fps stepped tremble growing to the hit + a tug on every beat at 16 deg + bulge; crack 30 deg; 0.8 s push to the hero can after the hit; wipe A and the seam wipe removed (2 wipes left, on bars 3 and 5); chili-salt shot rolled 6 deg; handle lands a beat after the end card and holds 2.0 s; from 13.0 s the camera pulls back while the halves shut over the can into frame 0; rim light linked to the can only; label side panels moved off the front so no back copy shows; English lines under the Thai dropped; facts slip re-set as three lines; slips carry the Paper005 fibre.
+Not taken: condensation; deckle edges on the pod; a stop-motion cadence for the whole picture (craft pass, not this job)
+Scores: concept 4 · hook 2 · pacing 2 · type 2 · colour 3 · craft 2 · originality 3 · fit 3 · scroll-stop 2
+Beat-the-ref: none named
+
+## Round 5y · 2026-12-11 · external crit 5 (same prompt, fresh scratch dir) on reel v5b · its scores, not ours
+SCORES (verbatim): concept 4, hook 2, pacing 2, type 2, colour 3, craft 2, originality 3, fit 3, scroll-stop 2 (avg 2.56)
+Its top 3: (1) cut to 7-8 s, delete the facts slip (it reads the can label aloud), hook 1 s, burst with a paper-fizz eruption, a real chili-salt beat at a new angle, a 1.5 s end card, clean loop; (2) real stop-motion paper craft (12 fps, deckles, shadows on the type cards, leaves that recoil), keep shards off the wordmark (an S was covered at 2.13 s, "SQI" at 8.5 s), separate the can from the pulp, condensation, chili dark red and salt white; (3) native Bangkok copy: a sharper Thai hook (it offered เปรี้ยวแบบต้องแกะ / ระวังเข็ดฟัน), ส่งให้เพื่อนสายจิ้มพริกเกลือ, drop the SOUR SOI slip above the can, and no half-revealed hook text at 13.5 s
+Fix (taken, v5c, NOT re-reviewed: the brief allowed one re-run): shards start outside the can silhouette and fly outward; chili flakes dark dried-chili red (#6A0E18) and salt white, falling beside the can, never across the wordmark; the hook slip returns only after the pod has shut (13.64 s), fully on by the last frame.
+Not taken: 7-8 s (the owner asked for a 12-15 s cut on whole bars of the song); deleting the facts slip and the end lockup (round 3 asked for SOUR SOI as the end-card hero; the reviewers disagree, logged for the owner); the Thai rewrites (logged for the owner and a native reader, not shipped unchecked); stop-motion cadence, leaf recoil, condensation, deckles (craft pass)
+Scores: concept 4 · hook 2 · pacing 2 · type 2 · colour 3 · craft 2 · originality 3 · fit 3 · scroll-stop 2
+Beat-the-ref: none named
+
+## Round 6 · 2026-12-11 · reel v5c final (out/reel.mp4) · maker round, capped at external + 1 per critique.md's ship rule
+Viewed: 2 fps sheet (qa/v5/final_2fps.png), native-fps tiles 1.7-2.9 s (burst) and 12.9-14.0 s (seam), first 3 s at 10 fps, frames 0.0 / 2.13 / 8.5 / 12.0 s at full resolution, the GIF strip; the can label at 100% crop on a 16-sample test render of the chili shot (9.33 s).
+Specificity: authored for this brand (the can-as-seed only works for tamarind)
+What moved: the burst is at 2.03 s (was 6.0), the can is hero-sized by 2.8 s (was 8.0), the loop closes on camera, the side copy is off the can front, the hook moves on frame 0. What did not: the middle is still three holds on one subject, and the paper reads as CG to an outside eye five rounds running.
+Weakest: craft and pacing. Next fix: a stop-motion pass (12 fps stepped picture, deckled pod edges, leaf recoil on the hit, condensation) and a shorter 8-10 s public cut on the loop's bars.
+Scores: concept 4 · hook 3 · pacing 3 · type 3 · colour 4 · craft 3 · originality 4 · fit 4 · scroll-stop 3
+Beat-the-ref: better than ref 34 at a beat-cut payoff inside 3 s with layered, shadowed paper; worse than ref 09 at sticky material truth
+QA gate: PASS (video_qa --target reels: 1080x1920, 30 fps, 14.0 s, -14.1 LUFS, TP -3.0 dBTP, 4.41 MB; image gate 0 FAIL, 2 WARN = OCR of real typeset type)
+Ship rule: not met. No external line reached 4 except concept, so the last round cannot score 4+ honestly. Round 4's all-4 maker scores sat 2 points over the external scores, which this rule does not allow; they stay in the log as written.

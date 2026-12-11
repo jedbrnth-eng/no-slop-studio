@@ -1,15 +1,18 @@
-"""SOUR SOI reel: the paper-theatre scene, built and animated procedurally, rendered with EEVEE.
+"""SOUR SOI reel v5 (early burst): the paper-theatre scene, built and animated procedurally, rendered with EEVEE.
 
-blender -b --factory-startup -P build_scene.py -- --out frames/ [--frames 0-419] [--step 1] [--samples 32] [--res 1080x1920]
+blender -b --factory-startup -P build_scene.py -- --out frames/ [--ev '{json}'] [--frames 0-419] [--samples 32]
 
-Everything is a pure function of time t (seconds), 30 fps, 120 BPM (beat 0.5 s, bar 2.0 s):
-  0.0-4.0  hook + confirm   pod swings on its stem; tugs on beats 1.0 / 2.0 / 3.0 (it won't open)
-  4.0-5.2  setback          halves crack open ~28 deg, snap shut at 5.0 (sticky), settle
-  5.2-6.0  hold             near-stillness before the reveal
-  6.0      DROP             halves burst out to the sides (expo out), can spins one turn (cubic out),
-                            camera pushes in 6.0-7.6 (quart in-out)
-  6.0-12.8 payoff           can turns, settles front-facing at 10.0, slow drift; leaves sway
-  12.8-14.0 loop            camera pulls back, halves swing shut, pod swing resumes -> frame 0
+Everything is a pure function of time t (seconds), 30 fps. The cut points come from the music's measured beat grid
+(`music.py analyze`), passed in as --ev (seconds):
+  0 .. burst  hook: the pod is already straining on frame 0 (12 fps stepped tremble, a tug on every beat, it bulges),
+              the crack opens on the last beat, squeezes shut for 3 frames
+  burst       the hit: halves blow out, torn shell shards + fizz fly, the can pops in front-facing; the camera
+              pushes to the hero can in 0.8 s
+  B           torn-paper wipe (a bar line) to the chili-salt shot: camera rolled 6 deg, chili flakes and salt fall
+  C           torn-paper wipe (a bar line) to the end framing; H = the last bar (kept for the overlay)
+  D           whip pull-back to wide while the halves swing shut over the can, meeting just before frame 0
+  end         loop length.  A (v4's first wipe) is unused since the push-in replaced it.
+Default --ev = the public cut on the CC0 josefpres loop (120 BPM, bar 2.0 s): burst 2.0 s.
 Palette tokens (sRGB hex, sampled from refs, see DIRECTIONS.md) are converted to linear for the shaders.
 """
 import bpy, bmesh, math, os, sys, time, random
@@ -20,7 +23,10 @@ def arg(name, default):
     return argv[argv.index(name) + 1] if name in argv else default
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(arg("--out", os.path.join(HERE, "frames")))
-F0, F1 = [int(x) for x in arg("--frames", "0-419").split("-")]
+import json
+EV = dict(beat=0.5, burst=2.0, A=4.0, B=6.0, C=10.0, H=12.0, D=13.0, end=14.0)
+EV.update(json.loads(arg("--ev", "{}")))
+F0, F1 = [int(x) for x in arg("--frames", f"0-{int(round(EV['end'] * 30)) - 1}").split("-")]
 STEP = int(arg("--step", "1"))
 SAMPLES = int(arg("--samples", "32"))
 RW, RH = [int(x) for x in arg("--res", "1080x1920").split("x")]
@@ -471,21 +477,47 @@ back = card("backdrop", [(-2, -2), (2, -2), (2, 2), (-2, 2)], M["rose"], 0.080, 
 
 # chili-salt flakes: small cut-paper bits that fall past the can on the send-trigger line (9.3-12.7 s)
 FLAKES = []
+# ext crit r6: chili-salt read as pink confetti on the pink field -> dark dried-chili red and stark salt white
+M["chiliflake"] = paper_mat("chiliflake", "#6A0E18", val=0.95, sat=1.1, scale=6.0, nstr=0.5)
+M["salt"] = paper_mat("salt", "#F2EFE6", val=1.05, sat=0.6, scale=8.0, nstr=0.4, grain=0.12)
 fr = random.Random(77)
-for k in range(60):
-    mat = M["chili"] if k % 3 else M["sugar"]
-    sz = fr.uniform(0.0022, 0.0048); stretch = fr.uniform(1.0, 2.2)
-    n = fr.choice((4, 5, 6))
+for k in range(110):
+    salt = k % 3 == 0
+    mat = M["salt"] if salt else M["chiliflake"]
+    if salt:     # salt: small blocky crystals
+        sz = fr.uniform(0.0016, 0.0030); stretch = fr.uniform(0.9, 1.2); n = 4
+    else:        # dried chili: longer torn flakes
+        sz = fr.uniform(0.0030, 0.0065); stretch = fr.uniform(1.3, 2.6); n = fr.choice((5, 6, 7))
     pts = []
     for i in range(n):
-        a_ = 2 * math.pi * i / n + fr.uniform(-0.4, 0.4)
+        a_ = 2 * math.pi * i / n + fr.uniform(-0.3, 0.3) + (math.pi / 4 if salt else 0)
         rr = sz * fr.uniform(0.6, 1.0)
         pts.append((rr * math.cos(a_) * stretch, rr * math.sin(a_)))
-    ob = card(f"flake{k}", pts, mat, 0.0, 0.0008)
+    ob = card(f"flake{k}", pts, mat, 0.0, 0.0012 if salt else 0.0008)
     side_ = -1 if k % 2 else 1
-    fx = BEND + side_ * fr.uniform(0.036, 0.058) if k % 7 else BEND + fr.uniform(-0.03, 0.03)   # inside the tight frame
-    FLAKES.append(dict(ob=ob, x=fx, y=fr.uniform(-0.075, -0.045), t0=8.5 + fr.uniform(0, 1.6),
-                       v=fr.uniform(0.11, 0.17), ph=fr.uniform(0, 6.28), w=fr.uniform(2, 5), spin=fr.uniform(-6, 6)))
+    fx = BEND + side_ * fr.uniform(0.038, 0.075)     # ext crit r6: nothing falls across the wordmark
+    FLAKES.append(dict(ob=ob, x=fx, y=fr.uniform(-0.075, -0.045), t0=EV["B"] - 0.6 + fr.uniform(0, 0.55 * (EV["C"] - EV["B"])),
+                       v=fr.uniform(0.11, 0.17) * (1.25 if salt else 1.0), ph=fr.uniform(0, 6.28), w=fr.uniform(2, 5), spin=fr.uniform(-6, 6)))
+
+# v5 burst (ext. crit r3: "the burst has no burst"): torn shell shards and pink/sugar fizz bits blow out of the seam
+# on the hit, ballistic with spin, gone in ~1 s. Pure function of time like everything else.
+SHARDS = []
+sr = random.Random(313)
+for k in range(62):
+    fizz = k >= 40
+    mat = (M["rose"] if k % 2 else M["sugar"]) if fizz else (M["shell"], M["shell_lt"], M["shell_dk"], M["torn"])[k % 4]
+    sz = sr.uniform(0.003, 0.007) if fizz else sr.uniform(0.010, 0.028)
+    n = sr.choice((5, 6, 7)); pts = []
+    for i in range(n):
+        a_ = 2 * math.pi * i / n + sr.uniform(-0.35, 0.35)
+        pts.append((sz * sr.uniform(0.45, 1.0) * math.cos(a_) * sr.uniform(0.8, 1.6), sz * sr.uniform(0.45, 1.0) * math.sin(a_)))
+    ob = card(f"shard{k}", torn(pts, -0.0004, 0.0006, 900 + k, 2) if not fizz else pts, mat, 0.0, 0.0012 if not fizz else 0.0008)
+    side_ = -1 if k % 2 else 1
+    z0 = sr.uniform(-0.19, 0.19)
+    SHARDS.append(dict(ob=ob, x0=BEND * math.sin(math.pi * (z0 / H + 0.5)) + side_ * sr.uniform(0.036, 0.046), z0=z0,
+                       y0=sr.uniform(-0.060, -0.045), vx=side_ * sr.uniform(0.30, 0.85) * (1.3 if fizz else 1.0),
+                       vz=sr.uniform(-0.15, 0.45), vy=sr.uniform(-0.25, -0.05), dly=sr.uniform(0.0, 0.06),
+                       rx=sr.uniform(-14, 14), ry=sr.uniform(-18, 18), life=sr.uniform(0.8, 1.2)))
 
 # ------------------------------------------------------------------ light
 def area(name, loc, size, energy, col, target=(0, 0, 0)):
@@ -496,6 +528,17 @@ def area(name, loc, size, energy, col, target=(0, 0, 0)):
 area("key", (-0.65, -0.85, 0.75), 0.14, 70, (1.0, 0.93, 0.84))
 area("fill", (0.75, -0.9, 0.05), 1.2, 9, (0.90, 0.94, 1.0))
 area("top", (0.15, -0.25, 0.75), 0.5, 7, (1.0, 0.97, 0.92), target=(0, 0.02, 0))
+# v5 (ext. crit r5: "maroon can on brown pulp, no separation"): a narrow warm rim from behind-left, aimed past the
+# can toward the lens side so it lights the can's edge, not the pulp
+RIM = area("rim", (-0.16, 0.025, 0.06), 0.04, float(arg("--rim", "6")), (1.0, 0.90, 0.80), target=(0.03, -0.05, 0.0))
+# light linking: the rim lights the can only (the backdrop and pulp must not get a hotspot)
+CAN_COLL = bpy.data.collections.new("can_only"); sc.collection.children.link(CAN_COLL)
+for ob_ in [o for o in bpy.data.objects if o.name.startswith("can_")]:
+    CAN_COLL.objects.link(ob_)
+RIM.light_linking.receiver_collection = CAN_COLL
+RIM.light_linking.blocker_collection = CAN_COLL
+# v5 (ext. crit r3: "pitch-black can underside, no pink bounce"): a low rose bounce card under the set
+area("bounce", (0.05, -0.45, -0.40), 0.5, float(arg("--bounce", "5")), (1.0, 0.62, 0.66), target=(0.02, 0, -0.02))
 
 # ------------------------------------------------------------------ camera
 cd = bpy.data.cameras.new("cam"); cd.lens = 85; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36
@@ -512,8 +555,9 @@ WIDE = cam_pose(WIDE_H, 1000, 0.0)
 CLOSE = cam_pose(CLOSE_H, 890, 0.0)
 # v2 payoff framings, cut behind paper wipes on the beat: TIGHT (can 58% -> 61% of frame height, 8.0-11.5 s)
 # and END (can low and big under the end-card slips, 11.5-13.0 s)
-TIGHT_H0, TIGHT_H1, TIGHT_PX = 0.199, 0.188, 1140   # can top clears the 2-row slip
+TIGHT_H0, TIGHT_H1, TIGHT_PX = 0.215, 0.205, 1060   # v5: can top clears the 2-row slip, bottom lifted out of the caption zone
 END_H0, END_H1, END_PX = 0.270, 0.262, 1115   # r3: can above the IG caption zone, type in the upper third
+TIGHT2_H0, TIGHT2_H1, TIGHT2_PX = 0.235, 0.225, 1100   # v5: the send-trigger shot after wipe B, a touch wider
 
 # ------------------------------------------------------------------ paper wipes (foreground, ride with the camera)
 WIPE_D = 0.12                     # distance in front of the lens
@@ -529,9 +573,10 @@ def wipe_set(name, cols, seed):
         ob = card(f"{name}{k}", left + right, M[col], 0.0, 0.0005)
         obs.append((ob, dy))
     return obs
-WIPES = [dict(tc=7.5, dirn=1, tilt=4.0, obs=wipe_set("wipeA", ("maroon", "chili", "sugar"), 3)),
-         dict(tc=11.0, dirn=-1, tilt=-5.0, obs=wipe_set("wipeB", ("pulp", "sugar", "chili"), 5)),
-         dict(tc=13.0, dirn=1, tilt=3.0, obs=wipe_set("wipeC", ("leaf", "sugar", "chili"), 8))]
+# v5 after ext crit r5 ("keep wipes to 1-2 motivated cuts"): the push-in replaces wipe A and the pod closing on
+# camera replaces the seam wipe; two wipes remain, on bars
+WIPES = [dict(tc=EV["B"], dirn=-1, tilt=-4.0, obs=wipe_set("wipeB", ("chili", "sugar", "maroon"), 4)),
+         dict(tc=EV["C"], dirn=1, tilt=-5.0, obs=wipe_set("wipeC", ("pulp", "sugar", "chili"), 5))]
 WIPE_LEN = 0.48
 # a small softbox that rides with the camera and only switches on while a wipe crosses, so the wipe paper is lit
 # the same in every framing (the set lights sit behind the lens in the wide shot)
@@ -540,70 +585,105 @@ WIPE_LIGHT = bpy.data.objects.new("wipelight", wl_); sc.collection.objects.link(
 WIPE_LIGHT_E = float(arg("--wipe-e", "0.35"))
 
 # ------------------------------------------------------------------ animation as a function of t
-T_END = 14.0
+T_END = EV["end"]
+BEAT = EV["beat"]; TB = EV["burst"]; BAR = 4 * BEAT
+NB = max(1, int(round(TB / BEAT)))           # beats in the hook
+CRACK = 30.0                                 # degrees the halves crack on the last beat before the hit
+def tugs(t):
+    """the pod strains on every beat of the hook, harder each beat; the first one is already mid-rise on frame 0"""
+    v = 0.0
+    for k in range(NB - 1):
+        v += pulse(t, k * BEAT - 0.08, 0.10, 0.32) * (0.55 + 0.45 * k / max(1, NB - 2))
+    return v
 def state(t):
     s = {}
-    # pod swing (pendulum, one bar period), decays out by the drop, restarts into the loop
-    A, T = math.radians(8.0), 2.0
-    env_in = math.exp(-t / 2.4) if t < 6 else 0.0
-    env_out = smooth((t - 12.6) / 1.4)
+    # pod swing (pendulum, one bar period) through the hook, gone after the hit, back for the loop; same phase at
+    # t=0 and t=T_END so the seam is continuous in position and speed
+    A, T = math.radians(6.0), BAR
+    env_in = 1.0 if t < TB else math.exp(-(t - TB) / 0.25)
+    env_out = smooth((t - (T_END - 1.2)) / 1.2)
     phase = 0.6
     s["swing"] = A * (env_in * math.sin(2 * math.pi * t / T + phase) + env_out * math.sin(2 * math.pi * (t - T_END) / T + phase))
-    # half-open angle of the doors (degrees) before the drop: tugs then the setback crack
-    # r3 (ext. crit: "static hook"): the pod strains on every beat from 0.5 s, harder each bar
-    tugk = (pulse(t, 0.5, 0.10, 0.3) * 0.25 + pulse(t, 1.0, 0.12, 0.35) * 0.45 + pulse(t, 1.5, 0.10, 0.3) * 0.4
-            + pulse(t, 2.0, 0.12, 0.35) * 0.7 + pulse(t, 2.5, 0.10, 0.3) * 0.6 + pulse(t, 3.0, 0.12, 0.4) * 1.0
-            + pulse(t, 3.5, 0.10, 0.3) * 0.8)
-    tug = 9 * tugk
-    if 4.0 <= t < 5.0:
-        crack = 28 * ease_out_cubic((t - 4.0) / 0.9)
-    elif 5.0 <= t < 6.0:
-        crack = 28 * (1 - ease_out_back((t - 5.0) / 0.35, 2.2))
+    # ext crit r5: "the pod barely shifts". A stepped 12 fps tremble (stop-motion cadence) that grows toward the hit
+    q = math.floor(t * 12)
+    trem = (0.35 + 0.65 * clamp01(t / TB) ** 2) if t < TB else (0.35 * smooth((t - (T_END - 0.5)) / 0.5))
+    s["trem"] = math.radians(1.6) * trem * random.Random(4000 + q).uniform(-1, 1)
+    tugk = tugs(t) + tugs(t - T_END)
+    s["bulge"] = 0.06 * min(1.0, tugk) + (0.05 * clamp01((t - (TB - BEAT)) / BEAT) if TB - BEAT <= t < TB else 0.0)
+    tug = 16 * tugk
+    t_cr = TB - BEAT                         # last beat of the hook: the crack opens, strings stretch
+    if t_cr <= t < TB - 0.10:
+        crack = CRACK * ease_out_cubic((t - t_cr) / (BEAT * 0.8))
+    elif TB - 0.10 <= t < TB:                # anticipation: the halves squeeze back in for 3 frames before the hit
+        crack = CRACK * (1 - 0.55 * smooth((t - (TB - 0.10)) / 0.10))
     else:
         crack = 0.0
     door = tug + crack
-    slide = 0.009 * tugk + 0.012 * crack / 28
-    if t >= 6.0:
-        u = ease_out_cubic((t - 6.0) / 0.9)
-        door = 32 * u; slide = 0.36 * u
-        if t >= 12.4:   # halves start home behind the end card, arrive on frame 0
-            v = ease_inout_quart((t - 12.4) / 1.6)
-            door = 32 * (1 - v); slide = 0.36 * (1 - v)
+    slide = 0.009 * tugk + 0.012 * crack / CRACK
+    if t >= TB:
+        d0 = CRACK * 0.45
+        u = ease_out_expo((t - TB) / 0.55)
+        door = d0 + (34 - d0) * u; slide = 0.006 + (0.36 - 0.006) * u
+        t_home0, t_home1 = EV["D"], T_END - 0.10
+        if t >= t_home0:    # halves come home behind the seam wipe, meet just before frame 0's first tug
+            v = ease_inout_quart((t - t_home0) / (t_home1 - t_home0))
+            door = 34 * (1 - v); slide = 0.36 * (1 - v)
     s["door"], s["slide"] = math.radians(door), slide
-    # can spin: one turn out of the burst, then a slow drift
-    if t < 6.0:
-        spin = 0.0
+    # can: pops out of the seed bed on the hit already facing camera (front mark), overshoot, then a slow sway
+    if t < TB:
+        spin, pop = 0.0, 0.0
     else:
-        spin = 2 * math.pi * ease_out_cubic((t - 6.0) / 3.2) + 0.06 * max(0.0, t - 9.2)
-        if t > 12.8:
-            spin += 0.0
-    s["spin"] = spin
-    # camera: push in at the drop (6.0-7.6), then hard cuts hidden under paper wipes on 8.0 / 11.5 / 13.0
-    s["cam_x"] = 0.0
-    if t < 6.0 or t >= 13.0:
-        d, z = WIDE; s["cam_x"] = 0.0
-    elif t < 7.5:
-        k = ease_inout_quart((t - 6.0) / 1.45)
-        d = WIDE[0] + (CLOSE[0] - WIDE[0]) * k; z = WIDE[1] + (CLOSE[1] - WIDE[1]) * k; s["cam_x"] = BEND * k
-    elif t < 11.0:
-        u = smooth((t - 7.5) / 3.5)
+        u = (t - TB) / 0.5
+        spin = -1.1 * (1 - ease_out_back(u, 1.2)) + 0.07 * math.sin(2 * math.pi * (t - TB) / (4 * BAR)) * smooth((t - TB - 0.5) / 1.0)
+        pop = 0.55 + 0.45 * ease_out_back((t - TB) / 0.35, 2.0)
+    s["spin"], s["pop"] = spin, pop
+    # camera (ext crit r5: "9 s of the same static can shot", "the loop hides behind a wipe"): wide hook; a fast
+    # push from the hit to the hero can in 0.8 s; hero hold with a slow push to wipe B; chili-salt shot rolled 6 deg
+    # under falling chili and salt to wipe C; end framing; from D a whip pull-back to wide while the halves shut
+    s["cam_x"] = 0.0; s["roll"] = 0.0
+    T_PUSH = 0.8; T_PULL = 0.55
+    if t < TB:
+        d, z = WIDE
+    elif t < TB + T_PUSH:
+        k = ease_inout_quart((t - TB) / T_PUSH)
+        dh, zh = cam_pose(TIGHT_H0, TIGHT_PX, 0.0)
+        d = WIDE[0] + (dh - WIDE[0]) * k; z = WIDE[1] + (zh - WIDE[1]) * k; s["cam_x"] = BEND * k
+    elif t < EV["B"]:
+        u = smooth((t - TB - T_PUSH) / (EV["B"] - TB - T_PUSH))
         d, z = cam_pose(TIGHT_H0 + (TIGHT_H1 - TIGHT_H0) * u, TIGHT_PX, 0.0); s["cam_x"] = BEND
-    else:
-        u = smooth((t - 11.0) / 2.0)
+    elif t < EV["C"]:
+        u = smooth((t - EV["B"]) / (EV["C"] - EV["B"]))
+        d, z = cam_pose(TIGHT2_H0 + (TIGHT2_H1 - TIGHT2_H0) * u, TIGHT2_PX, 0.0); s["cam_x"] = BEND
+        s["roll"] = math.radians(6.0 - 1.5 * u)
+    elif t < EV["D"]:
+        u = smooth((t - EV["C"]) / (EV["D"] - EV["C"]))
         d, z = cam_pose(END_H0 + (END_H1 - END_H0) * u, END_PX, 0.0); s["cam_x"] = BEND
+    else:
+        k = ease_inout_quart((t - EV["D"]) / T_PULL)
+        de, ze = cam_pose(END_H1, END_PX, 0.0)
+        d = de + (WIDE[0] - de) * k; z = ze + (WIDE[1] - ze) * k; s["cam_x"] = BEND * (1 - k)
+    # impact: a 4-frame camera kick on the hit
+    if TB <= t < TB + 0.3:
+        k = math.exp(-(t - TB) / 0.07)
+        z += 0.006 * k * math.cos(2 * math.pi * (t - TB) / 0.12); d -= 0.010 * k
     s["cam_d"], s["cam_z"] = d, z
     return s
 
 def apply(t):
     s = state(t)
-    swing.rotation_euler = (0, s["swing"], 0)
+    swing.rotation_euler = (0, s["swing"] + s["trem"], 0)
+    podroot.scale = (1 + s["bulge"], 1, 1 - 0.3 * s["bulge"])
     tilt = s["slide"] / 0.36 * math.radians(28)
     hingeL.rotation_euler = (0, -tilt, s["door"]); hingeL.location.x = -W / 2 - s["slide"]
     hingeR.rotation_euler = (0, tilt, -s["door"]); hingeR.location.x = W / 2 + s["slide"]
     canroot.rotation_euler = (0, 0, s["spin"])
-    # r4 (ext. crit: the setback spoiled the reveal): the can is not in the pod until the drop; the crack shows pulp
-    canroot.scale = (1, 1, 1) if t >= 6.0 else (0.001, 0.001, 0.001)
+    # the can is not in the pod until the hit (the crack shows pulp), then pops in
+    pp = s["pop"] if t >= TB else 0.001
+    if t >= EV["D"] and s["door"] < math.radians(6):   # pod shut again: the seed is back inside, frame 0 has no can
+        pp = 0.001
+    canroot.scale = (pp, pp, pp)
     cam.location = (s["cam_x"], -s["cam_d"], s["cam_z"])
+    cam.rotation_euler = (math.radians(90), s["roll"], 0)
     vis_h = VFOV_K * WIPE_D; fw = vis_h * RW / RH
     WIPE_LIGHT.location = cam.location + Vector((-0.05, 0.03, 0.06))
     tgt = cam.location + Vector((0, WIPE_D, 0))
@@ -617,11 +697,11 @@ def apply(t):
                 ob.location = (0, 5, 0); continue
             lead = -0.9 + 3.9 * smooth(u)       # frame = [-0.5, 0.5]; fully covered while lead is in [0.5, 1.9]
             ob.scale = (fw * wp["dirn"], 1, fw)
-            ob.rotation_euler = (0, math.radians(wp["tilt"]), 0)
+            ob.rotation_euler = (0, math.radians(wp["tilt"]) + s["roll"], 0)
             ob.location = (cam.location.x + wp["dirn"] * lead * fw, cam.location.y + WIPE_D + dy, cam.location.z)
     # sticky strings between the seam edges while the halves pull apart (tugs, the setback, the first frames of the burst)
     bpy.context.view_layer.update()
-    opening = (s["door"] > math.radians(0.6)) and t < 6.5
+    opening = (s["door"] > math.radians(0.6)) and t < TB + 0.35
     for k, st in enumerate(STRINGS):
         if not opening:
             st["ob"].location = (0, 5, 0); st["ob"].hide_render = True; continue
@@ -643,13 +723,20 @@ def apply(t):
     for fl in FLAKES:
         dt = t - fl["t0"]
         top = 0.20
-        if dt < 0 or t >= 11.0:
+        if dt < 0 or t >= EV["C"] or t < EV["B"]:
             fl["ob"].location = (0, 5, 0); continue   # parked out of view
         z = top - fl["v"] * dt - 0.02 * dt * dt
         fl["ob"].location = (fl["x"] + 0.008 * math.sin(fl["w"] * dt + fl["ph"]), fl["y"], z)
         fl["ob"].rotation_euler = (fl["spin"] * dt * 0.3, fl["spin"] * dt, 0)
+    for sh in SHARDS:
+        dt = t - TB - sh["dly"]
+        if dt < 0 or dt > sh["life"]:
+            sh["ob"].location = (0, 5, 0); continue
+        drag = (1 - math.exp(-2.2 * dt)) / 2.2          # air drag on paper: fast out, then float
+        sh["ob"].location = (sh["x0"] + sh["vx"] * drag, sh["y0"] + sh["vy"] * drag, sh["z0"] + sh["vz"] * drag - 0.35 * dt * dt)
+        sh["ob"].rotation_euler = (sh["rx"] * drag, sh["ry"] * drag, 0.5 * sh["rx"] * drag)
     for ob, ph, k in sprays:
-        per = 14.0 / (3 + k % 2)
+        per = T_END / (3 + k % 2)
         ob.rotation_euler = (0, math.radians(1.8 + 0.4 * k % 3) * math.sin(2 * math.pi * t / per + ph), 0)
 
 frames = ONLY or list(range(F0, F1 + 1, STEP))

@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- SOUR SOI reel: on-screen type, rendered frame by frame (window.render(t)) over the Blender plate.
+<!-- SOUR SOI reel v5 (early burst): on-screen type, rendered frame by frame (window.render(t)) over the Blender plate.
      Paper slips cut from "sugar" paper (#E4DCBB, ref 44), maroon ink (#440A17, ref 44), one key word in rose (#CF4761, ref 25).
      Kanit (Cadson Demak, OFL). Live area per Meta: x 65-1015, y 269-1248. -->
 <style>
@@ -12,6 +12,10 @@ body{position:relative;font-family:Kanit;color:#440A17}
   filter:drop-shadow(7px 9px 0 rgba(60,6,18,.28)) drop-shadow(10px 14px 10px rgba(60,6,18,.25));
   opacity:0;will-change:transform}
 .slip .in{display:flex;flex-direction:column;align-items:flex-start;padding:14px 30px 20px 26px;background:#E4DCBB}
+/* v5 (ext crit r5: "flat cream rectangles"): the slips get the same scanned paper fibre as the set (ambientCG Paper005, CC0) */
+.slip .in{background:#E4DCBB url(assets/Paper005/Paper005_2K-JPG_Color.jpg) 0 0/700px;background-blend-mode:soft-light}
+#s4 .in{gap:0}
+#s4 .b{margin:-6px 0 2px -4px}
 .row{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
 .s{font-weight:600;font-size:54px;line-height:1.05;letter-spacing:.005em}
 .b{font-weight:900;font-size:136px;line-height:.92;letter-spacing:-.01em}
@@ -20,26 +24,29 @@ body{position:relative;font-family:Kanit;color:#440A17}
 #s5 .in{padding-top:10px;padding-bottom:14px}
 .rose{color:#CF4761}
 .th1{font-weight:600;font-size:52px;line-height:1.3;margin-top:2px}
-/* r3 end card (ext. crit: let the can own the logo; Thai first; clear of the caption zone): the Thai name as the
-   big cut slip, the handle on a maroon tab, landing on the 11.0 s wipe beat by beat (11.05-12.8 s) */
+/* v5 hook, Thai first (ext. crit r3): the Thai question is the headline, English whispers under it */
+#s1 .in{padding:4px 30px 16px 26px}
+#s1 .q{font-weight:900;font-size:112px;line-height:1.36;letter-spacing:-.005em}
+#s1 .en{font-weight:600;font-size:46px;line-height:1.1;margin-top:-6px}
+/* v5 end card (ext. crit r3: SOUR SOI is the hero lockup, Thai name under it, handle on its own tab, all above
+   the can and clear of the caption zone) */
 .end{left:70px}
-#e1{top:300px}
-#e1 .in{rotate:-1.2deg;padding:6px 34px 18px 26px}
-#e1 .k{font-weight:600;font-size:46px;line-height:1.2;margin-bottom:14px}
-#e1 .n{font-weight:900;font-size:172px;line-height:1.18;letter-spacing:-.01em;color:#440A17}
-#e3{top:612px;left:92px;filter:drop-shadow(6px 8px 0 rgba(60,6,18,.3))}
-#e3 .in{background:#440A17;color:#E4DCBB;padding:8px 24px 12px 20px;rotate:1deg}
+#e1{top:284px}
+#e1 .in{rotate:-1.2deg;padding:2px 34px 14px 26px}
+#e1 .n{font-weight:900;font-size:168px;line-height:1.02;letter-spacing:-.015em;color:#440A17}
+#e1 .th{font-weight:600;font-size:74px;line-height:1.3;margin-top:-4px}
+#e3{top:598px;left:92px;filter:drop-shadow(6px 8px 0 rgba(60,6,18,.3))}
+#e3 .in{background:#440A17 url(assets/Paper005/Paper005_2K-JPG_Color.jpg) 0 0/700px;background-blend-mode:soft-light;color:#E4DCBB;padding:6px 24px 10px 20px;rotate:1deg}
 #e3 .h{font-weight:600;font-size:48px;line-height:1.2}
-/* r3 send trigger, Thai first */
-#s5 .t{font-weight:900;font-size:70px;line-height:1.34}
+/* send trigger, Thai first; the English line is a small whisper, not a translation */
+#s5 .t{font-weight:900;font-size:76px;line-height:1.34}
+#s5 .s{font-size:40px;margin-top:4px}
 </style></head><body>
-<div class="slip" id="s1"><div class="in"><div class="row"><span class="s">what's in the</span><span class="b rose">pod?</span></div><span class="th1">ในฝักมีอะไร?</span></div></div>
-<div class="slip" id="s2"><div class="in"><div class="row"><span class="s">sour, sticky,</span><span class="b">stubborn.</span></div></div></div>
-<div class="slip" id="s3"><div class="in"><div class="row"><span class="s">nope.</span><span class="b">too sticky.</span></div></div></div>
-<div class="slip" id="s4"><div class="in"><div class="row"><span class="s">sparkling</span><span class="b rose">tamarind</span></div><span class="s">soda &middot; 330 ml &middot; made in Bangkok</span></div></div>
-<div class="slip end" id="e1"><div class="in"><span class="k">sparkling tamarind · SOUR SOI</span><span class="n">มะขาม<span class="rose">โซดา</span></span></div></div>
+<div class="slip" id="s1"><div class="in"><span class="q">ในฝัก<span class="rose">มีอะไร?</span></span></div></div>
+<div class="slip" id="s4"><div class="in"><span class="s">sparkling</span><span class="b rose">tamarind</span><span class="s">soda &middot; 330 ml &middot; Bangkok</span></div></div>
+<div class="slip" id="s5"><div class="in"><span class="t">แท็กเพื่อน<br>สายจิ้ม<span class="rose">พริกเกลือ</span></span></div></div>
+<div class="slip end" id="e1"><div class="in"><span class="n">SOUR SOI</span><span class="th">มะขาม<span class="rose">โซดา</span></span></div></div>
 <div class="slip end" id="e3"><div class="in"><span class="h">@soursoi.bkk</span></div></div>
-<div class="slip" id="s5"><div class="in"><span class="t">แท็กเพื่อน<br>สายจิ้ม<span class="rose">พริกเกลือ</span></span><span class="s">for the friend who salts their fruit.</span></div></div>
 <script>
 // scissor-cut slip edges: a seeded irregular polygon per slip (not a rounded pill)
 function cut(el, seed){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
@@ -49,10 +56,13 @@ function cut(el, seed){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2
   for(let i=n-1;i>=0;i--)p.push(`${(i/n*100).toFixed(2)}% ${(99.2+j()*0.7).toFixed(2)}%`);
   for(let i=n-1;i>0;i--)p.push(`${(0.6+j()*0.6).toFixed(2)}% ${(i/n*100).toFixed(2)}%`);
   el.style.clipPath=`polygon(${p.join(',')})`; el.dataset.clip=el.style.clipPath;}
-// timing: [id, in, out]. Holds >= 0.5 s + 0.3 s/word (motion-and-reels.md section 5).
-// v2: s4 rides across the 8.0 s wipe, s5 sits in the tight can shot, the end card lands on the 11.5 s wipe beat by beat
-const T=[["s1",-1,2.45],["s2",2.75,4.05],["s3",4.25,5.45],["s4",6.4,8.3],["s5",8.5,10.75],
-         ["e1",11.05,12.8],["e3",11.3,12.8],["s1",13.55,99]];
+// v5: the hook slip comes back only once the pod has shut, fully on by the last frame (ext crit r6: no half-word
+// at the seam). timing from the music's beat grid (same --ev as build_scene.py): slips leave before a wipe covers the frame and
+// enter after it has passed, so a card is never stranded under or over a wipe. Holds >= 0.5 s + 0.3 s/word.
+let T=[];
+window.setEV=function(E){const o=0.22, x=0.28;
+  T=[["s1",-1,E.burst-0.2],["s4",E.burst+0.85,E.B-x],["s5",E.B+o,E.C-x],["e1",E.C+o,E.D-x],["e3",E.C+o+E.beat,E.D-x],["s1",E.end-0.36,99]];};
+setEV({beat:0.5,burst:2.0,A:4.0,B:6.0,C:10.0,H:12.0,D:13.0,end:14.0});
 const outExpo=u=>u>=1?1:1-Math.pow(2,-10*u), inQuart=u=>u*u*u*u, cl=u=>Math.max(0,Math.min(1,u));
 document.querySelectorAll('.slip .in').forEach((e,i)=>cut(e,1234+i*97));
 window.render=function(t){

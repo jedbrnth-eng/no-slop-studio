@@ -2,8 +2,9 @@
 # requires-python = ">=3.9"
 # dependencies = ["playwright"]
 # ///
-"""Render overlay.html to a transparent PNG per frame: uv run render_overlay.py out_dir [fps] [seconds] [--only f,f]"""
-import sys, pathlib
+"""Render overlay.html to a transparent PNG per frame:
+uv run render_overlay.py out_dir [fps] [seconds] [--only f,f] [--ev '{json, same as build_scene.py}']"""
+import sys, pathlib, json
 from playwright.sync_api import sync_playwright
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 fps = int(sys.argv[2]) if len(sys.argv) > 2 else 30
@@ -17,6 +18,8 @@ with sync_playwright() as p:
     loaded = pg.evaluate("() => [...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)")
     assert len(loaded) == 2, loaded
     print("fonts", loaded)
+    if "--ev" in sys.argv:
+        pg.evaluate("e => window.setEV(e)", json.loads(sys.argv[sys.argv.index("--ev") + 1]))
     frames = only or range(int(round(fps * dur)))
     for f in frames:
         pg.evaluate(f"window.render({f / fps})")

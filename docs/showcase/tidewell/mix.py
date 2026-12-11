@@ -2,17 +2,21 @@
 # requires-python = ">=3.9"
 # dependencies = ["numpy", "soundfile"]
 # ///
-"""SOUR SOI sound bed: CC0 Freesound recordings only (see CREDITS.md), cut to the picture's cue times.
+"""SOUR SOI sound bed v5 (early burst), cut to the music's measured beat grid (same --ev as build_scene.py).
 
-Music: josefpres "Disco funk loops 001 remix 1 long loop 120 bpm" (CC0). 120 BPM = the reel's grid (bar 2.0 s).
-Arc: 0-4 s filtered (low-pass 900 Hz) and ~7 dB under the body; 4-5.5 s filtered; 5.5-6.0 s stop (silence
-under the 'hold'); 6.0 s DROP = full band + the paper burst (loudest moment, 43% of runtime); 12.8-14 s filter
-closes again so the end flows into frame 0. SFX onsets are measured (half local peak) and placed on the contact frame.
-usage: uv run mix.py  -> audio/mix.wav (48 kHz stereo, pre-loudnorm)
+Public cut (default, `--music cc0`): josefpres "Disco funk loops 001 remix 1 long loop 120 bpm" (Freesound 572781,
+CC0). `music.py analyze` puts its downbeats at 1.997 + 2.0k s and the louder bar of each 2-bar pair on the odd
+bars, so the loop plays from 0 and the hit lands on its downbeat at 2.0 s. Arc: hook bar low-passed (900 Hz) and
+rising -9 -> -5 dB; a half-beat stop (1.75-2.0 s) under the squeeze; 2.0 s HIT = full band + the paper rip (the
+loudest moment); filter closes from the seam wipe so the end flows into frame 0.
+Owner draft (`--music <audio> --start <s>`): a song section with its own build; the SFX bed sits under it. The song
+is unlicensed, so that export is a DRAFT (music.py mark) and never goes in the repo.
+SFX (all CC0 Freesound, see CREDITS.md): onsets measured (half local peak) and placed on the contact frame.
+usage: uv run mix.py [--ev '{json}'] [--music cc0|<file> --start <s>] [--out audio/mix.wav] [--sfx-only]
 """
 import subprocess, numpy as np, soundfile as sf, os
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(HERE, "audio")
-SR = 48000; DUR = 14.0; N = int(SR * DUR)
+SR = 48000
 
 def load(name):
     p = os.path.join(A, name + ".wav")
@@ -53,33 +57,59 @@ def ramp(t, pts):
     tt = [p[0] for p in pts]; vv = [p[1] for p in pts]
     return np.interp(t, tt, vv)
 
+import json, sys
+argv = sys.argv[1:]
+def arg(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+EV = dict(beat=0.5, burst=2.0, A=4.0, B=6.0, C=10.0, H=12.0, D=13.0, end=14.0)
+EV.update(json.loads(arg("--ev", "{}")))
+DUR = EV["end"]; N = int(round(SR * DUR)); TB = EV["burst"]; BEAT = EV["beat"]
+MUSIC = arg("--music", "cc0"); OUT = arg("--out", os.path.join(A, "mix.wav"))
 t = np.arange(N) / SR
-music = load("572781")[:N]
-music_lp = lowpass("572781", 900)[:N]
-# blend: 1 = full band, 0 = low-passed
-full = ramp(t, [(0, 0), (5.98, 0), (6.0, 1), (13.0, 1), (13.9, 0), (14, 0)])
-level_db = ramp(t, [(0, -7), (3.9, -6), (4.0, -8), (5.45, -9), (5.5, -60), (5.98, -60), (6.0, 0), (13.0, 0), (14, -7)])
-g = 10 ** (level_db / 20)
-mus = (music * full[:, None] + music_lp * (1 - full[:, None])) * g[:, None]
+
+def song_section(path, start):
+    wav = os.path.join(A, "song_section.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", path, "-t", f"{DUR + 0.05:.3f}",
+                    "-ar", str(SR), "-ac", "2", wav], check=True)
+    a, _ = sf.read(wav, always_2d=True); a = a[:N]
+    if len(a) < N: a = np.vstack([a, np.zeros((N - len(a), 2))])
+    return a
+
+if MUSIC == "cc0":
+    music = load("572781")[:N]
+    music_lp = lowpass("572781", 900)[:N]
+    full = ramp(t, [(0, 0), (TB - 0.02, 0), (TB, 1), (EV["D"], 1), (DUR - 0.1, 0), (DUR, 0)])
+    level_db = ramp(t, [(0, -9), (TB - 0.27, -5), (TB - 0.25, -60), (TB - 0.02, -60), (TB, 0), (EV["D"], 0), (DUR, -7)])
+    g = 10 ** (level_db / 20)
+    mus = (music * full[:, None] + music_lp * (1 - full[:, None])) * g[:, None]
+    sfx_rel = 1.25
+else:
+    mus = song_section(MUSIC, float(arg("--start", "0")))
+    r_ = int(0.004 * SR); mus[:r_] *= np.linspace(0, 1, r_)[:, None]
+    fo = int(0.25 * SR); mus[-fo:] *= np.linspace(1, 0.3, fo)[:, None]
+    sfx_rel = 0.55            # the song carries the edit; paper sits under it
 
 sfx = np.zeros((N, 2))
 paper = load("244100"); rip = load("349702"); snap = load("140461")
-# tugs on beats 1.0 / 2.0 / 3.0: three different takes, rising level (one material: paper)
-for (src_t, tt, gdb) in ((5.7, 1.0, -6), (9.1, 2.0, -4), (16.75, 3.0, -2)):
-    x, o = clip(paper, src_t, 0.38); place(sfx, x, o, tt, gdb)
-x, o = clip(paper, 27.5, 0.85, fade_out=0.25); place(sfx, x, o, 4.0, -5)     # the crack starts to open
-x, o = clip(snap, 0.0, 0.36, fade_out=0.06); place(sfx, x, o, 5.0, -4)       # snaps shut (sticky)
-x, o = clip(rip, 0.4, 1.15, fade_out=0.35); place(sfx, x, o, 6.0, 0)         # DROP: the pod tears open
-x, o = clip(paper, 42.95, 0.22, fade_out=0.1); place(sfx, x, o, 13.86, -9)   # halves meet again (loop)
-# v2: the three paper wipes (8.0 / 11.5 / 13.0) each get a short paper slide, peaking as the sheet covers the frame
-for (src_t, tt, gdb) in ((9.1, 7.38, -8), (5.7, 10.88, -8), (16.75, 12.88, -10)):
-    x, o = clip(paper, src_t, 0.34, fade_in=0.03, fade_out=0.12); place(sfx, x, o, tt, gdb)
-# normalise SFX peak to the music's body so the burst is the loudest event
-mpk = np.abs(mus[int(6 * SR):int(12 * SR)]).max()
-sfx *= (mpk * 1.25) / max(1e-9, np.abs(sfx).max())
+NB = max(1, int(round(TB / BEAT)))
+takes = ((5.7, -8), (9.1, -6), (16.75, -4), (5.7, -3), (9.1, -2))
+for k in range(NB - 1):        # a paper tug on every beat of the hook, rising
+    src_t, gdb = takes[min(k, len(takes) - 1)]
+    x, o = clip(paper, src_t, min(0.38, BEAT * 0.85)); place(sfx, x, o, max(0.0, k * BEAT), gdb)
+x, o = clip(paper, 27.5, BEAT * 0.85, fade_out=0.15); place(sfx, x, o, TB - BEAT, -4)   # the crack opens
+x, o = clip(snap, 0.0, 0.10, fade_out=0.04); place(sfx, x, o, TB - 0.10, -6)           # squeeze
+x, o = clip(rip, 0.4, 1.15, fade_out=0.35); place(sfx, x, o, TB, 0)                    # HIT: the pod tears open
+for (src_t, tt, gdb) in ((5.7, EV["B"] - 0.12, -8), (16.75, EV["C"] - 0.12, -9), (9.1, EV["D"] + 0.05, -10)):
+    x, o = clip(paper, src_t, 0.34, fade_in=0.03, fade_out=0.12); place(sfx, x, o, tt, gdb)   # 2 wipe slides + the pull-back
+x, o = clip(paper, 42.95, 0.22, fade_out=0.1); place(sfx, x, o, DUR - 0.10, -9)        # halves meet (loop)
+if "--sfx-only" in argv:
+    mus = mus * 0.0
+    mpk = 0.5
+else:
+    mpk = np.abs(mus[int(TB * SR):int(min(DUR, TB + 6) * SR)]).max()
+sfx *= (mpk * sfx_rel) / max(1e-9, np.abs(sfx).max())
 mix = mus + sfx
-# no click on sample 0 / at the loop seam: 3 ms ramps
 r = int(0.003 * SR); mix[:r] *= np.linspace(0.2, 1, r)[:, None]; mix[-r:] *= np.linspace(1, 0.2, r)[:, None]
 mix /= max(1.0, np.abs(mix).max() / 0.89)
-sf.write(os.path.join(A, "mix.wav"), mix.astype(np.float32), SR)
-print("wrote audio/mix.wav", mix.shape, "peak", round(float(np.abs(mix).max()), 3))
+sf.write(OUT, mix.astype(np.float32), SR)
+print("wrote", OUT, mix.shape, "peak", round(float(np.abs(mix).max()), 3))
