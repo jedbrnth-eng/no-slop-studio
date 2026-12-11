@@ -8,6 +8,8 @@
   uv run scripts/vectorize.py sketch.jpg --out mark.svg                 # 1 colour, Otsu threshold
   uv run scripts/vectorize.py draft.png --colors 3 --smooth --out mark.svg
   uv run scripts/vectorize.py draft.png --palette "#1f3a8a,#b5302a" --out mark.svg
+  uv run --with vtracer scripts/vectorize.py sketch.png --engine vtracer --out mark.svg
+  For the full sketch -> redrawn mark loop (extrema nodes, 0/90 handles, overshoot) use scripts/logo_lab.py.
 
 IMPORTANT: an AI-drafted or traced logo is a starting vector, not a logo. A designer must redraw or refine
 it on a construction grid (unit strokes, real optical corrections, clean node placement) before it ships.
@@ -18,7 +20,8 @@ Pipeline:
   2. 1 colour: Otsu threshold on luminance (ink = the side that is not the border colour)
      k colours: k-means in RGB (deterministic), or snap to --palette; border-dominant cluster = background
   3. clean: 3x3 majority filter on the label map, then specks and holes under --turdsize px are dropped
-  4. trace: potrace if installed (--engine auto) else built-in marching squares on a lightly blurred mask
+  4. trace: potrace if installed (--engine auto), vtracer with --engine vtracer (MIT, pip), else built-in marching
+     squares on a lightly blurred mask
      (sub-pixel edges), Ramer-Douglas-Peucker simplification (--epsilon px), corner recovery, and with
      --smooth a Catmull-Rom to cubic Bezier pass that keeps corners sharp (--corner-angle)
   5. layers are stacked (each lower layer also covers the area of the layers above it) so no hairline
@@ -440,6 +443,31 @@ def trace_potrace(mask, turd, scale, alphamax, opttol):
     return " ".join(ds), nodes, transform
 
 
+def trace_vtracer(mask, turd, scale):
+    """vtracer (MIT, Rust; pip install vtracer) in binary spline mode. Better corners than the built-in tracer and
+    licence-friendlier than potrace (GPL). Returns (path data, node count, transform)."""
+    import io
+    import vtracer
+    buf = io.BytesIO()
+    Image.fromarray(np.where(mask, 0, 255).astype(np.uint8)).convert("RGB").save(buf, "PNG")
+    opts = dict(mode="spline", filter_speckle=max(1, min(128, int(math.sqrt(turd)))), corner_threshold=60,
+                length_threshold=4.0, splice_threshold=45, path_precision=2)
+    if hasattr(vtracer, "Config"):
+        svg = vtracer.Config(clustering="binary", **opts).convert_bytes(buf.getvalue())
+    else:  # vtracer 0.6 API
+        svg = vtracer.convert_raw_image_to_svg(buf.getvalue(), img_format="png", colormode="binary", **opts)
+    parts = []
+    for m in re.finditer(r"<path\b[^>]*>", svg):
+        tag = m.group(0)
+        d = re.search(r'\sd="([^"]+)"', tag)
+        if not d:
+            continue
+        t = re.search(r'transform="translate\(([-\d.]+)[ ,]+([-\d.]+)\)"', tag)
+        parts.append((d.group(1), float(t.group(1)) if t else 0.0, float(t.group(2)) if t else 0.0))
+    nodes = sum(len(re.findall(r"[MLCSQTAHVmlcsqtahv]", d)) for d, _, _ in parts)
+    return parts, nodes
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -462,6 +490,13 @@ def vectorize(path, out, colors=1, palette=None, turdsize=None, epsilon=0.8, smo
     use_potrace = engine == "potrace" or (engine == "auto" and shutil.which("potrace"))
     if engine == "potrace" and not shutil.which("potrace"):
         raise SystemExit("vectorize: --engine potrace but potrace is not installed (brew/apt install potrace)")
+    use_vtracer = engine == "vtracer"
+    if use_vtracer:
+        try:
+            import vtracer  # noqa: F401
+        except ImportError:
+            raise SystemExit("vectorize: --engine vtracer needs `pip install vtracer` (MIT)")
+        use_potrace = False
     scale = 1.0 / k
     parts, report, fid = [], [], []
     # stacking: layer i covers itself plus every layer drawn above it (smaller layers go on top)
@@ -469,7 +504,12 @@ def vectorize(path, out, colors=1, palette=None, turdsize=None, epsilon=0.8, smo
         stacked = m.copy()
         for _, m2 in layers[i + 1:]:
             stacked |= m2
-        if use_potrace:
+        if use_vtracer:
+            vparts, nodes = trace_vtracer(stacked, turd, scale)
+            for j, (d, tx, ty) in enumerate(vparts):
+                parts.append(f'  <path id="layer-{i + 1}-{j + 1}" fill="{hx}" '
+                             f'transform="scale({fmt(scale)}) translate({fmt(tx)} {fmt(ty)})" d="{d}"/>')
+        elif use_potrace:
             d, nodes, transform = trace_potrace(stacked, turd, scale, alphamax, opttol)
             parts.append(f'  <g transform="{transform}"><path id="layer-{i + 1}" fill="{hx}" d="{d}"/></g>')
         else:
@@ -486,7 +526,8 @@ def vectorize(path, out, colors=1, palette=None, turdsize=None, epsilon=0.8, smo
            f"{bg}" + "\n".join(parts) + "\n</svg>\n")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "w").write(svg)
-    return {"engine": "potrace" if use_potrace else "builtin", "layers": report, "bg": bg_hex,
+    return {"engine": "vtracer" if use_vtracer else ("potrace" if use_potrace else "builtin"), "layers": report,
+            "bg": bg_hex,
             "fidelity": fid, "bytes": len(svg), "work_size": (W, H)}
 
 
@@ -500,7 +541,8 @@ def main(argv=None):
     ap.add_argument("--epsilon", type=float, default=0.8, help="RDP tolerance in working px (higher = fewer nodes)")
     ap.add_argument("--smooth", action="store_true", help="fit cubic curves through the simplified points")
     ap.add_argument("--corner-angle", type=float, default=40.0, help="turns sharper than this stay corners (deg)")
-    ap.add_argument("--engine", choices=["auto", "potrace", "builtin"], default="auto")
+    ap.add_argument("--engine", choices=["auto", "potrace", "vtracer", "builtin"], default="auto",
+                    help="vtracer needs `pip install vtracer`; scripts/logo_lab.py adds a redraw pass on top")
     ap.add_argument("--keep-bg", action="store_true", help="add the background colour as a rect")
     ap.add_argument("--work", type=int, default=1024, help="small inputs are upscaled to this long side first")
     a = ap.parse_args(argv)
