@@ -61,6 +61,7 @@ from datetime import datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import provenance as prov  # noqa: E402  (same folder; stdlib only)
+import load_brake  # noqa: E402  (same folder; stdlib only)
 
 UA = "no-slop-studio/1.0 gen_image"
 
@@ -541,6 +542,7 @@ def run_provider(provider, model, req, timeout):
         images = run_agy(req, timeout)
     elif provider == "mflux":
         for i in range(req["calls"]):
+            load_brake.wait_for_load(label="mflux (local model)")  # a busy machine + local GPU job can freeze it
             tmp = os.path.join(tempfile.mkdtemp(), "out.png")
             cmd = list(req["cmd"])
             si = cmd.index("--seed") + 1

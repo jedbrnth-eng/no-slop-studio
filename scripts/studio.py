@@ -47,6 +47,8 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import load_brake  # noqa: E402  (same folder; stdlib only)
 
 TOOLS = {
     "doctor": "doctor.py", "refs": "ref_search.py", "inspo": "inspo.py", "board": "make_board.py", "gen": "gen_image.py",
@@ -100,6 +102,7 @@ def run_render(args):
     if not blender:
         print("studio: Blender not found. Install it (blender.org, free) or put `blender` on PATH.", file=sys.stderr)
         return 2
+    load_brake.wait_for_load(label="Blender render")  # never stack a render on a loaded machine
     return subprocess.call(render_cmd(blender, args))
 
 
