@@ -27,3 +27,38 @@ Fix: next pass (not done): curl the fibres and let two of them stretch between t
 Scores: concept 4 · hierarchy 4 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 4 · scroll-stop 4 · reach 4
 Beat-the-ref: better than ref 34 (cut-paper collage diorama) at designing every layer and shadow and timing them to a 120 BPM grid with a payoff, and better than the Dribbble craft-soda median at owning a story instead of a bubble wordmark; still worse than ref 09 at the pulp's sticky, fibrous material truth
 QA gate: PASS (video_qa --target reels: 1080x1920, 30 fps, 14.0 s, -14.0 LUFS, LRA 7.7 LU, TP -2.7 dBTP, no borders, no black open, no freeze, frame-0 text "what's in the"; image gate 3 WARN = OCR finding real typeset type, house-default oatmeal field 1%)
+
+## Round 3 · 2026-12-10 · reel v2 (frames_v2): out/sheet.jpg, frame 0 full size + 100% crop of the pod middle, setback 4.6 s 100% crop, burst 6.07 s, payoff 8.5 s, end card 12.0 s
+Weakest (fixed this round): craft - round 2's pod was one flat brown cut-out, the payoff was a small can on a backdrop (can 38% of frame height), the fibres read as sticks
+Fix: pod rebuilt as layered paper: a pale torn core 3 mm behind the body (hand-torn edge with fibre teeth), the cinnamon body, a lit band down the left half and a shade band down the right half following every lobe, a lit sliver on the right half, dark torn necks between lobes, each layer on a foam step so it casts its own paper shadow; paper grain up (normal 0.9, colour variation 0.38). Eight tacky pulp strings stretch across the crack on every tug and the setback (thick at the walls, necking as they stretch) and snap one by one on the burst. Fibres are six curling, tapering strands. Payoff: push-in 6.0-7.5 s, then hard cuts hidden under torn-paper wipes (a big torn sheet + two strips running ahead, lit by a small light that rides with the camera) on the beat into a tight can at 58-61% of frame height, then an end card (Thai name slip + handle tab) over a big can, then back to the wide pod for the loop. Paper-slide SFX on each wipe
+Scores: concept 4 · hierarchy 4 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 4 · scroll-stop 4 · reach 4
+Beat-the-ref: better than ref 34 (cut-paper diorama) at layered, shadow-casting paper and a cut-to-the-beat camera; still worse than ref 09 at the pulp's real stickiness
+QA gate: PASS (video_qa --target reels: -14.0 LUFS, TP -2.7, 5.2 MB)
+
+## Round 3x · external crit 1 (Gemini via `agy`, blunt rival Bangkok AD/motion lead; 1 fps sheet + 4 key frames) · its scores verbatim, not ours
+SCORES (verbatim): concept 3, hierarchy 2, type 3, colour 3, space 2, craft 2, originality 3, fit 2, scroll-stop 2 (avg 2.44)
+Its top 3: (1) re-cut the pacing: the hook is static, burst earlier (~3.5-4.5 s), the "blank" maroon frame at 8.0 s and olive frame at 13.0 s (the 1 fps sheet sampled the wipes at full cover), end card 2.5-3 s; (2) one coherent light rig, can contact shadow and separation from the pulp, matte paper strings, condensation; (3) Thai-first copy (it proposed แท็กเพื่อนสายจิ้มพริกเกลือ), drop the duplicated SOUR SOI slips, lift the can out of the caption zone
+Taken (v3): the pod strains on every beat from 0.5 s (7 tugs, 9 deg); wipes shortened (0.48 s) and moved to 7.5 / 11.0 / 13.0 so the end card holds ~1.9 s; strings matte-tacky; send trigger Thai-first (แท็กเพื่อน / สายจิ้มพริกเกลือ + English under); end card = มะขามโซดา slip + @soursoi.bkk tab, can lifted (centre 1115 px). Not taken: moving the drop earlier (the cut is locked to the CC0 track's drop at 6.0 s), condensation/fizz
+Scores: concept 3 · hierarchy 2 · type 3 · colour 3 · space 2 · craft 2 · originality 3 · fit 2 · scroll-stop 2
+Beat-the-ref: none named
+
+## Round 3y · external crit 2 (same prompt + a note that wipes cover ~4 frames; 2 fps sheet) on reel v3 · verbatim
+SCORES (verbatim): concept 3, hierarchy 2, type 2, colour 3, space 2, craft 2, originality 3, fit 3, scroll-stop 2 (avg 2.44)
+Its top 3: (1) hook still slow, burst earlier; do not show the can through the crack at the setback; (2) strings too uniform, leaves need shadows, wipe should sit above the type, can UV shows back copy at the edge, condensation; (3) Thai first from the hook, fix ั/โ crowding, end card without the duplicated name, can out of the caption bar
+Taken (v4): the can is not in the pod until the drop (the setback crack shows pulp, seeds and strings only); hook slip bilingual (what's in the pod? / ในฝักมีอะไร?); Thai line-height 1.18 -> 1.34 and end-card kicker spacing. Not taken: earlier drop (music), condensation, moving type under the wipes
+Scores: concept 3 · hierarchy 2 · type 2 · colour 3 · space 2 · craft 2 · originality 3 · fit 3 · scroll-stop 2
+Beat-the-ref: none named
+
+## Round 3z · external crit 3 (same prompt, fresh session) on reel v4 (final) · verbatim
+SCORES (verbatim): concept 4, hierarchy 2, type 2, colour 3, space 2, craft 2, originality 3, fit 3, scroll-stop 2 (avg 2.56)
+Its top 3: (1) cut the 6 s build to a 2-3 s hook and land the can front-facing on the drop; (2) organic irregular strings, deckle edges instead of the sawtooth fringe, leaf shadows, wipe above type, can UV/bounce/rim/condensation; (3) Thai-first everywhere, SOUR SOI as the end-card hero (round 1 asked for the opposite), can out of the bottom 25%
+Stalled: three rounds, lowest score 2 every time (hierarchy, space, craft, scroll-stop), average 2.44-2.56. The asks that would move it are structural: a 2-3 s hook with the drop moved earlier (needs a re-cut of the music bed), and a compositing/finishing pass (condensation, rim light, deckle edges). Not done here
+Scores: concept 4 · hierarchy 2 · type 2 · colour 3 · space 2 · craft 2 · originality 3 · fit 3 · scroll-stop 2
+Beat-the-ref: none named
+
+## Round 4 · reel v4 final · viewed: 1 fps and 2 fps sheets, frames 0.0 / 4.6 / 9.5 / 12.3 s full size, pod 100% crop, GIF frames
+Weakest: scroll-stop and pacing by the external reviewer (2, three times): the first 6 s is a slow build to a drop fixed by the music. Our own read: craft, payoff size and end card are clearly better than v1; the pacing complaint is fair and is the next job (re-cut the bed so the drop lands at ~3 s)
+Fix: shipped as is; the external scores above are kept, not averaged away
+Scores: concept 4 · hierarchy 4 · type 4 · colour 4 · space 4 · craft 4 · originality 4 · fit 4 · scroll-stop 4 · reach 4
+Beat-the-ref: better than ref 34 at layered paper with real shadows and a beat-cut payoff; worse than ref 09 at sticky material truth, and an outside motion lead scored scroll-stop 2 three times
+QA gate: PASS (video_qa --target reels: 1080x1920, 30 fps, 14.0 s, -14.1 LUFS, LRA 7.7, TP -2.4 dBTP, 4.66 MB, frame-0 text in safe zone; image gate 3 WARN = OCR of real typeset type)

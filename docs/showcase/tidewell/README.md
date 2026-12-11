@@ -17,15 +17,18 @@ uv run mix.py
 bash assemble.sh                                                                  # -> ../out/reel.mp4
 ```
 
-Beat sheet (120 BPM, bar 2.0 s, 30 fps):
+Beat sheet (120 BPM, bar 2.0 s, 30 fps), v4 after three external crit rounds:
 
 | t (s) | picture | type | sound |
 |---|---|---|---|
-| 0.0-2.4 | pod swings on its stem (already moving), tug at 1.0 cracks the seam | "what's in the **pod?**" | music low-passed, ~8 LU under |
-| 2.0-4.0 | tugs on 2.0 and 3.0, bigger each time | "sour, sticky, **stubborn.**" | paper takes on each tug, rising |
-| 4.0-5.2 | setback: halves crack 28°, can glimpsed, snap shut at 5.0 | "nope. **too sticky.**" | crack tear, snap |
-| 5.2-6.0 | hold, near-still | none | music stops at 5.5 |
-| 6.0 | DROP: halves burst out, can spins, camera pushes in | | full band + paper rip (loudest) |
-| 6.5-9.3 | can turns one revolution, settles front-on | "sparkling **tamarind**" + facts | groove |
-| 9.3-12.7 | chili-salt paper flakes fall past the can | "for the friend who **salts their fruit.**" (send trigger) | groove |
-| 12.8-14.0 | pull back, halves close, swing resumes = frame 0 | hook slip returns at 13.55 | filter closes, soft paper tap at 13.86 |
+| 0.0-4.0 | layered paper pod swings and strains on every beat from 0.5 s; tacky strings stretch across the seam on each tug | "what's in the **pod?**" / ในฝักมีอะไร? then "sour, sticky, **stubborn.**" | music low-passed; paper takes on the tugs |
+| 4.0-5.2 | setback: halves crack 28 deg, strings stretch across pulp and seeds (no can yet), snap shut at 5.0 | "nope. **too sticky.**" | crack tear, snap |
+| 5.2-6.0 | hold | none | music stops at 5.5 |
+| 6.0 | DROP: halves burst, strings snap one by one, the can appears and spins; push-in to 7.5 | | full band + paper rip |
+| 7.5 | torn-paper wipe (maroon) on the beat, hard cut to the tight can (58-61% of frame height) | "sparkling **tamarind**" + facts | paper slide |
+| 8.5-10.75 | chili-salt paper flakes fall past the can | แท็กเพื่อน / สายจิ้ม**พริกเกลือ** + "for the friend who salts their fruit." | groove |
+| 11.0 | wipe (pulp brown), end framing | end card: มะขาม**โซดา** slip + @soursoi.bkk | paper slide |
+| 13.0 | wipe (leaf green), cut to the wide pod; halves close into frame 0 | "what's in the pod?" returns at 13.55 | filter closes; halves meet at 13.86 |
+
+`assemble.sh` reads `frames/` and `overlay/` (override with `FR=... OV=...`). Can label copy and both Thai lines need a native
+reader before anything ships (แท็กเพื่อนสายจิ้มพริกเกลือ was suggested by the external reviewer).

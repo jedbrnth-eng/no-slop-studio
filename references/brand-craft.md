@@ -30,13 +30,19 @@ Ask these before designing anything. Most answers fit in a line. If the owner ca
 **Constraints:** Legal and regulatory limits on claims, images or advertising in each market. Languages and scripts. Print methods and budget. Existing assets that must survive.
 **Taste:** 3 brands they admire and why; 3 they hate and why; anything already retired (check the house file's Retired list).
 
+**Every brand and art job starts with a competitor teardown** (owner rule; method and tool in
+`references/competitor-teardown.md` and `scripts/competitors.py` when present). For the 3-5 best competitors, write:
+why their design works (the specific decision, not "it's clean"), the one lesson worth stealing, and the median move
+we refuse. Then one paragraph on **the gap**: the position and the look nobody in the category holds. On L jobs this
+is `TEARDOWN.md`; on S and M a short block in the brief is enough. The gap feeds the idea sheet in `art-direction.md`.
+
 Rule: every adjective the owner uses becomes a number or a named reference. "Premium" becomes "price point 2x category average, uncoated stock, no more than 2 colours". "Fun" becomes "humour in copy, one playful device, no mascot". (Idea borrowed from the hue skill.)
 
 ## 2. Positioning
 
 Write one sentence: **For [audience] who [need or tension], [brand] is the [frame of reference] that [difference], because [proof].**
 
-- Test it: if a competitor could sign the same sentence, it's not positioning. Rewrite the difference until they couldn't.
+- Test it: if a competitor could sign the same sentence, it's not positioning. Rewrite the difference until they couldn't. Then flip it: if the opposite isn't a real choice anyone would make ("we make bad work"), the claim says nothing (`art-direction.md` §2).
 - Then pick **3 words** the work must feel like. Make them concrete ("stacked, kept, made-here"), not values everyone claims ("quality, innovation, trust").
 - Write an **is / is not** list of 4-6 pairs. The "is not" column is the more useful one for designers ("not stoner cartoon", "not neon dispensary").
 
@@ -48,7 +54,7 @@ Generate 30-60 names across routes before judging any: descriptive (says what it
 |---|---|
 | Say it | Read it aloud in every market language. One pronunciation, no stumble |
 | Spell it | Say it to someone; can they type it? |
-| Meaning | A native speaker checks slang and double meanings in each language. Write down who checked |
+| Meaning | Three independent native speakers per market language check slang, double meanings and regional or political readings; ask for observations, not opinions; write down who checked and when (`localisation.md` §1) |
 | Search | Web search the name plus the category; you don't want to share page one with a bigger brand |
 | Handles and domain | Check the main platforms and a domain; a suffix ("-studio", "-supply") is acceptable, a typo spelling is not |
 | Trademark screen | Search the registries for identical and similar marks in the relevant Nice classes |

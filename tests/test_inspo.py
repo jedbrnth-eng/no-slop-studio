@@ -27,7 +27,8 @@ def test_pick_drops_junk_dupes_and_prefers_linked():
     got = inspo.pick("pinterest", found, 5)
     assert [g["alt"] for g in got] == ["a", "b"]  # biggest first; junk, dupes and unlinked tiles dropped
     assert got[1]["href"] == "https://www.pinterest.com/pin/9/"
-    assert all("/564x/" in g["src"] for g in got)
+    assert all("/736x/" in g["src"] for g in got)  # bigger rendition asked for; the 236x stays as fallback
+    assert got[0]["fallbacks"] == ["https://i.pinimg.com/236x/aa/bb.jpg?x=1"]
 
 
 def test_upscale_patterns():

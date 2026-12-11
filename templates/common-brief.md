@@ -15,6 +15,8 @@ Every worker reads this file before starting and re-reads it after any CONTINUE 
 
 ## Direction (approved)
 - Name and concept line: <...>
+- Idea, tension and signature (`references/art-direction.md`): <...>
+- Competitor gap we take (`references/competitor-teardown.md`): <...>
 - Aesthetic + twist: <...>
 - Board: <path to board.png> · key refs: <numbers and lessons>
 
@@ -22,6 +24,8 @@ Every worker reads this file before starting and re-reads it after any CONTINUE 
 - The no-slop-studio skill: SKILL.md, `references/anti-slop.md`, the QA gate, hard limits.
 - Style only through tokens/theme variables, so the identity worker's look reaches every surface.
 - Words are set in a real layout engine, never baked into generated images.
+- Every non-Latin string and every name goes to the native reader before it ships: <name/role per language> (`references/localisation.md`).
+- Crit: anchored scores on viewed pixels; the external reviewer for the final round is <model family or person> (`references/critique.md`).
 - Paid credits: budget <amount or "none">. Anything above needs the owner's yes.
 
 ## Departments and deliverables (no overlapping files)

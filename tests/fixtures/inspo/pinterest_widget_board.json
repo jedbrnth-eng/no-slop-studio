@@ -1,0 +1,312 @@
+{
+ "status": "success",
+ "code": 0,
+ "message": "ok",
+ "endpoint_name": "v3_pidget_get_board_pins",
+ "data": {
+  "pins": [
+   {
+    "images": {
+     "236x": {
+      "width": 236,
+      "height": 157,
+      "url": "https://i.pinimg.com/236x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+     },
+     "237x": {
+      "width": 236,
+      "height": 157,
+      "url": "https://i.pinimg.com/236x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+     },
+     "564x": {
+      "width": 564,
+      "height": 375,
+      "url": "https://i.pinimg.com/564x/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.jpg"
+     }
+    },
+    "native_creator": null,
+    "domain": "behance.net",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 17,
+      "done": 0
+     }
+    },
+    "link": "https://www.behance.net/gallery/140523787/Risograph-Brushes-Cover-Art/modules/794055945",
+    "dominant_color": "#ffffee",
+    "repin_count": 14,
+    "story_pin_data": null,
+    "attribution": {
+     "author_name": "Julia Schimautz",
+     "author_url": "http://www.behance.net/juliaschim4d1d",
+     "title": "Risograph Brushes - Cover Art",
+     "url": "https://www.behance.net/gallery/140523787/Risograph-Brushes-Cover-Art",
+     "provider_name": "behance",
+     "provider_icon_url": "https://s.pinimg.com/images/api/attrib/behance@2x.png"
+    },
+    "description": "Risograph Brushes - Cover Art :: Behance",
+    "id": "368380444544234480",
+    "is_video": false,
+    "embed": {
+     "src": "https://i.pinimg.com/originals/36/0e/89/360e892d4fbe05ff59c913ec31ad526e.gif",
+     "height": 1132,
+     "width": 1700,
+     "type": "gif"
+    },
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   },
+   {
+    "images": {
+     "236x": {
+      "width": 236,
+      "height": 237,
+      "url": "https://i.pinimg.com/236x/cb/b2/b9/cbb2b93e54b19817a6a0cd6f45e7a9de.jpg"
+     },
+     "237x": {
+      "width": 236,
+      "height": 237,
+      "url": "https://i.pinimg.com/236x/cb/b2/b9/cbb2b93e54b19817a6a0cd6f45e7a9de.jpg"
+     },
+     "564x": {
+      "width": 564,
+      "height": 566,
+      "url": "https://i.pinimg.com/564x/cb/b2/b9/cbb2b93e54b19817a6a0cd6f45e7a9de.jpg"
+     }
+    },
+    "native_creator": {
+     "id": "517843794561875020"
+    },
+    "domain": "Uploaded by user",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 10380,
+      "done": 0
+     }
+    },
+    "link": null,
+    "dominant_color": "#c5b0c5",
+    "repin_count": 0,
+    "story_pin_data": null,
+    "attribution": null,
+    "description": " ",
+    "id": "368380444544282546",
+    "is_video": false,
+    "embed": null,
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   },
+   {
+    "images": {
+     "236x": {
+      "width": 205,
+      "height": 246,
+      "url": "https://i.pinimg.com/236x/48/f0/4a/48f04a3c4482f06c17831e1b723c0e06.jpg"
+     },
+     "237x": {
+      "width": 205,
+      "height": 246,
+      "url": "https://i.pinimg.com/236x/48/f0/4a/48f04a3c4482f06c17831e1b723c0e06.jpg"
+     },
+     "564x": {
+      "width": 205,
+      "height": 246,
+      "url": "https://i.pinimg.com/564x/48/f0/4a/48f04a3c4482f06c17831e1b723c0e06.jpg"
+     }
+    },
+    "native_creator": null,
+    "domain": "fidele-editions.com",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 1,
+      "done": 0
+     }
+    },
+    "link": "https://fidele-editions.com/en/impression-riso/guide-d-impression/",
+    "dominant_color": "#ffffff",
+    "repin_count": 0,
+    "story_pin_data": null,
+    "attribution": null,
+    "description": "Printing guide - Fid&#232;le",
+    "id": "368380444544234513",
+    "is_video": false,
+    "embed": null,
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   },
+   {
+    "images": {
+     "236x": {
+      "width": 236,
+      "height": 129,
+      "url": "https://i.pinimg.com/236x/a7/30/54/a730548e0e4bd07266b104f7487f18f1.jpg"
+     },
+     "237x": {
+      "width": 236,
+      "height": 129,
+      "url": "https://i.pinimg.com/236x/a7/30/54/a730548e0e4bd07266b104f7487f18f1.jpg"
+     },
+     "564x": {
+      "width": 564,
+      "height": 309,
+      "url": "https://i.pinimg.com/564x/a7/30/54/a730548e0e4bd07266b104f7487f18f1.jpg"
+     }
+    },
+    "native_creator": null,
+    "domain": "straypages.com",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 3,
+      "done": 0
+     }
+    },
+    "link": "https://www.straypages.com/risograph",
+    "dominant_color": "#ffffff",
+    "repin_count": 2,
+    "story_pin_data": null,
+    "attribution": null,
+    "description": "riso printing what is risograph - Google Search",
+    "id": "368380444544234509",
+    "is_video": false,
+    "embed": null,
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   },
+   {
+    "images": {
+     "236x": {
+      "width": 188,
+      "height": 267,
+      "url": "https://i.pinimg.com/236x/e4/1f/b8/e41fb864aa124a04462401d7387770a7.jpg"
+     },
+     "237x": {
+      "width": 188,
+      "height": 267,
+      "url": "https://i.pinimg.com/236x/e4/1f/b8/e41fb864aa124a04462401d7387770a7.jpg"
+     },
+     "564x": {
+      "width": 188,
+      "height": 267,
+      "url": "https://i.pinimg.com/564x/e4/1f/b8/e41fb864aa124a04462401d7387770a7.jpg"
+     }
+    },
+    "native_creator": null,
+    "domain": "Uploaded by user",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 1,
+      "done": 0
+     }
+    },
+    "link": null,
+    "dominant_color": "#ffffff",
+    "repin_count": 0,
+    "story_pin_data": null,
+    "attribution": null,
+    "description": "Riso History",
+    "id": "368380444544234504",
+    "is_video": false,
+    "embed": null,
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   },
+   {
+    "images": {
+     "236x": {
+      "width": 236,
+      "height": 177,
+      "url": "https://i.pinimg.com/236x/66/ff/7a/66ff7a6e441d9c7c08cea26881e309cf.jpg"
+     },
+     "237x": {
+      "width": 236,
+      "height": 177,
+      "url": "https://i.pinimg.com/236x/66/ff/7a/66ff7a6e441d9c7c08cea26881e309cf.jpg"
+     },
+     "564x": {
+      "width": 564,
+      "height": 423,
+      "url": "https://i.pinimg.com/564x/66/ff/7a/66ff7a6e441d9c7c08cea26881e309cf.jpg"
+     }
+    },
+    "native_creator": null,
+    "domain": "risopop.com",
+    "aggregated_pin_data": {
+     "aggregated_stats": {
+      "saves": 12,
+      "done": 0
+     }
+    },
+    "link": "https://www.risopop.com/what-is-riso",
+    "dominant_color": "#fefefe",
+    "repin_count": 11,
+    "story_pin_data": null,
+    "attribution": null,
+    "description": "riso printing what is risograph - Google Search",
+    "id": "368380444544234496",
+    "is_video": false,
+    "embed": null,
+    "pinner": {
+     "about": "",
+     "full_name": "Samantha Richardson",
+     "follower_count": 210,
+     "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+     "pin_count": 7205,
+     "id": "368380581928510261",
+     "profile_url": "https://www.pinterest.com/samrichco/"
+    }
+   }
+  ],
+  "board": {
+   "pin_count": 12,
+   "description": "",
+   "id": "368380513210132100",
+   "name": "Risograph Poster",
+   "follower_count": 192,
+   "image_thumbnail_url": "https://i.pinimg.com/upload/368380513210132100_board_thumbnail_2025-07-11-17-11-00_17396_60.jpg",
+   "url": "/samrichco/risograph-poster/"
+  },
+  "user": {
+   "about": "",
+   "full_name": "Samantha Richardson",
+   "follower_count": 210,
+   "image_small_url": "https://i.pinimg.com/60x60_RS/31/e8/3e/31e83eb11b6f117db8aade1a7dfc6625.jpg",
+   "pin_count": 7205,
+   "id": "368380581928510261",
+   "profile_url": "https://www.pinterest.com/samrichco/"
+  }
+ }
+}

@@ -12,37 +12,49 @@
   },
   {
     "file": "reel.mp4",
-    "sha256": "f778ef24fff93d10752cf908a91a3565519760ba2ff1cc447e0d6003122a6782",
+    "sha256": "108059d9c0e41932a58b3955dfc7c8666f638222fbfd576ac9b1e2b1b5768ffd",
     "model": "Blender 5.2.3 EEVEE + Playwright type frames + ffmpeg",
     "provider": "manual",
-    "date": "2026-12-10T14:57:02-08:00",
+    "date": "2026-12-10T19:18:21-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "manual",
-    "notes": "make/build_scene.py (420 frames 1080x1920, 32 samples) + make/overlay.html via render_overlay.py + make/mix.py (CC0 Freesound 572781, 244100, 349702, 140461) + make/assemble.sh; no generated images or audio"
+    "notes": "v2 (r2-r4 after external crit): make/build_scene.py (420 frames 1080x1920, 32 samples; layered paper pod: pale torn core + body + lit/shade bands on foam steps + dark necks, torn edges, paper grain; tacky pulp strings stretching across the crack and snapping on the burst; curling pulp fibres; can hidden until the drop; camera push 6.0-7.5 then hard cuts under torn-paper wipes at 7.5 / 11.0 / 13.0 into a tight can (58-61% of frame height) and an end framing) + make/overlay.html (bilingual slips, Thai-first send trigger + end card) via render_overlay.py + make/mix.py (CC0 Freesound 572781, 244100, 349702, 140461; wipe slides added) + make/assemble.sh (FR=frames_v3 OV=overlay_v3 CRF=22); no generated images or audio"
   },
   {
     "file": "hero.jpg",
-    "sha256": "0bfabc620cbf4eb71bb88a68d603b176a8f888b6e773b96258769d3ed8f4132a",
+    "sha256": "e8f9b4f1c1e4236d6b13ee20e57c6c055a963f2bc0827940982d390b2bb95aa1",
     "model": "ffmpeg frame grabs",
     "provider": "manual",
-    "date": "2026-12-10T14:57:02-08:00",
+    "date": "2026-12-10T19:18:21-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "edit",
     "derived_from": "reel.mp4",
-    "notes": "frames at 0.0, 6.2, 11.0 s hstacked, scaled to 2400 px, JPEG q88"
+    "notes": "frames at 0.0, 4.6, 9.5 s hstacked, scaled to 2400 px"
   },
   {
     "file": "sheet.jpg",
-    "sha256": "b045197a7d96dcbad605419b215ff21bc0a986ad2e352c87269dcfcee215d550",
+    "sha256": "3840fc653d78aaf44882b95a4286412044452fa0627fb678f9313224359793e9",
     "model": "scripts/sheet.py",
     "provider": "manual",
-    "date": "2026-12-10T14:57:02-08:00",
+    "date": "2026-12-10T19:18:21-08:00",
     "prompt": "n/a",
     "refs": [],
     "kind": "edit",
     "derived_from": "reel.mp4",
     "notes": "1 fps contact sheet of reel.mp4"
+  },
+  {
+    "file": "preview.gif",
+    "sha256": "f79ffc67feb54e4478e0b9c2dfe3c83395cc942e2f045aa8b6fcd70cd84cc342",
+    "model": "ffmpeg palettegen/paletteuse",
+    "provider": "manual",
+    "date": "2026-12-10T19:22:55-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "edit",
+    "derived_from": "reel.mp4",
+    "notes": "inline README preview: reel 3.9-8.4 s + 10.85-12.6 s, 12 fps, 480 px wide, hqdn3d, 96-colour palette, no dither, loop"
   }
 ]

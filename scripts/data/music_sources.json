@@ -1,0 +1,47 @@
+{
+  "_note": "Where music.py looks for trends and songs. 'checked' is the last live check, logged out, from a Mac in Thailand. Status: ok = works keyless and logged out; login = needs the owner's account; broken = fails today; paid = needs a paid key (never used by the studio without the owner saying so).",
+  "trend_sources": [
+    {"id": "tokchart", "platform": "tiktok", "url": "https://tokchart.com/tiktok-trending-songs", "status": "ok", "checked": "2026-12-11",
+     "regions": {"WW": "/tiktok-trending-songs", "US": "/tiktok-trending-songs/united-states", "GB": "/tiktok-trending-songs/uk", "CA": "/tiktok-trending-songs/canada", "AU": "/tiktok-trending-songs/australia", "ID": "/id/lagu-viral-tiktok", "BR": "/pt-br/musicas-do-tiktok", "DE": "/de/tiktok-songs", "MX": "/es-mx/canciones-de-tiktok", "FR": "/fr/musique-tiktok", "PH": "/tiktok-trending-songs/philippines", "NG": "/tiktok-trending-songs/nigeria"},
+     "notes": "Top 10 TikTok songs per chart, free, in the page's JSON-LD. No Thailand chart: TH falls back to worldwide."},
+    {"id": "apple", "platform": "charts", "url": "https://rss.marketingtools.apple.com/api/v2/{cc}/music/most-played/{n}/songs.json", "status": "ok", "checked": "2026-12-11",
+     "notes": "Apple Music top songs per country (th, us, ...). Slow from TH at times; retry once."},
+    {"id": "kworb-spotify", "platform": "charts", "url": "https://kworb.net/spotify/country/{cc}_daily.html", "status": "ok", "checked": "2026-12-11",
+     "notes": "Spotify daily chart per country, mirrored by kworb. Current on the check date."},
+    {"id": "kworb-youtube", "platform": "youtube", "url": "https://kworb.net/youtube/insights/{cc}.html", "status": "ok", "checked": "2026-12-11",
+     "notes": "YouTube weekly music chart per country. The TH page was 10 weeks stale on the check date: read the week in the result."},
+    {"id": "yt-shorts-hashtag", "platform": "youtube", "url": "https://www.youtube.com/hashtag/{tag}/shorts", "status": "ok", "checked": "2026-12-11",
+     "notes": "yt-dlp lists the Shorts; each Short's page carries soundAttributionTitle (the song, or 'Original Sound') and viewCount."},
+    {"id": "tiktok-creative-center", "platform": "tiktok", "url": "https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en", "status": "login", "checked": "2026-12-11",
+     "notes": "The public song chart went away in the TikTok One move (Sep-Oct 2026). The new unsigned endpoint returned 'not supported top contents setting' logged out. Owner can look in their own browser."},
+    {"id": "instagram-audio-page", "platform": "reels", "url": "https://www.instagram.com/reels/audio/{id}/", "status": "login", "checked": "2026-12-11",
+     "notes": "Logged out the page is an empty app shell: no title, no reel count."},
+    {"id": "instagram-trending-audio", "platform": "reels", "url": "https://help.instagram.com/637936641677566/", "status": "login", "checked": "2026-12-11",
+     "notes": "Instagram's own list of up to 50 trending tracks: US only, mobile app only, professional accounts. The owner reads it on the phone."},
+    {"id": "yt-dlp-instagram", "platform": "reels", "url": "https://www.instagram.com/explore/tags/{tag}/", "status": "broken", "checked": "2026-12-11",
+     "notes": "instagram:tag 'Unable to extract data'; single reels need cookies. Use the owner's browser or the Edits app."},
+    {"id": "yt-dlp-tiktok-tag", "platform": "tiktok", "url": "https://www.tiktok.com/tag/{tag}", "status": "broken", "checked": "2026-12-11",
+     "notes": "yt-dlp marks tiktok:tag and tiktok:sound CURRENTLY BROKEN. Single TikTok video URLs the owner pastes still give track/artist."}
+  ],
+  "licensed_sources": [
+    {"id": "fma", "url": "https://freemusicarchive.org/search/?adv=1&quicksearch={q}&music-filter-CC-attribution-only=1&music-filter-public-domain=1&music-filter-commercial-allowed=1&pageSize=50", "status": "ok", "checked": "2026-12-11",
+     "notes": "Licence filter in the URL. Read the licence and 'AI generated?' on each track page before use."},
+    {"id": "ccmixter", "url": "https://ccmixter.org/api/query?tags={tags}&lic=by&f=json&limit={n}&sort=rank", "status": "ok", "checked": "2026-12-11",
+     "notes": "JSON API, keyless. lic=by keeps Attribution tracks; credit is always required."},
+    {"id": "pixabay-music", "url": "https://pixabay.com/music/", "status": "login", "checked": "2026-12-10",
+     "notes": "Bot wall for scripts. The owner downloads by hand. Some tracks are in Content ID."},
+    {"id": "freesound", "url": "https://freesound.org/apiv2/", "status": "paid", "checked": "2026-12-10",
+     "notes": "Free API key needed (not paid, but a key). SFX more than songs."}
+  ],
+  "mcp_options": [
+    {"id": "edits-mac", "name": "Instagram Edits for Mac automation server", "url": "https://edits.instagram.com/desktop/", "endpoint": "http://127.0.0.1:19501/mcp", "cost": "free",
+     "what": "Local MCP inside Meta's Edits app (bundle com.burbn.basel.mac, launched 2026-11-05). Edits the project: media, trims, text, captions, Instagram's licensed music library (addSongToComposition, licensedMusicStatus, track highlights). No trend data.",
+     "enable": "Edits > Settings > Automation > Enable Automation Server, then copy the Claude Code command shown there and run it yourself (it carries a bearer token)."},
+    {"id": "insta-edits", "name": "insta-edits (community stdio wrapper)", "url": "https://github.com/faisalkhanzemi/insta-edits-for-claude", "cost": "free", "what": "pipx install insta-edits; exposes the full Edits tool set over stdio."},
+    {"id": "claude-edits-skill", "name": "ig-edits skill (field notes)", "url": "https://github.com/iamjeeth/claude-edits-skill", "cost": "free", "what": "How-to for the Edits MCP: music is capped at 60 s on export, library has no mood tags (search artist + title)."},
+    {"id": "reels-research-mcp", "name": "Reels Research MCP", "url": "https://github.com/jindratilk/reels-research-mcp", "cost": "free", "what": "Keyless public Reel details, transcripts and frames. Useful for reading a competitor's Reel, not for trend lists."},
+    {"id": "fastsocial", "name": "FastSocial instagram-data-mcp", "url": "https://github.com/FastSocialCo/instagram-data-mcp", "cost": "paid", "what": "instagram_audio (a track and the reels using it), instagram_audio_search, reels search."},
+    {"id": "herascrape", "name": "herascrape-mcp", "url": "https://github.com/herascrape/herascrape-mcp", "cost": "paid", "what": "Hashtag reels, trending audio and the clips that use an audio."},
+    {"id": "everyinfra", "name": "EveryInfra remote MCP", "url": "https://everyinfra.com/en/blog/instagram-edits-mcp-trending-audio-hashtags", "endpoint": "https://api.everyinfra.com/mcp", "cost": "paid", "what": "TikTok music charts, hashtag growth, peer-account Reels. Pairs with the Edits MCP."}
+  ]
+}

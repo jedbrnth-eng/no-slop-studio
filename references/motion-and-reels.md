@@ -62,6 +62,13 @@ No rage-bait and no debate starters: they buy comments and cost trust.
 
 End on the payoff, then let the last frame lead into frame 0 (matching position, colour or motion). Keep transitions and flashes in the last frames only: a transition's decay carried into frame 0 looks like a glitch on first play. Test the seam with `sheet.py <video> --fps native --start <dur-0.2>` plus a tile of frames 0-6.
 
+Loop rules (the seam fails in one of six places: subject position, camera angle, motion direction, light, background, audio; CapCut's loop guide):
+1. **Decide the last frame before the first shot.** It either matches frame 0, hides the reset (a hand passes the lens, a whip pan, an object crosses), or gives a story reason to restart (the plate empties, the bite leaves frame).
+2. **Motion points back.** The final action travels toward the opening one: a can rotates back to its starting angle, a scroll returns to the first screen.
+3. **Sound loops too.** No hard music ending, no clipped breath, no click at the seam; the bar at the end leads into the bar at frame 0.
+4. **Captions don't linger.** The last caption is gone before the seam unless it also belongs on frame 0.
+5. **Judge it played 3-4 times in a row**, not once: the first play shows whether it's interesting, the second and third show whether the seam is noticeable.
+
 ### Hooks: test openings, not whole videos
 
 When a concept is strong, cut 2-3 different openings and post them as separate trial reels (Instagram trial reels go to non-followers first). Different openings are different reels; never post the identical file twice.
@@ -228,6 +235,34 @@ Rules: one ease family per film for each job; springs and overshoot only on thin
 7. Leave the text still once it's readable; micro-drift (1-2% scale over the shot) is fine, wobble is not.
 8. Rotation of a hero word: 90° on purpose or 0°. Small random tilts (2-7°) on everything read as templated.
 
+### 6b. Hook, pacing, beat and product scale (the checkable rules)
+
+**Hook (first 3 s).**
+- Frame 0 is a picture already in motion, and the viewer's question (`Q:`) is planted by 3 s (section 1).
+- For an ad or product reel, the product or brand is on screen inside the first 3 s. TikTok's own guidance structures an ad as hook, body and close, with the hook first (TikTok Creative Codes); Meta's "3-second rule" asks for the key message or branding inside 3 s (as summarised from Meta's Reels guidance).
+- Show the thing happening, not a title about it. A hook that is only text over a still is a slide.
+
+**Pacing.**
+- Something new every 3-5 s in the body (a cut, a reveal, a new word, a change of scale). A stretch longer than two bars with nothing new must be a planned stop.
+- Change at least two of shot scale, speed, camera, density, ground colour and music texture at every section change (section 6).
+- Cut 20% after the first cut feels done; then check the energy curve again.
+
+**Edit on the beat, but emotion first.**
+- Walter Murch ranks what a cut must serve: emotion, story, rhythm, eye trace, 2D screen plane, 3D space, in that order, and says not to give up a higher one for a lower one. A cut on the snare that breaks the moment is a bad cut (Murch, *In the Blink of an Eye*, as summarised by Mixider and Cut Daily).
+- Default grid: cut on bars (one bar = `240 / BPM` s at 4/4: 2.0 s at 120 BPM), on two-bar phrases, and on section downbeats. A cut on every beat at 120 BPM is a shot every 0.5 s: use it only for montage bursts of 4-8 beats, then release.
+- The best cut in the video goes on the first downbeat of the biggest section (the drop or chorus). Songs move in 4, 8 and 16 bar phrases; edit decisions follow them.
+- At 128 or 140 BPM beats fall between frames, so place cuts by onset (`sound.md` §6) or by ear, not by a frame counter; a sound accent reads in sync from about 45 ms early to 75 ms late.
+- Write the cut list as times computed from the BPM in the beat sheet, then check them against the track's measured onsets.
+
+**Product and can scale.**
+- **Hero shot:** the product fills about 40-70% of the frame height, label facing camera within about 15° of front, sharp, inside the safe zone. On the 540x960 sheet tile, brand, variant and size must read without zooming (the phone-size test).
+- **One scale per edit.** The product is not a different apparent size in every shot by accident: plan scale changes (detail, hero, in-hand, in-world) as moves in the beat sheet.
+- **Real-world anchors.** A can next to a hand, a glass, a table edge. A standard 330 ml can is about 115 mm tall and 66 mm across; a 12 oz US can about 122 mm (approximate; measure the real product). In hand, a can is roughly two-thirds of the hand's length. Products drift to toy or giant size in generated shots without these anchors (section 8, rule 5).
+- **Label truth.** Mid-pour or tilted shots lose the label: keep a second upright pack in frame, or cut back to the hero within a beat. Droplets, garnish and hands never cover the brand or flavour name.
+- **The product shown is the real product** (real pack, real render from the real dieline). A generated lookalike is a fake.
+
+**Music (rule from the owner).** Music is picked from real niche research, never from a mood word: what the top creators in the same niche are using now, plus the platform's trending charts (`references/music-sourcing.md`, and `scripts/music.py` when present). The edit is cut to the track's measured beat grid. On organic posts the track is licensed by attaching it in-platform when posting (the master carries SFX only, with the song's in-point noted); ads and off-platform use need a licence you have read (`sound.md` §3-4).
+
 ### Illustration and character motion (calm style)
 
 Nothing teleports: interpolate everything. One main action per scene plus 2-3 small idle loops (breathing 1-2% over 3-5 s, a blink every 3-4 s, sway 1.5-4° around a pivot). Tips and trailing parts move later and further (overlap). Repeated items get seeded, non-synchronised phases. Under ~100 ms flickers at 30 fps, so render at 60 fps when the motion is fine. If `rossark-motion-skill` is installed, use its engine and recipes.
@@ -357,3 +392,7 @@ Run this on every reel and video ad before calling it ready. Report the results 
 - Remotion licence (remotion.dev/docs/license), HyperFrames (github.com/heygen-com/hyperframes, Apache-2.0), GSAP 3.13 free announcement (gsap.com/blog/3-13). Checked via search 2026-12-11.
 - Easing values: the standard Penner curves as published on easings.net.
 - Social Media Today and Socialinsider (2025-2026) for Mosseri's ranking statements and skip-rate definitions, as cited in the reach playbook.
+- Walter Murch's Rule of Six and beat arithmetic: Mixider, "How to cut video on the beat" (Oct 2026, https://mixider.com/blog/how-to-cut-video-on-the-beat); Cut Daily #104 (https://www.cut-daily.com/what-walter-really-meant-with-the-rule-of-six/).
+- Loop seam points: CapCut, "Seamless loop videos: continuity techniques" (Jun 2026, https://capcut.com/create/seamless-loop-videos-continuity-techniques).
+- Hook, body, close: TikTok Creative Codes (https://ads.tiktok.com/business/en-US/blog/creative-best-practices-top-performing-ads). Meta's 3-second rule as summarised in third-party ad guides (Meta's own page blocked scripted reads; unverified wording).
+- Phone-size test and label truth for drinks: designerbox.ai, "Drink photography" (https://designerbox.ai/blog/drink-photography). Can dimensions are common industry sizes, approximate.

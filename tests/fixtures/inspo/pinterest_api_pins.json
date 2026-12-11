@@ -1,0 +1,15 @@
+{
+  "_about": "Shape of GET /v5/search/pins and /v5/boards/{id}/pins from developers.pinterest.com (v5 docs: media.images 150x150/400x300/600x/1200x). Hand-written fixture, not a live response: no token was available to test with.",
+  "items": [
+    {"id": "813744226451234567", "title": "Riso poster, two colours", "description": "risograph gig poster",
+     "link": "https://studio-example.com/riso-gig", "alt_text": null, "board_id": "549755885175",
+     "board_owner": {"username": "owner"},
+     "media": {"media_type": "image", "images": {
+       "150x150": {"width": 150, "height": 150, "url": "https://i.pinimg.com/150x150/0d/f6/f1/0df6f1f0bfe7aaca849c1bbc3607a34b.jpg"},
+       "600x": {"width": 600, "height": 840, "url": "https://i.pinimg.com/600x/0d/f6/f1/0df6f1f0bfe7aaca849c1bbc3607a34b.jpg"},
+       "1200x": {"width": 1200, "height": 1680, "url": "https://i.pinimg.com/1200x/0d/f6/f1/0df6f1f0bfe7aaca849c1bbc3607a34b.jpg"}}}},
+    {"id": "813744226451299999", "title": "", "description": "a video pin", "link": "",
+     "media": {"media_type": "video", "images": {}}}
+  ],
+  "bookmark": null
+}

@@ -1,0 +1,730 @@
+{
+  "about": "Site registry for scripts/inspo.py. route: browser = one headless, logged-out search page (or the owner's own browser with --cdp/--profile); feed = the site's own RSS search feed; api = a keyless public JSON API; pinterest = widgets/RSS/API v5/own session (opt-in, see reference-hunt.md); links = not pullable, `inspo links` prints the URL for the owner to open. item = regex on the result's own path (anything else on the page is not a result). status/checked are written by `inspo doctor --write`.",
+  "disciplines": [
+    "ui",
+    "brand",
+    "packaging",
+    "type",
+    "motion",
+    "3d",
+    "poster",
+    "photo"
+  ],
+  "sites": {
+    "dribbble": {
+      "name": "Dribbble",
+      "disciplines": [
+        "ui",
+        "brand",
+        "poster",
+        "type",
+        "motion"
+      ],
+      "route": "browser",
+      "search": "https://dribbble.com/search/{qd}",
+      "host": "dribbble.com",
+      "item": "^/shots/\\d+",
+      "img_hint": "cdn.dribbble.com",
+      "upscale": [
+        [
+          "resize=\\d+x\\d*",
+          "resize=800x"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "UI, icons, illustration, brand marks; page one is the median, scroll past it",
+      "test_query": "poster"
+    },
+    "behance": {
+      "name": "Behance",
+      "disciplines": [
+        "brand",
+        "packaging",
+        "poster",
+        "photo",
+        "type",
+        "3d"
+      ],
+      "route": "browser",
+      "search": "https://www.behance.net/search/projects/{q}",
+      "host": "behance.net",
+      "item": "^/gallery/\\d+",
+      "img_hint": "mir-s3-cdn-cf.behance.net",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "whole brand systems and case studies; answers http 403 but renders the grid"
+    },
+    "arena": {
+      "name": "Are.na",
+      "disciplines": [
+        "poster",
+        "photo",
+        "type",
+        "brand"
+      ],
+      "route": "browser",
+      "search": "https://www.are.na/search/{q}",
+      "host": "are.na",
+      "item": "^/block/\\d+",
+      "img_hint": "",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed (Content-Signal ai-train=no, use=reference)",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "curated channels: art direction, type, odd references. Its JSON API blocks unidentified automation (403), so the search page is used",
+      "test_query": "poster"
+    },
+    "cosmos": {
+      "name": "Cosmos",
+      "disciplines": [
+        "photo",
+        "poster",
+        "brand",
+        "motion"
+      ],
+      "route": "browser",
+      "search": "https://www.cosmos.so/search/{q}",
+      "host": "cosmos.so",
+      "item": "^/e/\\d+",
+      "img_hint": "cdn.cosmos.so",
+      "upscale": [
+        [
+          "([?&])w=\\d+",
+          "\\g<1>w=800"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "art direction, photography, editorial, fashion; tiles carry data-elt-id -> /e/<id>",
+      "test_query": "poster"
+    },
+    "fontsinuse": {
+      "name": "Fonts In Use",
+      "disciplines": [
+        "type",
+        "brand",
+        "poster",
+        "packaging"
+      ],
+      "route": "browser",
+      "search": "https://fontsinuse.com/search?terms={q}",
+      "host": "fontsinuse.com",
+      "item": "^/uses/\\d+",
+      "img_hint": "use-media-items",
+      "upscale": [
+        [
+          "/use-media-items/(.*?)/thumb/(?:@2x/)?",
+          "/use-media-items/\\1/large/"
+        ],
+        [
+          "(/large/[^?]*)\\.webp",
+          "\\1.jpeg"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "type in the wild, with the fonts named"
+    },
+    "savee": {
+      "name": "Savee",
+      "disciplines": [
+        "poster",
+        "brand",
+        "photo",
+        "ui"
+      ],
+      "route": "browser",
+      "search": "https://savee.com/search/?q={q}",
+      "host": "savee.com",
+      "item": "^/i/[A-Za-z0-9_-]+/?$",
+      "img_hint": "dm.savee-cdn.com/asset-image",
+      "upscale": [
+        [
+          "/asset-image/w\\d+/",
+          "/asset-image/original/"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "only some queries have a public results page (e.g. 'dashboard'); the rest show the login wall and are skipped",
+      "test_query": "dashboard"
+    },
+    "refero": {
+      "name": "Refero",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "browser",
+      "search": "https://refero.design/search?q={q}",
+      "host": "refero.design",
+      "item": "^/pages/[0-9a-f-]{20,}",
+      "img_hint": "images.refero.design/screenshots",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "real shipped web pages, searchable by pattern ('pricing', 'onboarding', 'dashboard')",
+      "test_query": "dashboard"
+    },
+    "packagingoftheworld": {
+      "name": "Packaging of the World",
+      "disciplines": [
+        "packaging",
+        "brand"
+      ],
+      "route": "browser",
+      "search": "https://packagingoftheworld.com/?s={qp}",
+      "host": "packagingoftheworld.com",
+      "item": "^/\\d{4}/\\d{2}/[^/]+",
+      "img_hint": "packagingoftheworld.com/wp-content",
+      "upscale": [
+        [
+          "fit=\\d+%2C\\d+",
+          "fit=1440%2C1080"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "packaging projects with the studio named in the post"
+    },
+    "brandnew": {
+      "name": "Brand New (UnderConsideration)",
+      "disciplines": [
+        "brand"
+      ],
+      "route": "browser",
+      "search": "https://www.underconsideration.com/brandnew/?s={qp}",
+      "host": "underconsideration.com",
+      "item": "^/brandnew/archives/[^/]+\\.php",
+      "img_hint": "underconsideration.com/brandnew/archives",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "identity reviews with before/after; few images per search page",
+      "test_query": "coffee"
+    },
+    "artstation": {
+      "name": "ArtStation",
+      "disciplines": [
+        "3d",
+        "poster",
+        "motion"
+      ],
+      "route": "browser",
+      "search": "https://www.artstation.com/search?sort_by=relevance&query={q}",
+      "host": "artstation.com",
+      "item": "^/artwork/[A-Za-z0-9]+",
+      "img_hint": "cdn",
+      "upscale": [
+        [
+          "/smaller_square/",
+          "/small_square/"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "concept art, 3D, illustration",
+      "test_query": "robot"
+    },
+    "designspiration": {
+      "name": "Designspiration",
+      "disciplines": [
+        "poster",
+        "brand",
+        "photo",
+        "type",
+        "packaging"
+      ],
+      "route": "browser",
+      "search": "https://www.designspiration.com/search/saves/?q={q}",
+      "host": "designspiration.com",
+      "item": "^/save/\\d+",
+      "img_hint": "dspncdn.com",
+      "upscale": [
+        [
+          "/media/\\d+x/",
+          "/media/originals/"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "allowed (Content-Signal search=yes, ai-train=no, use=reference)",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "saves are often reposts: trace the maker"
+    },
+    "dieline": {
+      "name": "The Dieline",
+      "disciplines": [
+        "packaging",
+        "brand"
+      ],
+      "route": "feed",
+      "search": "https://thedieline.com/?s={qp}&feed=rss2&orderby=relevance",
+      "host": "thedieline.com",
+      "item": "^/[^/]+/?$",
+      "img_hint": "",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "the search page is behind a bot check (403); the site's own WordPress search feed is open (orderby=relevance)"
+    },
+    "bpando": {
+      "name": "BP&O",
+      "disciplines": [
+        "brand",
+        "packaging"
+      ],
+      "route": "feed",
+      "search": "https://bpando.org/?s={qp}&feed=rss2&orderby=relevance",
+      "host": "bpando.org",
+      "item": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+",
+      "img_hint": "",
+      "upscale": [
+        [
+          "-\\d+x\\d+(\\.(jpe?g|png|webp))",
+          "\\1"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "unknown (robots.txt 503)",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "search feed worked, then the host answered 503 'temporarily unavailable' later the same day"
+    },
+    "minimalgallery": {
+      "name": "Minimal Gallery",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "feed",
+      "search": "https://minimal.gallery/?s={qp}&feed=rss2&orderby=relevance",
+      "host": "minimal.gallery",
+      "item": "^/[^/]+/?$",
+      "img_hint": "",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "full-page website screenshots, WordPress search feed",
+      "test_query": "portfolio"
+    },
+    "sketchfab": {
+      "name": "Sketchfab",
+      "disciplines": [
+        "3d"
+      ],
+      "route": "api",
+      "search": "https://api.sketchfab.com/v3/search?type=models&q={qp}&count=24",
+      "host": "sketchfab.com",
+      "item": "^/(3d-models|models)/",
+      "img_hint": "",
+      "upscale": [],
+      "needs_login": false,
+      "robots": "allowed",
+      "status": "works",
+      "checked": "2026-12-10",
+      "note": "keyless public search API; records the model's licence label in the note (downloadable CC models: game-asset-sourcing)",
+      "test_query": "chair"
+    },
+    "pinterest": {
+      "name": "Pinterest",
+      "disciplines": [
+        "poster",
+        "brand",
+        "packaging",
+        "photo",
+        "type",
+        "ui"
+      ],
+      "route": "pinterest",
+      "search": "https://www.pinterest.com/search/pins/?q={q}",
+      "host": "pinterest",
+      "item": "^/pin/(\\d+|[A-Za-z0-9_-]{20,})/?$",
+      "img_hint": "i.pinimg.com",
+      "upscale": [
+        [
+          "i\\.pinimg\\.com/\\d+x/",
+          "i.pinimg.com/736x/"
+        ]
+      ],
+      "needs_login": false,
+      "robots": "disallowed (User-agent: * Disallow: /, also widgets.pinterest.com)",
+      "status": "works",
+      "checked": "2026-12-10",
+      "boards_search": "https://www.pinterest.com/search/boards/?q={q}",
+      "probe_board": "pinterest/official-news",
+      "note": "opt-in only (--site pinterest). Logged-out search gates pins; public boards read via the official widget endpoint (50 pins, with source link and maker attribution) or board RSS (25)",
+      "test_query": "risograph poster"
+    },
+    "mobbin": {
+      "name": "Mobbin",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://mobbin.com/search/apps/ios?q={q}",
+      "needs_login": true,
+      "robots": "",
+      "status": "login",
+      "checked": "2026-12-10",
+      "note": "search 404s logged out, screens need an account; iTunes lookup API (ref_search.py) gives App Store screenshots"
+    },
+    "awwwards": {
+      "name": "Awwwards",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://www.awwwards.com/websites/?text={q}",
+      "needs_login": false,
+      "robots": "",
+      "status": "blocked",
+      "checked": "2026-12-10",
+      "note": "http 403 to headless, every path tried"
+    },
+    "godly": {
+      "name": "Godly (now recent.design)",
+      "disciplines": [
+        "ui",
+        "motion"
+      ],
+      "route": "links",
+      "search": "https://recent.design/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "godly.website redirects to recent.design; the query is ignored (home feed only)"
+    },
+    "landbook": {
+      "name": "Land-book",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://land-book.com/?search={q}",
+      "needs_login": false,
+      "robots": "disallowed for search",
+      "status": "robots",
+      "checked": "2026-12-10",
+      "note": "renders results logged out, but robots.txt disallows the search URL"
+    },
+    "siteinspire": {
+      "name": "SiteInspire",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://www.siteinspire.com/search?query={q}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "search page renders no tiles logged out; the home grid ignores the query"
+    },
+    "lapaninja": {
+      "name": "Lapa Ninja",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://www.lapa.ninja/search/?q={q}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "client-side search, only banners and categories render"
+    },
+    "onepagelove": {
+      "name": "One Page Love",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://onepagelove.com/?s={qp}",
+      "needs_login": false,
+      "robots": "disallowed for search",
+      "status": "robots",
+      "checked": "2026-12-10",
+      "note": "search feed works but robots.txt disallows ?s="
+    },
+    "httpster": {
+      "name": "Httpster",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://httpster.net/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "browse only, no search URL"
+    },
+    "maxibestof": {
+      "name": "Maxibestof",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://maxibestof.one/search?q={q}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "no images render headless"
+    },
+    "hoverstates": {
+      "name": "Hoverstat.es",
+      "disciplines": [
+        "ui",
+        "motion"
+      ],
+      "route": "links",
+      "search": "https://www.hoverstat.es/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "browse only"
+    },
+    "nicelydone": {
+      "name": "Nicelydone",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://nicelydone.club/search?q={q}",
+      "needs_login": true,
+      "robots": "",
+      "status": "login",
+      "checked": "2026-12-10",
+      "note": "search redirects to sign in"
+    },
+    "pageflows": {
+      "name": "Page Flows (and Screenlane)",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://pageflows.com/search/?q={q}",
+      "needs_login": true,
+      "robots": "",
+      "status": "login",
+      "checked": "2026-12-10",
+      "note": "search shows app logos only; flows need an account. screenlane.com redirects here"
+    },
+    "spottedinprod": {
+      "name": "Spotted in Prod",
+      "disciplines": [
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://spottedinprod.com/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "no images render headless, no search"
+    },
+    "worldbranddesign": {
+      "name": "World Brand Design",
+      "disciplines": [
+        "brand",
+        "packaging"
+      ],
+      "route": "links",
+      "search": "https://worldbranddesign.com/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "client-side search; the ?s= page shows the home grid"
+    },
+    "logobook": {
+      "name": "LogoBook",
+      "disciplines": [
+        "brand"
+      ],
+      "route": "links",
+      "search": "https://www.logobook.com/?s={qp}",
+      "needs_login": false,
+      "robots": "",
+      "status": "too small",
+      "checked": "2026-12-10",
+      "note": "search works but logos are ~200 px SVG thumbnails, under the 400 px floor"
+    },
+    "logoarchive": {
+      "name": "Logo Archive",
+      "disciplines": [
+        "brand"
+      ],
+      "route": "links",
+      "search": "https://www.logo-archive.org/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "no images render headless"
+    },
+    "identitydesigned": {
+      "name": "Identity Designed",
+      "disciplines": [
+        "brand"
+      ],
+      "route": "links",
+      "search": "https://identitydesigned.com/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "no search page (404), browse the index"
+    },
+    "typewolf": {
+      "name": "Typewolf",
+      "disciplines": [
+        "type"
+      ],
+      "route": "links",
+      "search": "https://www.typewolf.com/site-of-the-day",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "no search URL; browse site-of-the-day and font pages"
+    },
+    "artofthetitle": {
+      "name": "Art of the Title",
+      "disciplines": [
+        "motion"
+      ],
+      "route": "links",
+      "search": "https://www.artofthetitle.com/",
+      "needs_login": false,
+      "robots": "",
+      "status": "suspect",
+      "checked": "2026-12-10",
+      "note": "search 404s and the RSS feed served unrelated shoe-shop spam on 2026-12-10 (domain may be compromised): open it by hand only"
+    },
+    "motionographer": {
+      "name": "Motionographer",
+      "disciplines": [
+        "motion"
+      ],
+      "route": "links",
+      "search": "https://motionographer.com/?s={qp}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "search page and search feed return nothing"
+    },
+    "vimeo": {
+      "name": "Vimeo",
+      "disciplines": [
+        "motion"
+      ],
+      "route": "links",
+      "search": "https://vimeo.com/search?q={q}",
+      "needs_login": false,
+      "robots": "disallowed for search",
+      "status": "robots",
+      "checked": "2026-12-10",
+      "note": "search renders logged out but robots.txt disallows /search; the API needs a token"
+    },
+    "flickr": {
+      "name": "Flickr",
+      "disciplines": [
+        "photo"
+      ],
+      "route": "links",
+      "search": "https://www.flickr.com/search/?text={q}",
+      "needs_login": false,
+      "robots": "disallowed for feeds",
+      "status": "robots",
+      "checked": "2026-12-10",
+      "note": "CC-licensed Flickr photos come through ref_search.py (Openverse) with licences filled in"
+    },
+    "itsnicethat": {
+      "name": "It's Nice That",
+      "disciplines": [
+        "poster",
+        "brand",
+        "photo"
+      ],
+      "route": "links",
+      "search": "https://www.itsnicethat.com/search?q={q}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "client-side search, only category tiles render"
+    },
+    "abduzeedo": {
+      "name": "Abduzeedo",
+      "disciplines": [
+        "poster",
+        "brand",
+        "ui"
+      ],
+      "route": "links",
+      "search": "https://abduzeedo.com/search?keys={qp}",
+      "needs_login": false,
+      "robots": "",
+      "status": "no results",
+      "checked": "2026-12-10",
+      "note": "no result images render headless"
+    },
+    "muzli": {
+      "name": "Muzli",
+      "disciplines": [
+        "ui",
+        "brand"
+      ],
+      "route": "links",
+      "search": "https://muz.li/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "curated feed, no search"
+    },
+    "cargo": {
+      "name": "Cargo",
+      "disciplines": [
+        "ui",
+        "poster"
+      ],
+      "route": "links",
+      "search": "https://cargo.site/",
+      "needs_login": false,
+      "robots": "",
+      "status": "no search",
+      "checked": "2026-12-10",
+      "note": "no public search"
+    }
+  }
+}

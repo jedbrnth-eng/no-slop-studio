@@ -17,8 +17,10 @@ fixes, refactors and copy edits.
 
 1. **Nothing starts on a blank page.** Real references someone actually looked at and credited come first. Images
    you generate yourself can extend a board (`references/synthetic-refs.md`), but they never replace real refs.
-2. **Commit to a named idea.** Every piece has a one-line concept you can see in the work and a named aesthetic
-   with a twist (`references/aesthetics-atlas.md`). "Clean and modern" is not a direction; it is the median.
+2. **Idea before style.** Every piece has a one-sentence idea you can see in the work and a tension it holds, and
+   it passes the only-us test (a competitor's name doesn't fit) before any palette or face is picked
+   (`references/art-direction.md`). Then a named aesthetic with a twist (`references/aesthetics-atlas.md`). "Clean
+   and modern" is not a direction; it is the median.
 3. **The brand comes from what shipped, not memory.** Read the house file and the brand's live tokens first
    (`references/brand-memory.md`). Stale notes are the most common cause of off-brand work.
 4. **Real type, real assets, real light.** Set words in a real layout engine (`scripts/typeset.py`, HTML/CSS,
@@ -26,7 +28,8 @@ fixes, refactors and copy edits.
    generated stand-ins.
 5. **Scripts and viewed pixels decide, not vibes.** `scripts/studio.py status` must say SHIPPABLE before you show
    anything: brief filled, refs counted, board built, QA gate passed on the current files, crit scored 4+ on
-   images you actually viewed. A model's opinion of its own work is not proof.
+   images you actually viewed. A model's opinion of its own work is not proof: our own poster scored 4s from its
+   maker and 2s from a cross-family reviewer, so M and L work gets an external crit.
 
 ## Start of a session
 
@@ -68,7 +71,11 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 
 1. **Brief (strategist).** Fill `BRIEF.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
    line and 4+ on every crit line; "less AI" = passes `references/anti-slop.md` and the gate). If the ask is a
-   prompt to improve, use `references/prompt-craft.md` and show the improved brief before running it.
+   prompt to improve, use `references/prompt-craft.md` and show the improved brief before running it. Every brand
+   and art job starts with a **competitor teardown**: why the best competitors' design works, the one lesson to
+   steal, the median move to refuse, and the gap nobody holds (`references/competitor-teardown.md`,
+   `scripts/competitors.py` when present; a short block in the brief on S/M, `TEARDOWN.md` on L). Name every
+   language and script the piece will carry, and its native reader (`references/localisation.md`).
 2. **Brand read (brand lead).** House file, brand book, live tokens; note palette, type, motifs, the Retired and
    Taken lists. New brand? Build it with `references/brand-craft.md`. Never put the owner's personal brand on a
    product unless asked.
@@ -77,16 +84,21 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    licence data straight into `refs.json`. `studio.py inspo pull` adds look-only refs from where designers
    actually look (Pinterest, Dribbble, Behance, Are.na, Cosmos, Fonts In Use) through a logged-out headless
    browser; `inspo links` prints search links for login-only sites (Savee, Mobbin) to open in the owner's browser.
-   Look-only refs teach lessons, never pixels, and stay off public boards (`board --public`). Status counts them
-   up to a third of the ref minimum and never as a source family. Scroll past page
-   one: page one of any inspo site is the median.
+   Look-only refs teach lessons, never pixels: write the lesson before closing the tab, never sample tokens from
+   them, transform rather than trace, credit the maker not the reposter, and keep them off public boards
+   (`references/boards.md`, "Look-only inspo"). Status counts them up to a third of the ref minimum and never as a
+   source family. Scroll past page one: page one of any inspo site is the median.
 4. **Board (art director).** `references/boards.md`; `studio.py board jobs/<name>/refs --out jobs/<name>`. A Steal
    group (a named lesson per ref) and an Avoid / median group. Thin board? Make synthetic refs
    (`references/synthetic-refs.md`, `studio.py gen ... --synthetic-ref jobs/<name>/refs`): style frames, material and light studies.
    They are labelled and never count toward the minimum.
-5. **Principles.** 3-6 rules the best refs share: grid, type logic, palette logic, image treatment, motion feel.
-6. **Directions (creative director).** 2-3 named directions in `DIRECTIONS.md`, each a different idea: concept
-   line, aesthetic + twist (`references/aesthetics-atlas.md`), refs it takes from, palette tokens, type pairing with
+5. **Principles and the idea (art director).** 3-6 rules the best refs share: grid, type logic, palette logic,
+   image treatment, motion feel. Then the idea sheet (`references/art-direction.md`): idea line, tension, the world
+   (seven candidates across three material families), the rut and its opposite, signature, where the boldness is
+   spent. Run the five tests (only-us, opposite, name-removed, mirror, first-palette-spent) and write the results.
+6. **Directions (creative director).** 2-3 named directions in `DIRECTIONS.md`, each from a different idea sentence
+   (cover the palettes: if two idea lines say the same thing, merge them): concept line, tension, aesthetic + twist
+   (`references/aesthetics-atlas.md`), refs it takes from, palette tokens, type pairing with
    licence (`references/type-library.md`), image/3D/motion treatment, "beats the best ref because". Palette
    tokens are sampled from Steal refs of the subject's world (`palette.py --image`) and each cites its ref. Never
    the house default: oatmeal field + clay accent + serif and mono micro-caps is Claude's own look and the new
@@ -94,7 +106,12 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 7. **Make (designers, production).** Follow the medium route below. Generated images get shot-list prompts and 3-4
    deliberate variants (`references/prompt-craft.md`, `references/generators.md`), each viewed at a 100% crop.
    Words go on in a real layout engine. Final files go in `out/`. Reels: the brief names the hook as a question
-   (`Q:`), where the payoff answers it (`A: at Xs`) and the send trigger before anything renders. Fonts: OFL files
+   (`Q:`), where the payoff answers it (`A: at Xs`) and the send trigger before anything renders. Music is picked
+   from real niche research (what top creators in the same niche use now, trending charts;
+   `references/music-sourcing.md`, `scripts/music.py` when present), the edit is cut to its measured beat grid, and
+   on organic posts it is licensed by attaching it in-platform when posting (`references/motion-and-reels.md` §6b).
+   Every non-Latin string and every name goes to a native reader before it ships, logged
+   (`references/localisation.md`). Fonts: OFL files
    can ship anywhere; Fontshare (ITF) fonts may be used but never committed to a public repo or handed off.
 8. **QA gate (QA desk).** `studio.py qa jobs/<name>/out --out jobs/<name>/qa [--display 1080x1350] [--tokens ...]`
    routes images to `qa_gate.py` (add `--generated` for generator output, `--ui` for screenshots), video to
@@ -104,8 +121,13 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    `studio.py brand contrast|clash|palette|retired`, and `studio.py match` when matching a mockup. Any FAIL blocks;
    fix and rerun. A report older than the files is stale and does not count.
 9. **Crit (creative director).** Score `references/critique.md` on pixels you viewed (`studio.py sheet` makes
-   contact sheets of image sets and of video frames, so you can see motion). Append rounds to `CRIT.md`: 4+ on
-   every line (a 1 anywhere means rethink the direction, not polish it), at least two rounds on M and L, a Beat-the-ref line every round. Fix the weakest line first.
+   contact sheets of image sets and of video frames, so you can see motion). Give the specificity verdict first,
+   then score with the anchors (what a 2, a 4 and a 5 look like). Append rounds to `CRIT.md`: 4+ on every line
+   (a 1 anywhere means rethink the direction, not polish it), at least two rounds on M and L, a Beat-the-ref line
+   every round. Fix the weakest line first. **M, L and anything public need an external round**: a different model
+   family, the owner, or at least a fresh context that never saw the making, given the brief, the files and the
+   anchors but not your scores. Its scores decide shipping; disagree in writing, never by ignoring it
+   (`references/critique.md`, "The external crit").
 10. **Present (account lead).** Only after `studio.py status` says SHIPPABLE. Lead with the hero image, the concept
     in one line, the refs and principle behind it, what you rejected and why, the scores, QA results and the one
     decision the owner needs to make. 2-3 strong options, not 8 weak ones. Write like a person, no hype words.
@@ -116,12 +138,12 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 
 | Medium | Playbook | Tools | Extra gate |
 |---|---|---|---|
-| Identity, logo, brand system | `brand-craft.md`, `disciplines.md` Identity | `palette.py` (OKLCH tokens), `vectorize.py` (sketch to starting SVG, then redraw), `typeset.py`, `fonts.py` | `logo_check.py` (16 px, one colour, reversed, busy photo), `brand_check.py clash` vs siblings |
+| Identity, logo, brand system | `art-direction.md`, `competitor-teardown.md`, `brand-craft.md`, `disciplines.md` Identity | `palette.py` (OKLCH tokens), `vectorize.py` (sketch to starting SVG, then redraw), `typeset.py`, `fonts.py` | `logo_check.py` (16 px, one colour, reversed, busy photo), `brand_check.py clash` vs siblings |
 | UI, web, app | `ui-craft.md`, `type-library.md` | code in the real framework, `palette.py`, `refmatch.py`, `fonts.py audit` | `qa_gate.py --ui` on screenshots at 360/390/768/1440, every state, WCAG |
-| Poster, cover, thumbnail, social post | `aesthetics-atlas.md`, `type-library.md`, `motion-and-reels.md` (feed specs) | real photo, 3D render or `gen_image.py`, then `typeset.py` | `qa_gate.py --display`, safe zones, frame-0 read |
-| Reel, short video, motion graphics, ad | `motion-and-reels.md`, `sound.md` | code-rendered motion, ffmpeg, AI clips as B-roll | `video_qa.py` (specs, loudness, borders, freezes), `sheet.py` frames |
+| Poster, cover, thumbnail, social post | `art-direction.md`, `aesthetics-atlas.md`, `type-library.md`, `motion-and-reels.md` (feed specs) | real photo, 3D render or `gen_image.py`, then `typeset.py` | `qa_gate.py --display`, safe zones, frame-0 read |
+| Reel, short video, motion graphics, ad | `motion-and-reels.md` (§6b hook, pacing, beat, product scale), `music-sourcing.md`, `sound.md` | code-rendered motion, ffmpeg, AI clips as B-roll | `video_qa.py` (specs, loudness, borders, freezes), `sheet.py` frames |
 | Photo and generated imagery | `generators.md`, `prompt-craft.md` | `gen_image.py` (provenance always) | `qa_gate.py --generated` (fake lettering FAILs), 100% crop, native resolution |
-| 3D hero, mascot, props, scenes | `3d-pipeline.md`, `free-assets.md` | `assets.py`, Meshy community, `meshy.py` (spend-gated), `blender_render.py` | clay pass, face close-up, polycount, real light |
+| 3D hero, mascot, props, scenes | `3d-pipeline.md` (§7b product craft), `free-assets.md` | `assets.py`, Meshy community, `meshy.py` (spend-gated), `blender_render.py` | clay pass, face close-up, polycount, real light |
 | Packaging, print, merch | `print-and-merch.md`, `brand-craft.md` | `mockup.py` (real blank photo, then CC0 photo, then a Blender render), `typeset.py` | `print_check.py` (ppi at size, bleed, ink, gamut, thin lines), `qa_gate.py --sold` (provenance), a physical proof |
 | Illustration, pixel, collage | `aesthetics-atlas.md` | generators as sketch, then redraw or composite | the image gate |
 
@@ -139,7 +161,8 @@ different model family, and the lead reruns the gate and views the contact sheet
 
 ## Hard limits
 
-- Never say you saw a reference you didn't load. Never fake a screenshot, metric, render or client quote.
+- Never say you saw a reference you didn't load. Never fake a screenshot, metric, render or client quote. Never sign
+  off your own non-Latin copy or names: a native reader does.
 - Inspiration can come from anything. Copying pixels, code, fonts or assets needs a licence that allows it: CC0,
   MIT, Apache, OFL, or CC BY with credit. NC, ND, SA, GPL and "editorial" are ideas only. No third-party logos or
   trade dress in anything sold. Use living cultures' visual languages with respect (`aesthetics-atlas.md`).
@@ -153,6 +176,11 @@ different model family, and the lead reruns the gate and views the contact sheet
 
 ## Files
 
+- `references/art-direction.md`: the idea sheet (idea, tension, world, rut, signature), the five tests, naming rules
+- `references/anti-slop.md`: diagnose then treat, the house default, slop tells and pro tells per discipline
+- `references/critique.md`: anchored 1-5 scores, the external crit protocol and its ship rule
+- `references/localisation.md`: native-reader check, transcreation, script-aware type (Thai headroom, line height)
+- `references/competitor-teardown.md`, `references/music-sourcing.md`: the teardown method; niche music research and beat grids
 - `references/companions.md`: which installed skills, plugins and MCP servers to load at each step, with fallbacks
 - `references/aesthetics-atlas.md`: named aesthetics with origins, moves, palettes, fonts, slop versions, real-ref sources
 - `references/brand-craft.md`: building a brand from zero, logo construction, colour and type systems, worked example
@@ -164,7 +192,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/motion-and-reels.md`, `references/sound.md`: social, reels, motion grammar, specs, sound and loudness
 - `references/3d-pipeline.md`, `references/free-assets.md`: Meshy, Blender, look-dev, free licence-clean sources
 - `references/print-and-merch.md`: print processes, colour, files, dielines, apparel placement, mockups, proofing
-- `references/disciplines.md`, `references/anti-slop.md`, `references/critique.md`, `references/studio-scale.md`
+- `references/disciplines.md`, `references/studio-scale.md`
 - `scripts/studio.py`: front door, `init`, `status` (loop checker), `qa` router, and every tool below
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
