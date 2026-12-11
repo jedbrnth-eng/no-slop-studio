@@ -60,8 +60,9 @@ tokens from a look-only ref; here it was a written decision (colours are not cop
 
 ## Status, honestly
 
-- **Outside crit not yet run.** Both crit rounds in `CRIT.md` are self-scored (the outside model was off-limits for
-  this job). The skill's own rule says public work needs an external round; this one still owes it.
+- **Outside crit: not shippable yet.** Round 3 in `CRIT.md` is a cold external crit (Gemini 4 Neon via agy):
+  concept 4, scroll-stop 4, hierarchy/type/colour/originality/fit/reach 3, space 2, craft 2. The banner seam it found
+  is fixed; card centring, one alignment axis on the banner, the missing product hook and the small icon are open.
 - **House-default warning on the card.** The image gate flags the card at 58% bone paper field, the cream-paper look
   models fall back on. Here the bone is the reference print's own paper, sampled, but the warning stands. The banner
   avoids it by being the red frame (banner 1x gate PASS).

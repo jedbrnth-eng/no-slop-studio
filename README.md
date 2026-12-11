@@ -8,8 +8,10 @@ Works with Claude Code, Hermes Agent, Codex and any agent that reads `SKILL.md` 
 
 The card above is the studio's own logo, made by running the skill on itself. The major arcana stop at XXI; this
 is card XXII, a deadpan fool pouring the slop out of the frame. The figure is a generated linocut drawing, reduced
-to five inks, re-printed in code and traced; the type is Young Serif (OFL). Idea, inks, crit log, credits and the
-honest status (outside crit still owed) are in
+to five inks, re-printed in code and traced; the type is Young Serif (OFL). It is not finished: an outside crit
+(Gemini, a different model family, not given our scores) gave it concept 4 and scroll-stop 4 but craft 2 and
+space 2, so by the studio's own rule it is not shippable yet. Its full reply, the fix it led to and what is still
+open are in the [crit log](docs/brand/CRIT.md). Idea, inks and credits are in
 [`docs/brand/`](docs/brand/BRAND.md). The previous snap-gauge identity is archived in
 [`docs/brand/archive/snap-gauge/`](docs/brand/archive/snap-gauge/BRAND.md).
 
@@ -44,7 +46,8 @@ from its own notes.
 <sub>Weak spot: the tag still fails OCR, and a generated tag has no writer behind it.</sub></td>
 <td valign="top"><a href="docs/showcase/styles/psych/"><img src="docs/showcase/styles/psych/cover.jpg" alt="noslop warped into a plum circle on orange, beside the line Loud is fine. Unreadable isn't."></a><br>
 <b>Liquid 60s.</b> "Loud is fine. Unreadable isn't": the warped mark never appears without the name in plain type.<br>
-<sub>Weak spot: the mark fails OCR and is a purple blob at 16 px.</sub></td>
+<sub>Weak spot: the mark fails OCR and is a purple blob at 16 px, by design, so every small size is the name in
+plain type. The laptop shot still scores borderline generic (0.55) because the flat orange page fills the screen.</sub></td>
 </tr>
 <tr>
 <td valign="top"><a href="docs/showcase/styles/pixel/"><img src="docs/showcase/styles/pixel/cover.jpg" alt="noslop in hand-placed black pixels on white: Every pixel placed on purpose."></a><br>
@@ -55,26 +58,33 @@ from its own notes.
 <sub>Weak spot: big black grotesk on pale paper is close to the type-poster median.</sub></td>
 </tr>
 <tr>
-<td valign="top"><a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/cover.jpg" alt="Red noslop masthead with a pencil for the l, a blue and white robot holding a red pencil"></a><br>
+<td valign="top"><a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/cover.jpg" alt="Red noslop masthead with a pencil for the l, a small brass diving-helmet robot holding a long red pencil like a sword"></a><br>
 <b>Newtype, 1993.</b> A 90s anime magazine where every frame is sent back in red pencil until it's right.<br>
-<sub>Weak spot: the robot is generated then traced, and it sits too close to Gundam; it would need redrawing before
-any public use. The Japanese copy is OCR-checked only, not checked by a native reader.
-<a href="docs/showcase/styles/newtype/identity.jpg">Logo sheet</a>.</sub></td>
+<sub>Weak spot: the diver is a Nano Banana 3 cel, posterized and traced in code, not a hand-painted cel; its
+helmet bands are flatter than a 1993 airbrushed cover. The Japanese copy is OCR-checked only, not checked by a
+native reader.</sub></td>
 <td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover.jpg" alt="Collage on teal: a glass eye bead, a marble head cut-out and typed strips reading Wards off the average."></a><br>
-<b>Collage.</b> "Wards off the average": every scrap a CC0 museum object, no generated pixels.<br>
+<b>Collage.</b> "Wards off the average": every scrap a CC0 museum object, no generated pixels on the page.<br>
 <sub>Weak spot: the emblem reads as a bullseye at 16 px and the head cut-out is soft at 100%.
 <a href="docs/showcase/styles/collage/identity.jpg">Logo sheet</a> · <a href="docs/brand/alt-collage/README.md">runner-up identity</a>.</sub></td>
 </tr>
 </table>
 
-Across all eight, the device shots (stock laptop top-down, white-sweep phone) are the weakest frames. The tarot
+Every laptop shot in the device slides is now a Nano Banana 3 scene with the real Chromium render composited onto
+its blank screen (tag shows the page flat, beside an NB3 street phone). The hand-held phones for pixel, proof, psych
+and newtype are still CC0 stock, the weakest frames left. The tarot
 card's own logo sheet is [`docs/brand/presentation.jpg`](docs/brand/presentation.jpg).
 
-## Six jobs, start to finish
+## Five jobs, start to finish
 
 Every piece below is a fictional brand made by an agent running this skill. Each folder in
 [`docs/showcase/`](docs/showcase) holds the brief, refs with lessons, the board, the directions, the crit log, the
 QA report, provenance, credits and the source files, so you can check every claim here.
+
+A note on status. These jobs passed `studio.py status` when they were made. Since then the studio made an outside
+crit (a different model family) mandatory for public work, and caps its own score at the outside score + 1. By that
+rule SAMCHAN is not shippable (the outside crit scored type, craft and originality 2), and HOTLINE, OO NOI, MOONSLOPE and SAOFON are
+waiting for their outside crit. The results below say which.
 
 ### SAMCHAN · สามชั้น, launch poster (and the version we threw away)
 
@@ -83,7 +93,7 @@ QA report, provenance, credits and the source files, so you can check every clai
 <td><img src="docs/showcase/samchan/v1-poster.jpg" width="380" alt="SAMCHAN v1 poster: cream paper field, rust serif numeral, mono captions"></td>
 <td><img src="docs/showcase/samchan/poster.jpg" width="380" alt="SAMCHAN v3 poster: pink tiffin on a yellow and green set painted like a Bangkok taxi"></td>
 </tr>
-<tr><td>v1, retired</td><td>v3, shipped</td></tr>
+<tr><td>v1, retired</td><td>v3, final</td></tr>
 </table>
 
 - **Medium:** 4:5 social poster with a 3D product hero (Blender Cycles, procedural), type set in HTML/CSS.
@@ -92,7 +102,8 @@ QA report, provenance, credits and the source files, so you can check every clai
 - **Aesthetic:** atlas 38, Thai street signage.
 - **Palette:** livery yellow and green sampled from ref 41 (*Thai Taxi*, Peter Zoon, CC BY 2.0), taxi pink from
   ref 40 (*Pink Taxi*, same photographer), cobalt and gold from ref 43 (a benjarong bowl, CC BY 4.0).
-- **Result:** `studio.py status` SHIPPABLE, image gate PASS with 0 warnings, house-default 0%.
+- **Result:** image gate PASS with 0 warnings, house-default 0%. Not shippable by the current rule: with our own
+  scores capped at the outside crit + 1, type, craft and originality sit at 3.
 - **Second opinion, unedited:** a different model family (Gemini) critiqued the final poster three times and never
   scored it above 2.7 on average (craft and originality stuck at 2). Its standing asks were real photography and an
   opened tier full of crispy pork. Our own crit said 4. Both are in CRIT.md, and that gap is why the skill now
@@ -120,7 +131,8 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Palette:** tarp colours from the Ratchada train-market aerials (refs 10 and 11, aotaro, CC BY 2.0), the warm
   near-black field from the shadow side of refs 05 and 20 (Yaowarat at night, Ninara, CC BY 2.0; a late-night
   skewer grill, PattayaPatrol, CC BY-SA 4.0), sign gold from Yaowarat (ref 04, CC0).
-- **Result:** SHIPPABLE; image gate 0 FAIL (WARNs are OCR finding the real typeset text, banding, and an upscale
+- **Result:** passed `status` when made; no outside crit yet, so not shippable by the current rule until one is
+  logged. Image gate 0 FAIL (WARNs are OCR finding the real typeset text, banding, and an upscale
   estimate the gate itself marks unreliable on UI screenshots); crit round 2 scored 4 or 5 on every line. The Thai
   copy still needs a native reader, and the brief says so. Refs come from four licensed families: Openverse,
   Wikimedia Commons, The Met and the Cleveland Museum of Art ([board](docs/showcase/hotline/board.jpg)).
@@ -138,7 +150,8 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Palette:** tarp blue, tarp white, grease and oil-drum green all sampled from ref 10 (*Pile of rusty used car
   parts*, Mussi Katz, CC0); hoist yellow from ref 51 (a chain and wire-rope shop, same photographer, CC0). Rust was
   sampled too and rejected, because it is the whole district's background and the AI house accent.
-- **Result:** SHIPPABLE; `logo_check` at 16 px and one colour, `print_check` for embroidery and CMYK bleed; image
+- **Result:** passed `status` when made; no outside crit yet. `logo_check` at 16 px and one colour, `print_check`
+  for embroidery and CMYK bleed; image
   gate 0 FAIL; crit round 2 scored 4 or 5 on every line. Tarp blue was darkened one step after `brand_check` measured
   4.40:1 for white-on-tarp text (now 4.66:1).
 
@@ -153,7 +166,8 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Aesthetic:** atlas 15 (Cartographic) with atlas 18 (Risograph) inks.
 - **Palette:** terrace-night ground and young-rice green from ref 51 (*Rice terrace at Ban Mae Klang Luang*,
   Voranat Rajchatan, CC BY-SA 4.0); ripe-cherry red from ref 03 (coffee cherries, public domain).
-- **Result:** SHIPPABLE; `print_check` PASS on both PDFs, the front TIFF and the tote films; the back TIFF WARNs on
+- **Result:** passed `status` when made; no outside crit yet. `print_check` PASS on both PDFs, the front TIFF and
+  the tote films; the back TIFF WARNs on
   100K overprint type, explained in the report; image gate 0 FAIL. Crit round 3 scored 4 or 5 on every line.
 
 ### SAOFON · เสาฝน, landing page for a DIY rain post
@@ -169,32 +183,10 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 - **Aesthetic:** atlas 13 (Technical spec sheet) for structure, atlas 10 (Rams industrial) for the one-accent rule.
 - **Palette:** zinc paper from ref 76 (galvanised nuts, John Loo, CC BY 2.0); ink and pipe blue from ref 66
   (*PVC Pipe*, Pam_Broviak, CC BY-SA 2.0).
-- **Result:** SHIPPABLE; image gate 0 FAIL on all four widths and the hero; crit round 2 scored 4 or 5 on every
+- **Result:** passed `status` when made; no outside crit yet. Image gate 0 FAIL on all four widths and the hero;
+  crit round 2 scored 4 or 5 on every
   line. That round caught a stray rule on every parts-list row (a CSS class collision) and a soft hero that the
   upscale check had failed at 2.2x. Live page source: [`site/index.html`](docs/showcase/slabcast/site/index.html).
-
-### SOUR SOI, a 14-second reel for a tamarind soda
-
-<a href="docs/showcase/tidewell/reel.mp4"><img src="docs/showcase/tidewell/preview.gif" width="360" alt="SOUR SOI reel, 6 s preview: a cut-paper tamarind pod strains, bursts on the beat at 2 s and reveals the can"></a>
-
-<img src="docs/showcase/tidewell/hero.jpg" width="800" alt="SOUR SOI reel: hook, burst and payoff frames">
-
-[Watch the reel (MP4, 14 s, 1080 × 1920, sound on)](docs/showcase/tidewell/reel.mp4)
-
-- **Medium:** vertical reel, Blender 5.2 EEVEE (procedural pod, leaves and can, the HTML label UV-wrapped), type
-  frames rendered in Playwright, CC0 Freesound music and effects mixed in numpy and ffmpeg.
-- **Idea:** a stubborn cut-paper tamarind pod won't open, bursts on the drop, and the can is the seed inside.
-- **Aesthetic:** atlas 46, Paper-cut and collage, on a Thai-market surface.
-- **Palette:** rose field from ref 25 (Polish *wycinanki* paper cuts, 1924, public domain); pod cinnamon and pulp
-  brown from ref 09 (*Tamarind fruits*, Ivar Leidus, CC BY-SA 4.0); can maroon and sugar from ref 44 (tamarind
-  candies, debbietingzon, CC BY 2.0).
-- **Result:** `video_qa --target reels` PASS 11/11: 1080 × 1920, 30 fps, 14.0 s, -14.1 LUFS, true peak -3.0 dBTP,
-  4.4 MB, seamless loop. v5 re-cut it to the loop's measured beat grid so the burst lands at 2.0 s (it was 6.0 s); the
-  same scripts cut an owner draft to a Thai chart song's grid, which stays off the repo because the song is
-  copyrighted. The outside crit (Gemini, five rounds) still scores it 2.4 to 2.6: concept 4, craft, hook, pacing and
-  type 2. By the studio's own ship rule that means `studio.py status` says **not shippable** (crit), and this
-  showcase says so rather than hide it. Next pass: stop-motion craft and a shorter cut. Build steps are in
-  [`README.md`](docs/showcase/tidewell/README.md) in that folder.
 
 ## How it works
 
@@ -245,7 +237,7 @@ What `status` checks, per step:
 | crit | at least two rounds on M and L, every line 4 or more, a "Beat-the-ref" line in every round |
 | provenance | `provenance.json` ledgers have entries when there are files in `make/` (WARN if empty); `qa --sold` is the hard check |
 
-Here is the HOTLINE status after the last refs went in:
+Here is the HOTLINE status after the last refs went in, when it was made:
 
 ```
 PASS  1 brief       filled
@@ -262,9 +254,11 @@ SHIPPABLE: all loop steps pass. Present it (SKILL.md step 10).
 One step earlier it said `FAIL 3 refs: 2/3 source families`. Everything came from Openverse and Wikimedia Commons,
 so the agent went to The Met and the Cleveland Museum of Art and came back with a Hiroshige print of Osaka night
 stalls (each stall's name is written on its own lantern) and a La Tour painting lit by one lantern in a warm
-brown-black room. Both lessons went into the board.
+brown-black room. Both lessons went into the [board](docs/showcase/hotline/board.jpg) (every ref with its lesson
+and licence; open it full size, the captions are too small to read inline).
 
-<img src="docs/showcase/hotline/board.jpg" width="560" alt="HOTLINE public reference board: night-market photos and museum images, each with a lesson">
+That run predates the outside-crit rule. Under today's rule the crit step reads `FAIL 9 crit: no external round`
+until a reviewer from another model family scores it.
 
 ## Where it looks for references
 
@@ -375,7 +369,8 @@ font audit, print PDFs and TIFFs to `print_check` when the job has a print size.
   sound, 3D, print and the crit bar.
 - `scripts/`: every tool above. `studio.py` is the front door; each script declares its own dependencies, so
   `uv run` needs no setup.
-- `docs/showcase/`: the six jobs above with their full paper trail.
+- `docs/showcase/`: the five jobs above with their full paper trail, plus SOUR SOI (`tidewell/`), a 14-second reel
+  that the outside crit scored 2.4 to 2.6 (craft, hook, pacing and type 2). It is not shippable, so it is not shown here.
 
 ## Install
 

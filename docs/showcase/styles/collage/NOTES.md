@@ -44,3 +44,10 @@
 ## NB3 device shot (2026-12-11, round 5b)
 - device_phone.jpg is now an NB3 hand-held phone over teal felt with museum postcards, notch restored over the page; deck slide 6 re-shot. slop 0.63 -> 0.47 (verdict now 'generic' under the poster discipline). device_laptop.jpg (CC0 overhead MacBook, 0.80) not replaced; slide 6 0.55 -> 0.56. Note the page footer says 'No generated pixels': true of the page, not of this device scene.
 - Old CC0 shots, slides and slop json backed up in `work/_pre_nb3_backup/`. Scene provenance: `../_nb3/provenance.md`.
+
+## NB3 laptop (2026-12-11, round 5c)
+- device_laptop.jpg is now an NB3 laptop on the same teal felt with museum postcards and eye beads (Gemini.app,
+  "Real 50mm photo, an open silver laptop centered on a dark teal felt cloth...", sha256
+  e6b124d9a244eb9afa90d0fcbbd5a33fe17640a507bc2c50e1e188f562bf9384), the real desktop render composited onto the
+  blank screen with `_lib5/nb3_devices.py collage_laptop`. The CC0 top-down laptop is backed up in
+  `work/_pre_nb3_backup/device_laptop_cc0.jpg`. slop_score not re-run (machine load).
