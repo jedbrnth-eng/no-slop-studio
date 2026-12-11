@@ -23,7 +23,8 @@ One line per brand: name · signature hex · fonts · motif · where the source 
 
 ## Tools and routes
 (Run `uv run scripts/studio.py doctor` and paste the routes summary here; rerun when you add a key or tool.)
-- Image models you have, their quotas and costs:
+- image_generator: <your preferred image generator for final brand imagery, e.g. agy (Nano Banana via a Google AI subscription), gemini, openai, nvidia; a job's job.json can override it>
+- Image models you have, their quotas and costs (list every route, including a subscription app you drive by hand):
 - Local libraries to use before downloading anything (fonts with licence files, SFX, music, 3D asset inbox):
 - 3D: Meshy plan and credit budget, whether the Meshy MCP server is wired, Blender version:
 - Spend ceiling per job without asking:

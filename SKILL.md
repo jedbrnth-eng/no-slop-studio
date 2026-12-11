@@ -23,9 +23,15 @@ fixes, refactors and copy edits.
    and modern" is not a direction; it is the median.
 3. **The brand comes from what shipped, not memory.** Read the house file and the brand's live tokens first
    (`references/brand-memory.md`). Stale notes are the most common cause of off-brand work.
-4. **Real type, real assets, real light.** Set words in a real layout engine (`scripts/typeset.py`, HTML/CSS,
-   the app), never inside a generated image. Prefer real photos, licence-clean free assets and properly lit 3D to
-   generated stand-ins.
+4. **Real type, real assets, real light, the right tool per file.** Final raster brand imagery (logo
+   presentations, banners, posters, product shots) defaults to the user's preferred image generator: read
+   `image_generator` from the job's `job.json` or the house file, else ask once (fallback: Nano Banana 3 / Pro via
+   the `agy` subscription or the Gemini API, then GPT Image, then free FLUX; `references/generators.md` §0). SVG and
+   code make the vector masters, icons that must scale, UI, mockups and exact type. The method that works best:
+   generate the scene or illustration with no text or logo, then composite the real vector mark and set copy in
+   real OFL type in HTML. Generated lettering is allowed when OCR and a 100% crop read it letter for letter (then
+   vectorize it or keep a typeset master); misspelled or garbled lettering never ships. Prefer real photos, licence-clean free
+   assets and properly lit 3D to generated stand-ins of real products, places or people.
 5. **Scripts and viewed pixels decide, not vibes.** `scripts/studio.py status` must say SHIPPABLE before you show
    anything: brief filled, refs counted, board built, QA gate passed on the current files, crit scored 4+ on
    images you actually viewed. A model's opinion of its own work is not proof: our own poster scored 4s from its
@@ -40,7 +46,10 @@ fixes, refactors and copy edits.
 2. **Know your tools.** `uv run scripts/studio.py doctor` lists which keys are present (never their values), which
    CLIs exist (Blender, ffmpeg, tesseract), which companion skills and MCP servers are installed, and the routes
    that follow (e.g. "image: gemini | 3D gen: none, use community + Blender"). Plan around what is really there.
-3. **Load companions by need** (`references/companions.md`): specialist skills (impeccable, social-reel-production,
+3. **Mind the machine.** One local GPU job (local image model, Blender, encode) and one headless browser at a time;
+   check `uptime` before heavy steps and wait while the load is high; push after each milestone. A frozen laptop
+   loses everyone's unpushed work (`references/studio-scale.md`, "Machine load").
+4. **Load companions by need** (`references/companions.md`): specialist skills (impeccable, social-reel-production,
    game-asset-sourcing, blender-*, real-sound...) do the HOW; this skill keeps the WHAT, WHY and the bar.
 
 All scripts run with `uv run scripts/<name>.py` (dependencies are declared inline), or through the front door
@@ -69,7 +78,15 @@ checker treats any left as unfinished. Print jobs add `--print-size 105x148mm --
 `qa` can preflight PDFs and TIFFs. `studio.py status jobs/<name>` names the next missing step at any time. It
 wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEARDOWN.md`) for L.
 
-1. **Brief (strategist).** Fill `BRIEF.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
+0. **Niche research (strategist + researcher), every job.** Expand the owner's one line into a real brief,
+   research the niche (audience, competitors, category codes and clichés), and find the highest-quality, most
+   renowned work in it (D&AD, ADC, TDC, Cannes Lions, Brand New, Communication Arts, Awwwards, named studios; for
+   reels and scripts the most-praised pieces), each linked with one line on why it is good. Use it for the idea,
+   the script and copy, and the prompt design, not only the look. Write `RESEARCH.md` from `templates/RESEARCH.md`
+   with the sections `## Best work` (>= 8 works from >= 3 domains; >= 3 on S/XS), `## Insights` and
+   `## How this brief uses it`. Why: starting from the one-line ask gives the median result; this is what a human
+   studio does first. Cost: 15-30 min (`references/niche-research.md`).
+1. **Brief (strategist).** Fill `BRIEF.md` from the expanded brief in `RESEARCH.md`. Turn vague asks into checks ("insane" = beats the best ref on a named
    line and 4+ on every crit line; "less AI" = passes `references/anti-slop.md` and the gate). If the ask is a
    prompt to improve, use `references/prompt-craft.md` and show the improved brief before running it. Every brand
    and art job starts with a **competitor teardown**: why the best competitors' design works, the one lesson to
@@ -87,7 +104,10 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    Look-only refs teach lessons, never pixels: write the lesson before closing the tab, never sample tokens from
    them, transform rather than trace, credit the maker not the reposter, and keep them off public boards
    (`references/boards.md`, "Look-only inspo"). Status counts them up to a third of the ref minimum and never as a
-   source family. Scroll past page one: page one of any inspo site is the median.
+   source family. Scroll past page one: page one of any inspo site is the median. For logos, study 10+ real
+   logofolios at full size and write the move each one makes (`references/human-craft.md` §7) before sketching.
+   When the owner sends a reference to work from, learn its method, not its pixels
+   (`references/style-from-reference.md`).
 4. **Board (art director).** `references/boards.md`; `studio.py board jobs/<name>/refs --out jobs/<name>`. A Steal
    group (a named lesson per ref) and an Avoid / median group. Thin board? Make synthetic refs
    (`references/synthetic-refs.md`, `studio.py gen ... --synthetic-ref jobs/<name>/refs`): style frames, material and light studies.
@@ -103,9 +123,15 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    tokens are sampled from Steal refs of the subject's world (`palette.py --image`) and each cites its ref. Never
    the house default: oatmeal field + clay accent + serif and mono micro-caps is Claude's own look and the new
    AI median (`anti-slop.md`, "The house default"). Run `references/anti-slop.md` on the directions first.
+   **Brand and logo work: range first.** Before refining, show 8-12 distinct style worlds, each committed fully, on
+   one card template; the owner picks from range, not from variants of one idea. Then refine the chosen world into
+   the 2-3 directions (`references/presentation.md` §1; skip on S jobs or inside a live system).
 7. **Make (designers, production).** Follow the medium route below. Generated images get shot-list prompts and 3-4
-   deliberate variants (`references/prompt-craft.md`, `references/generators.md`), each viewed at a 100% crop.
-   Words go on in a real layout engine. Final files go in `out/`. Reels: the brief names the hook as a question
+   deliberate variants (`references/prompt-craft.md`, `references/generators.md`), each viewed at a 100% crop,
+   made with the user's preferred generator as blank scenes, with the real vector mark composited on afterwards.
+   Words go on in a real layout engine, or in the generator when it spells them right (OCR-checked; the typeset
+   master stays the source of truth). Banners, slides and pages must read at 880 and 440 px wide, with one dominant
+   element (`references/presentation.md` §3). Final files go in `out/`. Reels: the brief names the hook as a question
    (`Q:`), where the payoff answers it (`A: at Xs`) and the send trigger before anything renders. Music is picked
    from real niche research (what top creators in the same niche use now, trending charts;
    `references/music-sourcing.md`, `scripts/music.py` when present), the edit is cut to its measured beat grid, and
@@ -131,6 +157,10 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 10. **Present (account lead).** Only after `studio.py status` says SHIPPABLE. Lead with the hero image, the concept
     in one line, the refs and principle behind it, what you rejected and why, the scores, QA results and the one
     decision the owner needs to make. 2-3 strong options, not 8 weak ones. Write like a person, no hype words.
+    Brand and logo work is presented as a designed folio, not a dump of mockups: one card template, the mark at
+    22-33% width, legible captions in fixed corners, one application photo per card (blank generated scene plus the
+    composited real vector, light varied per scene), and the `references/human-craft.md` checklist run first. A
+    chosen world gets a landing page (1440 and 390) and an 8-slide deck (`references/presentation.md` §2, §4).
 11. **Learn.** After the owner reacts, append to the house file's taste log: date, the work, their exact words, the
     reason. Retire killed tokens everywhere they appear. This log is how the studio gets better.
 
@@ -138,7 +168,7 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 
 | Medium | Playbook | Tools | Extra gate |
 |---|---|---|---|
-| Identity, logo, brand system | `art-direction.md`, `competitor-teardown.md`, `brand-craft.md`, `disciplines.md` Identity | `palette.py` (OKLCH tokens), `vectorize.py` (sketch to starting SVG, then redraw), `typeset.py`, `fonts.py` | `logo_check.py` (16 px, one colour, reversed, busy photo), `brand_check.py clash` vs siblings |
+| Identity, logo, brand system | `art-direction.md`, `competitor-teardown.md`, `brand-craft.md`, `human-craft.md`, `disciplines.md` Identity | `palette.py` (OKLCH tokens), `vectorize.py` (sketch to starting SVG, then redraw), `typeset.py`, `fonts.py`; hand-coded SVG master + mockups, then the user's generator for blank application scenes with the real vector composited (`presentation.md` §2) | `logo_check.py` (16 px, one colour, reversed, busy photo), `brand_check.py clash` vs siblings |
 | UI, web, app | `ui-craft.md`, `type-library.md` | code in the real framework, `palette.py`, `refmatch.py`, `fonts.py audit` | `qa_gate.py --ui` on screenshots at 360/390/768/1440, every state, WCAG |
 | Poster, cover, thumbnail, social post | `art-direction.md`, `aesthetics-atlas.md`, `type-library.md`, `motion-and-reels.md` (feed specs) | real photo, 3D render or `gen_image.py`, then `typeset.py` | `qa_gate.py --display`, safe zones, frame-0 read |
 | Reel, short video, motion graphics, ad | `motion-and-reels.md` (§6b hook, pacing, beat, product scale), `music-sourcing.md`, `sound.md` | code-rendered motion, ffmpeg, AI clips as B-roll | `video_qa.py` (specs, loudness, borders, freezes), `sheet.py` frames |
@@ -184,6 +214,10 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/companions.md`: which installed skills, plugins and MCP servers to load at each step, with fallbacks
 - `references/aesthetics-atlas.md`: named aesthetics with origins, moves, palettes, fonts, slop versions, real-ref sources
 - `references/brand-craft.md`: building a brand from zero, logo construction, colour and type systems, worked example
+- `references/niche-research.md`: step 0, expand the ask, research the niche, the renowned best work, RESEARCH.md sections
+- `references/presentation.md`: range first, the logofolio card recipe, readable at 880/440 px, landing page + deck per style
+- `references/style-from-reference.md`: working from an owner's reference: method not pixels, side-by-side internal only, sacred imagery
+- `references/human-craft.md`: why a logofolio or case study reads as a talented human team; 30 checkable tells, the presentation recipe, the originality method and a pre-show checklist
 - `references/brand-memory.md`: house file, brand books, live-token derivation, retiring tokens, clash check
 - `references/reference-hunt.md`, `references/boards.md`: research, scoring, credit, licence, boards
 - `references/synthetic-refs.md`: making your own references with image models, labelled and never final
@@ -197,4 +231,4 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
   `video_qa`, `brand_check`, `refmatch`
-- `templates/`: brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`
+- `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`

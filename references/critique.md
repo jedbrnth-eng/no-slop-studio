@@ -38,9 +38,12 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
    - 2: describes a style or layout ("bold editorial poster"); passes the swap test for a competitor.
    - 4: the idea line from `art-direction.md` is visible in one named element; fails the swap test.
    - 5: the idea is the first thing a stranger would describe, and it holds a tension ("A but B").
-2. **Hierarchy:** the eye lands where it should within 1 second; one primary action.
-   - 2: three or more elements of similar weight; the squint test shows a parking lot.
-   - 4: one dominant element, a clear second and third read; one primary action.
+2. **Hierarchy:** the eye lands where it should within 1 second; one primary action; it reads at the size people
+   see it.
+   - 2: three or more elements of similar weight; the squint test shows a parking lot; the headline or captions
+     can't be read when the file is shown 880 or 440 px wide.
+   - 4: one dominant element, a clear second and third read; one primary action; headline, secondary line and
+     captions all readable at 880 and 440 wide (`presentation.md` §3 minimums).
    - 5: the reading order is designed into the composition (scale jump, crop, direction) and works at thumbnail size.
 3. **Type:** deliberate face(s), a real scale, measure and leading, real kerning, set in a real layout engine.
    - 2: default or saturated face as the voice with no reason (Inter, Poppins, Kanit Black by reflex); one weight;
@@ -63,8 +66,10 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
    - 5: a detail nobody asked for that a specialist would notice (ink traps, an edge highlight, a hit on the
      landing frame).
 7. **Originality:** the beat-the-ref line names what is better than the best *real* reference.
-   - 2: you could swap in the best ref and lose nothing; or it's a known calibration look.
-   - 4: better than the best ref on one named line, and the mirror test passes.
+   - 2: you could swap in the best ref and lose nothing; or it's a known calibration look; or a logo/brand first
+     round showed variants of one idea instead of range.
+   - 4: better than the best ref on one named line, and the mirror test passes; on a brand or logo first round,
+     8-12 distinct style worlds were shown on one card template before refining (`presentation.md` §1).
    - 5: better than the best ref on a line that matters to the idea, and still clearly this brand.
 8. **Fit:** the brand book, the taste log, the owner's culture, the native reader's notes.
    - 2: off-brand tokens, a retired look, or copy a native reader would flag.
@@ -79,12 +84,22 @@ board. Most competent work is 3. Give a 5 only when you can name the thing that 
     - 4: frame 0 is the strongest moving picture, the hook reads in under 1 s, the send trigger has a timestamp.
     - 5: the hook question is one a cold viewer would actually ask, the payoff answers it, and the loop seam passes.
     No rage-bait or fake claims at any score.
+11. **Benchmark:** the work set beside the researched best in `RESEARCH.md` ("Best work"), at the same size.
+    - 2: no `RESEARCH.md`, or the best work listed is page-one inspo rather than renowned work; or beside the best
+      it reads as the category median.
+    - 4: it holds up beside the 2-3 strongest listed works on the lines that matter to the brief, and at least one
+      "Insights" line is visibly used (name it).
+    - 5: a juror who knows the listed winners would put it in the same room, and it does one thing none of them do.
+    Score against what the best really did, not against your memory of them: reopen the links first. Why: without
+    a named benchmark every score drifts toward "good for AI" (`niche-research.md`).
 
 ### Discipline checks for the craft line
 
 - **UI:** every state seen; 360/390/768/1440; contrast in both modes; keyboard path (`ui-craft.md` §14).
 - **Brand:** 16 px, one colour, reversed, busy photo, physical use (`brand-craft.md` §5).
 - **Poster and packaging:** three reading distances; the phone-size thumbnail test; bleed and safe zones.
+- **Banners, slides, landing pages:** downscale to 880 and 440 wide and read every line; headline >= 64 px,
+  secondary >= 26 px, captions >= 18 px on a 1280-wide canvas (`presentation.md` §3).
 - **Motion:** a 1 fps sheet for rhythm, 8 fps for any AI clip, frame 0 at full size, loop seam tile, LUFS.
 - **3D:** clay render (form), then lit render (material and light), then a 100% crop of every face, hand, label and
   bevel. Plastic CG, floating objects with no contact shadow, sharp edges and default grey studio light score 2.
@@ -110,6 +125,7 @@ blunt scores and the three worst problems with locations.
 You are a strict senior art director in <market> reviewing work for <audience>. You did not make it.
 Brief: <one line>. Refs it must beat: <2 files>. Files: <list>.
 Score 1-5 on: concept, hierarchy, type, colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social),
+benchmark (against the refs it must beat),
 using these anchors: <paste the anchors>. A 4 means you would ship it unchanged.
 Then: the three worst problems, each with where it is and the fix. Then: would a native <language> reader
 flag anything? No praise.
@@ -135,7 +151,7 @@ Specificity: authored for this brand (the livery split only makes sense for Bang
 Slop count: 1 (eyebrow label above the price)
 Weakest: type (3) - headline tracking too loose at 9:16, crowds the safe zone
 Fix: -2% tracking, move to row 2 of the grid
-Scores: concept 4 · hierarchy 5 · type 3 · colour 4 · space 4 · craft 3 · originality 4 · fit 5 · scroll-stop 4 · reach n/a
+Scores: concept 4 · hierarchy 5 · type 3 · colour 4 · space 4 · craft 3 · originality 4 · fit 5 · scroll-stop 4 · reach n/a · benchmark 4
 Beat-the-ref: better than ref 07 at palette restraint; still worse at type texture
 QA gate: PASS (or the FAIL lines)
 ```
@@ -150,6 +166,9 @@ QA gate: PASS (or the FAIL lines)
 - Run at least two make-crit-fix rounds on M and L work, one of them external.
 - Before passing on a worker's claims, check them: open the files they name and rerun the gate yourself.
 - A score with no named reason is not a score. Every 2 names the element; every 5 names why a designer would save it.
+- Once an outside crit exists, your own score on any line is capped at the external score plus one. Why: the
+  maker's eye agrees with itself (above). And never call a piece shipped, done or final while the gate fails on it;
+  say "draft, gate fails on X". The trade-off is a less flattering report; the owner trusts the next one.
 
 ## Sources
 
