@@ -676,10 +676,19 @@ def write_report(path, a, checks, info, out_dir):
     verdict = "FAIL" if fails else ("WARN" if warns else "PASS")
     rep = {"file": os.path.abspath(path), "process": a.process, "size": a.size, "bleed_mm": a.bleed,
            "min_ppi": a.min_ppi, "verdict": verdict, "checks": checks, "info": info}
-    os.makedirs(out_dir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(path))[0]
-    jp = os.path.join(out_dir, f"print_check_{stem}.json")
-    mp = os.path.join(out_dir, f"print_check_{stem}.md")
+    if out_dir.lower().endswith(".json"):
+        # --out names the report file itself: JSON there, the .md beside it.
+        jp = out_dir
+        mp = os.path.splitext(out_dir)[0] + ".md"
+        out_dir = os.path.dirname(os.path.abspath(out_dir))
+    else:
+        if os.path.exists(out_dir) and not os.path.isdir(out_dir):
+            # --out names an existing non-report file: never clobber it, write next to it.
+            out_dir = os.path.dirname(os.path.abspath(out_dir))
+        jp = os.path.join(out_dir, f"print_check_{stem}.json")
+        mp = os.path.join(out_dir, f"print_check_{stem}.md")
+    os.makedirs(out_dir, exist_ok=True)
     with open(jp, "w") as f:
         json.dump(rep, f, indent=2, default=str)
     lines = [f"# Print check: {os.path.basename(path)}", "",

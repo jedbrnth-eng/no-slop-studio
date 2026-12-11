@@ -237,3 +237,21 @@ def test_rich_black_field_with_light_knockouts_is_not_detail(tmp_path):
     im.save(f, dpi=(ppi, ppi))
     _, c, _ = run([f, "--size", "60x40mm", "--bleed", "3"], tmp_path)
     assert c["black"]["status"] == "PASS", c["black"]
+
+
+def test_out_pointing_at_existing_file_does_not_crash(tmp_path):
+    """--out naming a file (e.g. an earlier report) writes the report there instead of crashing."""
+    f = art(str(tmp_path / "good.png"), 105, 148, 3)
+    target = tmp_path / "report.json"
+    target.write_text("old")
+    code = pc.main([f, "--size", "105x148 mm", "--out", str(target)])
+    assert code == 0
+    rep = json.load(open(target))
+    assert rep["verdict"] in ("PASS", "WARN")
+    assert os.path.exists(tmp_path / "report.md")
+    # a non-.json file path: report lands beside it, the file is not clobbered into a folder
+    other = tmp_path / "notes.txt"
+    other.write_text("keep")
+    assert pc.main([f, "--size", "105x148 mm", "--out", str(other)]) == 0
+    assert other.read_text() == "keep"
+    assert os.path.exists(tmp_path / "print_check_good.json")
