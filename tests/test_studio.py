@@ -567,3 +567,9 @@ def test_qa_runs_readability_on_banners_and_slides_only(tmp_path, monkeypatch):
     seen.clear()
     studio.cmd_qa([str(d2), "--no-slop-score"])
     assert [os.path.basename(a) for a in seen["read"] if a.endswith(".png")] == ["hero.png"]
+
+
+def test_help_lists_new_tools_and_tools_exist():
+    for name in ("read", "device", "deck", "brake", "slop"):
+        assert f"studio.py {name} " in studio.__doc__, name
+        assert os.path.exists(os.path.join(os.path.dirname(studio.__file__), studio.TOOLS[name]))

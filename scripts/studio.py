@@ -25,7 +25,9 @@
   uv run scripts/studio.py meshy ...                   Meshy 3D generation (dry-run by default)  (meshy.py)
   uv run scripts/studio.py render -- --model m.glb --out out/   Blender headless look-dev  (blender_render.py)
   uv run scripts/studio.py sheet ...                   contact sheet of images or video frames (sheet.py)
-  uv run scripts/studio.py qa <paths...> [--out qa]    images -> qa_gate, video -> video_qa (one merged video_qa.json),
+  uv run scripts/studio.py qa <paths...> [--out qa]    a job folder = its out/ only (qa --help for flags)
+                                                       images -> qa_gate, video -> video_qa (one merged video_qa.json),
+                                                       banners/slides -> readability, images -> slop score (info),
                                                        code/svg -> fonts audit (qa/type_audit.json),
                                                        pdf/tif -> print_check when job.json has print_size
   uv run scripts/studio.py brand ...                   contrast / clash / palette / retired    (brand_check.py)
@@ -36,6 +38,11 @@
   uv run scripts/studio.py vector ...                  raster sketch -> starting SVG           (vectorize.py)
   uv run scripts/studio.py print ...                   print preflight: ppi, bleed, gamut      (print_check.py)
   uv run scripts/studio.py mockup ...                  design onto a product photo             (mockup.py)
+  uv run scripts/studio.py read ...                    text height at 880/440 px wide + sheet  (readability.py)
+  uv run scripts/studio.py device ...                  screenshot into a device photo (corners/auto) (device_shot.py)
+  uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
+  uv run scripts/studio.py brake [-- cmd]              wait while the 1-min load is high       (load_brake.py)
+  uv run scripts/studio.py slop ...                    slop score vs local banks (info)        (slop_score.py)
 
 Each tool keeps its own PEP 723 header, so with uv on PATH every subcommand resolves its own dependencies.
 """
