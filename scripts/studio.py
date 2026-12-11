@@ -8,6 +8,11 @@
   uv run scripts/studio.py doctor                      what this machine can do (keys present, CLIs, companions)
   uv run scripts/studio.py init jobs/rave-poster --size M --brand "Night Shift"
   uv run scripts/studio.py status jobs/rave-poster     which studio-loop step is missing; exit 1 until shippable
+                                                       (M/L or job.json public:true: needs an external crit round;
+                                                       own last-round scores capped at external + 1 per line)
+  uv run scripts/studio.py crit-external jobs/rave-poster --image out/hero.png [--ref refs/04.jpg]
+                                                       cold crit via agy (Gemini) -> qa/external_crit_rN.md + CRIT.md
+                                                       round; prints the prompt when agy is missing
   uv run scripts/studio.py refs  ...                   free open-licence reference search      (ref_search.py)
   uv run scripts/studio.py inspo ...                   look-only pulls: Pinterest, Dribbble, Behance, Are.na, Cosmos, Fonts In Use (inspo.py)
   uv run scripts/studio.py board ...                   inspo board from refs/                  (make_board.py)
@@ -158,7 +163,8 @@ CRIT = """# Crit log: {name}
 
 Append one block per round. Score only rendered pixels you viewed. Ship when every line scores 4+
 (a 1 anywhere means rethink the direction, not polish it), with a Beat-the-ref line in every round
-and at least two rounds on M/L work. Scores are `name N` pairs, 1-5, or `name n/a`.
+and at least two rounds on M/L work, one of them external (`studio.py crit-external`; also on public work).
+Scores are `name N` pairs, 1-5, or `name n/a`. Your own last-round score per line counts at most external + 1.
 
 <!-- Example round (copy below this comment, do not edit here):
 ## Round 1 · 2026-12-11 · out/hero.png
@@ -292,11 +298,46 @@ def crit_rounds(text):
     return [b for b in re.split(r"(?m)^(?=Scores:)", text) if b.startswith("Scores:")]
 
 
-def check_crit(text, need_rounds):
+_NOT_EXTERNAL = re.compile(r"^(self|me|maker|same|none|n/?a|-|the maker|our(selves)?)\b", re.I)
+
+
+def is_external_round(block, maker=None):
+    """An external crit round (references/critique.md, "The external crit"): its heading says `external`
+    (e.g. `## Round 5b · external, cross-family (Gemini via agy) ...`), or it has a `Reviewer:` line naming
+    someone other than the maker. `external + 1` (a maker round citing the cap) does not count; nor does a
+    `Reviewer:` naming the maker's own model family (job.json `maker`, e.g. "claude")."""
+    header = block.strip().splitlines()[0] if block.strip() else ""
+    if (re.search(r"\bexternal\b(?!\s*\+)", header, flags=re.I)
+            and not re.search(r"\bmaker round\b", header, flags=re.I)):
+        return True
+    m = re.search(r"(?mi)^Reviewer:\s*(.+?)\s*$", block)
+    if m:
+        who = m.group(1)
+        if _NOT_EXTERNAL.match(who):
+            return False
+        return not (maker and str(maker).strip() and str(maker).strip().lower() in who.lower())
+    return False
+
+
+def _round_title(block, width=60):
+    h = block.strip().splitlines()[0] if block.strip() else ""
+    h = re.sub(r"^#+\s*", "", h)
+    return h if len(h) <= width else h[:width - 3].rstrip() + "..."
+
+
+def check_crit(text, need_rounds, need_external=False, maker=None):
+    """Gate the crit log. need_external (M/L or public work): at least one external round, and the last
+    round's own scores are capped per line at the latest external score + 1 (critique.md ship rule)."""
     rounds = crit_rounds(text)
     if not rounds:
         return "FAIL", "no scored round in CRIT.md"
     bad = []
+    ext_flags = [is_external_round(r, maker) for r in rounds]
+    n_ext = sum(ext_flags)
+    capped = []
+    if need_external and not n_ext:
+        bad.append("no external round (M/L and public work need one; header `## Round N · external, <model>` "
+                   "or a `Reviewer:` line; studio.py crit-external <job> --image ...)")
     no_beat = [i + 1 for i, r in enumerate(rounds) if not re.search(r"(?m)^Beat-the-ref:\s*\S", r)]
     if no_beat:
         bad.append("no Beat-the-ref line in round " + ", ".join(map(str, no_beat)))
@@ -311,15 +352,34 @@ def check_crit(text, need_rounds):
         if not pairs:
             bad.append("last Scores line has no `name N` pairs")
         else:
+            if need_external and not ext_flags[-1]:
+                # Latest external score per line, from external rounds before the last round.
+                ext = {}
+                for r, is_ext in zip(rounds[:-1], ext_flags[:-1]):
+                    if is_ext:
+                        for s in re.findall(r"(?m)^Scores:(.*)$", r)[-1:]:
+                            ext.update(dict(parse_scores(s)[0]))
+                eff = []
+                for n, v in pairs:
+                    if n in ext and v > ext[n] + 1:
+                        capped.append(f"{n} {v}->{ext[n] + 1} (external {ext[n]})")
+                        v = ext[n] + 1
+                    eff.append((n, v))
+                pairs = eff
             lo = min(v for _, v in pairs)
             low = [f"{n} {v}" for n, v in pairs if v < 4]
             if low:
                 bad.append(f"lowest score {lo} (<4): " + ", ".join(low))
     if len(rounds) < need_rounds:
         bad.append(f"{len(rounds)}/{need_rounds} rounds")
+    cap_note = ""
+    if capped:
+        last_ext = next(r for r, e in zip(reversed(rounds), reversed(ext_flags)) if e)
+        cap_note = (f"capped at external+1 ({_round_title(last_ext)!r}): " + ", ".join(capped))
     if bad:
-        return "FAIL", "; ".join(bad)
-    return "PASS", f"{len(rounds)} rounds, min {lo}"
+        return "FAIL", "; ".join(bad + ([cap_note] if cap_note else []))
+    ext_note = f", {n_ext} external" if need_external else ""
+    return "PASS", f"{len(rounds)} rounds{ext_note}, min {lo}" + (f"; {cap_note}" if cap_note else "")
 
 
 def _report_files(kind, data):
@@ -429,6 +489,15 @@ def is_look_only(ref):
     return kind == "look-only" or "inspiration only" in lic
 
 
+def needs_external(job):
+    """critique.md: the external crit is mandatory on M and L, and on anything public (job.json public: true).
+    Size defaults to M, as in job_status."""
+    pub = job.get("public")
+    if isinstance(pub, str):
+        pub = pub.strip().lower() in ("true", "yes", "1")
+    return job.get("size", "M") in ("M", "L") or pub is True
+
+
 def job_status(d):
     """Return (rows, ok). rows = [(step, PASS|FAIL|WARN|SKIP, detail)]."""
     job = _load_json(os.path.join(d, "job.json"), {})
@@ -533,7 +602,8 @@ def job_status(d):
                      "no FAIL (" + ", ".join(sorted(kinds)) + ")"))
 
     crit_p = os.path.join(d, "CRIT.md")
-    st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1)
+    st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1,
+                            need_external=needs_external(job), maker=job.get("maker"))
     rows.append(("9 crit", st, detail))
 
     n_prov, ledgers = 0, 0
@@ -569,6 +639,169 @@ def cmd_status(argv):
         else:
             print(f"NEXT: {nxt[0]} -> {nxt[2]}")
     return 0 if ok else 1
+
+
+# ---------------------------------------------------------------- external crit
+
+def find_agy():
+    """The Antigravity CLI (Gemini), PATH first then ~/.local/bin. None when absent."""
+    for cand in (shutil.which("agy"), os.path.expanduser("~/.local/bin/agy")):
+        if cand and os.path.exists(cand):
+            return cand
+    return None
+
+
+def _md_section(text, start, stops):
+    i = text.find(start)
+    if i < 0:
+        return ""
+    j = min([k for k in (text.find(s, i + len(start)) for s in stops) if k > 0] or [len(text)])
+    return text[i + len(start):j].strip()
+
+
+def _brief_field(brief, key):
+    m = re.search(r"(?mi)^-\s*\*\*" + re.escape(key) + r":\*\*\s*(.+)$", brief)
+    v = FILL_RE.sub("", m.group(1)).strip() if m else ""
+    return v
+
+
+def build_external_prompt(job_dir, files, refs=(), market=None, language=None):
+    """critique.md's external-crit prompt shape, filled from BRIEF.md and job.json. No maker scores,
+    rationale or idea sheet go in (they anchor the reviewer)."""
+    crit_md = _read(os.path.join(ROOT, "references", "critique.md"))
+    shape = _md_section(crit_md, "**Prompt shape**", ["**How to log it.**"])
+    m = re.search(r"```\n(.*?)```", shape, flags=re.S)
+    tmpl = m.group(1).strip() if m else (
+        "You are a strict senior art director in <market> reviewing work for <audience>. You did not make it.\n"
+        "Brief: <one line>. Refs it must beat: <2 files>. Files: <list>.\nScore 1-5 on: concept, hierarchy, type, "
+        "colour, space, craft, originality, fit, scroll-stop, reach (n/a if not social),\nusing these anchors: "
+        "<paste the anchors>. A 4 means you would ship it unchanged.\nThen: the three worst problems, each with "
+        "where it is and the fix. Then: would a native <language> reader\nflag anything? No praise.")
+    anchors = _md_section(crit_md, "## The lines, with anchors", ["### Discipline checks", "## The external crit"])
+    job = _load_json(os.path.join(job_dir, "job.json"), {})
+    job = job if isinstance(job, dict) else {}
+    brief = _strip_comments(_read(os.path.join(job_dir, "BRIEF.md")))
+    one_line = (_brief_field(brief, "Proposition") or _brief_field(brief, "The one thing")
+                or job.get("name") or os.path.basename(os.path.abspath(job_dir)))
+    fills = {
+        "<market>": market or job.get("market") or "the brief's market",
+        "<audience>": _brief_field(brief, "Audience") or "the brief's audience",
+        "<one line>": one_line,
+        "<2 files>": ", ".join(refs) if refs else "none supplied",
+        "<list>": ", ".join(files),
+        "<paste the anchors>": "\n\n" + anchors + "\n\n" if anchors else "the 1-5 anchors (4 = ship unchanged)",
+        "<language>": language or job.get("language") or "local-language",
+    }
+    for k, v in fills.items():
+        tmpl = tmpl.replace(k, str(v))
+    return (tmpl + "\n\nOpen and look at every file listed (they are in your working folder). Do not edit, create "
+            "or delete anything; no browser, no URLs.\nEnd your reply with exactly these two lines, scores as "
+            "`name N` pairs separated by ` · ` (n/a allowed):\n"
+            "Scores: concept N · hierarchy N · type N · colour N · space N · craft N · originality N · fit N · "
+            "scroll-stop N · reach N\nBeat-the-ref: better or worse than which ref at what, or `none named`\n")
+
+
+def parse_external_reply(reply):
+    """(scores_line, beat_line) from a reviewer reply; scores_line None when no readable Scores line."""
+    scores, beat = None, None
+    for raw in reply.splitlines():
+        line = re.sub(r"[*`_]", "", raw).strip().lstrip("-> ").strip()
+        m = re.match(r"(?i)^scores(?:\s*\(verbatim\))?\s*:\s*(.+)$", line)
+        if m:
+            pairs, bad = parse_scores(m.group(1))
+            if pairs and not bad:
+                nas = [re.sub(r"\s*[:=]?\s+n/a$", "", p.strip(), flags=re.I).lower()
+                       for p in re.split(r"[·•|,;]", re.sub(r"\([^)]*\)", "", m.group(1)))
+                       if re.search(r"\sn/a$", p.strip(), flags=re.I)]
+                scores = " · ".join([f"{n} {v}" for n, v in pairs] + [f"{n} n/a" for n in nas])
+        m = re.match(r"(?i)^beat[- ]the[- ]ref\s*:\s*(\S.*)$", line)
+        if m:
+            beat = m.group(1).strip()
+    return scores, beat
+
+
+def _next_n(dirpath, pattern):
+    n = 0
+    if os.path.isdir(dirpath):
+        for f in os.listdir(dirpath):
+            m = re.fullmatch(pattern, f)
+            if m:
+                n = max(n, int(m.group(1)))
+    return n + 1
+
+
+def cmd_crit_external(argv):
+    import argparse
+    import tempfile
+    p = argparse.ArgumentParser(prog="studio crit-external",
+                                description="Cold external crit via agy (Gemini); logs a round in CRIT.md.")
+    p.add_argument("job")
+    p.add_argument("--image", action="append", required=True, help="rendered file(s) or a contact sheet; repeatable")
+    p.add_argument("--ref", action="append", default=[], help="the best real refs it must beat (up to 2)")
+    p.add_argument("--market")
+    p.add_argument("--language")
+    p.add_argument("--model", help="agy driver model (agy models)")
+    p.add_argument("--reviewer", help="name logged in CRIT.md (default: Gemini via agy)")
+    p.add_argument("--timeout", type=int, default=600)
+    p.add_argument("--print-prompt", action="store_true", help="print the prompt only, never run agy")
+    a = p.parse_args(argv)
+    for f in a.image + a.ref:
+        if not os.path.isfile(f):
+            print(f"studio crit-external: no such file {f}", file=sys.stderr)
+            return 2
+    agy = None if a.print_prompt else find_agy()
+    names = [os.path.basename(f) for f in a.image]
+    rnames = [os.path.basename(f) for f in a.ref[:2]]
+    prompt = build_external_prompt(a.job, names if agy else a.image, rnames if agy else a.ref[:2],
+                                   a.market, a.language)
+    if not agy:
+        if not a.print_prompt:
+            print("studio crit-external: agy not found (~/.local/bin/agy or PATH). Give this prompt and the files "
+                  "to a reviewer from another model family, then log its reply as a `## Round N · external, "
+                  "<model>` round in CRIT.md.\n", file=sys.stderr)
+        print(prompt)
+        return 0
+    work = tempfile.mkdtemp(prefix="crit_ext_")  # cold room: only the files, never CRIT.md or the idea sheet
+    for f in a.image + a.ref[:2]:
+        shutil.copy2(f, os.path.join(work, os.path.basename(f)))
+    cmd = [agy, "-p", prompt, "--dangerously-skip-permissions", "--output-format", "text",
+           "--print-timeout", f"{a.timeout}s"] + (["--model", a.model] if a.model else [])
+    try:
+        r = subprocess.run(cmd, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           timeout=a.timeout + 60, start_new_session=True)
+    except subprocess.TimeoutExpired:
+        print(f"studio crit-external: agy timed out after {a.timeout}s", file=sys.stderr)
+        return 1
+    reply = (r.stdout or "").strip()
+    if not reply:
+        print(f"studio crit-external: agy exited {r.returncode} with no reply: {(r.stderr or '').strip()[-500:]}",
+              file=sys.stderr)
+        return 1
+    reviewer = a.reviewer or ("Gemini via agy" + (f" ({a.model})" if a.model else ""))
+    qa = os.path.join(a.job, "qa")
+    os.makedirs(qa, exist_ok=True)
+    n = _next_n(qa, r"external_crit_r(\d+)\.md")
+    rel = f"qa/external_crit_r{n}.md"
+    with open(os.path.join(a.job, rel), "w", encoding="utf-8") as f:
+        f.write(f"# External crit r{n} · {date.today().isoformat()} · {reviewer}\n\nFiles: {', '.join(a.image)}\n"
+                f"Refs: {', '.join(a.ref[:2]) or 'none'}\n\n## Prompt\n\n```\n{prompt}```\n\n## Reply (verbatim)\n\n"
+                f"{reply}\n")
+    scores, beat = parse_external_reply(reply)
+    print(reply)
+    if not scores:
+        print(f"\nstudio crit-external: reply saved to {rel}, but it has no readable Scores line; "
+              "CRIT.md not changed. Log the round by hand.", file=sys.stderr)
+        return 1
+    crit_p = os.path.join(a.job, "CRIT.md")
+    rnd = len(crit_rounds(_read(crit_p))) + 1
+    block = (f"\n## Round {rnd} · {date.today().isoformat()} · external, {reviewer} · its scores, not ours\n"
+             f"Reviewer: {reviewer}\nViewed: {', '.join(a.image)}\nReply: {rel} (verbatim)\n"
+             f"Scores: {scores}\nBeat-the-ref: {beat or 'none named'}\n"
+             "Fix (taken): <<fill: each external problem you fixed>>\nNot taken (why): <<fill: or none>>\n")
+    with open(crit_p, "a", encoding="utf-8") as f:
+        f.write(block)
+    print(f"\nstudio crit-external: saved {rel}; appended Round {rnd} (external) to CRIT.md")
+    return 0
 
 
 # ---------------------------------------------------------------- qa router
@@ -785,6 +1018,8 @@ def main():
         return cmd_init(argv)
     if cmd == "status":
         return cmd_status(argv)
+    if cmd == "crit-external":
+        return cmd_crit_external(argv)
     if cmd == "qa":
         return cmd_qa(argv)
     if cmd == "render":
