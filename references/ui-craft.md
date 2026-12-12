@@ -197,6 +197,15 @@ Not optional and not a final pass: build it in, then verify with axe or Lighthou
 - 200% text zoom and 320px reflow keep everything usable; nothing is fixed-height around text.
 - Motion and autoplay respect user settings (§7).
 
+### Text on photos
+
+Contrast against a photo is measured on the real pixels, worst 10% of the background inside each text box, never on
+an average: a dark foreground hides the sun under three letters. `studio.py qa` does it (`text_contrast.py`, 1440
+and 390 px) and a FAIL blocks UI jobs; the owner caught white text on a sunrise shot that every other gate passed.
+Fixes in order: put the text where the photo is calm and dark; in app UI, a solid surface (sheet, card, band) for
+the text; a tight directional scrim only behind the text; dark text on a light area. Never a global grey wash.
+Text over the sun, sky glare or water needs a surface. Details and cost: `finish-pass.md`, "Text on photos".
+
 ## 11. Dashboards and data density
 
 A dashboard is for a decision. Start from the question it answers, then pick the form:

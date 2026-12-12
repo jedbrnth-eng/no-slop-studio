@@ -154,7 +154,9 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    SVG to the type audit (`type_audit.json`), and print PDFs/TIFFs to `print_check.py` when the job has a print
    size. Flags it doesn't know go through `--gate-arg`, `--vqa-arg` or `--print-arg`. Read the `Fix:` line of every slop WARN and fix the decision behind it. Add
    `studio.py brand contrast|clash|palette|retired`, and `studio.py match` when matching a mockup. Any FAIL blocks;
-   fix and rerun. A report older than the files is stale and does not count.
+   fix and rerun. A report older than the files is stale and does not count. Text on photos: `qa` also measures
+   every HTML page and boxed shot against the real pixels behind the text (worst 10%, `text_contrast.py`); a FAIL
+   blocks UI/banner/poster and the crit cannot override it (`references/finish-pass.md`, "Text on photos").
 9. **Crit (creative director).** Score `references/critique.md` on pixels you viewed (`studio.py sheet` makes
    contact sheets of image sets and of video frames, so you can see motion). Give the specificity verdict first,
    then score with the anchors (what a 2, a 4 and a 5 look like). Append rounds to `CRIT.md`: 4+ on every line
@@ -245,5 +247,6 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/studio.py`: front door, `init`, `status` (loop checker), `qa` router, and every tool below
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
-  `video_qa`, `brand_check`, `refmatch`, `abtest` (blind A/B of two arms, both orders, judge splits flagged)
+  `video_qa`, `brand_check`, `refmatch`, `text_contrast` (text vs the real pixels behind it), `abtest` (blind A/B
+  of two arms, both orders, judge splits flagged)
 - `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`

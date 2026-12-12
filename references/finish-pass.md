@@ -60,6 +60,38 @@ ships by default. An idea in rough craft loses to a clean obvious answer in fron
   version must be clearly better, not just more clever; otherwise refine toward the minimal one. More concept
   costs recognition at small sizes; less concept risks looking like the category median.
 
+## Text on photos
+
+**Why.** The owner caught white copy sitting on a bright sunrise photo in a showcase phone shot: "white text looks
+unreadable with the background". Every gate passed it. `readability.py` measures text size, not contrast; the
+crit looked at a small thumbnail; and an average of the photo behind the text hides the glare, because a dark
+foreground pulls the mean down while the sun under three letters makes them vanish.
+
+**The rule.** Measure contrast on the real pixels behind the text, not on the brand colours and not on an average.
+`studio.py qa` runs `text_contrast.py` on every `.html` in `out/` and `make/site/`, and on any image with a sibling
+`<stem>.boxes.json` (x, y, w, h, text_rgb per text block; add `"plate": "clean.png"`, the same shot without text,
+for exact pixels). It renders pages at 1440 and 390 px, hides the text to see the true background, and grades the
+worst 10% of background pixels in each text box: 4.5:1 for normal text, 3:1 for large (24 px+, or 18.66 px+ bold).
+Failing boxes are outlined in red in `qa/text_contrast_*.png`. A FAIL blocks status on UI, web, app, banner and
+poster jobs, and the crit cannot override it.
+
+**Fixes, in order of preference:**
+
+1. **Move the text to where the photo is calm and dark** (or move the crop). Free, and the photo stays whole.
+2. **App UI: a solid surface.** A sheet, card or band in a brand surface colour holds the text; the photo stays
+   above or behind it. This is how shipped apps do it.
+3. **A tight directional scrim only behind the text:** a gradient from the text side, fading out within roughly
+   one text block, strong enough to pass on the worst 10%.
+4. **Dark text on a light area**, when the photo is light where the text must go.
+
+**Never** a global grey wash over the whole photo: it kills the image and still often fails at the glare. Text over
+the sun, a bright sky or glare on water needs a surface; a scrim rarely saves it.
+
+**Cost.** The check runs inside `studio.py qa` (one Chromium, seconds per page and width). A fix is minutes: a move
+or a surface. Doing nothing costs the owner's trust, because unreadable copy is the first thing a client sees.
+Flat images without a plate are approximate (the glyph pixels are estimated and dropped); give a plate when the
+verdict is close.
+
 ## When to skip
 
 Never on M and L. On XS (inside an existing system) the system is the plain version; check the piece against
