@@ -120,7 +120,22 @@ Slides are 1600x900 or 1920x1080; headline sizes follow §3. Render to PNG and v
 
 **The trade-off.** A page and a deck per world is a lot of output; on S jobs do it for the chosen world only.
 
-## 5. Machine load while making all this
+## 5. Product shots: the pack is the hero
+
+The owner kept the old MOONSLOPE hero (pouch on a dark slate slab, near-black green void, a few red cherries) over a
+warmer Blender redo (limewash wall, leaf shadows, teak shelf), even though the model judge preferred the redo. Why:
+the leaf shadows fell across the printed art and muddied it, the pale background drained the pack's acid-lime
+contrast, and the straight-on shelf read as CG.
+
+- Keep shadows, props and reflections off the printed art. Light the pack evenly; put drama in the background.
+- Choose a background that is low-key or tonally from the pack's own palette, so the design pops.
+- "Warmer and more lifestyle" is not automatically better. Test both against the existing shot at 390 px wide.
+- A redo has to beat the current image in the owner's eye, not only the judge's. If it doesn't, keep the original
+  and say so.
+
+The trade-off: a dark studio shot has less sense of place. Show the place in a supporting image instead.
+
+## 6. Machine load while making all this
 
 Rendering many pages, screenshots and generations on one laptop can freeze it. The rule and its why live in
 `studio-scale.md` ("Machine load"): one local GPU job at a time, one headless browser at a time, a load brake, and
