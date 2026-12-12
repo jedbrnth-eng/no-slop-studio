@@ -51,6 +51,14 @@ ships by default. An idea in rough craft loses to a clean obvious answer in fron
   quotes, ratings), realistic content density and real-feeling copy and data. A hero that is one headline and one
   picture on an empty field reads as a concept board, not a product (`ui-craft.md`).
 - **Type finish:** optical sizes, real quotes and dashes, kerned display pairs, no orphans, consistent baseline.
+- **Data that has to be read stays plain.** Charts, numbers and tables are judged on how fast they read, not on
+  concept. In the owner's verdict on the Ledgerly test, the plain agent's simple bar chart beat the skill's
+  themed payslip chart, while the skill's branding and colour won. Put the idea in the frame, the material and
+  the copy, and keep the chart itself clean: few series, direct labels, one highlight colour, readable at 440 px.
+- **Minimal is a valid answer.** The owner rated the plain agent's quiet Kumo mark (bean, cloud line, serif) as
+  good as the skill's concept-heavy one. If the plain version is a calm, well-set minimal mark, the concept
+  version must be clearly better, not just more clever; otherwise refine toward the minimal one. More concept
+  costs recognition at small sizes; less concept risks looking like the category median.
 
 ## When to skip
 
