@@ -1,0 +1,37 @@
+[
+  {
+    "file": "hero.jpg",
+    "sha256": "6eba6f0256130db77ed316be85a9a916646326892c28903d55326d0d81da8212",
+    "model": "Chromium (Playwright) HTML render",
+    "provider": "local",
+    "date": "2026-12-11T16:41:13-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "render",
+    "derived_from": "raw/post_sunrise.jpg",
+    "notes": "1440x810 fold of out/site/index.html at 2x, Lanczos to 1600x900"
+  },
+  {
+    "file": "phone.jpg",
+    "sha256": "38f97582c1ba13c84b80e139c68ed155dbb3cbd370fe9870d5c9335ad6bb7a6d",
+    "model": "device_shot.py composite",
+    "provider": "local",
+    "date": "2026-12-11T16:41:13-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "edit",
+    "derived_from": "raw/hand_phone.jpg",
+    "notes": "390 fold of out/site/index.html (dsf 3) composited onto raw/hand_phone.jpg by make/phone_shot.py (edge-fit corners), 4:5 crop 1200x1500; hero copy on a solid paddy-green sheet"
+  },
+  {
+    "file": "chart.jpg",
+    "sha256": "a9932fac091fb4631d9f5fc1d62f381d328cf4b1032789f16d33926310109501",
+    "model": "Chromium (Playwright) HTML render",
+    "provider": "local",
+    "date": "2026-12-11T16:41:13-08:00",
+    "prompt": "n/a",
+    "refs": [],
+    "kind": "render",
+    "notes": "make/chart_card.html 1600x900; sample data"
+  }
+]

@@ -83,8 +83,9 @@ QA report, provenance, credits and the source files, so you can check every clai
 
 A note on status. These jobs passed `studio.py status` when they were made. Since then the studio made an outside
 crit (a different model family) mandatory for public work, and caps its own score at the outside score + 1. By that
-rule SAMCHAN is not shippable (the outside crit scored type, craft and originality 2), and HOTLINE, OO NOI, MOONSLOPE and SAOFON are
-waiting for their outside crit. The results below say which.
+rule SAMCHAN is not shippable (the outside crit scored type, craft and originality 2). HOTLINE, OO NOI and SAOFON
+were rebuilt for this page and have had their outside crit; none passed it. MOONSLOPE is still waiting for one. Each
+section says where it stands.
 
 ### SAMCHAN · สามชั้น, launch poster (and the version we threw away)
 
@@ -118,42 +119,44 @@ token has to be sampled from a ref of the subject's world, with the ref number w
 
 ### HOTLINE · สายด่วน, late-night street-food delivery app
 
-<img src="docs/showcase/hotline/hero.jpg" width="800" alt="HOTLINE: three dark mobile screens on a backdrop of coloured tarp roofs">
+<img src="docs/showcase/hotline-v2/hero.jpg" width="800" alt="One phone held in a hand at a Bangkok night food stall, showing the HOTLINE home screen: 38 stalls still lit, each stall card in its tarp colour">
 
-<img src="docs/showcase/hotline/preview.gif" width="300" alt="HOTLINE screens sliding past: feed, vendor menu, live tracking">
+<img src="docs/showcase/hotline-v2/screen.jpg" width="380" alt="The HOTLINE home screen with three numbered notes: 38 stalls still lit, the tarp is the card, a closing time on every stall"> <img src="docs/showcase/hotline-v2/detail.jpg" width="380" alt="One stall card up close: Pa Daeng Moo Ping under an orange tarp, closes 02:00, 22 minutes away">
 
-- **Medium:** app UI, three iPhone screens (home, stall menu, live tracking) at 390 × 844 @2x, built in real
-  HTML/CSS and shot headless with Playwright.
-- **Idea:** every stall keeps its tarp colour and its closing time; the hard offset shadow under each card is the
-  colour its canopy throws on the ground.
-- **Aesthetic:** atlas 9 (Neo-brutalist web) for structure, atlas 39 (Bangkok night-market neon, done properly)
-  for the surface.
-- **Palette:** tarp colours from the Ratchada train-market aerials (refs 10 and 11, aotaro, CC BY 2.0), the warm
-  near-black field from the shadow side of refs 05 and 20 (Yaowarat at night, Ninara, CC BY 2.0; a late-night
-  skewer grill, PattayaPatrol, CC BY-SA 4.0), sign gold from Yaowarat (ref 04, CC0).
-- **Result:** passed `status` when made; no outside crit yet, so not shippable by the current rule until one is
-  logged. Image gate 0 FAIL (WARNs are OCR finding the real typeset text, banding, and an upscale
-  estimate the gate itself marks unreliable on UI screenshots); crit round 2 scored 4 or 5 on every line. The Thai
-  copy still needs a native reader, and the brief says so. Refs come from four licensed families: Openverse,
-  Wikimedia Commons, The Met and the Cleveland Museum of Art ([board](docs/showcase/hotline/board.jpg)).
+<sub>The home screen, annotated (the tarp is the card, every stall shows when it closes), and one card up close: Pa Daeng's orange tarp, last orders 02:00.</sub>
+
+- **Medium:** app UI built in HTML and CSS at 390 px, shown on one phone at a night stall, plus an annotated
+  screen and one stall card.
+- **Idea:** after 1 a.m. the app shows which stalls are still lit. Each stall keeps its tarp colour and its closing
+  time, so ordering feels like walking the market instead of scrolling a mall.
+- **How it was made:** the stall, the hand and the food photos are Nano Banana 3 images (generated, blank screen, no
+  text). The real UI render was composited onto the screen with `device_shot.py`. Type is Kanit, IBM Plex Sans
+  Thai and Chakra Petch, all OFL.
+- **Honest status:** not shippable by the skill's own gate. The final Gemini judge (Gemini 4 Neon High) scored it
+  2-3 on every line, and it saw the earlier three-phone hero; the phone-in-hand shot was its first ask and has not
+  been judged again. Text contrast passes on every line: `text_contrast.py` measures each word against the worst 10% of the pixels behind it, not the average. The tarp colours were retuned so the card headers pass inside the photo. The
+  Thai needs a native check. Brief, crit log, contrast table and provenance:
+  [`docs/showcase/hotline-v2/`](docs/showcase/hotline-v2/CRIT.md).
 
 ### OO NOI MOTO · อู่น้อย, identity for a motorbike garage
 
-<img src="docs/showcase/kombi/hero.jpg" width="800" alt="OO NOI identity: chain side-plate mark, blue and white tarp stripe, shutter signage and applications">
+<img src="docs/showcase/oonoi-v2/hero.jpg" width="800" alt="The OO NOI chain-plate mark painted white on a blue roller shutter under a blue-and-white tarp awning, with อู่น้อย ซ่อม·แต่ง in navy on an amber band below">
 
-- **Medium:** identity system: mark, wordmark, Thai lockup, shop shutter, patch, card, social, invoice, mockups on
-  CC0 photos of Talat Noi.
-- **Idea:** the little garage in the little market. The mark is a chain side-plate whose two pin holes spell OO,
-  coloured like the blue and white tarp every soi workshop hangs.
-- **Aesthetic:** atlas 34 (Workwear utility) for structure, atlas 38 (Thai street signage) for the surface.
-  Atlas 35 (Varsity) was tried and dropped.
-- **Palette:** tarp blue, tarp white, grease and oil-drum green all sampled from ref 10 (*Pile of rusty used car
-  parts*, Mussi Katz, CC0); hoist yellow from ref 51 (a chain and wire-rope shop, same photographer, CC0). Rust was
-  sampled too and rejected, because it is the whole district's background and the AI house accent.
-- **Result:** passed `status` when made; no outside crit yet. `logo_check` at 16 px and one colour, `print_check`
-  for embroidery and CMYK bleed; image
-  gate 0 FAIL; crit round 2 scored 4 or 5 on every line. Tarp blue was darkened one step after `brand_check` measured
-  4.40:1 for white-on-tarp text (now 4.66:1).
+<img src="docs/showcase/oonoi-v2/card.jpg" width="380" alt="The logofolio card: the chain-plate mark and NOI in white on dark tarp blue, with อู่น้อย in yellow and ตลาดน้อย in white under a rule"> <img src="docs/showcase/oonoi-v2/cabinet.jpg" width="380" alt="The chain-plate mark spray-stencilled in white on a worn blue tool cabinet in the bike bay, with bridges in both pin holes">
+
+<sub>The card, อู่น้อย / ตลาดน้อย (little garage, little market), and the plate stencilled on a tool cabinet with real bridges in both pin holes.</sub>
+
+- **Medium:** identity for a one-bay motorbike repair and custom garage in Talat Noi, Bangkok, shown as a
+  three-image logofolio.
+- **Idea:** อู่น้อย means "little garage" and rhymes with ตลาดน้อย, "little market", the district it sits in. The
+  mark is a chain side-plate whose two pin holes spell the OO. The blue is the striped tarp every soi workshop hangs.
+- **How it was made:** a hand-built SVG mark. The shutter, cabinet and bay are Nano Banana 3 images, generated with
+  no text or logo; the real vector was composited onto each with a homography and lit by the photo's own light.
+  Type is Kanit, Big Shoulders Stencil and Bai Jamjuree, all OFL.
+- **Honest status:** not shippable by the skill's own gate. The final Gemini judge (Gemini 4 Neon High) scored it
+  2-3 on every line over three rounds. It flagged generated-photo artefacts, Kanit reading as a default Thai face,
+  and that อู่ usually means a car garage. Text contrast passes on every line: `text_contrast.py` measures each word against the worst 10% of the pixels behind it, not the average. The Thai band was repainted navy on amber after it measured
+  1.86:1. The Thai needs a native check. Files: [`docs/showcase/oonoi-v2/`](docs/showcase/oonoi-v2/CRIT.md).
 
 ### MOONSLOPE · ดอยเดือน, coffee pouch and tote
 
@@ -170,23 +173,26 @@ token has to be sampled from a ref of the subject's world, with the ref number w
   the tote films; the back TIFF WARNs on
   100K overprint type, explained in the report; image gate 0 FAIL. Crit round 3 scored 4 or 5 on every line.
 
-### SAOFON · เสาฝน, landing page for a DIY rain post
+### SAOFON · เสาฝน, landing page for a DIY rain and soil post
 
-<img src="docs/showcase/slabcast/hero.jpg" width="800" alt="SAOFON landing page: a technical drawing of a rain post built from blue PVC pipe, desktop and phone">
+<img src="docs/showcase/saofon-v2/hero.jpg" width="800" alt="SAOFON landing page at 1440: a blue PVC rain post on the bund of a flooded rice paddy at sunrise; Thai headline ลงนาเมื่อดินพร้อม above the English line Plant when the soil says so.">
 
-<img src="docs/showcase/slabcast/preview.gif" width="480" alt="SAOFON season chart: a pointer sweeps across daily rain and soil moisture with a live readout">
+<img src="docs/showcase/saofon-v2/phone.jpg" width="240" alt="The 390 px page on a phone held in a farmer's hand in a green rice field, the intro copy on a solid green panel"> <img src="docs/showcase/saofon-v2/chart.jpg" width="533" alt="A two-panel chart: weekly rain bars on top, soil moisture below crossing the 35% ready line in the week of 26 June">
 
-- **Medium:** responsive landing page, HTML and CSS, 360 to 1440 px, Thai and English. The product drawing is a
-  procedural Blender model with Freestyle lines; its anchor points are exported to the HTML callouts.
-- **Idea:** the landing page is the kit's drawing sheet. A season of sample rain and soil data ends in one green
-  phrase, "ready to transplant".
-- **Aesthetic:** atlas 13 (Technical spec sheet) for structure, atlas 10 (Rams industrial) for the one-accent rule.
-- **Palette:** zinc paper from ref 76 (galvanised nuts, John Loo, CC BY 2.0); ink and pipe blue from ref 66
-  (*PVC Pipe*, Pam_Broviak, CC BY-SA 2.0).
-- **Result:** passed `status` when made; no outside crit yet. Image gate 0 FAIL on all four widths and the hero;
-  crit round 2 scored 4 or 5 on every
-  line. That round caught a stray rule on every parts-list row (a CSS class collision) and a soft hero that the
-  upscale check had failed at 2.2x. Live page source: [`site/index.html`](docs/showcase/slabcast/site/index.html).
+<sub>The real 390 px page on a phone in the field, and one plain chart from sample data: the soil is ready the week of 26 June.</sub>
+
+- **Medium:** responsive landing page in plain HTML and CSS, 360 to 1440 px, Thai first with English. The hero is
+  the real 1440 render, not a mockup.
+- **Idea:** the headline is the farmer's decision, not the gadget: ลงนาเมื่อดินพร้อม, "Plant when the soil says
+  so." Blue PVC pipe, the cheapest thing on the farm, is shot like a product at first light.
+- **How it was made:** the dawn field, the post and the hand holding a blank phone are Nano Banana 3 images
+  (generated, no text). Every word is live type (Barlow Condensed, IBM Plex Sans Thai, IBM Plex Sans Thai Looped,
+  all OFL). The phone screen is the real page, composited with `device_shot.py`. The chart is one SVG from sample
+  data.
+- **Honest status:** not shippable by the skill's own gate. The final Gemini judge (Gemini 4 Neon High) scored it
+  2-3 on every line over three rounds; it wants a real soil-status screen, real hardware photos and a Thai-only
+  page. Text contrast passes on every line: `text_contrast.py` measures each word against the worst 10% of the pixels behind it, not the average. The phone copy now sits on a solid green panel; on the photo it measured 1.2:1. The Thai needs
+  a native check (ideally an Isaan reader). Files: [`docs/showcase/saofon-v2/`](docs/showcase/saofon-v2/CRIT.md).
 
 ## How it works
 
