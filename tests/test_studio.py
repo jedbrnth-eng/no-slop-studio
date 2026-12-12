@@ -570,6 +570,76 @@ def test_qa_runs_readability_on_banners_and_slides_only(tmp_path, monkeypatch):
 
 
 def test_help_lists_new_tools_and_tools_exist():
-    for name in ("read", "device", "deck", "brake", "slop"):
+    for name in ("read", "device", "deck", "brake", "slop", "contrast"):
         assert f"studio.py {name} " in studio.__doc__, name
         assert os.path.exists(os.path.join(os.path.dirname(studio.__file__), studio.TOOLS[name]))
+
+
+# ---------------------------------------------------------------- text contrast (text_contrast.py)
+
+def _contrast_job(tmp_path, discipline="ui"):
+    d = _slop_job(tmp_path, "S", discipline)
+    (d / "out" / "index.html").write_text("<p>hi</p>")
+    return d
+
+
+def _contrast_rep(d, status):
+    (d / "qa").mkdir(exist_ok=True)
+    res = [{"file": str(d / "out" / "index.html"), "width": 390, "text": "Sunrise", "worst10": 1.1, "median": 1.2,
+            "need": 3.0, "status": status}]
+    (d / "qa" / "text_contrast.json").write_text(json.dumps(
+        {"tool": "text_contrast", "status": status, "files": [str(d / "out" / "index.html")], "results": res}))
+
+
+def test_qa_runs_text_contrast_on_html_and_boxed_images(tmp_path, monkeypatch):
+    d = _contrast_job(tmp_path)
+    (d / "out" / "phone.png").write_bytes(b"x")
+    (d / "out" / "phone.boxes.json").write_text("[]")
+    (d / "make" / "site").mkdir(parents=True)
+    (d / "make" / "site" / "landing.html").write_text("<p>x</p>")
+    (d / "make" / "draft.html").write_text("<p>not the site</p>")
+    seen = {}
+    monkeypatch.setattr(studio, "type_audit", lambda *a, **k: 0)
+    monkeypatch.setattr(studio, "run_tool", lambda name, args: seen.setdefault(name, args) and 0 or
+                        (1 if name == "contrast" else 0))
+    assert studio.cmd_qa([str(d), "--no-slop-score"]) == 1  # a contrast FAIL fails qa
+    files = sorted(os.path.basename(a) for a in seen["contrast"] if a.endswith((".html", ".png")))
+    assert files == ["index.html", "landing.html", "phone.png"]
+    assert seen["contrast"][seen["contrast"].index("--out") + 1] == str(d / "qa")
+
+
+def test_qa_skips_text_contrast_without_html_or_boxes(tmp_path, monkeypatch):
+    d = _slop_job(tmp_path, "S", "ui")
+    seen = {}
+    monkeypatch.setattr(studio, "run_tool", lambda name, args: seen.setdefault(name, args) and 0)
+    studio.cmd_qa([str(d), "--no-slop-score"])
+    assert "contrast" not in seen
+
+
+def test_status_contrast_row(tmp_path):
+    d = _slop_job(tmp_path / "none", "S", "ui")
+    assert _steps(d)[0]["8c contrast"][0] == "SKIP"
+    d = _contrast_job(tmp_path / "missing", "ui")
+    st, detail = _steps(d)[0]["8c contrast"]
+    assert st == "FAIL" and "text_contrast" in detail
+    d = _contrast_job(tmp_path / "fail", "ui")
+    _contrast_rep(d, "FAIL")
+    st, detail = _steps(d)[0]["8c contrast"]
+    assert st == "FAIL" and "Sunrise" in detail
+    d = _contrast_job(tmp_path / "logo", "logo")
+    _contrast_rep(d, "FAIL")
+    assert _steps(d)[0]["8c contrast"][0] == "WARN"  # outside UI/banner/poster it informs, never blocks
+    d = _contrast_job(tmp_path / "ok", "banner")
+    _contrast_rep(d, "PASS")
+    assert _steps(d)[0]["8c contrast"][0] == "PASS"
+    os.utime(d / "out" / "index.html", (os.path.getmtime(d / "qa" / "text_contrast.json") + 10,) * 2)
+    st, detail = _steps(d)[0]["8c contrast"]
+    assert st == "FAIL" and "stale" in detail
+
+
+def test_contrast_fail_blocks_status_even_with_a_perfect_crit(tmp_path):
+    d = _contrast_job(tmp_path, "poster")
+    _contrast_rep(d, "FAIL")
+    (d / "CRIT.md").write_text("# Crit\n" + CRIT_ROUND.format(n=1) + CRIT_ROUND.format(n=2))
+    rows, ok = studio.job_status(str(d))
+    assert dict((r[0], r[1]) for r in rows)["8c contrast"] == "FAIL" and not ok
