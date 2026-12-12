@@ -141,6 +141,13 @@ what he liked. Before a redo, name the part you will change and the parts you wi
 it is unclear. Keep everything else pixel-identical where you can (same scene, camera and light), so the
 comparison shows only the change. Cost: one line of scoping; skipping it can waste a whole render cycle.
 
+**Tidy is not automatically better.** The owner kept the original MOONSLOPE bag design (contour map over the whole
+pouch, small wordmark) over a redesign the model judge scored higher and marked shippable (calm sky, big
+wordmark, clean hierarchy). The original had raw energy and a single bold texture; the redesign was cleaner but
+safer and closer to category convention (moon over mountains). When a redesign fixes "busy" and "hierarchy", check
+it hasn't also removed the thing that made people look. Keep the bold move and fix the specific flaw (e.g. enlarge
+the wordmark inside the existing map) before rebuilding the layout. Judges reward tidiness; owners reward character.
+
 ## 6. Machine load while making all this
 
 Rendering many pages, screenshots and generations on one laptop can freeze it. The rule and its why live in
