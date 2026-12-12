@@ -29,6 +29,8 @@
                                                        images -> qa_gate, video -> video_qa (one merged video_qa.json),
                                                        banners/slides -> readability, images -> slop score (info),
                                                        code/svg -> fonts audit (qa/type_audit.json),
+                                                       html (+ make/site/) and images with <stem>.boxes.json ->
+                                                       text contrast on the real pixels (qa/text_contrast.json),
                                                        pdf/tif -> print_check when job.json has print_size
   uv run scripts/studio.py brand ...                   contrast / clash / palette / retired    (brand_check.py)
   uv run scripts/studio.py match ...                   likeness to a reference per width       (refmatch.py)
@@ -39,6 +41,7 @@
   uv run scripts/studio.py print ...                   print preflight: ppi, bleed, gamut      (print_check.py)
   uv run scripts/studio.py mockup ...                  design onto a product photo             (mockup.py)
   uv run scripts/studio.py read ...                    text height at 880/440 px wide + sheet  (readability.py)
+  uv run scripts/studio.py contrast ...                text vs the real pixels behind it, worst 10% (text_contrast.py)
   uv run scripts/studio.py device ...                  screenshot into a device photo (corners/auto) (device_shot.py)
   uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
   uv run scripts/studio.py brake [-- cmd]              wait while the 1-min load is high       (load_brake.py)
@@ -69,7 +72,7 @@ TOOLS = {
     "logo": "logo_check.py", "vector": "vectorize.py", "palette": "palette.py",
     "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
     "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
-    "abtest": "abtest.py",
+    "abtest": "abtest.py", "contrast": "text_contrast.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
@@ -683,6 +686,7 @@ def job_status(d):
                      "no FAIL (" + ", ".join(sorted(kinds)) + ")"))
 
     rows.append(("8b slop", *slop_status(d, job, outs)))
+    rows.append(("8c contrast", *contrast_status(d, job, outs)))
 
     crit_p = os.path.join(d, "CRIT.md")
     st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1,
@@ -758,6 +762,64 @@ def slop_status(d, job, outs):
     if not detail:
         detail.append(f"{len(res)} scored, none generic (INFO, never a pass)")
     return st, "; ".join(detail)
+
+
+CONTRAST_GATED = {"ui", "web", "app", "banner", "poster"}
+
+
+def contrast_targets(files, job_dir=None):
+    """What text_contrast.py measures: every .html, every image with a sibling <stem>.boxes.json, and the job's
+    make/site/*.html (the built site, before it is exported to out/)."""
+    out = [f for f in files if os.path.splitext(f)[1].lower() in (".html", ".htm")]
+    out += [f for f in files if os.path.splitext(f)[1].lower() in IMG
+            and os.path.exists(os.path.splitext(f)[0] + ".boxes.json")]
+    site = os.path.join(job_dir, "make", "site") if job_dir else None
+    if site and os.path.isdir(site):
+        out += sorted(os.path.join(r, f) for r, _, fs in os.walk(site) for f in fs
+                      if os.path.splitext(f)[1].lower() in (".html", ".htm"))
+    seen, uniq = set(), []
+    for f in out:
+        k = os.path.abspath(f)
+        if k not in seen:
+            seen.add(k)
+            uniq.append(f)
+    return uniq
+
+
+def contrast_status(d, job, outs):
+    """references/finish-pass.md 'Text on photos': text measured against the real pixels behind it. A FAIL,
+    a missing or a stale report blocks UI/web/app/banner/poster jobs; the crit cannot override it. Other
+    disciplines get a WARN."""
+    targets = contrast_targets(outs, d)
+    if not targets:
+        return "SKIP", "no HTML or image with a <stem>.boxes.json to measure"
+    hard = str(job.get("discipline") or "").lower() in CONTRAST_GATED
+    bad = "FAIL" if hard else "WARN"
+    p = os.path.join(d, "qa", "text_contrast.json")
+    rep = _load_json(p, None)
+    if not isinstance(rep, dict):
+        return bad, f"no qa/text_contrast.json for {len(targets)} file(s): studio.py qa {d}"
+    stale = [t for t in targets if os.path.getmtime(t) > os.path.getmtime(p)]
+    covered = [t for t in targets if any(_covers(f, t, d) for f in rep.get("files") or [])]
+    unchecked = [t for t in targets if t not in covered]
+    detail = []
+    if stale:
+        detail.append(f"stale: {len(stale)} file(s) changed after text_contrast.json; rerun studio.py qa")
+    if unchecked:
+        detail.append("not measured: " + ", ".join(os.path.relpath(t, d) for t in unchecked[:3]))
+    st = rep.get("status")
+    if st == "FAIL":
+        fails = [r for r in rep.get("results") or [] if isinstance(r, dict) and r.get("status") == "FAIL"]
+        worst = ", ".join(f"{r.get('text', '')[:24]!r}@{r.get('width', '-')} {r.get('worst10')}:1<{r.get('need')}"
+                          for r in sorted(fails, key=lambda r: r.get("worst10") or 0)[:3])
+        detail.append(f"{len(fails)} text box(es) below WCAG on the real background: {worst}; "
+                      "fix per finish-pass.md 'Text on photos', see qa/text_contrast_*.png")
+    elif st != "PASS":
+        detail.append(f"status {st}: nothing measured (never a pass)")
+    if detail:
+        return bad, "; ".join(detail)
+    n = len(rep.get("results") or [])
+    return "PASS", f"{n} text boxes >= WCAG on the real pixels (worst 10%)"
 
 
 def cmd_status(argv):
@@ -1089,6 +1151,8 @@ QA_HELP = """usage: studio.py qa <paths...> [--out DIR] [--job DIR] [flags]
 Routes every file to its checker: images -> qa_gate.py (qa/qa_report.json), video -> video_qa.py (one merged
 qa/video_qa.json), code/svg -> fonts audit (qa/type_audit.json), pdf/tif -> print_check.py when job.json has
 print_size. A job folder (has job.json) scans only its out/ folder; refs/, make/ and qa/ are never gated.
+Text contrast (qa/text_contrast.json): every .html (plus the job's make/site/) and every image with a sibling
+<stem>.boxes.json, measured against the real pixels behind the text (worst 10%); status blocks UI/banner/poster.
 
   --out DIR            report folder (default: the job's qa/, else ./qa)
   --job DIR            the job folder, when the paths are outside it
@@ -1189,6 +1253,10 @@ def cmd_qa(argv):
               file=sys.stderr)
         return 2
     rc = 0
+    tc = contrast_targets(imgs + code, find_job(paths, opts.get("--job")))
+    if tc:
+        print(f"== text contrast on the real pixels ({len(tc)} files)")
+        rc |= run_tool("contrast", [*tc, "--out", out])
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
         rc |= run_tool("gate", [*imgs, "--out", out, *gate])
