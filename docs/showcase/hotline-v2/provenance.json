@@ -1,0 +1,23 @@
+[
+ {
+  "file": "make/hand_raw.jpg",
+  "sha256": "9a8cdcbbd8fcbdb914099e7a9c9edbe8d648589009d547c1555b13320ada8284",
+  "model": "Nano Banana 3 (Gemini.app)",
+  "provider": "google",
+  "date": "2026-12-11T17:07:27-08:00",
+  "kind": "generation",
+  "prompt": "Photograph, landscape 16:9, night street-food stall in Bangkok at 1 a.m.: one hand holds a modern black smartphone upright in portrait ... the screen completely blank flat mid-grey ... no text, no logos",
+  "refs": [],
+  "role": "blank-screen scene for the hero"
+ },
+ {
+  "file": "out/hero.jpg",
+  "sha256": "2ea20c01d4ba99904c21ebcb80f1754899c3b0df181550f33fffff26ca480aa8",
+  "model": "device_shot.py composite + Chromium (make/hero_hand.html)",
+  "provider": "local",
+  "date": "2026-12-11T17:07:27-08:00",
+  "kind": "edit",
+  "derived_from": "make/hand_raw.jpg",
+  "notes": "app_src/home.html at 390 css px @3x warped onto the blank screen, scene-lit, glare 0.22, notch restored; make/hand_shot.py"
+ }
+]

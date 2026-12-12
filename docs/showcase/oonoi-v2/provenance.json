@@ -1,0 +1,55 @@
+{
+ "job": "oonoi showcase rebuild",
+ "assets": [
+  {
+   "file": "gen/keep/shirt.jpg",
+   "model": "Nano Banana 3 (Gemini.app, owner subscription)",
+   "date": "2026-12-11",
+   "prompt": "Photograph, landscape 3:2 ... mechanic's drum-green work shirt ... plain blank cobalt-blue woven patch ... no text",
+   "sha256": "2003ecc34d989cad4d704ee7d77c4408a843b21b17c49de19906534d02a3b60a",
+   "role": "blank scene; real vector composited by make/composite.py"
+  },
+  {
+   "file": "gen/keep/shutter_34.jpg",
+   "model": "Nano Banana 3 (Gemini.app, owner subscription)",
+   "date": "2026-12-11",
+   "prompt": "Photograph, landscape 16:9 ... three-quarter angle ... Talat Noi shophouse ... closed corrugated roller shutter painted flat sky-to-cobalt blue ... completely blank ... golden hour ... no text",
+   "sha256": "924655de3d39a9a653c09e9586c722e8386b5acac7d01b4f78386a0c127ead56",
+   "role": "blank scene; real vector composited by make/composite.py"
+  },
+  {
+   "file": "gen/keep/shutter_front.jpg",
+   "model": "Nano Banana 3 (Gemini.app, owner subscription)",
+   "date": "2026-12-11",
+   "prompt": "Photograph, landscape 16:9 ... front-on ... closed corrugated steel roller shutter painted flat deep cobalt blue ... golden hour ... no text",
+   "sha256": "9613a6a473a417c6a0136dd8ae2b50623b92e9a1dde9d9caa3f5a5f0b3ca0740",
+   "role": "blank scene; real vector composited by make/composite.py"
+  },
+  {
+   "file": "gen/keep/toolbox.jpg",
+   "model": "Nano Banana 3 (Gemini.app, owner subscription)",
+   "date": "2026-12-11",
+   "prompt": "Photograph, landscape 3:2 ... battered dark grease-green steel mechanic's tool chest ... front panel completely blank ... no text",
+   "sha256": "ac2a6369833334e7ed1bcd69c49548636a457325638d4f5428904b257500e3ec",
+   "role": "blank scene; real vector composited by make/composite.py"
+  },
+  {
+   "file": "gen/keep/cabinet.jpg",
+   "model": "Nano Banana 3 (Gemini.app, owner subscription)",
+   "date": "2026-12-11",
+   "prompt": "Photograph, landscape 3:2 ... tall steel mechanic's tool cabinet painted faded cobalt blue ... flat panel completely blank ... Honda Wave on a paddock stand ... no text",
+   "sha256": "45bba134a14b4d7af890dba3d26a0e6bcac45bc6e9029d29025a58a67a9ef9fc",
+   "role": "blank scene; real vector stencil composited"
+  }
+ ],
+ "fonts": [
+  "Kanit (OFL)",
+  "Big Shoulders Stencil (OFL)",
+  "Bai Jamjuree (OFL)"
+ ],
+ "outputs": {
+  "hero.jpg": "a4fb618b4dd9fe9434eab19e3c5e9420a7a6aad856c31cf92071f168b67cd5cc",
+  "card.jpg": "2806056073ef3fa1b02cf100880a138feda92cf749fd870647f331a3becea793",
+  "cabinet.jpg": "231929b7bd0fe215566ea5b300c4fa2cf86a754ca4338bad960854ce2143f12b"
+ }
+}
