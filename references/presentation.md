@@ -135,6 +135,12 @@ contrast, and the straight-on shelf read as CG.
 
 The trade-off: a dark studio shot has less sense of place. Show the place in a supporting image instead.
 
+**Change only what the owner pointed at.** "Make this better" about one image usually means one part of it. On
+MOONSLOPE the owner meant the bag's print design; the redo changed the scene, light and props instead and lost
+what he liked. Before a redo, name the part you will change and the parts you will keep, in one line, and ask if
+it is unclear. Keep everything else pixel-identical where you can (same scene, camera and light), so the
+comparison shows only the change. Cost: one line of scoping; skipping it can waste a whole render cycle.
+
 ## 6. Machine load while making all this
 
 Rendering many pages, screenshots and generations on one laptop can freeze it. The rule and its why live in
