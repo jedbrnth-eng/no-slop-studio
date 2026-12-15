@@ -270,8 +270,8 @@ def test_import_urls_file_reads_pins_via_widget(tmp_path, monkeypatch):
 def test_entry_carries_provenance_fields():
     f = {"src": "https://i.pinimg.com/originals/a.jpg", "href": "https://www.pinterest.com/pin/1/", "alt": "Riso",
          "maker": "Julia Schimautz", "dhash": "00ff00ff00ff00ff",
-         "extra": {"source_link": "https://www.behance.net/gallery/1", "pinner": "Sam", "board": "samrichco/riso", "x": 1}}
-    e = inspo.entry("pinterest", f, "01_pinterest_riso.jpg", "riso", "https://www.pinterest.com/samrichco/riso/", "pinterest")
+         "extra": {"source_link": "https://www.behance.net/gallery/1", "pinner": "Sam", "board": "boardowner1/riso", "x": 1}}
+    e = inspo.entry("pinterest", f, "01_pinterest_riso.jpg", "riso", "https://www.pinterest.com/boardowner1/riso/", "pinterest")
     assert e["creator"] == "Julia Schimautz" and e["pinner"] == "Sam" and e["source_link"].endswith("/gallery/1")
     assert e["kind"] == "look-only" and e["source"] == "pinterest:pinterest" and e["dhash"] == "00ff00ff00ff00ff"
     assert "x" not in e

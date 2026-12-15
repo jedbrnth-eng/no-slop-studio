@@ -37,6 +37,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.parse
@@ -45,6 +46,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import provenance as provlib  # noqa: E402  (same folder; stdlib only; one ledger format for every script)
+import safeio  # noqa: E402  (same folder; stdlib only)
 
 UA = "no-slop-studio-assets/1.0 (+https://github.com/jedbrnth-eng/no-slop-studio)"
 PH_API = "https://api.polyhaven.com"
@@ -57,8 +59,8 @@ META_FILES = {"provenance.json", "manifest.json", "LICENSES.md", ".DS_Store", "r
 # ---------------------------------------------------------------- helpers
 def http_get(url, accept="application/json", timeout=60):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    with safeio.urlopen(req, timeout=timeout) as r:
+        return safeio.read_capped(r, safeio.MAX_PAGE_BYTES)
 
 
 def get_json(url):
@@ -70,13 +72,13 @@ def download(url, dest, expect_md5=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     md5 = hashlib.md5()
     tmp = dest + ".part"
-    with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
-        while True:
-            chunk = r.read(1 << 16)
-            if not chunk:
-                break
-            md5.update(chunk)
-            f.write(chunk)
+    try:
+        with safeio.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
+            safeio.copy_capped(r, f, safeio.MAX_ASSET_BYTES, on_chunk=md5.update)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
     if expect_md5 and md5.hexdigest() != expect_md5:
         os.remove(tmp)
         raise RuntimeError(f"md5 mismatch for {url}")
@@ -283,8 +285,19 @@ def ph_search(args):
     return 0
 
 
+SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$")
+
+
+def safe_slug(s, what="asset id"):
+    """Asset ids become folder names: letters, digits, dot, dash, underscore only (no '..', no separators)."""
+    s = str(s or "")
+    if not SLUG_RE.match(s) or ".." in s:
+        raise SystemExit(f"refusing {what} {s[:60]!r}: use letters, digits, '-', '_' or '.' only")
+    return s
+
+
 def ph_get(args):
-    slug = args.slug
+    slug = safe_slug(args.slug)
     info = get_json(f"{PH_API}/info/{slug}")
     files = get_json(f"{PH_API}/files/{slug}")
     res = args.res
@@ -320,7 +333,11 @@ def ph_get(args):
     authors = ", ".join(info.get("authors", {}) or {}) or "Poly Haven"
     entries = []
     for rel, url, md5 in wanted:
-        dest = os.path.join(out, rel)
+        try:  # file names and gltf include paths come from the API: keep them inside the asset folder
+            dest = safeio.confine(out, rel)
+        except safeio.UnsafeError as e:
+            print(f"  skip {str(rel)[:80]!r}: {e}", file=sys.stderr)
+            continue
         if not (os.path.exists(dest) and md5 and hashlib.md5(open(dest, "rb").read()).hexdigest() == md5):
             download(url, dest, md5)
         entries.append(entry_for(out, rel, source="polyhaven", title=info.get("name", slug),
@@ -367,10 +384,11 @@ def acg_get(args):
     if not pick:
         raise SystemExit(f"no download {args.res}; have {[d['attributes'] for d in dls]}")
     d = pick[0]
-    out = os.path.join(args.out, a["id"])
+    aid = safe_slug(a["id"], "ambientCG id from the API")
+    out = os.path.join(args.out, aid)
     os.makedirs(out, exist_ok=True)
-    zpath = os.path.join(out, os.path.basename(urllib.parse.urlparse(d["url"]).query.split("=")[-1])
-                         or f"{a['id']}_{args.res}.zip")
+    zname = safeio.safe_name(urllib.parse.urlparse(d["url"]).query.split("=")[-1], default="")
+    zpath = os.path.join(out, zname if zname.lower().endswith(".zip") else f"{aid}_{safeio.safe_name(args.res)}.zip")
     download(d["url"], zpath)
     if sniff(zpath) != "zip":
         os.remove(zpath)
@@ -384,11 +402,26 @@ def acg_get(args):
         entries.append(entry_for(out, os.path.basename(zpath), **meta))
     else:
         with zipfile.ZipFile(zpath) as z:
-            for n in z.namelist():
-                if n.endswith("/") or ".." in n or n.startswith("/"):
+            budget = safeio.MAX_ASSET_BYTES
+            for info in z.infolist():
+                n = info.filename
+                if n.endswith("/") or info.is_dir():
                     continue
-                z.extract(n, out)
-                entries.append(entry_for(out, n, **meta))
+                try:  # zip-slip: every member must resolve inside the asset folder
+                    dest = safeio.confine(out, n)
+                except safeio.UnsafeError as e:
+                    print(f"  skip zip member {n[:80]!r}: {e}", file=sys.stderr)
+                    continue
+                if (info.external_attr >> 16) & 0o170000 == 0o120000:
+                    print(f"  skip zip member {n[:80]!r}: symlink", file=sys.stderr)
+                    continue
+                budget -= info.file_size
+                if budget < 0:
+                    raise SystemExit("zip expands past the size cap; not extracting the rest")
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with z.open(info) as src, open(dest, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                entries.append(entry_for(out, os.path.relpath(dest, os.path.realpath(out)), **meta))
         os.remove(zpath)
     for e in entries:
         print(f"  {e['file']}  {e['bytes']:,} B")

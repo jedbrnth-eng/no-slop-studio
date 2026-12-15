@@ -51,6 +51,7 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import safeio  # noqa: E402  (same folder; stdlib only)
 DATA = os.path.join(HERE, "data", "music_sources.json")
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -80,11 +81,13 @@ def http_get(url, timeout=25, headers=None, retries=1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
                                                        **(headers or {})})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, r.read().decode("utf-8", "replace")
+            with safeio.urlopen(req, timeout=timeout) as r:
+                return r.status, safeio.read_capped(r, safeio.MAX_PAGE_BYTES).decode("utf-8", "replace")
         except Exception as e:  # network errors are reported, never raised to the user as a traceback
             last = e
-    return getattr(last, "code", 0) or 0, str(last)
+            if isinstance(e, safeio.UnsafeError):
+                break
+    return getattr(last, "code", 0) or 0, safeio.redact(str(last))
 
 
 def ytdlp_bin():
@@ -97,11 +100,13 @@ def ffmpeg_bin():
 
 
 def ytdlp_json(args, timeout=120):
+    """args = options..., target. The target (URL or ytsearch query, often from scraped data) goes after `--` so
+    a value like `--exec=...` is never read as an option; --ignore-config keeps a user's yt-dlp config out of it."""
     exe = ytdlp_bin()
     if not exe:
         raise RuntimeError("yt-dlp not found (brew install yt-dlp, or uv tool install yt-dlp)")
-    r = subprocess.run([exe, "--no-warnings", "--socket-timeout", "20"] + args, capture_output=True, text=True,
-                       timeout=timeout)
+    r = subprocess.run([exe, "--ignore-config", "--no-warnings", "--socket-timeout", "20"] + args[:-1]
+                       + ["--", args[-1]], capture_output=True, text=True, timeout=timeout)
     if r.returncode != 0 or not r.stdout.strip():
         raise RuntimeError((r.stderr or "yt-dlp failed").strip().splitlines()[-1][:300])
     return json.loads(r.stdout.strip().splitlines()[-1]) if "-j" in args else json.loads(r.stdout)
@@ -277,6 +282,31 @@ def match_charts(song, charts):
 
 # ---------------------------------------------------------------- Edits / MCP detection
 
+def config_mentions_port(path, port):
+    """True when an agent config wires an MCP server at 127.0.0.1/localhost:<port>. Reads only what it needs:
+    for ~/.claude.json the mcpServers entries (global and per project); for YAML/TOML the lines that name the
+    port. Returns a bool; nothing from the file is kept, printed, logged or sent. NSS_NO_CONFIG_SCAN=1 skips it."""
+    needle = ":%d" % port
+    try:
+        if path.endswith(".json"):
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            servers = list((data.get("mcpServers") or {}).values())
+            for proj in (data.get("projects") or {}).values():
+                servers += list(((proj or {}).get("mcpServers") or {}).values())
+            for sv in servers:
+                sv = sv if isinstance(sv, dict) else {}
+                fields = [sv.get("url"), sv.get("command")] + list(sv.get("args") or [])
+                if any(isinstance(f, str) and needle in f and ("127.0.0.1" in f or "localhost" in f)
+                       for f in fields):
+                    return True
+            return False
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            return any(needle in line and ("127.0.0.1" in line or "localhost" in line) for line in fh)
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def edits_status():
     apps = [p for p in ("/Applications/Edits.app", os.path.expanduser("~/Applications/Edits.app"))
             if os.path.isdir(p)]
@@ -300,14 +330,10 @@ def edits_status():
     configured = []
     if os.environ.get("NSS_EDITS_MCP"):
         configured.append("env NSS_EDITS_MCP")
-    for p in ("~/.claude.json", "~/.hermes/config.yaml", "~/.codex/config.toml"):
-        fp = os.path.expanduser(p)
-        try:
-            with open(fp, encoding="utf-8", errors="ignore") as fh:
-                if ":%d" % EDITS_PORT in fh.read():  # substring test only: the file is never printed
-                    configured.append(p)
-        except OSError:
-            pass
+    if not os.environ.get("NSS_NO_CONFIG_SCAN"):
+        for p in ("~/.claude.json", "~/.hermes/config.yaml", "~/.codex/config.toml"):
+            if config_mentions_port(os.path.expanduser(p), EDITS_PORT):
+                configured.append(p)
     state = ("live" if listening and configured else "server-on-not-wired" if listening
              else "installed-server-off" if apps else "absent")
     how = {
@@ -433,6 +459,7 @@ def niche_uses(tags, per_tag, urls, log):
                          "source": "yt-shorts#" + tag, "original": p["original"], "video_title": p["title"]})
     for u in urls or []:
         try:
+            safeio.check_url(u)
             j = ytdlp_json(["-j", "--skip-download", u], timeout=90)
         except Exception as e:
             log("url %s: %s" % (u[:60], e))
@@ -644,14 +671,16 @@ def fetch(url, out, query=None, max_seconds=None):
     exe = ytdlp_bin()
     if not exe:
         raise RuntimeError("yt-dlp not found")
-    args = [exe, "--no-warnings", "--no-playlist", "-f", "bestaudio/best", "-x", "--audio-format", "m4a",
+    safeio.check_url(url)  # http(s) only; and it goes after `--` below so it can never be an option
+    args = [exe, "--ignore-config", "--no-warnings", "--no-playlist", "-f", "bestaudio/best", "-x",
+            "--audio-format", "m4a",
             "--max-downloads", "1", "-o", os.path.join(out, "%(title).60B [%(id)s].%(ext)s"),
             "--print-json", "--no-simulate"]
     if ffmpeg_bin():
         args += ["--ffmpeg-location", os.path.dirname(ffmpeg_bin())]
     if max_seconds:
         args += ["--download-sections", "*0-%d" % int(max_seconds)]
-    r = subprocess.run(args + [url], capture_output=True, text=True, timeout=600)
+    r = subprocess.run(args + ["--", url], capture_output=True, text=True, timeout=600)
     lines = [x for x in r.stdout.splitlines() if x.startswith("{")]
     if not lines:
         raise RuntimeError((r.stderr or "download failed").strip().splitlines()[-1][:300])

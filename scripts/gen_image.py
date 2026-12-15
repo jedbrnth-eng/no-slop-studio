@@ -54,6 +54,7 @@ import tempfile
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime
@@ -61,6 +62,7 @@ from datetime import datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import provenance as prov  # noqa: E402  (same folder; stdlib only)
+import safeio  # noqa: E402  (same folder; stdlib only)
 import load_brake  # noqa: E402  (same folder; stdlib only)
 
 UA = "no-slop-studio/1.0 gen_image"
@@ -273,11 +275,11 @@ def http(url, body=None, headers=None, timeout=300, method=None, raw=False):
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h, method=method or ("POST" if data else "GET"))
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            payload = r.read()
+        with safeio.urlopen(req, timeout=timeout) as r:
+            payload = safeio.read_capped(r, safeio.MAX_IMAGE_BYTES * 2)
             return payload if raw else json.loads(payload.decode() or "{}")
     except urllib.error.HTTPError as e:
-        msg = e.read()[:400].decode("utf-8", "ignore")
+        msg = safeio.redact(e.read(400).decode("utf-8", "ignore"))
         if e.code == 410:
             raise DeadRouteError("HTTP 410 Gone (model retired): %s" % msg)
         if e.code == 429 or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower() or (
@@ -420,7 +422,7 @@ def agy_request(model, prompt, refs, wh, aspect, n):
     names = agy_ref_names(refs)
     text = agy_instruction(prompt, names, ga, n)
     cmd = [agy_bin() or "agy", "-p", text] + (["--model", model] if model else []) + [
-        "--dangerously-skip-permissions", "--output-format", "json", "--print-timeout", "<timeout>s"]
+        "--sandbox", "--dangerously-skip-permissions", "--output-format", "json", "--print-timeout", "<timeout>s"]
     return {"cmd": cmd, "calls": 1, "n": n, "refs": list(zip(refs, names)), "size": ga or "model default",
             "stem": "image"}
 
@@ -469,7 +471,11 @@ def multipart(fields, files):
     return b"".join(out), "multipart/form-data; boundary=" + boundary
 
 
-def fetch_url(url, headers=None):
+def fetch_url(url, headers=None, auth_host=None):
+    """GET result bytes. Credentials ride along only to auth_host: a Space (third-party code) chooses the result
+    URL, and must not be able to point it at another host and collect the HF token."""
+    if headers and auth_host and urllib.parse.urlsplit(url).netloc.lower() != auth_host.lower():
+        headers = None
     return http(url, headers=headers, raw=True, timeout=120)
 
 
@@ -534,7 +540,8 @@ def run_provider(provider, model, req, timeout):
             fileobj = next((o for o in out if isinstance(o, dict) and o.get("url")), None)
             if not fileobj:
                 raise GenError("Space result had no file: %s" % str(out)[:200])
-            images.append((fetch_url(fileobj["url"], req["headers"]), {"seed": out[-1] if out else None}))
+            images.append((fetch_url(fileobj["url"], req["headers"],
+                                    auth_host=urllib.parse.urlsplit(base).netloc), {"seed": out[-1] if out else None}))
             if isinstance(data, list) and len(data) > 2 and isinstance(data[2], bool) and not data[2]:
                 data = list(data)
                 data[1] = int(data[1]) + 1  # deliberate next seed for the next variant
@@ -570,7 +577,7 @@ def agy_parse(stdout):
 def agy_brain_dir(conversation_id):
     root = os.environ.get("AGY_BRAIN_DIR") or os.path.join(os.path.expanduser("~"), ".gemini", "antigravity-cli",
                                                            "brain")
-    return os.path.join(root, conversation_id) if conversation_id else None
+    return os.path.join(root, safeio.safe_name(conversation_id)) if conversation_id else None
 
 
 def agy_collect(workdir, ref_names, brain, since, n):
@@ -582,6 +589,8 @@ def agy_collect(workdir, ref_names, brain, since, n):
         out = []
         for f in os.listdir(d):
             fp = os.path.join(d, f)
+            if os.path.islink(fp):  # a link the agent made could point at any file on disk: never follow it
+                continue
             if f.lower().endswith(AGY_IMG_EXT) and f not in skip and os.path.isfile(fp) and \
                     os.path.getmtime(fp) >= since - 1:
                 out.append(fp)
@@ -641,8 +650,12 @@ def run_agy(req, timeout):
         images = []
         for fp in files:
             with open(fp, "rb") as fh:
-                images.append((fh.read(), {"prov": {"agy_driver": agy_driver(cmd),
-                                                    "agy_conversation": cid}}))
+                data = fh.read(safeio.MAX_IMAGE_BYTES + 1)
+            if len(data) > safeio.MAX_IMAGE_BYTES or safeio.image_kind(data) in (None, "svg"):
+                continue  # only raster images leave the agy workspace
+            images.append((data, {"prov": {"agy_driver": agy_driver(cmd), "agy_conversation": cid}}))
+        if not images:
+            raise GenError("agy left files, but none is a raster image under the size cap")
         return images
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
@@ -700,7 +713,7 @@ def append_synthetic_ref(refs_dir, rel_file, provider, model, prompt, refs, sha,
 def save_images(images, out_dir, provider, model, prompt, refs, req, args, synthetic_refs_dir=None):
     os.makedirs(out_dir, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    base = args.name or slug(prompt)
+    base = safeio.safe_name(args.name, maxlen=60) if args.name else slug(prompt)
     saved = []
     for i, (data, meta) in enumerate(images, 1):
         fname = "%s_%s_%s_%02d%s" % (base, provider, stamp, i, sniff_ext(data))

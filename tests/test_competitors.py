@@ -128,7 +128,18 @@ padding:12px 24px;border-radius:8px}
             p.chromium.launch().close()
     except Exception as e:  # Chromium not installed in this environment
         pytest.skip("chromium unavailable: %s" % str(e)[:80])
-    recs = comp.teardown([page.as_uri()], str(tmp_path / "out"), names=["kaffee"])
+    import functools
+    import http.server
+    import threading
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(tmp_path))
+    handler.log_message = lambda *a, **k: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)  # teardown is http(s)-only now
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        recs = comp.teardown(["http://127.0.0.1:%d/site.html" % srv.server_address[1]], str(tmp_path / "out"),
+                             names=["kaffee"])
+    finally:
+        srv.shutdown()
     r = recs[0]
     assert not r.get("error"), r.get("error")
     assert r["fonts_by_text"][0][0] == "Georgia" and r["h1"] == ["Roasted on Nimman"]
@@ -137,3 +148,9 @@ padding:12px 24px;border-radius:8px}
     assert 48 in r["type_sizes"] and os.path.exists(r["shots"]["hero"])
     assert any(p["hex"] for p in r["palette_screenshot"]) and r["lang"] == "th"
     json.dumps(recs)  # serialisable for teardown.json
+
+
+def test_teardown_refuses_local_files(tmp_path):
+    pytest.importorskip("playwright.sync_api")
+    recs = comp.teardown(["file:///etc/passwd"], str(tmp_path / "out"), names=["x"])
+    assert "non-http" in recs[0]["error"] and not os.path.exists(tmp_path / "out" / "x_hero.png")

@@ -225,12 +225,15 @@ def hermes_mcp_names(path):
 
 def mcp_status():
     """Find MCP servers by NAME only (meshy, blender, playwright, chrome-devtools, figma, generators).
-    Sources: ~/.claude.json (global + per-project), ~/.hermes/config.yaml mcp_servers, ~/.hermes/plugins, ./.mcp.json."""
+    Sources: ~/.claude.json (global + per-project), ~/.hermes/config.yaml mcp_servers, ~/.hermes/plugins, ./.mcp.json.
+    Only the server NAMES (dict keys) are kept: commands, env blocks and tokens in those files are never read
+    into the report, printed or sent. NSS_NO_CONFIG_SCAN=1 skips the home-directory files."""
     hits = {k: [] for k in MCP_SERVERS}
     hits["other_generators"] = []
     found = []  # (name, where)
+    scan_home = not os.environ.get("NSS_NO_CONFIG_SCAN")  # opt out of reading other agents' config files
     cj = os.path.join(HOME, ".claude.json")
-    if os.path.exists(cj):
+    if scan_home and os.path.exists(cj):
         try:
             with open(cj, encoding="utf-8") as fh:
                 data = json.load(fh)
@@ -240,10 +243,10 @@ def mcp_status():
         except Exception:
             pass
     hy = os.path.join(HOME, ".hermes", "config.yaml")
-    if os.path.exists(hy):
+    if scan_home and os.path.exists(hy):
         found += [(n, "~/.hermes/config.yaml:mcp_servers." + n) for n in hermes_mcp_names(hy)]
     plug = os.path.join(HOME, ".hermes", "plugins")
-    if os.path.isdir(plug):
+    if scan_home and os.path.isdir(plug):
         found += [(n, "~/.hermes/plugins/" + n) for n in os.listdir(plug)]
     if os.path.exists(".mcp.json"):
         try:

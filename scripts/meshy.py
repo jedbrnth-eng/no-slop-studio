@@ -45,6 +45,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import provenance as provlib  # noqa: E402  (same folder; one ledger format for every script)
+import safeio  # noqa: E402  (same folder; stdlib only)
 
 API = "https://api.meshy.ai/openapi/v2"
 UA = "no-slop-studio-meshy/1.0"
@@ -214,8 +215,8 @@ def call(method, path, body=None):
                                  headers={"Authorization": f"Bearer {key()}", "User-Agent": UA,
                                           "Content-Type": "application/json", "Accept": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(r.read().decode() or "{}"), dict(r.headers)
+        with safeio.urlopen(req, timeout=120) as r:
+            return json.loads(safeio.read_capped(r).decode() or "{}"), dict(r.headers)
     except urllib.error.HTTPError as e:
         try:
             err = json.loads(e.read().decode())
@@ -298,7 +299,8 @@ def sha256(path):
 
 
 def fetch(task, out, fmt, a=None):
-    tid = task["id"]
+    tid = safeio.safe_name(task["id"], default="task")  # the API's id becomes a folder name
+    fmt = re.sub(r"[^a-z0-9]", "", str(fmt).lower())[:8] or "glb"
     output = task.get("output") or {}
     urls = output.get("model_urls") or {}
     if fmt not in urls:
@@ -313,12 +315,13 @@ def fetch(task, out, fmt, a=None):
     for name, url in files:
         dest = os.path.join(folder, name)
         req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
-            while True:
-                c = r.read(1 << 16)
-                if not c:
-                    break
-                f.write(c)
+        try:
+            with safeio.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
+                safeio.copy_capped(r, f, safeio.MAX_ASSET_BYTES)
+        except BaseException:
+            if os.path.exists(dest):
+                os.remove(dest)
+            raise
         entries.append({"file": name, "sha256": sha256(dest), "bytes": os.path.getsize(dest),
                         "kind": "generated", "provider": "meshy", "source": "meshy-api", "task_id": tid, "task_type": task.get("type"),
                         "model": inp.get("ai_model"), "texture_model": inp.get("texture_model"),

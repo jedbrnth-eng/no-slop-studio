@@ -965,7 +965,7 @@ def cmd_crit_external(argv):
     work = tempfile.mkdtemp(prefix="crit_ext_")  # cold room: only the files, never CRIT.md or the idea sheet
     for f in a.image + a.ref[:2]:
         shutil.copy2(f, os.path.join(work, os.path.basename(f)))
-    cmd = [agy, "-p", prompt, "--dangerously-skip-permissions", "--output-format", "text",
+    cmd = [agy, "-p", prompt, "--sandbox", "--dangerously-skip-permissions", "--output-format", "text",
            "--print-timeout", f"{a.timeout}s"] + (["--model", a.model] if a.model else [])
     try:
         r = subprocess.run(cmd, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, text=True,

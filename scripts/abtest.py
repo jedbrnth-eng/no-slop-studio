@@ -18,7 +18,7 @@ B_skill/2_logo/final.png). Brief text comes from --briefs briefs.json ({"2_logo"
 Judging: each pair is copied alone (X.png, Y.png) into a scratch folder, so the judge never sees the key or the arm
 names, and runs in both orders (skill-left and skill-right). The judge command is a template; placeholders
 {prompt} {model} {dir} {timeout} are filled per call (each stays one argument). Default:
-  agy -p {prompt} --model {model} --dangerously-skip-permissions --output-format text --print-timeout {timeout}s
+  agy -p {prompt} --model {model} --sandbox --dangerously-skip-permissions --output-format text --print-timeout {timeout}s
 Any CLI that prints the reply on stdout works. The judge must answer lines like
   X: concept 4, hierarchy 3, type 4, colour 3, craft 4, originality 4, fit 4, scroll-stop 3, human 4
   Y: ...
@@ -45,7 +45,7 @@ import sys
 import tempfile
 
 LINES = ["concept", "hierarchy", "type", "colour", "craft", "originality", "fit", "scroll-stop", "human"]
-DEFAULT_CMD = ("agy -p {prompt} --model {model} --dangerously-skip-permissions --output-format text "
+DEFAULT_CMD = ("agy -p {prompt} --model {model} --sandbox --dangerously-skip-permissions --output-format text "
                "--print-timeout {timeout}s")
 PROMPT = (
     "You are a blunt senior art director judging two design entries, X.png and Y.png, in this folder, for the same "
