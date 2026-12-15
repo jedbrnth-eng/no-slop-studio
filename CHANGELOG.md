@@ -2,6 +2,13 @@
 
 All notable changes, newest first. Built from the git history; numbers in brackets are pull requests.
 
+## v1.14 · 2026-12-15
+
+- `references/wins.md`: the owner's 10/10s and the moves behind each, plus the 10/10 rule (freeze the rated version, log it, extract the moves, promote them into the right reference). SKILL.md step 11 points to it.
+- `references/ui-craft.md`: generated art lifted onto a textured page, textures made in code, and SVG dash animations tested in WebKit.
+- `references/style-from-reference.md`: redraw the brand's own subject in the reference's medium.
+- README: "Every look, in full" shows each style's desktop page, phone page and deck (`docs/showcase/styles/build_kits.py`).
+
 ## v1.13.1 · 2026-12-15
 
 - README: one-line pitch with a strip of the eight style covers above the fold; the collage look now shows its full identity banner; tables and gate list made consistent.

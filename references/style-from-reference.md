@@ -24,6 +24,12 @@ temple mural. The job is to learn how it was made and make something of ours wit
 5. **The idea must be ours.** Write the only-us line (`art-direction.md`). A method applied to nothing is a style
    exercise; the reference's idea applied to our subject is a copy.
 
+## A strong combination: their medium, our subject
+
+When the job has its own brand or mascot, redraw that subject in the reference's medium (hand the generator the
+brand's own art as the character reference and describe the method in words). The brand keeps its character and
+gains a new world. This made a 10/10 on the first try (`wins.md`, chalkboard XXII).
+
 ## Cultural care with sacred imagery
 
 References from living religious and cultural traditions (Buddhist temple art, Hindu deities, Indigenous patterns,
