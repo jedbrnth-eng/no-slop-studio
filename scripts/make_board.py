@@ -20,7 +20,7 @@ Writes to --out (default <refs_dir>/..):
   palette.txt board-wide palette (hex + share), plus per-ref palettes
 Prints a summary line: refs, missing lessons, missing urls, output paths.
 """
-import argparse, base64, html, io, json, os, sys
+import argparse, base64, html, io, json, os, re, sys
 from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
 
@@ -98,7 +98,7 @@ def load(refs_dir):
                 meta[m["file"]] = m
     files = sorted(f for f in os.listdir(refs_dir) if os.path.splitext(f)[1].lower() in EXTS)
     # entries in refs.json that live in subfolders (e.g. synthetic/) are boarded too
-    files += sorted(f for f in meta if os.sep in f or "/" in f
+    files += sorted(f for f in meta if (os.sep in f or "/" in f) and inside(refs_dir, f)
                     if os.path.splitext(f)[1].lower() in EXTS and os.path.exists(os.path.join(refs_dir, f)))
     items = []
     for f in files:
@@ -116,11 +116,20 @@ def load(refs_dir):
     return items
 
 
+def inside(root, rel):
+    """refs.json names files; a name that resolves outside the refs folder is never opened."""
+    base = os.path.realpath(root)
+    p = os.path.realpath(os.path.join(base, rel))
+    return p.startswith(base + os.sep)
+
+
 def write_html(items, title, path, board_pal):
     tiles = []
     for m in items:
         chips = "".join('<i style="background:%s" title="%s"></i>' % (h, h) for h, _ in m["_pal"])
-        link = m.get("url", "")
+        link = m.get("url", "") or ""
+        if not re.match(r"(?i)^https?://", str(link)):  # scraped data: no javascript:, data: or file: links
+            link = ""
         src = html.escape(m.get("source", ""))
         cap = html.escape(m.get("creator", ""))
         a_open = '<a href="%s" target="_blank" rel="noopener">' % html.escape(link) if link else ""
@@ -132,7 +141,9 @@ def write_html(items, title, path, board_pal):
                 (" · " + src) if src else "", html.escape(m.get("lesson", "(no lesson yet)")), chips,
                 html.escape(m.get("licence", "licence unknown")), html.escape(str(m.get("score", "?")))))
     strip = "".join('<i style="background:%s;flex:%.3f" title="%s"></i>' % (h, max(s, .02), h) for h, s in board_pal)
-    doc = """<!doctype html><meta charset="utf-8"><title>%s</title>
+    doc = """<!doctype html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer"><title>%s</title>
 <style>
 :root{--bg:#141414;--ink:#ededed;--mute:#8e8e93;--card:#1e1e1f}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif}

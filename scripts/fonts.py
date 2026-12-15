@@ -36,6 +36,8 @@ import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import safeio  # noqa: E402  (same folder; stdlib only)
 DATA = os.path.join(HERE, "data", "fonts.json")
 GF_RAW = "https://raw.githubusercontent.com/google/fonts/main"
 SCAN_EXT = {".css", ".scss", ".sass", ".less", ".html", ".htm", ".js", ".jsx", ".ts", ".tsx",
@@ -370,8 +372,8 @@ def check(name, cat):
 
 def http_get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": "no-slop-studio-fonts/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    with safeio.urlopen(req, timeout=timeout) as r:
+        return safeio.read_capped(r, safeio.MAX_IMAGE_BYTES)
 
 
 def find_google_dir(family):
@@ -433,8 +435,11 @@ def get(family, dest, dry_run=False):
               file=sys.stderr)
         return 1
     name, licence, fonts, axes = parse_metadata(meta)
+    for f in fonts:  # file and family names come from METADATA.pb: one plain path component each
+        f["filename"] = safeio.safe_name(f["filename"], default="font.ttf")
+    name = safeio.safe_name(name, default="") if name else name
     lic_file = {"ofl": "OFL.txt", "apache": "LICENSE.txt", "ufl": "UFL.txt"}[lic]
-    out_dir = os.path.join(dest, name or family)
+    out_dir = os.path.join(dest, name or safeio.safe_name(family, default="font"))
     print(f"{name}: {licence} · google/fonts {lic}/{d} · {len(fonts)} file(s)"
           + (f" · axes {', '.join(f'{t} {lo:g}-{hi:g}' for t, lo, hi in axes)}" if axes else ""))
     if dry_run:

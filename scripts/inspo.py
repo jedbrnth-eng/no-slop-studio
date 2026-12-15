@@ -56,6 +56,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inspo_pinterest as pins  # noqa: E402
 import inspo_quality as quality  # noqa: E402
+import safeio  # noqa: E402
 import inspo_sources as sources  # noqa: E402
 from inspo_quality import blank  # noqa: E402,F401  (kept as inspo.blank for callers)
 
@@ -241,12 +242,13 @@ class Http:
         if auth and self.token:
             h["Authorization"] = "Bearer " + self.token
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
-                body, status, ctype = r.read(), r.status, r.headers.get("content-type", "")
+            with safeio.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+                body, status, ctype = safeio.read_capped(r, safeio.MAX_IMAGE_BYTES), r.status, \
+                    r.headers.get("content-type", "")
         except urllib.error.HTTPError as e:
-            body, status, ctype = e.read() if e.fp else b"", e.code, e.headers.get("content-type", "") if e.headers else ""
-        except Exception as e:  # network error: report, don't retry
-            body, status, ctype = str(e).encode()[:200], None, ""
+            body, status, ctype = e.read(safeio.MAX_PAGE_BYTES) if e.fp else b"", e.code, e.headers.get("content-type", "") if e.headers else ""
+        except Exception as e:  # network error, non-http(s) URL or over the size cap: report, don't retry
+            body, status, ctype = safeio.redact(str(e)).encode()[:200], None, ""
         self.last[host] = time.time()
         if status == 429:
             self.limited.add(host)
@@ -303,6 +305,7 @@ class Browser:
 
     def render(self, url, scrolls=2):
         """Open url in a new tab, scroll, return (status, title, images found, hrefs on page)."""
+        safeio.check_url(url)  # never file:// or chrome:// from a scraped href
         pg = self.context().new_page()
         try:
             resp = pg.goto(url, timeout=35000, wait_until="domcontentloaded")
@@ -557,9 +560,12 @@ def fetch_image(c, http, bm, referer, use_browser):
     from PIL import Image
     for url in [c["src"]] + list(c.get("fallbacks") or []):
         try:
+            safeio.check_url(url)
             if use_browser:
                 r = bm.context().request.get(url, headers={"Referer": referer}, timeout=30000)
                 st, body = r.status, r.body() if r.ok else b""
+                if len(body) > safeio.MAX_IMAGE_BYTES:
+                    continue
                 time.sleep(http.pause)
             else:
                 st, body, _ = http.get(url, referer=referer)
@@ -567,6 +573,8 @@ def fetch_image(c, http, bm, referer, use_browser):
                 return None, url, "rate limited (429)"
             if not st or st >= 400 or not body:
                 continue
+            if safeio.image_kind(body) in (None, "svg"):
+                continue  # an HTML error page or SVG: never decoded or saved
             im = Image.open(io.BytesIO(body))
             im.load()
             return im.convert("RGB"), url, ""
@@ -630,7 +638,7 @@ def pull(args):
                     continue
                 seen.append(h)
                 c = dict(c, src=used, dhash=h)
-                fname = f"{idx:02d}_{site}_{slug(c.get('alt') or args.query)}.jpg"
+                fname = safeio.safe_name(f"{idx:02d}_{site}_{slug(c.get('alt') or args.query)}.jpg")
                 im.save(os.path.join(args.out, fname), quality=88)
                 refs.append(entry(site, c, fname, args.query, page, route=ALL[site]["route"]))
                 idx += 1
@@ -837,7 +845,8 @@ def import_cmd(args):
         maker = it["maker"] or _ask(f"{it['label'][:60]}: maker / studio (enter to skip): ", interactive)
         seen.append(h)
         isite = site if args.site or not pid else "pinterest"
-        fname = f"{idx:02d}_{isite}_{slug(title or os.path.splitext(os.path.basename(it['label']))[0])}.jpg"
+        stem = slug(title or os.path.splitext(os.path.basename(it['label']))[0])
+        fname = safeio.safe_name(f"{idx:02d}_{isite}_{stem}.jpg")
         im.save(os.path.join(args.out, fname), quality=90)
         f = {"href": page, "src": img_url or it.get("url", ""), "alt": title, "maker": maker, "extra": extra, "dhash": h}
         e = entry(isite, f, fname, args.query or "", "", route="import")

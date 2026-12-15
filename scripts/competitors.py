@@ -50,6 +50,7 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import safeio  # noqa: E402  (same folder; stdlib only)
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0 Safari/537.36")
@@ -74,10 +75,10 @@ def now_iso():
 def http_get(url, timeout=25):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.read().decode("utf-8", "replace")
+        with safeio.urlopen(req, timeout=timeout) as r:
+            return r.status, safeio.read_capped(r, safeio.MAX_PAGE_BYTES).decode("utf-8", "replace")
     except Exception as e:
-        return getattr(e, "code", 0) or 0, str(e)
+        return getattr(e, "code", 0) or 0, safeio.redact(str(e))
 
 
 # ---------------------------------------------------------------- find (pure parsers are tested offline)
@@ -256,7 +257,8 @@ def find(niche, platform, region=None, limit=10):
                     if any(p in domain(r["url"]) for p in PACKAGING_SITES)]
     elif platform == "youtube":
         exe = shutil.which("yt-dlp") or os.path.expanduser("~/.local/bin/yt-dlp")
-        r = subprocess.run([exe, "--flat-playlist", "-J", "--no-warnings", "ytsearch40:" + niche],
+        r = subprocess.run([exe, "--ignore-config", "--flat-playlist", "-J", "--no-warnings",
+                            "--", "ytsearch40:" + niche],
                            capture_output=True, text=True, timeout=180)
         d = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {"entries": []}
         out = rank_channels(d.get("entries") or [])
@@ -483,6 +485,7 @@ def teardown(urls, out, names=None, timeout_ms=45000):
                                                 urllib.parse.urlparse(url).path).lower()).strip("-")[:50] or "site%d" % i
             rec = {"url": url, "slug": slug}
             try:
+                safeio.check_url(url)  # http(s) only: a file:// or chrome:// URL would screenshot local files
                 ctx = browser.new_context(viewport={"width": 1440, "height": 900}, user_agent=UA, locale="en-US")
                 pg = ctx.new_page()
                 resp = pg.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)

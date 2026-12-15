@@ -50,6 +50,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import safeio  # noqa: E402  (same folder; stdlib only)
+
 # "Mozilla/5.0 (compatible; ...)" form: the AIC IIIF CDN returns 403 to bare tool UAs but serves this identified one.
 UA = "Mozilla/5.0 (compatible; no-slop-studio/1.0; +https://github.com/jedbrnth-eng/no-slop-studio)"
 SOURCES = ["openverse", "commons", "met", "aic", "cma", "smithsonian", "cooperhewitt", "vam", "rijks", "wellcome",
@@ -76,8 +79,8 @@ def _fetch(req, timeout, tries=2):
     waited_429 = False
     for i in range(tries + 1):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+            with safeio.urlopen(req, timeout=timeout) as r:
+                return safeio.read_capped(r, safeio.MAX_PAGE_BYTES)
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 ra = _retry_after(e)
@@ -113,14 +116,14 @@ def get_bytes(url, referer=None, timeout=60):
     """Plain GET first; on 403 retry once with the landing page as Referer (some CDNs want it, AIC's rejects it)."""
     h = {"User-Agent": UA, "AIC-User-Agent": "no-slop-studio (design reference research)"}
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
-            return r.read()
+        with safeio.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+            return safeio.read_capped(r, safeio.MAX_IMAGE_BYTES)
     except urllib.error.HTTPError as e:
         if e.code != 403 or not referer:
             raise
     h["Referer"] = referer
-    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
-        return r.read()
+    with safeio.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+        return safeio.read_capped(r, safeio.MAX_IMAGE_BYTES)
 
 
 def q(s):
@@ -266,7 +269,9 @@ def src_smithsonian(query, limit, level):
     qq = "%s AND online_media_type:Images" % query
     if level != "any":
         qq += " AND media_usage:CC0"
-    d = get_json("https://api.si.edu/openaccess/api/v1.0/search?q=%s&rows=%d&api_key=%s" % (q(qq), limit * 3, key))
+    # key in a header, not the query string, so it never lands in an error message, log or provenance URL
+    d = get_json("https://api.si.edu/openaccess/api/v1.0/search?q=%s&rows=%d" % (q(qq), limit * 3),
+                 headers={"X-Api-Key": key})
     out = []
     for r in (d.get("response") or {}).get("rows", []):
         dn = r.get("content", {}).get("descriptiveNonRepeating", {})
@@ -572,10 +577,13 @@ def next_number(out):
 
 def to_jpeg(data):
     """Normalise to JPEG (max 1600 px) when PIL is present; else keep raw bytes."""
+    kind = safeio.image_kind(data)
+    if kind in (None, "svg"):  # an HTML error page, a script or an SVG (can carry script): never saved as a ref
+        raise ValueError("not a raster image (magic bytes)")
     try:
         from PIL import Image
     except ImportError:
-        return data, ".jpg" if data[:3] == b"\xff\xd8\xff" else ".png"
+        return data, "." + kind
     im = Image.open(io.BytesIO(data))
     im.load()
     if im.mode in ("RGBA", "LA", "P"):

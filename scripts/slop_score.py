@@ -38,7 +38,6 @@ output. Recipes (queries, prompts, routes) live in scripts/data/slop_score_banks
 Exit codes: 0 ok, 1 something failed, 2 bad usage, 3 banks not built.
 """
 import argparse
-import glob
 import hashlib
 import json
 import math
@@ -51,6 +50,8 @@ import sys
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import safeio  # noqa: E402  (same folder; stdlib only)
 RECIPES = os.path.join(HERE, "data", "slop_score_banks.json")
 DISCIPLINES = ("logo", "banner", "poster", "ui")
 BANKS = ("pro", "slop")
@@ -550,18 +551,13 @@ def pull_pro(args):
 
 
 def nvidia_env():
-    """NVIDIA_API_KEY from the environment, else from a Hermes profile .env, without printing it."""
+    """A copy of the environment for gen_image. NVIDIA_API_KEY comes from the environment ONLY: this script never
+    reads another tool's .env or config file. Missing key -> a clear message on stderr; nvidia routes are skipped."""
     env = dict(os.environ)
-    if env.get("NVIDIA_API_KEY"):
-        return env
-    for p in sorted(glob.glob(os.path.expanduser("~/.hermes/profiles/*/.env"))) + [os.path.expanduser("~/.hermes/.env")]:
-        try:
-            for line in open(p, encoding="utf-8"):
-                if line.strip().startswith("NVIDIA_API_KEY="):
-                    env["NVIDIA_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")
-                    return env
-        except OSError:
-            continue
+    if not env.get("NVIDIA_API_KEY", "").strip():
+        print("slop_score: NVIDIA_API_KEY is not set, so nvidia routes are skipped. Get a free key at "
+              "build.nvidia.com and `export NVIDIA_API_KEY=...` in your shell (never paste it in chat).",
+              file=sys.stderr)
     return env
 
 
@@ -632,6 +628,8 @@ def gen_slop(args):
                 if have >= n:
                     continue
                 name = f"{d}-p{pi:02d}-{slug(r['model'].split('/')[-1])}"
+                if r["provider"] == "nvidia" and not env.get("NVIDIA_API_KEY", "").strip():
+                    continue  # nvidia_env() already said how to set the key
                 if r["provider"] == "mflux":
                     fails += gen_mflux(r, prompt, spec["aspect"], n - have, out, name, start=have) < n - have
                     continue
@@ -712,6 +710,9 @@ def add_behance(args):
         page = br.new_context(user_agent=BEHANCE_UA, viewport={"width": 1400, "height": 1000}).new_page()
         for gid in [g.strip() for g in args.ids.split(",") if g.strip()]:
             gid = re.sub(r".*gallery/", "", gid).split("/")[0]
+            if not gid.isdigit():
+                print(f"skip {gid[:40]!r}: a Behance gallery id is digits only", file=sys.stderr)
+                continue
             url = f"https://www.behance.net/gallery/{gid}/x"  # bare /gallery/<id> 404s after the js challenge
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
             time.sleep(3)
@@ -727,7 +728,7 @@ def add_behance(args):
                 if key in seen:
                     continue
                 seen.add(key)
-                fname = f"behance-{gid}-{key.split('.')[0][:16]}.jpg"
+                fname = safeio.safe_name(f"behance-{gid}-{key.split('.')[0][:16]}.jpg")
                 if fname in have:
                     continue
                 big = re.sub(r"/project_modules/[^/]+/", "/project_modules/1400/", src)
@@ -735,7 +736,8 @@ def add_behance(args):
                 for u in (big, src):
                     try:
                         req = urllib.request.Request(u, headers={"User-Agent": BEHANCE_UA, "Referer": page.url})
-                        data = urllib.request.urlopen(req, timeout=30).read()
+                        with safeio.urlopen(req, timeout=30) as resp:
+                            data = safeio.read_capped(resp, safeio.MAX_IMAGE_BYTES)
                         break
                     except Exception:
                         continue

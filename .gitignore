@@ -7,3 +7,28 @@ __pycache__/
 .work/
 jobs/
 .pytest_cache/
+
+# secrets: keys live in your shell environment, never in this repo
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+.netrc
+.mcp.json
+
+# local scratch, caches and banks (often hold third-party images that must never be committed)
+scratch/
+.scratch/
+tmp/
+.cache/
+.venv/
+*.part
+banks/
+previews/
+judgements/
+abtest_*/
+crit_ext_*/
+nss-agy-*/
+.gitleaks-report*

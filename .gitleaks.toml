@@ -1,0 +1,20 @@
+# gitleaks config for no-slop-studio. Default rules stay on; only these known test fakes are allowed.
+# Run: gitleaks git . && gitleaks dir .   (both must report "no leaks found")
+# Add to this list only with a comment saying what the value is and why it is not a secret.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake keys used by unit tests to prove keys are redacted and never printed"
+condition = "AND"
+paths = ['''^tests/test_gen_image\.py$''', '''^tests/test_inspo_pinterest\.py$''']
+regexTarget = "secret"
+regexes = ['''^nvapi-SECRET123$''', '''^tok-SECRET-123$''']
+
+[[allowlists]]
+description = "Saved bpando.org error page fixture: a CDN asset hash in an HTML attribute, not a credential"
+condition = "AND"
+paths = ['''^tests/fixtures/inspo/bpando_search\.rss$''']
+regexTarget = "secret"
+regexes = ['''^40a3000a75744a06a2cae49fed836b3b$''']
