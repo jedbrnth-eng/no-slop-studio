@@ -9,7 +9,7 @@
 
 ## Generated
 
-- The fool figure was generated with **Nano Banana 3** (Google Gemini.app, the owner's subscription), then
+- The fool figure was generated with **Nano Banana 3** (the Google Gemini app, on a consumer subscription), then
   posterised, re-printed in code and traced by us. Labelled as generated in `provenance.json`.
 
 ## Type

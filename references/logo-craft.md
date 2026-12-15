@@ -1,7 +1,7 @@
 # Logo craft: from sketch to mark without the AI look
 
 Read this before any logo, monogram, wordmark or app icon. Pair it with `references/human-craft.md` (lessons pulled
-from the owner's reference logofolios: tile grids, construction drawings, application tiles), `brand-craft.md`
+from reference logofolios: tile grids, construction drawings, application tiles), `brand-craft.md`
 (strategy, systems) and `anti-slop.md` (the general tells). The bench is `scripts/logo_lab.py`.
 
 Why this file exists: six rounds of No-Slop Studio marks (snap gauge, HANKO, HAZMAT, SIDE-EYE, SNOUT, DELE) were
