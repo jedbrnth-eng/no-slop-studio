@@ -111,7 +111,10 @@ def test_full_pass_and_stale_report(tmp_path):
         f.write(CRIT_ROUND.format(n=1))
     steps, ok = _steps(d)
     assert ok, steps
-    os.utime(out, None)  # output newer than report -> stale
+    # output newer than report -> stale. Set an explicit later time: Linux stamps files from a coarse clock, so
+    # utime(None) right after writing the report can give the same mtime and the output would not look newer.
+    later = os.path.getmtime(d / "qa" / "qa_report.json") + 10
+    os.utime(out, (later, later))
     steps, ok = _steps(d)
     assert not ok and steps["8 QA gate"][0] == "FAIL"
 
