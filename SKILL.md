@@ -178,6 +178,11 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
     chosen world gets a landing page (1440 and 390) and an 8-slide deck (`references/presentation.md` §2, §4).
 11. **Learn.** After the owner reacts, append to the house file's taste log: date, the work, their exact words, the
     reason. Retire killed tokens everywhere they appear. This log is how the studio gets better.
+    **A 10/10 is a lesson to keep** ("10/10", "perfect", "best one yet"): freeze that version as the baseline (no crit
+    fix round over it unless the owner asks), then add an entry to `references/wins.md` with the moves that made it
+    work, and patch the reference each new move belongs in, in the same turn (`references/wins.md`, "The 10/10
+    rule"). Why: the taste log records reactions, but only extracted moves change the next job. Read `wins.md` before
+    step 5 on every M/L job.
 
 ## Route by medium
 
@@ -234,6 +239,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/niche-research.md`: step 0, expand the ask, research the niche, the renowned best work, RESEARCH.md sections
 - `references/presentation.md`: range first, the logofolio card recipe, readable at 880/440 px, landing page + deck per style
 - `references/style-from-reference.md`: working from an owner's reference: method not pixels, side-by-side internal only, sacred imagery
+- `references/wins.md`: the owner's 10/10s, the moves behind each, and the rule for logging and promoting new ones
 - `references/logo-craft.md`: logos, monograms, wordmarks and app icons: the real process, generic-AI tells, optical corrections, drawn lettering, `logo_lab.py`
 - `references/slop-score.md`: the embedding-space "looks like generic AI" score, its banks and how to read it
 - `references/human-craft.md`: why a logofolio or case study reads as a talented human team; 30 checkable tells, the presentation recipe, the originality method and a pre-show checklist

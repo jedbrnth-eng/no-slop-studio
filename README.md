@@ -47,6 +47,42 @@ One brief, eight style worlds, each with a landing page, a deck and QA notes ([f
 </tr>
 </table>
 
+## Every look, in full
+
+Each style got the whole kit, not just a cover: a desktop landing page, a phone landing page and an 8-slide deck. Left to right: desktop (first two screens), phone, deck. The links open the full-size files.
+
+**Groovy 70s** · [desktop page](docs/showcase/styles/groovy/landing-desktop.jpg) · [phone page](docs/showcase/styles/groovy/landing-mobile.jpg) · [deck](docs/showcase/styles/groovy/deck.jpg) · [plan and QA notes](docs/showcase/styles/groovy/)
+
+<a href="docs/showcase/styles/groovy/"><img src="docs/showcase/styles/groovy/kit.jpg" width="100%" alt="Groovy 70s: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Blackletter streetwear** · [desktop page](docs/showcase/styles/blackletter/landing-desktop.jpg) · [phone page](docs/showcase/styles/blackletter/landing-mobile.jpg) · [deck](docs/showcase/styles/blackletter/deck.jpg) · [plan and QA notes](docs/showcase/styles/blackletter/)
+
+<a href="docs/showcase/styles/blackletter/"><img src="docs/showcase/styles/blackletter/kit.jpg" width="100%" alt="Blackletter streetwear: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Graffiti tag** · [desktop page](docs/showcase/styles/tag/landing-desktop.jpg) · [phone page](docs/showcase/styles/tag/landing-mobile.jpg) · [deck](docs/showcase/styles/tag/deck.jpg) · [plan and QA notes](docs/showcase/styles/tag/)
+
+<a href="docs/showcase/styles/tag/"><img src="docs/showcase/styles/tag/kit.jpg" width="100%" alt="Graffiti tag: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Liquid 60s** · [desktop page](docs/showcase/styles/psych/landing-desktop.jpg) · [phone page](docs/showcase/styles/psych/landing-mobile.jpg) · [deck](docs/showcase/styles/psych/deck.jpg) · [plan and QA notes](docs/showcase/styles/psych/)
+
+<a href="docs/showcase/styles/psych/"><img src="docs/showcase/styles/psych/kit.jpg" width="100%" alt="Liquid 60s: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Pixel** · [desktop page](docs/showcase/styles/pixel/landing-desktop.jpg) · [phone page](docs/showcase/styles/pixel/landing-mobile.jpg) · [deck](docs/showcase/styles/pixel/deck.jpg) · [plan and QA notes](docs/showcase/styles/pixel/)
+
+<a href="docs/showcase/styles/pixel/"><img src="docs/showcase/styles/pixel/kit.jpg" width="100%" alt="Pixel: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Proof sheet** · [desktop page](docs/showcase/styles/proof/landing-desktop.jpg) · [phone page](docs/showcase/styles/proof/landing-mobile.jpg) · [deck](docs/showcase/styles/proof/deck.jpg) · [plan and QA notes](docs/showcase/styles/proof/)
+
+<a href="docs/showcase/styles/proof/"><img src="docs/showcase/styles/proof/kit.jpg" width="100%" alt="Proof sheet: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Newtype, 1993** · [desktop page](docs/showcase/styles/newtype/landing-desktop.jpg) · [phone page](docs/showcase/styles/newtype/landing-mobile.jpg) · [deck](docs/showcase/styles/newtype/deck.jpg) · [plan and QA notes](docs/showcase/styles/newtype/)
+
+<a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/kit.jpg" width="100%" alt="Newtype, 1993: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
+**Collage** · [desktop page](docs/showcase/styles/collage/landing-desktop.jpg) · [phone page](docs/showcase/styles/collage/landing-mobile.jpg) · [deck](docs/showcase/styles/collage/deck.jpg) · [plan and QA notes](docs/showcase/styles/collage/)
+
+<a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/kit.jpg" width="100%" alt="Collage: the desktop landing page, the phone landing page and the 8-slide deck side by side"></a>
+
 ## The poster it threw away
 
 <table>
@@ -166,7 +202,7 @@ Four fictional brands, made end to end. Each folder holds the brief, refs, crit 
 
 ## Project
 
-- **Inside:** `SKILL.md` (the loop the agent follows), `references/` (32 craft files, including a 48-entry aesthetics atlas), `scripts/` (the tools), `templates/`, `house/`, `docs/`.
+- **Inside:** `SKILL.md` (the loop the agent follows), `references/` (33 craft files, including a 48-entry aesthetics atlas), `scripts/` (the tools), `templates/`, `house/`, `docs/`.
 - **Tests:** 508, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
 - **Security:** [SECURITY.md](SECURITY.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). **Changes:** [CHANGELOG.md](CHANGELOG.md).
 - **Credits:** the references distil ideas from open skills and resources, credited in each file, including Anthropic's `frontend-design`, pbakaus/impeccable, Nutlope/hallmark, tasteskill, ui-ux-pro-max, dominikmartn/hue, Meshy's MCP server and skill, Poly Haven, ambientCG and the open-access programmes of The Met, the Art Institute of Chicago and the Cleveland Museum of Art. The text is rewritten, not copied.

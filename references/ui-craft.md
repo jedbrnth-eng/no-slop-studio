@@ -316,3 +316,16 @@ Distilled and paraphrased (no verbatim blocks) from:
 - WCAG 2.2 success criteria 1.4.3, 1.4.10, 1.4.11, 2.2.2, 2.4.11, 2.5.8: https://www.w3.org/TR/WCAG22/
 - Response-time limits (0.1 s / 1 s / 10 s): Jakob Nielsen, https://www.nngroup.com/articles/response-times-3-important-limits/
 - OKLCH values in §5 converted and contrast-checked by script during this build (Björn Ottosson's OKLab matrices).
+
+## Generated art on a textured page
+
+- **Lift the art onto your own surface.** If the page has a texture (slate, paper, concrete), generate the art on
+  that medium's native ground, then estimate the ground in code (min filter about 31 px, then a 40 px blur), map
+  "brighter than the ground" (or darker, for ink on paper) to alpha and keep the art's tone. It then sits on the
+  page's texture with no rectangle edge and no second shade of background. Check it on the real page colour.
+- **Make textures in code.** Tileable FFT-filtered noise gives dust, mottling and a fill mask for type
+  (`mask-image` tiled at 200-340 px) with no stock licence and no visible seam. Prove the tile with a 2x1 paste.
+- **Test SVG stroke animations in WebKit.** `pathLength="1"` together with `vector-effect: non-scaling-stroke`
+  gives the wrong dash length in iOS Safari, so a drawn-on line stops partway. Use dashes in user units (from
+  `getTotalLength()`) and screenshot the end state in Playwright WebKit as well as Chromium.
+
