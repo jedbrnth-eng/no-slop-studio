@@ -19,7 +19,7 @@ bowl of slop at arm's length, palm up to refuse it, and pours it out of the card
 
 ## How it was made
 
-1. **Figure:** generated as a linocut-style drawing with Nano Banana 3 (Gemini.app, the owner's subscription). Earlier
+1. **Figure:** generated as a linocut-style drawing with Nano Banana 3 (the Gemini app, on a consumer subscription). Earlier
    local drafts were thrown away (their faces came out as skulls).
 2. **Plates:** posterised to five spot inks sampled for the job (below). The hood was moved from the red plate to
    the periwinkle plate so the fool reads as one colour against the red frame.

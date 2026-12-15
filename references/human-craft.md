@@ -1,6 +1,6 @@
 # Human craft: why a logofolio reads "talented team", not "AI"
 
-Taught by four logofolios and case studies the owner picked, plus twelve comparable Behance projects, all loaded in a
+Taught by four logofolios and case studies chosen as the quality bar, plus twelve comparable Behance projects, all loaded in a
 logged-out headless browser on 2026-12-11 and viewed module by module at full size and in crops. Everything here is a
 lesson in words: no image from these projects is in this repo, nothing was traced, and no palette was sampled for
 reuse. Credit is to the makers named below. Use this file with `brand-craft.md` (how to build the identity),

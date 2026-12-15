@@ -5,7 +5,7 @@ Step 7b of the studio loop. Runs after the idea is locked and the piece is made,
 ## Why this step exists
 
 A blind A/B (same model, same tools, same four briefs; one arm plain, one arm with this skill) found the skill
-wins on ideas and loses on finish. The owner, a designer, judged the plain agent's work as good or cleaner on two
+wins on ideas and loses on finish. The owner judged the plain agent's work as good or cleaner on two
 of four briefs:
 
 - **Logo + banner (a small Osaka coffee roaster).** The plain mark was simple and read instantly; its type looked

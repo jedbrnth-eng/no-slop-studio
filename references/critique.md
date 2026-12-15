@@ -146,7 +146,7 @@ reads the last round's Scores line, so the external round counts toward the gate
 ## Judge independence (final and external judges)
 
 Why: in our blind A/B the judge was the model family the makers used for crit while working. It rewarded the work
-it had steered and scored a polished plain landing page "human 1/5", which the owner, a designer, rejected outright
+it had steered and scored a polished plain landing page "human 1/5", which the owner rejected outright
 (`ab-testing.md`). A judge that shaped the work is grading its own notes. Cost: a second CLI or account and 2-4x the
 judge calls; worth it whenever a result is claimed or the work is public.
 

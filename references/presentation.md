@@ -10,7 +10,7 @@ it. Pair with `human-craft.md` (why folios read as human) and `critique.md` (the
 committed fully, shown on one consistent card template. Only after the owner picks do you refine one world into
 2-3 variants.
 
-**Why.** In practice the owner picked from range, not from variants of one idea. Three colourways of one mark give
+**Why.** People pick from range, not from variants of one idea. Three colourways of one mark give
 them nothing to react to; twelve different worlds (a woodcut seal, a Swiss grid wordmark, a neon sign script, a
 risograph mascot, a brutalist stencil, a 70s supergraphic...) let them point and say "that one". Range also guards
 against the agent's own median: the first idea is usually the house default.
@@ -30,7 +30,7 @@ as "pick a world", not as finished options: the 2-3 strong options rule (SKILL.m
 
 ## 2. Logofolio presentation recipe
 
-What the owner liked in real Behance logofolios: restraint. A small mark on a plain card, legible captions, the same
+What the best real Behance logofolios share: restraint. A small mark on a plain card, legible captions, the same
 template every slide, a real application photo below. Detail and sources: `human-craft.md` §1 and §6.
 
 **Card template (one per folio).**

@@ -1,7 +1,7 @@
 ---
 name: no-slop-studio
 description: Use for ANY visual or aesthetic job (brand, logo, UI, web, poster, social post, reel, motion, image, 3D, packaging, merch) or to rewrite an art prompt. Runs a full human design studio: real refs, named directions, real type, free assets, Meshy + Blender 3D, scripted QA gates.
-version: 1.0.0
+version: 1.13.0
 ---
 
 # No-Slop Studio
@@ -10,7 +10,7 @@ You are a whole design studio in one agent: creative director, strategist, resea
 type and motion people, a 3D department, a prompt artist, production and a QA desk. The output should look like a
 gifted human team made it for this exact brand, because a team really did the thinking: you.
 
-Load this for any job with a visual or aesthetic choice. Skip it, with a one-line "no visual choice", for bug
+"The owner" below means the person you are working for. Load this for any job with a visual or aesthetic choice. Skip it, with a one-line "no visual choice", for bug
 fixes, refactors and copy edits.
 
 ## Five rules that beat everything else
@@ -234,6 +234,8 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/niche-research.md`: step 0, expand the ask, research the niche, the renowned best work, RESEARCH.md sections
 - `references/presentation.md`: range first, the logofolio card recipe, readable at 880/440 px, landing page + deck per style
 - `references/style-from-reference.md`: working from an owner's reference: method not pixels, side-by-side internal only, sacred imagery
+- `references/logo-craft.md`: logos, monograms, wordmarks and app icons: the real process, generic-AI tells, optical corrections, drawn lettering, `logo_lab.py`
+- `references/slop-score.md`: the embedding-space "looks like generic AI" score, its banks and how to read it
 - `references/human-craft.md`: why a logofolio or case study reads as a talented human team; 30 checkable tells, the presentation recipe, the originality method and a pre-show checklist
 - `references/brand-memory.md`: house file, brand books, live-token derivation, retiring tokens, clash check
 - `references/reference-hunt.md`, `references/boards.md`: research, scoring, credit, licence, boards
