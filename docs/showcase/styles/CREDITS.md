@@ -34,3 +34,5 @@ pixels.
 
 The tarot card that appears inside some decks is the studio's own logo; its credits are in
 [`docs/brand/CREDITS.md`](../../brand/CREDITS.md).
+
+`collage/cover-banner.jpg` is a 16:9 crop of the collage identity banner (`docs/brand/alt-collage/banner@2x.png`, scaled to 1600 x 900); its sources are listed in [docs/brand/alt-collage/CREDITS.md](../../brand/alt-collage/CREDITS.md).

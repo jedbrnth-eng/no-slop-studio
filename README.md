@@ -4,7 +4,7 @@
 
 Works with Claude Code, Codex, Hermes Agent and any agent that reads `SKILL.md` skills.
 
-<a href="#same-studio-eight-looks"><img src="docs/brand/eight-looks-strip.jpg" width="100%" alt="Eight covers for the same brief: a 70s soft serif, a blackletter, a marker tag, a warped 60s circle, a pixel wordmark, a red-pen proof sheet, a 90s anime magazine masthead and a museum-object collage"></a>
+<a href="#same-studio-eight-looks"><img src="docs/brand/eight-looks-strip.jpg" width="100%" alt="Eight covers for the same brief: a 70s soft serif, a blackletter, a marker tag, a warped 60s circle, a pixel wordmark, a red-pen proof sheet, a 90s anime magazine masthead and a museum-object collage with an eye-bead o"></a>
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [A/B test](#does-it-beat-a-plain-agent) · [Limits](#limits) &nbsp; [![tests](https://github.com/jedbrnth-eng/no-slop-studio/actions/workflows/tests.yml/badge.svg)](https://github.com/jedbrnth-eng/no-slop-studio/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -41,7 +41,7 @@ One brief, eight style worlds, each with a landing page, a deck and QA notes ([f
 <td valign="top"><a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/cover.jpg" alt="Red noslop masthead with a pencil for the l, a small brass diving-helmet robot holding a long red pencil like a sword"></a><br>
 <b>Newtype, 1993.</b> A 90s anime magazine where every frame goes back in red pencil.<br>
 <sub>Weak spot: the diver is a generated cel traced in code; the Japanese is OCR-checked only.</sub></td>
-<td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover.jpg" alt="Collage on teal: a glass eye bead, a marble head cut-out and typed strips reading Wards off the average."></a><br>
+<td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover-banner.jpg" alt="no slop with a glass eye bead for the o, on a teal collage of CC0 museum scraps: halftone marble heads, a hand, buzzword strips, and the line Wards off the average."></a><br>
 <b>Collage.</b> "Wards off the average": every scrap a CC0 museum object, nothing generated. Now the <a href="docs/brand/alt-collage/README.md">runner-up identity</a>.<br>
 <sub>Weak spot: the emblem reads as a bullseye at 16 px.</sub></td>
 </tr>

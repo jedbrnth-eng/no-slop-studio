@@ -37,4 +37,4 @@ Avoid examples (mystical/app tarot, porcelain jester) were looked at and not use
 
 ## eight-looks-strip.jpg
 
-The README strip is the eight style covers from `docs/showcase/styles/*/cover.jpg`, scaled to 394 px and tiled 4 x 2 with 8 px gutters in Pillow. Nothing new is drawn; credits for each cover are in [docs/showcase/styles/CREDITS.md](../showcase/styles/CREDITS.md).
+The README strip is the eight style covers from `docs/showcase/styles/*/cover.jpg` (for collage, `cover-banner.jpg`), scaled to 394 px and tiled 4 x 2 with 8 px gutters in Pillow. Nothing new is drawn; credits for each cover are in [docs/showcase/styles/CREDITS.md](../showcase/styles/CREDITS.md).
