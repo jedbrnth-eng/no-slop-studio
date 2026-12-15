@@ -241,14 +241,15 @@ A Google AI plan (Pro/Ultra) has no Gemini API image quota, but the **Google Ant
 
 **How the route works** (what `gen_image.py` does, so you can do it by hand if needed):
 1. Makes an empty temp workspace, copies each `--ref` into it as `ref_01.<ext>`, `ref_02.<ext>`...
-2. Runs `agy -p "<instruction>" [--model "<driver>"] --dangerously-skip-permissions --output-format json --print-timeout <N>s` with stdin from `/dev/null`, in its own process group. The instruction asks for exactly N images at an aspect from the tool's list, names the ref files in order, wraps your prompt in `<<< >>>`, and says: copy each output in here without re-encoding, touch nothing outside this folder, no Python imports, no URLs, no browser (a stuck run once ran `import antigravity`, which opens a web page).
+2. Runs `agy -p "<instruction>" [--model "<driver>"] --sandbox --dangerously-skip-permissions --output-format json --print-timeout <N>s` with stdin from `/dev/null`, in its own process group. The instruction asks for exactly N images at an aspect from the tool's list, names the ref files in order, wraps your prompt in `<<< >>>`, and says: copy each output in here without re-encoding, touch nothing outside this folder, no Python imports, no URLs, no browser (a stuck run once ran `import antigravity`, which opens a web page).
+   agy runs with `--sandbox` in a fresh temp folder holding only the needed files; see [SECURITY.md](../SECURITY.md) for the remaining prompt-injection risk.
 3. Collects the images from the workspace; if the agent skipped the copy, takes the raw file from agy's per-conversation folder `~/.gemini/antigravity-cli/brain/<conversation_id>/` (override with `AGY_BRAIN_DIR`).
 4. No image + quota words (`429`, `RESOURCE_EXHAUSTED`, `exhausted your capacity`, `No capacity available`, `Too many requests`) in the reply or the conversation transcript = quota error, so `auto` moves to the next route at once. Timeout kills the whole process group (orphaned agy runs block later calls).
 5. Provenance: `provider: agy`, `model: "gemini-image via agy (unverified id)"`, plus `agy_driver` and `agy_conversation`. `--model` on this route picks the **driver chat model** (names from `agy models`), not the image model; leave it off and agy uses its own current default.
 
 **What testing showed (December 2026, macOS, a Google AI Pro account):**
 
-- `agy --help`: print mode `-p`, `--output-format text|json|stream-json`, `--print-timeout`, `--model`, `--mode`, `--dangerously-skip-permissions`, `--add-dir`; subcommands `models`, `usage`, `login`. There is no image flag: images only happen through the agent's tool.
+- `agy --help`: print mode `-p`, `--output-format text|json|stream-json`, `--print-timeout`, `--model`, `--mode`, `--sandbox`, `--dangerously-skip-permissions`, `--add-dir`; subcommands `models`, `usage`, `login`. There is no image flag: images only happen through the agent's tool.
 - `agy models` lists driver chat models only; no image model is listed. Names change between agy releases, which is why `gen_image.py` no longer pins one.
 - `agy usage` prints the chat quota as a weekly and a five-hour percentage remaining. It spends nothing and `doctor.py` reads it. The image pool is separate and not shown.
 - A one-shot text prompt from an empty folder took about 80-90 s and returned a 1024x1024 JPEG in the brain folder. When the prompt asked for `.png`, the agent re-encoded it, hence the "keep the tool's own format" line in the instruction.

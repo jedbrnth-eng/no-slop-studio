@@ -2,9 +2,11 @@
 
 **No-Slop Studio** is an agent skill that makes your AI design like a small studio, not a prompt box: real references, one idea, real type, and scripted checks before it shows you anything.
 
-The banner is its own work, and so is everything below, including a blind A/B it only partly won. Works with Claude Code, Codex, Hermes Agent and any agent that reads `SKILL.md` skills.
+Works with Claude Code, Codex, Hermes Agent and any agent that reads `SKILL.md` skills.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [A/B test](#does-it-beat-a-plain-agent) · [Limits](#limits)
+<a href="#same-studio-eight-looks"><img src="docs/brand/eight-looks-strip.jpg" width="100%" alt="Eight covers for the same brief: a 70s soft serif, a blackletter, a marker tag, a warped 60s circle, a pixel wordmark, a red-pen proof sheet, a 90s anime magazine masthead and a museum-object collage with an eye-bead o"></a>
+
+[Quick start](#quick-start) · [How it works](#how-it-works) · [A/B test](#does-it-beat-a-plain-agent) · [Limits](#limits) &nbsp; [![tests](https://github.com/jedbrnth-eng/no-slop-studio/actions/workflows/tests.yml/badge.svg)](https://github.com/jedbrnth-eng/no-slop-studio/actions/workflows/tests.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ## Same studio, eight looks
 
@@ -39,7 +41,7 @@ One brief, eight style worlds, each with a landing page, a deck and QA notes ([f
 <td valign="top"><a href="docs/showcase/styles/newtype/"><img src="docs/showcase/styles/newtype/cover.jpg" alt="Red noslop masthead with a pencil for the l, a small brass diving-helmet robot holding a long red pencil like a sword"></a><br>
 <b>Newtype, 1993.</b> A 90s anime magazine where every frame goes back in red pencil.<br>
 <sub>Weak spot: the diver is a generated cel traced in code; the Japanese is OCR-checked only.</sub></td>
-<td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover.jpg" alt="Collage on teal: a glass eye bead, a marble head cut-out and typed strips reading Wards off the average."></a><br>
+<td valign="top"><a href="docs/showcase/styles/collage/"><img src="docs/showcase/styles/collage/cover-banner.jpg" alt="no slop with a glass eye bead for the o, on a teal collage of CC0 museum scraps: halftone marble heads, a hand, buzzword strips, and the line Wards off the average."></a><br>
 <b>Collage.</b> "Wards off the average": every scrap a CC0 museum object, nothing generated. Now the <a href="docs/brand/alt-collage/README.md">runner-up identity</a>.<br>
 <sub>Weak spot: the emblem reads as a bullseye at 16 px.</sub></td>
 </tr>
@@ -63,12 +65,13 @@ v1 was retired and three rules came out of it: briefs ban that look by name, the
 
 A blind A/B on four briefs: same model, same tools, one arm with the skill and one told to do its best without it. Each pair was judged in both left/right orders.
 
-| Brief | Model judges picked | Owner picked |
-|---|---|---|
-| Launch poster | skill | skill, clearly |
-| Carousel cover | skill | skill, clearly |
-| Minimal logo + banner | skill | plain agent, as good or cleaner |
-| Clean landing hero | skill | plain agent, as good or cleaner |
+<table>
+<tr><th align="left">Brief</th><th align="left">Model judges picked</th><th align="left">Owner picked</th></tr>
+<tr><td>Launch poster</td><td>skill</td><td>skill, clearly</td></tr>
+<tr><td>Carousel cover</td><td>skill</td><td>skill, clearly</td></tr>
+<tr><td>Minimal logo + banner</td><td>skill</td><td>plain agent, as good or cleaner</td></tr>
+<tr><td>Clean landing hero</td><td>skill</td><td>plain agent, as good or cleaner</td></tr>
+</table>
 
 The owner's verdict outranks the models, so the honest result is two wins and two briefs where the plain agent held its own, even after a second round. The losses became rules: a finish pass against the plain version, plain charts for data, and minimal as a valid answer. Scores, judges and caveats: [`docs/ab/`](docs/ab/README.md).
 
@@ -117,15 +120,13 @@ Every tool runs through `uv run scripts/studio.py <command>`; `--help` lists the
 
 The gates are scripts, so they flag the same thing every time. A WARN asks for a look; a FAIL blocks the job.
 
-| Gate | Catches |
-|---|---|
-| `qa_gate.py` | the "tasteful AI" cream-and-clay look, soft upscales, violet gradients, glow orbs, fake lettering in generated art, colours off the brand tokens |
-| `text_contrast.py` | text measured against the worst 10% of the real pixels behind it |
-| `fonts.py audit` | AI-default faces (Inter, Poppins, Montserrat) and fonts with unclear licences |
-| `logo_check.py` | marks that turn to mush at 16 px or need colour to read |
-| `readability.py` | text too small at GitHub's 880 px and a phone's 440 px |
-| `print_check.py` | low ppi, missing bleed, ink over the limit, out-of-gamut colour |
-| `video_qa.py` | wrong size or frame rate, loudness off target, freezes, a black first frame |
+- `qa_gate.py`: the "tasteful AI" cream-and-clay look, soft upscales, violet gradients, glow orbs, fake lettering in generated art, colours off the brand tokens
+- `text_contrast.py`: text measured against the worst 10% of the real pixels behind it
+- `fonts.py audit`: AI-default faces (Inter, Poppins, Montserrat) and fonts with unclear licences
+- `logo_check.py`: marks that turn to mush at 16 px or need colour to read
+- `readability.py`: text too small at GitHub's 880 px and a phone's 440 px
+- `print_check.py`: low ppi, missing bleed, ink over the limit, out-of-gamut colour
+- `video_qa.py`: wrong size or frame rate, loudness off target, freezes, a black first frame
 
 ## More work
 
@@ -166,7 +167,7 @@ Four fictional brands, made end to end. Each folder holds the brief, refs, crit 
 ## Project
 
 - **Inside:** `SKILL.md` (the loop the agent follows), `references/` (32 craft files, including a 48-entry aesthetics atlas), `scripts/` (the tools), `templates/`, `house/`, `docs/`.
-- **Tests:** 462, all offline (460 pass and 2 skip on a machine without every optional tool). `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
+- **Tests:** 508, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
 - **Security:** [SECURITY.md](SECURITY.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). **Changes:** [CHANGELOG.md](CHANGELOG.md).
 - **Credits:** the references distil ideas from open skills and resources, credited in each file, including Anthropic's `frontend-design`, pbakaus/impeccable, Nutlope/hallmark, tasteskill, ui-ux-pro-max, dominikmartn/hue, Meshy's MCP server and skill, Poly Haven, ambientCG and the open-access programmes of The Met, the Art Institute of Chicago and the Cleveland Museum of Art. The text is rewritten, not copied.
 - **Licence:** code and docs are [MIT](LICENSE). Showcase images, fonts and reference photos keep their own licences; each showcase folder has a `CREDITS.md`.

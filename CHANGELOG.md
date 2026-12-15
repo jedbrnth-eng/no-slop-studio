@@ -2,6 +2,13 @@
 
 All notable changes, newest first. Built from the git history; numbers in brackets are pull requests.
 
+## v1.13.1 · 2026-12-15
+
+- README: one-line pitch with a strip of the eight style covers above the fold; the collage look now shows its full identity banner; tables and gate list made consistent.
+- CI: the test suite runs on every push and pull request (`.github/workflows/tests.yml`, pinned actions, read-only token).
+- Fixed a stale-report test that depended on the filesystem clock and failed on Linux.
+- `references/generators.md`: the agy route documents `--sandbox`.
+
 ## v1.13 · 2026-12-15
 
 - README rewritten for a first-time reader: what it is, proof, quick start, how it works, limits.
