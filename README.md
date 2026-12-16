@@ -1,4 +1,4 @@
-<h1><img src="docs/brand/banner@2x.png" width="100%" alt="No-Slop Studio as tarot card XXII: a deadpan hooded fool pours a bowl of slop out of a red frame, palm up to refuse it. Title box: NO SLOP. Upright: taste. Reversed: slop."></h1>
+<h1><img src="docs/brand/chalkboard.jpg" width="100%" alt="No Slop, card XXII, the one that isn't in the deck: blackletter chalk title on a green chalkboard beside a deadpan hooded fool in donkey ears who pours out a bowl of slop and holds up a palm to refuse it. An agent skill that makes your AI design like a small studio, not a prompt box."></h1>
 
 **No-Slop Studio** is an agent skill that makes your AI design like a small studio, not a prompt box: real references, one idea, real type, and scripted checks before it shows you anything.
 

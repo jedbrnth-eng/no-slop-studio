@@ -1,5 +1,14 @@
 [
  {
+  "file": "chalkboard.jpg",
+  "sha256": "c67c071e9a13c63a464837bf2a76c8560a15d884e27341278f6fa8f116392228",
+  "kind": "made",
+  "how": "the site's share card (public/og.jpg in jedbrnth-eng/no-slop-site @ d6e9361, live at no-slop-studio.vercel.app/og.jpg), copied unchanged as the README header",
+  "date": "2026-12-16",
+  "generator": "see jedbrnth-eng/no-slop-site (NB3 fool plate, type set in code)",
+  "reference": "https://no-slop-studio.vercel.app/og.jpg"
+ },
+ {
   "file": "banner@2x.png",
   "sha256": "47d1e772c652766fb40b591e8abfa457edee739f31f954fcdb2330b3de1dbfe1",
   "kind": "made",
