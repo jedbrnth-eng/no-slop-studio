@@ -329,3 +329,11 @@ Distilled and paraphrased (no verbatim blocks) from:
   gives the wrong dash length in iOS Safari, so a drawn-on line stops partway. Use dashes in user units (from
   `getTotalLength()`) and screenshot the end state in Playwright WebKit as well as Chromium.
 
+- **Strike-throughs and highlights on text that wraps.** A text element inside a flex or grid row becomes a block,
+  so a background stripe (an animated strike or highlight) is drawn once across the whole box and lands between
+  the two lines. Put the stripe on an inline `<span>` with `box-decoration-break: clone` (plus the `-webkit-`
+  prefix) so every line gets its own. Check a row that wraps at 390, 1024 and 1440 px.
+- **Never `background-attachment: fixed` on a long page.** It repaints the whole viewport on every scroll frame,
+  and every SVG filter and mask on screen gets repainted with it. Put a fixed background on a `position: fixed`
+  layer (`body::before`) instead. Skip `backdrop-filter` on a sticky header over textured pages for the same
+  reason. Measure paint events over a fixed scroll from a trace, not fps: fps is noise when the machine is busy.
