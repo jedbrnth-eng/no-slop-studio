@@ -73,9 +73,17 @@ def test_licence_decides_the_level(tmp_path, licence, want):
 @pytest.mark.parametrize("lic", [
     "All rights reserved by the owner", "Copyrighted, do not use without owner permission", "Not my own work",
     "MIT Press, All Rights Reserved", "Not public domain", "CC BY 4.0, inspiration only", "CC BY 4.0 NonCommercial",
-    "CC BY 4.0 ShareAlike", "CC BY 4.0 NoDerivs", "unknown", "look only (V&A)"])
+    "CC BY 4.0 ShareAlike", "Owned by Acme Corp", "Own copyright, Getty Images", "CC BY 4.0 (NC)", "CC BY 4.0/NC",
+    "CC BY-SA 4.0", "CC0 (inspiration-only)", "", "CC BY 4.0 NoDerivs", "unknown", "look only (V&A)"])
 def test_unclear_licences_never_read_as_permission(lic):
     assert not og.reusable({"licence": lic})
+
+
+@pytest.mark.parametrize("lic", [
+    "CC0", "CC0 (Met Open Access)", "CC0 (AIC public domain)", "Public domain", "CC BY 2.0", "CC BY 3.0 de", "MIT", "owned",
+    "No known restrictions / public domain (LoC rights advisory: none)", "Apache-2.0", "SIL OFL 1.1"])
+def test_licences_our_own_tools_write_are_understood(lic):
+    assert og.reusable({"licence": lic})
 
 
 def test_kind_and_flag_beat_the_licence():

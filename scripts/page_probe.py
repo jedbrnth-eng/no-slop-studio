@@ -84,10 +84,11 @@ window.__nss = (() => {
       if (/hidden|clip/.test(s.overflowX + s.overflowY) && (n.clientHeight <= 1 || n.clientWidth <= 1)) return true;
       if (s.visibility !== 'visible' || parseFloat(s.opacity) <= .05) top = n; }
     const a = top.getBoundingClientRect();
-    return !!top.parentElement && [...top.parentElement.children].some(k => { if (k === top || !visible(k)) return false;
+    return !!top.parentElement && [...top.parentElement.children].some(k => {
+      if (k === top || !visible(k) || k.textContent.trim().length < 3) return false;  // a photo or scrim is no slide
       const b = k.getBoundingClientRect(), w = Math.min(a.right, b.right) - Math.max(a.left, b.left),
         h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      return w > 0 && h > 0 && w * h > .5 * a.width * a.height; }); };
+      return w > 0 && h > 0 && w * h > .5 * Math.max(a.width * a.height, b.width * b.height); }); };
   const scroller = () => { const de = document.scrollingElement, canScroll = getComputedStyle(document.body).overflowY !== 'hidden'
       && getComputedStyle(document.documentElement).overflowY !== 'hidden' && de.scrollHeight > innerHeight + 10;
     if (canScroll) return de;
@@ -201,7 +202,10 @@ def scroll_through(pg):
     for _ in range(400):
         pg.mouse.wheel(0, 350)
         pg.wait_for_timeout(45)
-        y = pg.evaluate("Math.round(__nssS.scrollTop)")
+        y = pg.evaluate("""last => { const s = __nssS;  // a widget under the pointer can swallow the wheel
+          if (Math.round(s.scrollTop) === last && last + s.clientHeight < s.scrollHeight - 2)
+            s.scrollBy({top: 350, behavior: 'instant'});
+          return Math.round(s.scrollTop); }""", last)
         still = still + 1 if y == last else 0
         last = y
         if still >= 6:  # a wheel tick can land late, so one repeat is not the end of the page

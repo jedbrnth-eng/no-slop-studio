@@ -125,6 +125,10 @@ GOOD_PATTERNS = {
     "svg-focus": "<style>button:focus-visible{outline:none}button:focus-visible svg{fill:red}</style>"
                  "<button aria-label=Star><svg width=20 height=20><circle r=9 cx=10 cy=10 /></svg></button>",
     "hidden-spinner": "<i style='visibility:hidden;display:block;width:20px;animation:slide 1s infinite'>o</i>",
+    "scroll-widget-in-hero": "<div style='height:700px;overflow-y:auto;overscroll-behavior:contain'><div style='height:9000px'>"
+                             "Log lines</div></div><section></section><p id=z style='opacity:0'>Below the fold</p>"
+                             "<script>new IntersectionObserver(x=>x[0].isIntersecting&&(z.style.opacity=1)).observe(z)"
+                             "</script>",
     "inner-scroll": "<style>html,body{height:100%;overflow:hidden}nav{position:fixed;width:200px;height:100%}"
                     "main{height:100%;overflow-y:auto;margin-left:200px}</style><nav>Menu</nav><main>"
                     "<section></section><section></section><section></section><p id=z style='opacity:0'>Last card</p></main>"
@@ -148,6 +152,11 @@ def test_faults_that_hid_from_the_first_version(tmp_path):
     assert "ignores-reduced-motion" in _rules(tmp_path, late)[1]
     hero = HEAD + "<div style='position:relative;height:300px'><h1 style='position:absolute;opacity:0'>Lost title</h1></div>"
     assert "stuck-hidden" in _rules(tmp_path, hero)[1]
+    over_photo = hero.replace("<h1", "<div style='position:absolute;inset:0;background:#246'></div><h1")
+    assert "stuck-hidden" in _rules(tmp_path, over_photo)[1]
+    section = HEAD + ("<div style='position:relative'><div style='position:absolute;inset:0;background:#eee'></div>"
+                      "<h2 style='opacity:0'>Lost section heading</h2></div>")
+    assert "stuck-hidden" in _rules(tmp_path, section)[1]
 
 
 def test_usage_errors():

@@ -40,18 +40,20 @@ IMG = (".png", ".jpg", ".jpeg", ".webp")
 SIDE = 1000                   # long side while matching
 STRONG, PARTIAL = 25, 12      # matched points that agree on one placement; calibrated, see docs/originality.md
 MIN_SPREAD = 0.02             # they must cover this share of the output, or it is one shared icon or word
-# The licence field must START with an open licence. Free text such as "do not use without owner permission" or
-# "MIT Press" must never read as permission, and an unknown wording counts as look-only.
-OPEN = re.compile(r"\s*(cc0|public domain|pdm|no known restrictions|cc[ -]by|mit(?! press)|apache|(sil )?ofl|own(ed)?)\b", re.I)
-DENY = re.compile(r"look[- ]only|inspiration only|rights reserved|permission|\bnot\b|non[- ]?commercial|no[- ]?deriv|"
-                  r"share[- ]?alike|\bby[- ](nc|nd|sa)\b|[- ](nc|nd|sa)\b", re.I)
+# Allow-list: the whole wording before any bracket must be one of these, or the ref counts as look-only. Guessing
+# permission from free text ("Owned by Acme", "MIT Press") is how a copy would slip through.
+OPEN = re.compile(r"(cc0|public domain|pdm|cc[ -]public domain mark)([ -]1\.0)?( / public domain)?|public domain mark|"
+                  r"no known restrictions( / public domain)?|cc[ -]by([ -]\d(\.\d)?)?( [a-z]{2})?|mit( licen[cs]e)?|"
+                  r"apache([ -]2(\.0)?| licen[cs]e( 2\.0)?)?|(sil )?ofl([ -]1\.1)?|own(ed)?( work| by (me|us))?", re.I)
+DENY = re.compile(r"only|rights reserved|permission|\bnot\b|commercial|deriv|alike|\b(nc|nd|sa)\b", re.I)
 
 
 def reusable(ref):
     lic = str(ref.get("licence") or ref.get("license") or "")
     kind = str(ref.get("kind") or "").lower().replace("_", "-")
     flagged = str(ref.get("look_only") or "").strip().lower() not in ("", "false", "no", "0")
-    return bool(OPEN.match(lic)) and not (flagged or kind == "look-only" or DENY.search(lic))
+    head, _, note = lic.partition("(")
+    return bool(OPEN.fullmatch(head.strip())) and not (flagged or kind == "look-only" or DENY.search(note))
 
 
 def features(im):
