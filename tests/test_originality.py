@@ -80,10 +80,19 @@ def test_unclear_licences_never_read_as_permission(lic):
 
 
 @pytest.mark.parametrize("lic", [
-    "CC0", "CC0 (Met Open Access)", "CC0 (AIC public domain)", "Public domain", "CC BY 2.0", "CC BY 3.0 de", "MIT", "owned",
+    "CC0", "CC0 (Met Open Access)", "CC0 (AIC public domain)", "Public Domain Mark 1.0 (Rijksmuseum)", "Public domain", "CC BY 2.0", "CC BY 3.0 de", "MIT", "owned",
     "No known restrictions / public domain (LoC rights advisory: none)", "Apache-2.0", "SIL OFL 1.1"])
 def test_licences_our_own_tools_write_are_understood(lic):
     assert og.reusable({"licence": lic})
+
+
+def test_every_spelling_of_a_restricted_cc_licence_is_look_only():
+    for cc in ("CC BY", "CC-BY", "cc by"):
+        for ver in ("", " 2.0", " 4.0", "-4.0"):
+            for mark in ("NC", "ND", "SA", "nc", "NC-SA", "NC ND"):
+                for text in (f"{cc}{ver} {mark}", f"{cc}-{mark}{ver}", f"{cc}{ver}-{mark}", f"{cc}{ver} ({mark})",
+                             f"{cc}{ver}/{mark}", f"{cc}{ver}, {mark}", f"{cc} {mark}{ver} de"):
+                    assert not og.reusable({"licence": text}), text
 
 
 def test_kind_and_flag_beat_the_licence():

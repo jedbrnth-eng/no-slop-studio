@@ -42,8 +42,8 @@ STRONG, PARTIAL = 25, 12      # matched points that agree on one placement; cali
 MIN_SPREAD = 0.02             # they must cover this share of the output, or it is one shared icon or word
 # Allow-list: the whole wording before any bracket must be one of these, or the ref counts as look-only. Guessing
 # permission from free text ("Owned by Acme", "MIT Press") is how a copy would slip through.
-OPEN = re.compile(r"(cc0|public domain|pdm|cc[ -]public domain mark)([ -]1\.0)?( / public domain)?|public domain mark|"
-                  r"no known restrictions( / public domain)?|cc[ -]by([ -]\d(\.\d)?)?( [a-z]{2})?|mit( licen[cs]e)?|"
+OPEN = re.compile(r"(cc0|public domain|pdm|cc[ -]public domain mark)([ -]1\.0)?( / public domain)?|public domain mark( 1\.0)?|"
+                  r"no known restrictions( / public domain)?|cc[ -]by([ -]\d(\.\d)?)?( (?!nc|nd|sa)[a-z]{2})?|mit( licen[cs]e)?|"
                   r"apache([ -]2(\.0)?| licen[cs]e( 2\.0)?)?|(sil )?ofl([ -]1\.1)?|own(ed)?( work| by (me|us))?", re.I)
 DENY = re.compile(r"only|rights reserved|permission|\bnot\b|commercial|deriv|alike|\b(nc|nd|sa)\b", re.I)
 
@@ -52,8 +52,8 @@ def reusable(ref):
     lic = str(ref.get("licence") or ref.get("license") or "")
     kind = str(ref.get("kind") or "").lower().replace("_", "-")
     flagged = str(ref.get("look_only") or "").strip().lower() not in ("", "false", "no", "0")
-    head, _, note = lic.partition("(")
-    return bool(OPEN.fullmatch(head.strip())) and not (flagged or kind == "look-only" or DENY.search(note))
+    head = lic.partition("(")[0]
+    return bool(OPEN.fullmatch(head.strip())) and not (flagged or kind == "look-only" or DENY.search(lic))
 
 
 def features(im):

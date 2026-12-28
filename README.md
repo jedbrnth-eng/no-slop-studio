@@ -205,7 +205,7 @@ Four fictional brands, made end to end. Each folder holds the brief, refs, crit 
 ## Project
 
 - **Inside:** `SKILL.md` (the loop the agent follows), `references/` (33 craft files, including a 48-entry aesthetics atlas), `scripts/` (the tools), `templates/`, `house/`, `docs/`.
-- **Tests:** 588, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
+- **Tests:** 590, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
 - **Security:** [SECURITY.md](SECURITY.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). **Changes:** [CHANGELOG.md](CHANGELOG.md).
 - **Credits:** the references distil ideas from open skills and resources, credited in each file, including Anthropic's `frontend-design`, pbakaus/impeccable, MengTo/Skills (technique index and removal test), Moddingflow/better-design, Nutlope/hallmark, tasteskill, ui-ux-pro-max, dominikmartn/hue, Meshy's MCP server and skill, Poly Haven, ambientCG and the open-access programmes of The Met, the Art Institute of Chicago and the Cleveland Museum of Art. The text is rewritten, not copied.
 - **Licence:** code and docs are [MIT](LICENSE). Showcase images, fonts and reference photos keep their own licences; each showcase folder has a `CREDITS.md`.
