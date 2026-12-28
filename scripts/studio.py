@@ -41,6 +41,9 @@
   uv run scripts/studio.py print ...                   print preflight: ppi, bleed, gamut      (print_check.py)
   uv run scripts/studio.py mockup ...                  design onto a product photo             (mockup.py)
   uv run scripts/studio.py read ...                    text height at 880/440 px wide + sheet  (readability.py)
+  uv run scripts/studio.py probe page.html              use the page like a visitor: scroll, focus, reduced motion
+  uv run scripts/studio.py originality <job>            did out/ reuse a picture from the job's own refs?
+  uv run scripts/studio.py technique find "..."         a worked recipe for the signature moment (MengTo/Skills)
   uv run scripts/studio.py contrast ...                text vs the real pixels behind it, worst 10% (text_contrast.py)
   uv run scripts/studio.py device ...                  screenshot into a device photo (corners/auto) (device_shot.py)
   uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
@@ -73,6 +76,7 @@ TOOLS = {
     "print": "print_check.py", "mockup": "mockup.py", "slop": "slop_score.py",
     "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
     "abtest": "abtest.py", "contrast": "text_contrast.py",
+    "probe": "page_probe.py", "originality": "originality.py", "technique": "techniques.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}
@@ -687,6 +691,8 @@ def job_status(d):
 
     rows.append(("8b slop", *slop_status(d, job, outs)))
     rows.append(("8c contrast", *contrast_status(d, job, outs)))
+    rows.append(("8d in use", *probe_status(d, job, outs)))
+    rows.append(("8e original", *originality_status(d, outs)))
 
     crit_p = os.path.join(d, "CRIT.md")
     st, detail = check_crit(_read(crit_p), 2 if size in ("M", "L") else 1,
@@ -820,6 +826,65 @@ def contrast_status(d, job, outs):
         return bad, "; ".join(detail)
     n = len(rep.get("results") or [])
     return "PASS", f"{n} text boxes >= WCAG on the real pixels (worst 10%)"
+
+
+PROBE_GATED = {"ui", "web", "app"}
+
+
+def probe_pages(files, job):
+    """HTML a visitor would open. A poster or banner typeset in HTML is a fixed canvas, not a page: outside
+    UI, web and app jobs only files with a viewport meta tag count."""
+    pages = [t for t in files if t.lower().endswith((".html", ".htm"))]
+    if str(job.get("discipline") or "").lower() in PROBE_GATED:
+        return pages
+    return [t for t in pages if re.search(r"<meta[^>]+name=[\"']?viewport", _read(t), re.I)]
+
+
+def probe_status(d, job, outs):
+    """page_probe.py: the page used like a visitor. FAIL blocks UI, web and app jobs; others get a WARN."""
+    pages = probe_pages(contrast_targets(outs, d), job)
+    if not pages:
+        return "SKIP", "no HTML page to use"
+    bad = "FAIL" if str(job.get("discipline") or "").lower() in PROBE_GATED else "WARN"
+    p = os.path.join(d, "qa", "page_probe.json")
+    rep = _load_json(p, None)
+    if not isinstance(rep, dict):
+        return bad, f"no qa/page_probe.json for {len(pages)} page(s): studio.py qa {d}"
+    detail = []
+    if any(os.path.getmtime(t) > os.path.getmtime(p) for t in pages):
+        detail.append("stale: a page changed after page_probe.json; rerun studio.py qa")
+    unchecked = [t for t in pages if not any(_covers(f, t, d) for f in rep.get("files") or [])]
+    if unchecked:
+        detail.append("not probed: " + ", ".join(os.path.relpath(t, d) for t in unchecked[:3]))
+    found = [f for r in rep.get("results") or [] for f in r.get("findings") or []]
+    rules = sorted({f["rule"] for f in found if f.get("level") == "FAIL"})
+    if rules or rep.get("status") != "PASS":
+        detail.append("broken in use: " + (", ".join(rules) or str(rep.get("status"))))
+    if detail:
+        return bad, "; ".join(detail)
+    warns = sorted({f["rule"] for f in found})
+    return "PASS", "page works in use" + (f" (look at: {', '.join(warns)})" if warns else "")
+
+
+def originality_status(d, outs):
+    """originality.py: an output that reuses a ref we may only learn from is blocked on every discipline."""
+    imgs = [o for o in outs if os.path.splitext(o)[1].lower() in IMG]
+    p = os.path.join(d, "qa", "originality.json")
+    rep = _load_json(p, None)
+    if not imgs or not _load_json(os.path.join(d, "refs", "refs.json"), []):
+        return "SKIP", "no output images or no refs to compare"
+    if not isinstance(rep, dict):
+        return "WARN", f"not compared with the refs: studio.py qa {d}"
+    hits = [x for x in rep.get("pairs") or [] if x.get("level") == "FAIL"]
+    if hits:
+        return "FAIL", "; ".join(f"{os.path.basename(x['file'])} reuses {x['ref']}" for x in hits[:3])
+    if any(os.path.getmtime(o) > os.path.getmtime(p) for o in imgs):
+        return "WARN", "stale: an image changed after originality.json; rerun studio.py qa"
+    if rep.get("status") != "PASS":
+        return "WARN", f"status {rep.get('status')}: nothing compared"
+    n = len(rep.get("pairs") or [])
+    return ("WARN", f"{n} pair(s) to look at in qa/originality.json") if n else \
+        ("PASS", f"no reused picture against {rep.get('refs')} refs")
 
 
 def cmd_status(argv):
@@ -1257,6 +1322,16 @@ def cmd_qa(argv):
     if tc:
         print(f"== text contrast on the real pixels ({len(tc)} files)")
         rc |= run_tool("contrast", [*tc, "--out", out])
+    job_d = find_job(paths, opts.get("--job"))
+    job_j = _load_json(os.path.join(job_d or "", "job.json"), {})
+    pages = probe_pages(tc, job_j)
+    if pages:
+        print(f"== page probe: scroll, focus, hover, reduced motion ({len(pages)} pages)")
+        probed = run_tool("probe", [*pages, "--out", out])
+        rc |= probed if str(job_j.get("discipline") or "").lower() in PROBE_GATED or probed == 2 else 0
+    if imgs and job_d and os.path.exists(os.path.join(job_d, "refs", "refs.json")):
+        print("== originality: out/ against the job's own refs")
+        rc |= run_tool("originality", [job_d, "--out", out])
     if imgs:
         print(f"== image gate ({len(imgs)} files)")
         rc |= run_tool("gate", [*imgs, "--out", out, *gate])

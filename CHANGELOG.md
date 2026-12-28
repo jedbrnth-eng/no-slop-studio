@@ -2,6 +2,15 @@
 
 All notable changes, newest first. Built from the git history; numbers in brackets are pull requests.
 
+## v1.15 · 2026-12-28
+
+- `page_probe.py`: opens each page and uses it (slow scroll, keyboard focus, hover, reduced motion, JavaScript off).
+  FAILs block UI, web and app jobs in `studio.py status`; posters typeset in HTML are left alone.
+- `originality.py`: compares `out/` with the job's own refs. Reusing a look-only ref blocks the job; reusing an
+  openly licensed one asks for the credit. Calibration in `docs/originality.md`.
+- `techniques.py`: search 310 build recipes from MengTo/Skills (MIT) at a pinned commit, with sha256-checked downloads.
+- `anti-slop.md`: the removal test, adapted from the same repo.
+
 ## v1.14 · 2026-12-15
 
 - `references/wins.md`: the owner's 10/10s and the moves behind each, plus the 10/10 rule (freeze the rated version, log it, extract the moves, promote them into the right reference). SKILL.md step 11 points to it.

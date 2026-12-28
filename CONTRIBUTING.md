@@ -7,7 +7,7 @@ Issues and pull requests are welcome. A few rules keep the repo honest.
 - Run the tests. Everything runs offline:
 
   ```bash
-  uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 \
+  uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with opencv-python-headless --with playwright==1.65.3 \
     python -m pytest tests -q
   ```
 

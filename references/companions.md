@@ -20,6 +20,7 @@ starter kits are the median by definition.
 | Board | none needed | | `scripts/make_board.py` |
 | Directions | `frontend-design`, `design-taste-frontend` (variance/motion/density dials) | a committed UI direction | `references/aesthetics-atlas.md` + `references/ui-craft.md` dials |
 | Make: UI and web | `impeccable` (craft/critique/polish commands), `hallmark` (themes + quality checks), `ui-ux-pro-max` (palette/pairing search), `interface-design` (dashboards), `shadcn` (component work in shadcn projects), `better-typography`, `popular-web-designs` (real design systems as HTML) | specialist craft passes | `references/ui-craft.md`, `references/type-library.md` |
+| Make: signature moment | MengTo/Skills (310 build recipes for scroll, ink, glass, weather and 3D scenes) | how to build the one effect the direction asks for | `scripts/techniques.py find`, built in |
 | Make: images | `nvidia-image-gen` (free FLUX key), a Gemini key for Nano Banana, `photo-edit-renders` (restyle a real photo keeping geometry), `personal-brand-character-art` (character kits) | generation routes | `scripts/gen_image.py`, `references/generators.md` |
 | Make: video and reels | `social-reel-production` (a video hub: reach playbook, routes, captions, delivery), `huashu-motion` (HTML+GSAP rendered frame by frame), `rossark-motion-skill`, `colab-video-factory` (free AI video), `claude-animated-shorts` / `cartoon-3d-short` (3D story shorts), HyperFrames / Remotion skills | the production line | `references/motion-and-reels.md` + ffmpeg |
 | Make: sound | `real-sound` (SFX beds and mix), `earshot` (listen and judge audio), a local SFX library named in the house file | the half of video people feel | `references/sound.md` |
@@ -37,6 +38,7 @@ The public repos below were checked to exist on 2026-12-11; read each one's lice
 | Companion | Where |
 |---|---|
 | impeccable | github.com/pbakaus/impeccable |
+| MengTo/Skills | github.com/MengTo/Skills (MIT; index pinned in `templates/techniques.json`) |
 | hallmark | github.com/Nutlope/hallmark |
 | interface-design | github.com/Dammyjay93/interface-design |
 | ui-ux-pro-max | github.com/nextlevelbuilder/ui-ux-pro-max-skill |
