@@ -1,0 +1,2198 @@
+{
+ "source": "https://github.com/MengTo/Skills",
+ "licence": "MIT, Copyright (c) 2026 Meng To",
+ "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+ "techniques": [
+  {
+   "name": "3d-cloth-material",
+   "category": "3d",
+   "about": "Build convincing woven cloth in Three.js, with a thread-level weave normal map, sheen and anisotropic highlights, folds that never stretch the texture, hems with thickness, stitches, seams, frayed edges, fold occlusion, dye and wear variation, and light passin",
+   "path": "agent-skills/3d/3d-cloth-material/SKILL.md",
+   "sha256": "c5a4a06037b65ae9958438462ef696cd15a7434b3a170d36a5e90e482edbbf3c"
+  },
+  {
+   "name": "3d-construction-sequence",
+   "category": "3d",
+   "about": "Animate existing Three.js architecture or equipment assembling from a structural wireframe into finished solids. Use for a replayable 3D build, fabrication sequence or staged reconstruction with rigid parts and synchronized shadows.",
+   "path": "agent-skills/3d/3d-construction-sequence/SKILL.md",
+   "sha256": "93127eeb59116e8eaa029c6885c1a3e0234151a4daa7ac731a7836cd58d107c4"
+  },
+  {
+   "name": "3d-falling-leaves",
+   "category": "3d",
+   "about": "Build recognizable falling leaves in world space using instanced geometry, independent tumble, coupled sideways drift, shared wind, scene occlusion, and camera-aware recycling. Use for 3D autumn leaves or drifting foliage in Three.js and similar scenes; use fa",
+   "path": "agent-skills/3d/3d-falling-leaves/SKILL.md",
+   "sha256": "63adf8b5ec0d96d397f56ff09facd9f68248f6ed881a2e05427f1c4e3ccf1d11"
+  },
+  {
+   "name": "3d-feature-objects",
+   "category": "3d",
+   "about": "Build a responsive feature grid with individual lit 3D objects that turn on hover and ease back into their composed poses. Use for product instruments, tools, or other small interactive illustrations inside HTML cards.",
+   "path": "agent-skills/3d/3d-feature-objects/SKILL.md",
+   "sha256": "a35d8f0db06158bee45f05913496af08b303169e1d8c0da1f6fa7d373880b23d"
+  },
+  {
+   "name": "3d-floorplan-intro",
+   "category": "3d",
+   "about": "Turn any Three.js 3D architectural or spatial scene into a floorplan-first loading intro that begins as a 1:1 drafted archival plan with animated ink/watercolor reveal and tactile 3D relief props, folds upward into shaded clay-and-ink geometry, sweeps into pho",
+   "path": "agent-skills/3d/3d-floorplan-intro/SKILL.md",
+   "sha256": "9b1a61c79dee7a892011ae3f3737f33286d0646276b429a3754d9ee83d1b5e4e"
+  },
+  {
+   "name": "3d-four-seasons",
+   "category": "3d",
+   "about": "Add coordinated spring, summer, fall, and winter states to a 3D scene, blending foliage, sunlight, sky, ground materials, snow, and particles without rebuilding the world. Use for seasonal controls, architectural walkthroughs, and outdoor scenes with four-seas",
+   "path": "agent-skills/3d/3d-four-seasons/SKILL.md",
+   "sha256": "2696252a795b1c234d4b06a1091418e68ae305f4d773e9b69e941392fa7286c7"
+  },
+  {
+   "name": "3d-harbour-water",
+   "category": "3d",
+   "about": "Build sheltered waterfronts in Three.js with depth-aware reflections of docks and signs, rain rings, boats that ride the swell, and wakes that follow turns. Use for night harbours, canals, urban quays, or a game boat whose reflection slides away from the hull.",
+   "path": "agent-skills/3d/3d-harbour-water/SKILL.md",
+   "sha256": "f3d2083cc7877d660e0e572dc680e26e176d7d1ab9354ebd0ba3d664ab127ebd"
+  },
+  {
+   "name": "3d-high-poly-models",
+   "category": "3d",
+   "about": "Create or integrate highly detailed 3D models with smooth silhouettes, shaped surfaces, believable bevels, and close-up geometry, then prepare suitable runtime LODs and loading. Use when a user requests high polygon counts, ultra-realistic models, detailed arc",
+   "path": "agent-skills/3d/3d-high-poly-models/SKILL.md",
+   "sha256": "a95cdb4d72e98aaeb4ed04a36b07bb26eab9d19496e4c2be590145f4d519cc4d"
+  },
+  {
+   "name": "3d-high-resolution-textures",
+   "category": "3d",
+   "about": "Build sharp, physically coherent high-resolution materials for 3D rendering with appropriate PBR maps, texel density, UV direction, mipmaps, anisotropic filtering, and progressive asset delivery. Use for detailed wood, stone, fabric, foliage, and architectural",
+   "path": "agent-skills/3d/3d-high-resolution-textures/SKILL.md",
+   "sha256": "6bda76f3420184bde18cf5f0d543727543cf8d9a96f3b5393cd7044e09bfe5aa"
+  },
+  {
+   "name": "3d-kasumidera-ultra-realism",
+   "category": "3d",
+   "about": "Build or art-direct walkable Three.js environments in Kasumidera’s painterly ultra-realism style. Use for warm weathered architecture, layered mountain scenery, volumetric light, and close-up materials that hold up at player height and 200% optical zoom.",
+   "path": "agent-skills/3d/3d-kasumidera-ultra-realism/SKILL.md",
+   "sha256": "8dfdb88cb3d1579be7d9f033fd1addecdeec28a1a2c493e19555502637ab3d31"
+  },
+  {
+   "name": "3d-metal-material",
+   "category": "3d",
+   "about": "Build hyperrealistic PBR metal in Three.js: steel, brass, gold, copper and iron as true conductors (metalness 1, measured F0 tint, no albedo) with roughness-varied finishes (polished, brushed anisotropic, aged with patina and worn edges) lit by a dark HDR stud",
+   "path": "agent-skills/3d/3d-metal-material/SKILL.md",
+   "sha256": "db4911870fc3717d99d71016c0afc38a7f61b1b43f3bfaa8d501cdf69301462e"
+  },
+  {
+   "name": "3d-modular-buildings",
+   "category": "3d",
+   "about": "Model human-scale buildings for a real-time 3D environment. Use for believable streets, waterfront districts, modular facades, entrances and rooftops that need to work from a distant approach and a walk-up camera.",
+   "path": "agent-skills/3d/3d-modular-buildings/SKILL.md",
+   "sha256": "7659770ca69ae4ef757859438dbc5f39a4fafcc73a2f2bc83a028eec76126add"
+  },
+  {
+   "name": "3d-orbit-inspect-demo",
+   "category": "3d",
+   "about": "Make a 3D object lean around on hover and open a full inspect view on click. Hover is a damped, bounded camera lean; click lifts the piece off its bench into the hand, where you drag to turn it, coast, dolly with wheel or pinch, and put it back with Esc, click",
+   "path": "agent-skills/3d/3d-orbit-inspect-demo/SKILL.md",
+   "sha256": "70011ca8c3c67185088f3171f94fb55dbbcd6a79e46fe4e0fc90b2d0b7317240"
+  },
+  {
+   "name": "3d-paper-material",
+   "category": "3d",
+   "about": "Build a paper sheet in Three.js that reads as paper up close — washi, cotton rag or kraft with baked fibre and tooth relief, laid and chain lines, a torn deckle edge with frayed fibres, four-layer thickness, a rolled corner and crease, ink that wicks along the",
+   "path": "agent-skills/3d/3d-paper-material/SKILL.md",
+   "sha256": "546863de8cdb5ee6c50a0dc423ffd4356f93542ed8642521d514ce7b5243dbe0"
+  },
+  {
+   "name": "3d-retina-resolution",
+   "category": "3d",
+   "about": "Render a 3D canvas sharply on Retina and HiDPI displays, including explicit 200 percent resolution, synchronized renderer and post-processing sizes, correct pointer coordinates, and measured quality fallbacks. Use for blurry WebGL output, 2x rendering, high-re",
+   "path": "agent-skills/3d/3d-retina-resolution/SKILL.md",
+   "sha256": "632232040749513e129f58b55ed3361378af9c6803dfd29f8ca596e273d55174"
+  },
+  {
+   "name": "3d-sky-background",
+   "category": "3d",
+   "about": "Create a camera-correct sky background for a 3D scene with a procedural atmosphere or panorama, horizon haze, aligned sunlight, and coherent environment lighting. Use for architectural skies, outdoor 3D backgrounds, golden hour, and day-to-night sky transition",
+   "path": "agent-skills/3d/3d-sky-background/SKILL.md",
+   "sha256": "74a4a1bf52e0f3c0075cf8aca7c80e6d6a46014796a4047dba4150ddf9c31f81"
+  },
+  {
+   "name": "3d-sky-rays",
+   "category": "3d",
+   "about": "Add sun shafts and crepuscular rays to a Three.js or equivalent 3D scene, using scene occlusion, a projected sun position, controlled foreground spill, and scalable post-processing. Use for rays of light from the sky, sunlight through trees or roofs, and golde",
+   "path": "agent-skills/3d/3d-sky-rays/SKILL.md",
+   "sha256": "1b70c0cf1cdb44769f56f429016904e39cef5f85d3832412dd3eb8dbfda94c97"
+  },
+  {
+   "name": "3d-survey-scan",
+   "category": "3d",
+   "about": "Add a replayable world-space survey pulse to an existing Three.js scene. Use for a cyan scanner that briefly traces mesh edges and passes over solid architecture, terrain or water while the camera and gameplay stay live.",
+   "path": "agent-skills/3d/3d-survey-scan/SKILL.md",
+   "sha256": "bc44f22db49952f3def06d332dbd60230e436cd996506cf36da877b53920ad32"
+  },
+  {
+   "name": "3d-ultra-realistic-water",
+   "category": "3d",
+   "about": "Build an ultra-realistic open ocean in Three.js with a deep-water Gerstner spectrum shaded per pixel from analytic derivatives, each wave faded at its own pixel footprint, plus Fresnel sky-cube and planar reflections, subsurface light through the crests, HDR s",
+   "path": "agent-skills/3d/3d-ultra-realistic-water/SKILL.md",
+   "sha256": "b718347729370b1dd6cd8c69c7dd0e3c0088adfa3d3e075d812510f16e081ca9"
+  },
+  {
+   "name": "3d-underwater-god-rays",
+   "category": "3d",
+   "about": "Add volumetric underwater god rays to a Three.js scene, marching one drifting swell field along every view ray at half resolution so the light shafts converge on the sun, parallax with the camera and carry rippling caustic streaks, with a shimmering surface un",
+   "path": "agent-skills/3d/3d-underwater-god-rays/SKILL.md",
+   "sha256": "1ddd8ac574ddf6545a16008d7531f95cd4c707e0ffa977e987715b3b456c4f21"
+  },
+  {
+   "name": "3d-virtual-tour",
+   "category": "3d",
+   "about": "Build guided and interactive virtual tours through a 3D environment with authored camera paths, room and floor-plan navigation, orbit inspection, smooth mode handoffs, and progressive loading. Use for architectural walkthroughs, real-estate tours, museums, sho",
+   "path": "agent-skills/3d/3d-virtual-tour/SKILL.md",
+   "sha256": "e1626474c570185db9a41baba57baac8c551620e98203a90a56e03fcc5a44e86"
+  },
+  {
+   "name": "3d-wood-lighting-scorecard",
+   "category": "3d",
+   "about": "Light carved wood in a dark room in three.js, with procedural grain and pores, one warm key through a window, soft shadows that touch, light shafts, background rays and dust, then score the render out of 10 on an anchored rubric with a runnable headless scorec",
+   "path": "agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md",
+   "sha256": "9c2594010aab8cf2bde1ab862fa336187e8220fd1b9c27a005a4ef83fd2d8809"
+  },
+  {
+   "name": "3d-wood-material",
+   "category": "3d",
+   "about": "Build convincing timber for Three.js as one procedural MeshPhysicalMaterial with growth rings, cathedral figure, pores, medullary rays, checks, tool marks, end grain, and oil, wax, or lacquer finishes, so the grain follows the form and survives macro close-ups",
+   "path": "agent-skills/3d/3d-wood-material/SKILL.md",
+   "sha256": "0f7748f4e947c1d3c4a286ab83cd6b8afcfa9bc6cd4a069f0a1d7f2a3c1d872a"
+  },
+  {
+   "name": "animate-a-station-sign",
+   "category": "3d",
+   "about": "Build an illuminated station sign in a Three.js room with a Japanese title, sweeping text changes, cached weather and air quality. Use for the lightbox or room moniker above a door or bed.",
+   "path": "agent-skills/3d/animate-a-station-sign/SKILL.md",
+   "sha256": "13fa13e13d079454bd56a659e98c80e4818af419d5ad621c0ef425a81a7ac22f"
+  },
+  {
+   "name": "animate-ashwyrm-moves",
+   "category": "3d",
+   "about": "Retarget, bake and audit the 25-action Ashwyrm or Ivory Knight motion library on another HumGen character in Blender. Use for reversed knees, sliding feet, stiff gait, drifting hand contacts, broken seated hips, sleep transitions, root motion, gesture timing a",
+   "path": "agent-skills/3d/animate-ashwyrm-moves/SKILL.md",
+   "sha256": "ae6decef4207f78fbbe1e10a7f61229e97cf5f209198f33c15cff4f390db4948"
+  },
+  {
+   "name": "animate-procedural-birds",
+   "category": "3d",
+   "about": "Build and animate a small bird in Three.js with a recognizable species silhouette, folding wings, independent head and tail motion, grounded toes and a shadow that holds up in close shots. Use for perching, takeoff, flight and landing in wildlife scenes.",
+   "path": "agent-skills/3d/animate-procedural-birds/SKILL.md",
+   "sha256": "c12e926d0e1339cbeba57764daa74b951cabbc27e091d2512fc7d49d4e5a5b84"
+  },
+  {
+   "name": "build-a-cyberpunk-room",
+   "category": "3d",
+   "about": "Build a compact, explorable cyberpunk room in Three.js with practical lighting, a lived-in workbench, a moving exterior and walk-up interactions.",
+   "path": "agent-skills/3d/build-a-cyberpunk-room/SKILL.md",
+   "sha256": "9b816b60014ee47e0915b74d5f2224fb93bb9069618bfad8424470cac63bcb31"
+  },
+  {
+   "name": "build-ashwyrm-character",
+   "category": "3d",
+   "about": "Build or repair an Ashwyrm-style modular fantasy character from approved art, separate Tripo meshes and a HumGen or Rigify bind. Use for Ashwyrm, Ivory Knight II, a new cast member sharing the same skeleton and movement library, or a character with broken shou",
+   "path": "agent-skills/3d/build-ashwyrm-character/SKILL.md",
+   "sha256": "741b6663367fc091feb30351b3201dea43a34b42f2c4add854d0cd63c094b8eb"
+  },
+  {
+   "name": "build-readable-3d-books",
+   "category": "3d",
+   "about": "Build an interactive bookshelf in a 3D scene. Use when a visitor should be able to lift a physical book, read illustrated spreads, turn leaves, switch volumes and return it to the shelf.",
+   "path": "agent-skills/3d/build-readable-3d-books/SKILL.md",
+   "sha256": "00f11ebc32d0470bda1814c7c2c66af9b7f610cad86740ae61c26b2c233d5bd8"
+  },
+  {
+   "name": "control-camera-lenses",
+   "category": "3d",
+   "about": "Add photographic focal length, sensor fit, subject tracking and depth-aware shallow focus to a Three.js scene. Use for lens selectors, dolly and zoom shots, eye focus, and sharp deterministic film exports.",
+   "path": "agent-skills/3d/control-camera-lenses/SKILL.md",
+   "sha256": "1fbe61783d1d09401999b8e6132ac60db9bd8fcf8545e3b9f4d4421de25bb53f"
+  },
+  {
+   "name": "endless-riding-parallax",
+   "category": "3d",
+   "about": "Use for motorcycle rides and endless runners that need nearby ground to pass quickly while a distant castle or mountain range moves slowly.",
+   "path": "agent-skills/3d/endless-riding-parallax/SKILL.md",
+   "sha256": "de06ff892d392a79064dc503b94954988313f54c1071794e29f04c26042f3efb"
+  },
+  {
+   "name": "forest-floor-specimen",
+   "category": "3d",
+   "about": "Model an animated 3D botanical study with fern fronds, folded pinnae, a moss cushion and grounded stones for a light editorial Journey section.",
+   "path": "agent-skills/3d/forest-floor-specimen/SKILL.md",
+   "sha256": "03cdd8f3c708ec153248b919d34e5e10e30b02d2f79eba4c88e1bf3fa975bd3b"
+  },
+  {
+   "name": "hover-particle-dissolve",
+   "category": "3d",
+   "about": "Make a hovered 3D surface break into grains around the actual pointer hit and reassemble when the pointer leaves. Use for interactive product models, hero sculptures, or specimen viewers.",
+   "path": "agent-skills/3d/hover-particle-dissolve/SKILL.md",
+   "sha256": "7a5fe72c38e03dbfeb29682b71d750b5e4f64a30110daf9c28184b0c2355bc0a"
+  },
+  {
+   "name": "inspect-game-cartridges",
+   "category": "3d",
+   "about": "Build a collectible game cartridge in Three.js that lifts from a shelf, turns through 360 degrees and returns to its slot. Use for molded cases, gold finishes, printed labels and drag inspection.",
+   "path": "agent-skills/3d/inspect-game-cartridges/SKILL.md",
+   "sha256": "25cc3867b9e254ac625d68a1180806a17eeb9fd32121aecba5395ce7808e1157"
+  },
+  {
+   "name": "interactive-topography",
+   "category": "3d",
+   "about": "Create thin elevation contours for a historical map and a raised relief view with interactive years, localized hover highlights and a press-triggered seismic particle wave. Use for timeline atlases and topographic section backgrounds.",
+   "path": "agent-skills/3d/interactive-topography/SKILL.md",
+   "sha256": "2b6f2864ae2a9aef1fea76b9e8b081214a5f3279d531ee66b84ee33d410d6c65"
+  },
+  {
+   "name": "light-a-threejs-workspace",
+   "category": "3d",
+   "about": "Construct a procedural Three.js desk interior with textured furniture, a window and blinds, shadowed volumetric daylight, and coupled lighting presets.",
+   "path": "agent-skills/3d/light-a-threejs-workspace/SKILL.md",
+   "sha256": "34d695047ee26f9829ff0667f695f5acbfaf08b54791d7244fd501511b6789c4"
+  },
+  {
+   "name": "light-shallow-focus-groves",
+   "category": "3d",
+   "about": "Compose a three-dimensional woodland behind a portrait or product hero. Use for sunlit leaves, canopy-cut god rays in morning mist, layered parallax and shallow focus that follows the subject.",
+   "path": "agent-skills/3d/light-shallow-focus-groves/SKILL.md",
+   "sha256": "5462ad2e3339fb7147819aa9d90db5d15a290e709b6adc3952e8418eb4cdbb89"
+  },
+  {
+   "name": "model-retro-consoles",
+   "category": "3d",
+   "about": "Model a display of vintage consoles, wired controllers and a beige CRT computer in Three.js. Use for close inspection of molded plastic, readable hardware labels and believable shelf contact.",
+   "path": "agent-skills/3d/model-retro-consoles/SKILL.md",
+   "sha256": "3a8ba13dcfcfd143c04a9443c1fb6fcafa9d7f6d2d3d3991ea6a60b9aec8ed9b"
+  },
+  {
+   "name": "model-threejs-control-icons",
+   "category": "3d",
+   "about": "Model and light detailed Three.js icons for small interface controls. Use for miniature objects, physically based materials, and a reusable high-density icon atlas.",
+   "path": "agent-skills/3d/model-threejs-control-icons/SKILL.md",
+   "sha256": "05fd650671e66c41ac11c12b1d4de9d104a6a7f4002ed7dc0efb171b8ae69b93"
+  },
+  {
+   "name": "perching-butterfly",
+   "category": "3d",
+   "about": "Animate a small 3D butterfly that banks in flight, approaches an actual plant surface, settles with hinged wings and takes off when disturbed.",
+   "path": "agent-skills/3d/perching-butterfly/SKILL.md",
+   "sha256": "8d5d9a0dcdb524e97f7826df134cddd03817048fba71be2ba2dda28673cfaff3"
+  },
+  {
+   "name": "project-depth-mapped-layers",
+   "category": "3d",
+   "about": "Build a camera-projected 2.5D scene from a still and registered depth, normals, roughness and subject mattes. Use for image-to-Blender scenes with foreground subjects, occlusion, parallax and camera-matched material passes.",
+   "path": "agent-skills/3d/project-depth-mapped-layers/SKILL.md",
+   "sha256": "64edbd9ae60cefc4bd5220de99f7240a0727f4fd8937912a290ec70ea88c276f"
+  },
+  {
+   "name": "relight-layers-in-blender",
+   "category": "3d",
+   "about": "Light and animate camera-projected scene layers in Blender with a moving raking key, mouse-driven cast shadows, wet reflections and a matching clay or dotted-scan breakdown. Use after a scene has registered materials and depth geometry.",
+   "path": "agent-skills/3d/relight-layers-in-blender/SKILL.md",
+   "sha256": "57c4d2a6a3508b26d7c15f2743e980443f60357b625c8ff3a3302af5faa842b3"
+  },
+  {
+   "name": "relight-painted-surfaces",
+   "category": "3d",
+   "about": "Add pointer-driven lighting to a 2D painting, sprite, or holographic card using separate depth, normal, and roughness maps. Use for moving highlights on illustrated metal, skin, cloth, or paper while the painted silhouette stays registered.",
+   "path": "agent-skills/3d/relight-painted-surfaces/SKILL.md",
+   "sha256": "44bfb97cf908eea15ecd681b145496cf70266f10d1494b8f3da9aafbb5920cb0"
+  },
+  {
+   "name": "ride-particles-and-clouds",
+   "category": "3d",
+   "about": "Use for forward motion through pollen, seeds or rain below moving 3D cloud layers. Tie the atmosphere to the terrain and the light.",
+   "path": "agent-skills/3d/ride-particles-and-clouds/SKILL.md",
+   "sha256": "7d9a57fbad08e59f139712599550ba8fe0043146b16b41db129294d291058e2c"
+  },
+  {
+   "name": "rig-modular-characters",
+   "category": "3d",
+   "about": "Turn an existing character design into a modular, animated 3D character with separate face and hair, fitted armor, a Blender control rig, baked hair and cloth, a Three.js viewer and a native 4K motion review. Use for a full build, retargeting a movement librar",
+   "path": "agent-skills/3d/rig-modular-characters/SKILL.md",
+   "sha256": "9320ebc830d1df44c6148053c49e08efa1287a57294111564e6654ead5440da7"
+  },
+  {
+   "name": "scroll-3d-scene-tour",
+   "category": "3d",
+   "about": "Turn any Three.js 3D scene into an editorial scroll-driven multi-chapter tour where scrolling smoothly glides the camera through distinct parts of the scene with per-chapter focal lengths, shallow-focus depth-of-field, continuous time-of-day mood morphing, alt",
+   "path": "agent-skills/3d/scroll-3d-scene-tour/SKILL.md",
+   "sha256": "490dd01288ffc1e135b89deb0a7d71b7b333e97e65b07b5f7e264d3f49cb472c"
+  },
+  {
+   "name": "scroll-fisheye-dolly-zoom",
+   "category": "3d",
+   "about": "Use for a scroll or pinch camera that widens from a normal lens into a mild fisheye while the rider, vehicle or portrait stays framed.",
+   "path": "agent-skills/3d/scroll-fisheye-dolly-zoom/SKILL.md",
+   "sha256": "fcb4fc06866333fe035edf46d0cc3e728fa1c1fffdad8d418b99e2b65f446b97"
+  },
+  {
+   "name": "sculpt-wax-seals",
+   "category": "3d",
+   "about": "Make a floating, hand-pressed wax logo in Three.js with an incised mark, rolled edges, subtle morphs and thickness-dependent sunlight. Use when a hero emblem needs to hold up under orbit and changing light.",
+   "path": "agent-skills/3d/sculpt-wax-seals/SKILL.md",
+   "sha256": "ce79353a9cc804c1793249c49b7b3bca7b7dc9a5809f9c9bc03a12a97cd63fe3"
+  },
+  {
+   "name": "simulate-character-cloth",
+   "category": "3d",
+   "about": "Make a character's sash, scarf, cape or layered clothing feel like fabric in Blender and in a GLB viewer. Use for Ashwyrm cloth, plastic folds, stiff collars, moving clips, grounded drapes, wind controls, animated shape keys, garment collision or a wind gust t",
+   "path": "agent-skills/3d/simulate-character-cloth/SKILL.md",
+   "sha256": "69112842196df4276d92628e64c416f1b1a6922745af97dd213edcbc10515f77"
+  },
+  {
+   "name": "stage-3d-portraits",
+   "category": "3d",
+   "about": "Fit and light an interactive, shoulder-cropped 3D portrait in Blender and Three.js. Use when eyes, separate fingers and accessories must survive close inspection, natural blinking, limited orbit and pointer-driven lighting.",
+   "path": "agent-skills/3d/stage-3d-portraits/SKILL.md",
+   "sha256": "0d4f7b6a5e409fcf0c64ea5087b96e187df7f627d64d8ccb410ef931a202c720"
+  },
+  {
+   "name": "woodland-chapter-cameras",
+   "category": "3d",
+   "about": "Stage a live Three.js valley with a creek, instanced trees and layered fog across a hero, story chapter and footer using distinct scroll-driven camera poses.",
+   "path": "agent-skills/3d/woodland-chapter-cameras/SKILL.md",
+   "sha256": "a709b3f308dd7eac1f05c8a7e8d431921a2cb73cd44c3936dddc36346fe433b0"
+  },
+  {
+   "name": "article-prompts-to-skills",
+   "category": "codex",
+   "about": "Convert an article, tutorial, or prompt pack into focused reusable AgentSkills, one independent capability per skill, with portable instructions, example prompts, working demos, preview screenshots, validation, gallery updates, and a narrow commit. Use when th",
+   "path": "agent-skills/codex/article-prompts-to-skills/SKILL.md",
+   "sha256": "566c5bd361aa738d40843e647d73b8867dbc6825818b0ad9d67f7e5c23b8ee62"
+  },
+  {
+   "name": "audit-reference-originality",
+   "category": "codex",
+   "about": "Audit a website or digital experience against its supplied source references for originality and plagiarism risk. Use when Codex must compare current or historical site output with reference pages, capture packs, screenshots, copy, brands, numbers, images, ass",
+   "path": "agent-skills/codex/audit-reference-originality/SKILL.md",
+   "sha256": "8b8b5e6c6174ff790f08541e444fe64b48f8d078b1f5783b36c3204a690616b6"
+  },
+  {
+   "name": "audit-verify-explain-grade-5",
+   "category": "codex",
+   "about": "Audit work, verify claims with concrete evidence, and explain the result in simple grade-5 language. Use when the user asks to review, audit, check, verify, explain a change, explain a fix, summarize test results, validate whether something works, or translate",
+   "path": "agent-skills/codex/audit-verify-explain-grade-5/SKILL.md",
+   "sha256": "d4b5ce0ccda298b75fc7927f88a67dd5528693085ee52fa92b0623544665ba32"
+  },
+  {
+   "name": "browser-video-recording",
+   "category": "codex",
+   "about": "Create polished 60 fps 4:3 4K browser screen-recording style videos from Codex in-app browser captures, with browser-only crop, natural macOS cursor styling, deliberate click choreography, zoom-follow framing, ffprobe/thumbnail verification, and optional nativ",
+   "path": "agent-skills/codex/browser-video-recording/SKILL.md",
+   "sha256": "329676c09c6436e07deecbebac5bcb3615faa9b8ac342966431a757eace453b1"
+  },
+  {
+   "name": "build-daily-inspiration-sites",
+   "category": "codex",
+   "about": "Turn a completed daily UI inspiration capture into exactly five original landing-page builds, one per separate Codex task, using Sites. Use when the user asks to turn the daily inspiration references, a five-item UI prompt pack, or a dated `*-ui-inspiration-ca",
+   "path": "agent-skills/codex/build-daily-inspiration-sites/SKILL.md",
+   "sha256": "ba888108ec029d796484d8f18f600763bbf18d9313f1da2a48b5031a944d429c"
+  },
+  {
+   "name": "codex-gpt-image-2-5-flare",
+   "category": "codex",
+   "about": "Generate or edit artwork with built-in Codex image gen, especially transparent PNG ornaments, game sprites, emblems, and UI graphics. Use when the user requests GPT 2.5 Flare, /codex-gpt-image-2-5-flare, or this built-in transparent-asset workflow. Includes al",
+   "path": "agent-skills/codex/codex-gpt-image-2-5-flare/SKILL.md",
+   "sha256": "cf60abd77dd1337a0ef6df892d4f71c50fe7ebe5ea44aa379224e2ac47a96b04"
+  },
+  {
+   "name": "daily-ui-inspiration-capture",
+   "category": "codex",
+   "about": "Create a recurring daily UI inspiration capture. Use when the user asks to run, refresh, package, or validate dated UI inspiration bundles, especially for `articles/YYYY-MM-DD-ui-inspiration-capture/` outputs, Framer/Dribbble landing-page inspiration, motion-s",
+   "path": "agent-skills/codex/daily-ui-inspiration-capture/SKILL.md",
+   "sha256": "26f316421cbb18f24a3aba96ff5d064b0f62f1ca74a6fa86160643a2f21460e0"
+  },
+  {
+   "name": "elevenlabs-tts",
+   "category": "codex",
+   "about": "Generate ElevenLabs text-to-speech audio from scripts or inline text using local voice profiles. Use when the user asks for ElevenLabs, text-to-speech, TTS, narration, voiceover, speech audio, or voice generation; load voice names, voice ids, emails, owners, a",
+   "path": "agent-skills/codex/elevenlabs-tts/SKILL.md",
+   "sha256": "041f0c6245fceafff8e72d7d84f55a733864b88a236fb262507d64c270a5254e"
+  },
+  {
+   "name": "generate-reference-inspired-brand-worlds",
+   "category": "codex",
+   "about": "Generate multiple original brand campaign worlds from a supplied visual reference while controlling how close the new work feels without copying protected signature elements. Use when a user provides a brand identity image, poster, editorial campaign, moodboar",
+   "path": "agent-skills/codex/generate-reference-inspired-brand-worlds/SKILL.md",
+   "sha256": "ac378caa7a2093d1f34c0d96b0e21739b6826526ce58b0afe57adebc888fd363"
+  },
+  {
+   "name": "html-to-interaction-prompts",
+   "category": "codex",
+   "about": "Convert a supplied HTML page or generated HTML reference into a screenshot-backed article containing multiple reusable interaction prompts. Use when the user provides an HTML file, exported page, generated-page.html, or local/live reference and asks to extract",
+   "path": "agent-skills/codex/html-to-interaction-prompts/SKILL.md",
+   "sha256": "59b800616a70b89b2d5b3d85b8b138c3d22afc83a23fe7e565e08bd1610a8999"
+  },
+  {
+   "name": "implement-fog-of-war",
+   "category": "codex",
+   "about": "Implement, tune, debug, or validate soft wall-aware fog of war and gameplay perception in Three.js action games. Use for orthographic or isometric visibility masks, obstacle-aware line of sight, player and enemy vision ranges, hidden-enemy targeting rules, fog",
+   "path": "agent-skills/codex/implement-fog-of-war/SKILL.md",
+   "sha256": "9b425e603f3328877c38649645052f4a13222f350796d329b59bb8804a4e6965"
+  },
+  {
+   "name": "iterate-until-verified",
+   "category": "codex",
+   "about": "Apply a prompt-agnostic execution and verification loop to any substantial task while preserving the original request. Use when the user asks to fan out work, use subagents or independent reviewers, loop until done, benchmark against references, apply a harsh ",
+   "path": "agent-skills/codex/iterate-until-verified/SKILL.md",
+   "sha256": "ca1ea516ab3a32c40e3e2c5b05251e4696f1d4674cf80cf4e0d2dc1012e65188"
+  },
+  {
+   "name": "optimize-web-animations",
+   "category": "codex",
+   "about": "Profile, audit, and optimize frontend page performance with emphasis on animation work, memory-leak risks, long-session slowdowns, CSS animations, canvas/WebGL requestAnimationFrame loops, marquees, skeletons, GSAP/Three/Matter effects, timers, listeners, and ",
+   "path": "agent-skills/codex/optimize-web-animations/SKILL.md",
+   "sha256": "37a8f512bb22a4f2112e4ed388068c0cd184d312d64ee00a993da5bf04ded947"
+  },
+  {
+   "name": "performance-profiling",
+   "category": "codex",
+   "about": "Guide performance profiling for Apple platform apps with Instruments, Xcode diagnostics, and MetricKit. Use when investigating app hangs, stutters, high CPU, memory leaks, memory growth, OOM crashes, slow launch, battery drain, thermal issues, App Store perfor",
+   "path": "agent-skills/codex/performance-profiling/SKILL.md",
+   "sha256": "e2301598090cf01a0d3b726a039ef4c5c9b05f64d20fb17f52a2271994945c5a"
+  },
+  {
+   "name": "publish-project-to-github",
+   "category": "codex",
+   "about": "Package a finished local project into an intentional GitHub repository, create a strong README and visual preview, push it safely, configure a public GitHub Pages URL when the project is compatible, and verify the deployed result. Use when a user asks to uploa",
+   "path": "agent-skills/codex/publish-project-to-github/SKILL.md",
+   "sha256": "e41c4372cc0b8964344c96b7ed37a8446871a4d3d03af19e8618a87a363c8975"
+  },
+  {
+   "name": "stitched-full-page-capture",
+   "category": "codex",
+   "about": "Capture or repair reliable full-page screenshots for lazy-loaded, scroll-animated, Framer, WebGL/canvas, or reveal-heavy web pages. Use when full-page screenshots are blank, gray, white, sparse, show a tiny content strip, disagree with a working scroll video, ",
+   "path": "agent-skills/codex/stitched-full-page-capture/SKILL.md",
+   "sha256": "0ff78c19ffd8162e4cb3c44d5e225ab570c55082d2098a73ffb7dad8d295ed01"
+  },
+  {
+   "name": "video-to-superprompt",
+   "category": "codex",
+   "about": "Turn a reference video into a super detailed recreation or inspiration prompt. Use when the user provides, mentions, uploads, links, or points to a video and asks to analyze the design, UI, animations, transitions, scroll interactions, typography, colors, asse",
+   "path": "agent-skills/codex/video-to-superprompt/SKILL.md",
+   "sha256": "2b0db0096fb715f9e5c6be419f2be5caf0df5e1991ac019308185e2d72c2f950"
+  },
+  {
+   "name": "web-technique-to-skill",
+   "category": "codex",
+   "about": "Turn a visual or interaction technique you already built into a reusable web-design skill, by isolating the one mechanism that makes it work while reproducing its approved reference exactly around that focus, and packaging it with a demo that proves both the m",
+   "path": "agent-skills/codex/web-technique-to-skill/SKILL.md",
+   "sha256": "8868b6b6940ef886cff768d2bf3227d5e96db2bce148e796c827d9f711ed284b"
+  },
+  {
+   "name": "write-like-meng-on-x",
+   "category": "codex",
+   "about": "Write, rewrite or review Meng To’s X posts, replies, quote posts and threads, or script long-form YouTube tutorials, webinar lessons, walkthroughs, intros and voiceovers in his speaking voice. For tool demos, lead with the surprising thing someone can do. Chec",
+   "path": "agent-skills/codex/write-like-meng-on-x/SKILL.md",
+   "sha256": "141d95275c91aa0faa956fcdbd4cac05872c37ce859bf7bd0035d8b40f01bf6f"
+  },
+  {
+   "name": "x-bookmark-quote-posts",
+   "category": "codex",
+   "about": "Check a user's latest X/Twitter bookmarks and turn recent saved posts into source-backed quote-post drafts calibrated against the user's latest 100 authored posts. Use when asked to review X bookmarks, create quote posts from bookmarks, refresh a bookmark quot",
+   "path": "agent-skills/codex/x-bookmark-quote-posts/SKILL.md",
+   "sha256": "d3f625cc3bb87dd8cfb41b70abb2d3e3f145f69642d260b681395abd2ed8a586"
+  },
+  {
+   "name": "build-elemental-spells",
+   "category": "game-combat",
+   "about": "Implement fireballs, chain lightning and frost bolts that hit enemies and react to the world. Use when a playable spell needs targeting, travel, contact, elemental effects and synchronized damage in a real-time 3D game.",
+   "path": "agent-skills/game-combat/build-elemental-spells/SKILL.md",
+   "sha256": "9baacd9505845d7ef55f71297bb11c62f10d663dbf0d35bc7b5095241296cc61"
+  },
+  {
+   "name": "fire-smoke-skill-vfx",
+   "category": "game-combat",
+   "about": "Build the effects of a fire skill as one visual language in Three.js. Flames that read as fire, not as orange fog or cones: ray-marched flame volumes whose turbulence rises with buoyancy (slow at the root, accelerating and stretching as it climbs) instead of s",
+   "path": "agent-skills/game-combat/fire-smoke-skill-vfx/SKILL.md",
+   "sha256": "f883c371cbacdc7512510529206798ca5599b7fc4a8da54b2309de4e72924bca"
+  },
+  {
+   "name": "game-dev-combat-animation",
+   "category": "game-combat",
+   "about": "Build, fix and review character combat animations (melee strikes, bow shots, spell casts, skills, monster attacks, whole move sets) so they read like Diablo IV, Baldur's Gate 3 or Elden Ring and never stretch, lock, wring or break an arm, wrist or hand. A writ",
+   "path": "agent-skills/game-combat/game-dev-combat-animation/SKILL.md",
+   "sha256": "a0ea4fcd84ac57673c16d8f7ad116f5d900d0556c4cecdd08b23fdb623181ac0"
+  },
+  {
+   "name": "game-dev-combat-skill-polish",
+   "category": "game-combat",
+   "about": "Score a game's combat skills and spells out of 10 with blind judges, then raise the weakest to a bar, for timing and readability (does a skill read as itself, does the blow land when it lands) and for art (detail, light, trails, impact, art direction, judged a",
+   "path": "agent-skills/game-combat/game-dev-combat-skill-polish/SKILL.md",
+   "sha256": "df2e76fd2e4fee031f6692260f7af3f4dcb85104c6283a4d7fb402763ea56109"
+  },
+  {
+   "name": "ice-frost-skill-vfx",
+   "category": "game-combat",
+   "about": "Build the effects of an ice and frost skill as one visual language in Three.js. Frost that grows like real frost, not a painted fern: a dendritic tree grown on the CPU from a seed point, stems racing outward with barbs and sub-barbs that compete for space in o",
+   "path": "agent-skills/game-combat/ice-frost-skill-vfx/SKILL.md",
+   "sha256": "597fea0f5a5086f8cf9dd76913268bd76d4040958d361be374bfec42a85020fb"
+  },
+  {
+   "name": "lightning-energy-skill-vfx",
+   "category": "game-combat",
+   "about": "Build the effects of a close-combat energy skill as one visual language in Three.js. Lightning that reads as lightning, dynamic but never in your face: trees of strips (trunk, forks of forks, hair-fine branchlets) with a fine white core in a violet-blue glow, ",
+   "path": "agent-skills/game-combat/lightning-energy-skill-vfx/SKILL.md",
+   "sha256": "0d3a71982172236a29b8ebea9185f75fd72e46497f19589743274bd078877e31"
+  },
+  {
+   "name": "water-crystal-skill-vfx",
+   "category": "game-combat",
+   "about": "Build the effects of a water and crystal skill as one visual language in Three.js. Water that reads as clear water, never a teal fill or a textured ball. A ray-marched water orb whose surface swells, rings and deforms in place: it refracts the frame behind it ",
+   "path": "agent-skills/game-combat/water-crystal-skill-vfx/SKILL.md",
+   "sha256": "d77efa11fa61ccaa875f269716f3da5417e48dd6f503aae5e6d43180e2630d45"
+  },
+  {
+   "name": "aaa-realism-persistence",
+   "category": "game-development",
+   "about": "Keep improving a playable 3D game or interactive scene until its camera, characters, lighting, weather, water, foliage and motion match a high-fidelity reference in normal play. Use for sustained AAA realism work, repeated visual QA, stubborn mismatches, regre",
+   "path": "agent-skills/game-development/aaa-realism-persistence/SKILL.md",
+   "sha256": "050b6950355890f82d01dcf8e1f94b7d3b44e50cb037724222ed10424ad2013e"
+  },
+  {
+   "name": "animate-3d-construction",
+   "category": "game-development",
+   "about": "Animate the assembly of placeable structures and upgrades in a 3D game. Use for construction sequences, scaffolding, staged mesh reveals and time-lapses that must finish in the exact playable model state.",
+   "path": "agent-skills/game-development/animate-3d-construction/SKILL.md",
+   "sha256": "a58a934e61094f0534dff633a6cff4aea16610f086e9ef25fa8629b657d20c65"
+  },
+  {
+   "name": "animated-pixel-backgrounds",
+   "category": "game-development",
+   "about": "Make a painted, pixel-art or procedural 2D background come alive: parallax depth with a slow camera drift, clouds moving behind architecture through a mask cut from the painting, ivy, chains and grass swaying from where they are fixed, rain in three depths wit",
+   "path": "agent-skills/game-development/animated-pixel-backgrounds/SKILL.md",
+   "sha256": "602fa5052cd5630e2525670928fb17b85bf6aad88ee0b8aefc1630a33ca460ef"
+  },
+  {
+   "name": "author-game-foley",
+   "category": "game-development",
+   "about": "Design and integrate short, synchronized gameplay sound effects for actions such as building, harvesting and mining. Use for cue briefs, recorded or synthesized variations, and in-engine playback and mixing.",
+   "path": "agent-skills/game-development/author-game-foley/SKILL.md",
+   "sha256": "3176a78b21dab7e1460ce84bb3f4a7005908ed4dc863ed25ca5f855d4e17e994"
+  },
+  {
+   "name": "author-game-levels",
+   "category": "game-development",
+   "about": "Author or revise readable, flat-world Three.js game levels. Use for movement and camera routes, collision and navigation, encounter zones, landmarks, objectives, pickups, motivated lighting, visibility, deterministic level data, or desktop and mobile playthrou",
+   "path": "agent-skills/game-development/author-game-levels/SKILL.md",
+   "sha256": "df8da94bf505ed20f3d9062151354a5c6901ca4dc3d5b0c6f493a700277c3644"
+  },
+  {
+   "name": "build-3d-character-selector",
+   "category": "game-development",
+   "about": "Make an original 3D cast from identity and full-body references, prepare textured GLBs for the browser, and build a full-body character selection screen with rotation, material lighting and animated swaps. Use for character generation, a casting room, a wardro",
+   "path": "agent-skills/game-development/build-3d-character-selector/SKILL.md",
+   "sha256": "5cb4cdc3c71bca5d6079ff091f19ed90270def93e311cc3d4f95d6bdfe700210"
+  },
+  {
+   "name": "build-custom-car-garages",
+   "category": "game-development",
+   "about": "Build an in-game garage with real-time car customization. Use for per-car paint finishes, interchangeable wheels and fitted accessories, a lit vehicle preview, and saving the same build for driving.",
+   "path": "agent-skills/game-development/build-custom-car-garages/SKILL.md",
+   "sha256": "c99f7ae653815145de18dfd79139a7876f648427b1df07c42fb24dabadc02123"
+  },
+  {
+   "name": "build-first-person-spellblade",
+   "category": "game-development",
+   "about": "Build or repair first-person sword and spell controls in a Three.js game. Use for mouse look, camera-relative arms, a stable weapon grip, an off-hand cast, or a parry that connects on the visible frame.",
+   "path": "agent-skills/game-development/build-first-person-spellblade/SKILL.md",
+   "sha256": "2de24558561bfccb0f79e4f9d018ebea0c9c2790cd71fb5dfbbf3fcbf23c32ed"
+  },
+  {
+   "name": "build-game-audio-feedback",
+   "category": "game-development",
+   "about": "Design or implement responsive audio feedback for a Three.js or web game. Use for action sounds, combat layers, music states, spatial audio, mix priorities, mute controls, accessibility, mobile audio unlock, and audio performance.",
+   "path": "agent-skills/game-development/build-game-audio-feedback/SKILL.md",
+   "sha256": "f547a7f1941e254852ad64418d0fadf47308d434fb808897e87e70dcbe012cfc"
+  },
+  {
+   "name": "build-game-camera-controls",
+   "category": "game-development",
+   "about": "Implement or tune Three.js game cameras. Use for isometric framing, follow behavior, orbit/zoom limits, occlusion, lock-on, camera shake, touch camera controls, and camera regression tests.",
+   "path": "agent-skills/game-development/build-game-camera-controls/SKILL.md",
+   "sha256": "9a9f5765d410bde6280a4fd35b0210e593b9c5729689dd1f0abd0edc84604fdf"
+  },
+  {
+   "name": "build-game-changelog",
+   "category": "game-development",
+   "about": "Design, implement, backfill, audit, and release in-game changelogs with contiguous versioning, deployment provenance, menu-state navigation, accessible toggle, close, and Escape behavior, and responsive release-ledger UI. Use when Codex needs to add or revise ",
+   "path": "agent-skills/game-development/build-game-changelog/SKILL.md",
+   "sha256": "02cae71e942ccd8eab6ec84b7e0a990cb079155ec459bad71bff83f6464827fa"
+  },
+  {
+   "name": "build-game-cooking",
+   "category": "game-development",
+   "about": "Build a cooking system for a village builder, survival game or RPG. Use for campfires, hanging pots, ovens, recipes, ingredient costs, timed batches, serving food and temporary character bonuses.",
+   "path": "agent-skills/game-development/build-game-cooking/SKILL.md",
+   "sha256": "df3407ac3b08af6a1d0ca90e4c7e547cd6d6edd18da0fbdfe89f6fc067d2a693"
+  },
+  {
+   "name": "build-game-farming",
+   "category": "game-development",
+   "about": "Build or improve farming in a village builder or life simulation game. Use for crop selection, vegetable plots, rice paddies, orchards, watering, seasonal growth, worker assignments, partial harvests and pantry yields.",
+   "path": "agent-skills/game-development/build-game-farming/SKILL.md",
+   "sha256": "d6935db94b78bce42b7ed0190c07d6e6d2c6ec5dad25ee8814ca5b4d3bc72d57"
+  },
+  {
+   "name": "build-game-fishing",
+   "category": "game-development",
+   "about": "Build or improve fishing in a video game. Use for shore casting, believable bites, fish species, rod upgrades, catch journals, keep or release choices, and handing a catch to a cooking system.",
+   "path": "agent-skills/game-development/build-game-fishing/SKILL.md",
+   "sha256": "6319a5b98b95e92228f9a642762ebc80a076952d5fdb2536761827ddc2b38a29"
+  },
+  {
+   "name": "build-game-inventory",
+   "category": "game-development",
+   "about": "Build or repair game inventory, loot, equipment, tooltips, drag-and-drop, persistence, and progression systems. Use for item schemas, pickup flows, stack rules, equipment slots, atomic swaps, save migration, and no-loss regression testing.",
+   "path": "agent-skills/game-development/build-game-inventory/SKILL.md",
+   "sha256": "361fed9d464173899301651ea3e1313ce17f28472a236edcb0e022763bb945ee"
+  },
+  {
+   "name": "build-game-map-editor",
+   "category": "game-development",
+   "about": "Build, extend, or audit production-linked browser map editors for Three.js and isometric games. Use when Codex needs to create a private director view, derive a versioned editor document from authored placements, add outliner, layer, selection, drag, snap, ins",
+   "path": "agent-skills/game-development/build-game-map-editor/SKILL.md",
+   "sha256": "fd45a877e4477dedeb553318eb030b80eb9ec3bb048dd7378e5a61e39c41149c"
+  },
+  {
+   "name": "build-game-monster-system",
+   "category": "game-development",
+   "about": "Build, integrate, audit, or refactor rigged monsters for Three.js and web action games. Use for monster asset contracts, procedural or imported creature rigs, semantic joints and sockets, hurtboxes and attack volumes, combat animation states, enemy-runtime ada",
+   "path": "agent-skills/game-development/build-game-monster-system/SKILL.md",
+   "sha256": "e3e50af4a34f5e2d446c66ddb39cbb8de46b974d92f88e90d985baa595e5930d"
+  },
+  {
+   "name": "build-hybrid-game-assets",
+   "category": "game-development",
+   "about": "Plan, create, integrate, or audit a hybrid asset pipeline for a Three.js or web game. Use when choosing among imported meshes, procedural 3D geometry, AI-generated reference art, 2D UI media, sprites, VFX, and performance-ready runtime asset delivery.",
+   "path": "agent-skills/game-development/build-hybrid-game-assets/SKILL.md",
+   "sha256": "bb64cbecfd06fdc3376323d4f5b4ef2c6e987442f8adcc3b9ddd7015a79cabf6"
+  },
+  {
+   "name": "build-isometric-arpg",
+   "category": "game-development",
+   "about": "Build or extend a playable isometric action RPG in Three.js, React, or similar web technology. Use for game-loop architecture, camera and movement, zones, combat integration, content data, progression, saves, or production-ready vertical slices.",
+   "path": "agent-skills/game-development/build-isometric-arpg/SKILL.md",
+   "sha256": "ddcb64e5b9fb5b3ae7df2f3cc157c45768e359903840440d97ed69c22881d189"
+  },
+  {
+   "name": "build-japanese-driving-towns",
+   "category": "game-development",
+   "about": "Build a driveable Japanese town in a 3D game. Use when laying out port streets, a shopping district, tram frontage or a hillside temple, or when a detailed street looks empty or unreadable from the car.",
+   "path": "agent-skills/game-development/build-japanese-driving-towns/SKILL.md",
+   "sha256": "fe589a9dcfe26dd8f0b000ece34c713e25c19b72f81e47df6cdaaa695aeeebe3"
+  },
+  {
+   "name": "build-lens-raindrops",
+   "category": "game-development",
+   "about": "Add camera-space water drops, rain on glass and windshield beads that bend the live scene. Use for a rain-soaked driving camera, a wet intro lens, speed-responsive runoff or a performant WebGL refraction pass.",
+   "path": "agent-skills/game-development/build-lens-raindrops/SKILL.md",
+   "sha256": "8c7a95fac8719fc503f029a6efe8dbb4e585892705bf5f39e7b750d5f3c281ef"
+  },
+  {
+   "name": "build-mobile-threejs-games",
+   "category": "game-development",
+   "about": "Build, tune, or test a Three.js game for mobile web. Use for touch movement, action controls, target selection, touch inventory, safe areas, portrait/landscape layouts, responsive HUD, battery/performance budgets, and real mobile browser QA.",
+   "path": "agent-skills/game-development/build-mobile-threejs-games/SKILL.md",
+   "sha256": "7c38939b8b919f8cac1ca2f7040b35a5c05ae43adcd9c4c143184180bc7b007a"
+  },
+  {
+   "name": "build-point-cloud-scan",
+   "category": "game-development",
+   "about": "Build animated 3D scans from actual mesh topology in Three.js or WebGL. Use for a city survey pulse, a staged construction reveal, or a character swap where dots and wireframe travel across the surface before it resolves.",
+   "path": "agent-skills/game-development/build-point-cloud-scan/SKILL.md",
+   "sha256": "d61959d5090a9b8cd06856906fb63b65f73abed3c9c24bc99c27ddfbd2472856"
+  },
+  {
+   "name": "build-retrofuturistic-3d-worlds",
+   "category": "game-development",
+   "about": "Build a realistic retrofuturistic Three.js district from code, from reference and road layout to period architecture, wet materials, lighting, cockpit presentation and repeatable gameplay review.",
+   "path": "agent-skills/game-development/build-retrofuturistic-3d-worlds/SKILL.md",
+   "sha256": "3cb805be3d08e4f85c069375cbd95c09bc7f5cd1fb5ba167301cb0f5480ef2cf"
+  },
+  {
+   "name": "build-rigged-game-assets",
+   "category": "game-development",
+   "about": "Create, integrate, or audit production-ready rigged 3D characters and monsters with a main model, skeleton, animation library, sockets, collision contracts, separate character equipment, optimized runtime files, catalog media, and an interactive moveset inspec",
+   "path": "agent-skills/game-development/build-rigged-game-assets/SKILL.md",
+   "sha256": "093ab5940d129a9cd661a60098a8becec1cc9365ea12786375ea375e82fc7cc9"
+  },
+  {
+   "name": "build-threejs-enemy-systems",
+   "category": "game-development",
+   "about": "Build or refactor reusable, data-driven enemy archetype and moveset systems for Three.js action games. Use for enemy content schemas, model and rig conventions, combat move timing and contact contracts, runtime state boundaries, placeholder fallbacks, determin",
+   "path": "agent-skills/game-development/build-threejs-enemy-systems/SKILL.md",
+   "sha256": "b33c08b3296ea1a39d37705be29d773db428ef8a337a92f3640eb2cb6792bbb8"
+  },
+  {
+   "name": "build-ultra-realistic-game-interiors",
+   "category": "game-development",
+   "about": "Build or refine photoreal, walkable first-person interiors in Three.js. Use for the worn cyberpunk look of Nocturne Hotel, for rooms that lose realism when the camera moves, or for a reference-matched 9/10 pass on room lighting, materials and in-game interacti",
+   "path": "agent-skills/game-development/build-ultra-realistic-game-interiors/SKILL.md",
+   "sha256": "16091115f88fc0df9c6007f026810e283e65dcc6417c38fba4ecc186ea5d8284"
+  },
+  {
+   "name": "build-vesperfall-review-assets",
+   "category": "game-development",
+   "about": "Build truthful Vesperfall asset-library review pairs from transparent PNG references and live Three.js, FBX, or img2threejs models. Use when adding a character, enemy, prop, or equipment asset to the Vesperfall catalog; creating a card-PNG plus inspector-model",
+   "path": "agent-skills/game-development/build-vesperfall-review-assets/SKILL.md",
+   "sha256": "4fd07049c2c0ce6bd27c1288e30d88bb5e2d8443dbadb87f625dd76b8f025597"
+  },
+  {
+   "name": "build-wayfinder-hud",
+   "category": "game-development",
+   "about": "Design and implement a responsive fantasy game HUD with a compass minimap, character portrait and vitals, equipped skill icons and a transparent game logo. Use for Three.js gameplay overlays and their expanded maps.",
+   "path": "agent-skills/game-development/build-wayfinder-hud/SKILL.md",
+   "sha256": "ff80c1b9d2c24100a3dc8076e7bdbe2cfd179cec7d2aca3708fbc1b9567bae0b"
+  },
+  {
+   "name": "character-rig",
+   "category": "game-development",
+   "about": "Assemble, repair and validate multipart Tripo3D, glTF or GLB game characters in three.js. Use for skin weights, retargeting, feet that skate, drifting armor, two-hand weapons, cloth, animal gait, spider feet, boss attacks and animation events in playable comba",
+   "path": "agent-skills/game-development/character-rig/SKILL.md",
+   "sha256": "7008a4186fe4d76d27c329e10b5ced32b4be5ce0b707164dc5f107e6404ec12c"
+  },
+  {
+   "name": "character-turnaround-sheet",
+   "category": "game-development",
+   "about": "Design an original game or web character and make the pictures a 3D model is built from - a written brief, a mood board made from words, a few concepts, a clean turnaround sheet (front, three-quarter, side, back in one A-pose) and the single front and back vie",
+   "path": "agent-skills/game-development/character-turnaround-sheet/SKILL.md",
+   "sha256": "3c0ca87536de5d1c99581a935a48ffe496ba4a534d81b873e7bc38d66bc0bfbd"
+  },
+  {
+   "name": "create-game-vfx",
+   "category": "game-development",
+   "about": "Create readable, performance-safe Three.js game visual effects. Use for attacks, impacts, damage feedback, status effects, spell trails, particles, shaders, telegraphs, quality tiers, and reduced-motion alternatives.",
+   "path": "agent-skills/game-development/create-game-vfx/SKILL.md",
+   "sha256": "14579867468da3b065d1b8c9644f4e9a8cea552526936c2518f3c150e049b9b0"
+  },
+  {
+   "name": "design-action-combat",
+   "category": "game-development",
+   "about": "Design, implement, tune, or test readable tactical action combat for web games. Use for attack timing, guard and dodge windows, hit contact, posture, lock-on, weapons, boss phases, combat feedback, and deterministic combat tests.",
+   "path": "agent-skills/game-development/design-action-combat/SKILL.md",
+   "sha256": "0b6289f0c651987554e2c82dda45e18582eb2a21412672778ed76cd1a214df17"
+  },
+  {
+   "name": "design-an-environmental-mystery",
+   "category": "game-development",
+   "about": "Design and implement a fair exploration puzzle whose physical clues lead to a deduction, a final input and an optional Easter egg. Use for escape rooms, interactive portfolios and first-person adventure scenes.",
+   "path": "agent-skills/game-development/design-an-environmental-mystery/SKILL.md",
+   "sha256": "6288661a5c6428d54f82d8d8cab865b45cd953d96b6e650f54c126d05ae59547"
+  },
+  {
+   "name": "design-game-encounters",
+   "category": "game-development",
+   "about": "Design, implement, tune, or test Three.js action-game encounters. Use for arena layout, enemy composition, spawn pacing, objectives, boss phases, reward cadence, encounter fixtures, and difficulty validation.",
+   "path": "agent-skills/game-development/design-game-encounters/SKILL.md",
+   "sha256": "0cb2da5d4fbc25815fbd57b4627b9fafb1b3cc050712e7103476b214f7514a61"
+  },
+  {
+   "name": "design-glass-game-hud",
+   "category": "game-development",
+   "about": "Design translucent toolbars, anchored inspectors and upgrade menus over moving 3D gameplay. Use when controls need to feel like glass while labels, focus and the action underneath stay readable.",
+   "path": "agent-skills/game-development/design-glass-game-hud/SKILL.md",
+   "sha256": "52251370a1e926690b54c10f00d797a83690a44b6cc7f268bf98227f55cb86bb"
+  },
+  {
+   "name": "game-bosses",
+   "category": "game-development",
+   "about": "Design, implement or debug a playable boss fight with readable tells, committed attacks, phase changes, counterplay and persistent rewards. Use for a new guardian, a boss that feels unfair, a move that hits through cover or a multi-part creature whose attacks ",
+   "path": "agent-skills/game-development/game-bosses/SKILL.md",
+   "sha256": "8c13e054cf5f66decd6097606d57ece45d2421b806caa137af26b2d0c764b8f0"
+  },
+  {
+   "name": "game-dev-character-model",
+   "category": "game-development",
+   "about": "Create a realistic, AAA-looking 3D character model for a game or web scene, from a description or a reference video/image, as a textured, rigged GLB standing in a relaxed pose in a lit three.js viewer. Covers designing an original character, the photoreal A-po",
+   "path": "agent-skills/game-development/game-dev-character-model/SKILL.md",
+   "sha256": "b4a6bd22780be9c54484f147e18c5b24d155a7394c07936efc1b5ad8238c1a32"
+  },
+  {
+   "name": "game-vfx",
+   "category": "game-development",
+   "about": "Build realistic, interacting spells and combat effects in three.js, including translating Muse Video 2 motion studies into playable effects. Use when a strike must follow a weapon or a wet surface, elemental combinations must affect the right targets, or creat",
+   "path": "agent-skills/game-development/game-vfx/SKILL.md",
+   "sha256": "179c6171f1d9dfae17b79ef8a7f55583d3026ce7c88b5c6d3b0359293b62be56"
+  },
+  {
+   "name": "image-to-3d-character",
+   "category": "game-development",
+   "about": "Turn an approved character image into a consistent multiview reference, a textured Tripo master, and a grounded, rigged character with a verified idle for a Three.js game.",
+   "path": "agent-skills/game-development/image-to-3d-character/SKILL.md",
+   "sha256": "7faaa310fad9fde91d473e0a86b31b159fc7fea6349634a90f171cfd9ceff878"
+  },
+  {
+   "name": "image-to-rigged-character",
+   "category": "game-development",
+   "about": "Turn a character's front (and back) view into a textured, rigged, animated 3D model that plays idle, walk and run in three.js. Covers choosing the route (Tripo Studio's H3.5 Preview for the most detail, Smart Mesh for clean quads, or Tripo 3.1 and Meshy throug",
+   "path": "agent-skills/game-development/image-to-rigged-character/SKILL.md",
+   "sha256": "ce9b3a0c506fb587dd55a06eeaaf2796b7d8a3f7993ffdafa4c428f0fd272d5c"
+  },
+  {
+   "name": "model-procedural-3d-cars",
+   "category": "game-development",
+   "about": "Model a playable fleet directly in Three.js from front, side and rear references. Fit body panels, wheel arches, glazing, lamps, cockpit and traffic detail levels on one measured chassis.",
+   "path": "agent-skills/game-development/model-procedural-3d-cars/SKILL.md",
+   "sha256": "f53f62f07c804108ad69f1f3641115c1be43f800beb9363c86fd49e069572066"
+  },
+  {
+   "name": "optimize-threejs-games",
+   "category": "game-development",
+   "about": "Profile, diagnose, and improve Three.js or WebGL game performance without regressing gameplay. Use for frame-time drops, CPU/GPU pressure, draw calls, texture and geometry budgets, animation loops, adaptive quality, mobile performance, and browser performance ",
+   "path": "agent-skills/game-development/optimize-threejs-games/SKILL.md",
+   "sha256": "d50e8c26ae8130b5cb37da32835024ab281090f107bd52caa476b80a60f2e2b5"
+  },
+  {
+   "name": "pixel-game-shaders",
+   "category": "game-development",
+   "about": "Build a WebGL2 post-processing chain for 2D canvas games and pixel-art UIs: shockwave ripples from a hit or a menu choice (with a ripple history so rings overlap), lens bends around spells, chromatic aberration (resting base plus event kicks), bloom from a bri",
+   "path": "agent-skills/game-development/pixel-game-shaders/SKILL.md",
+   "sha256": "e830b73ef742e39b66e8cd730a99d91bb32a8be55e99322b07d2ba8d11d57db3"
+  },
+  {
+   "name": "pixel-game",
+   "category": "game-development",
+   "about": "Build a 2D pixel-art action game in the browser that feels like a shipped indie: layered canvases on a snapped pixel grid, a fixed-step loop with hitstop, sprite strips cut from sheets, a souls-like player (run, jump, dodge roll, guard, parry, stamina, light a",
+   "path": "agent-skills/game-development/pixel-game/SKILL.md",
+   "sha256": "f1cab6b050dfb155231d1bf768f9339eb78723df37affa1fa46d2ee577214853"
+  },
+  {
+   "name": "procedural-dungeons",
+   "category": "game-development",
+   "about": "Generate or repair seeded dungeon floors, cave networks, crypts, cathedrals and catacombs with loops, bridges, boss rooms and optional rewards. Use for procedural level design, blocked paths, bad spawn positions, camera cutaways, repeatable saves or difference",
+   "path": "agent-skills/game-development/procedural-dungeons/SKILL.md",
+   "sha256": "84d108d63871d01312278241db9d6f417e7eec56ae79bf831b42179e31367faa"
+  },
+  {
+   "name": "ship-web-games",
+   "category": "game-development",
+   "about": "Package, deploy, and verify a playable Three.js or web game. Use for release builds, asset delivery, private/public deployment, production smoke tests, browser proof, release notes, rollback readiness, and cleanup of temporary QA resources.",
+   "path": "agent-skills/game-development/ship-web-games/SKILL.md",
+   "sha256": "519256cb8d557d77a1a4368b8fb120ff0add8de3a56469accd6405fa717d511d"
+  },
+  {
+   "name": "site-3d-game-structures",
+   "category": "game-development",
+   "about": "Build placeable houses, castles, walls and bridges for a 3D game. Use for a modular building kit, terrain fitting, upgrades or a structure whose visual footprint needs to match its walkable space.",
+   "path": "agent-skills/game-development/site-3d-game-structures/SKILL.md",
+   "sha256": "1e7c124def3c06eb7372618e78d5224ac3f5aab36ad89c4ef47b14b3a1585753"
+  },
+  {
+   "name": "test-playable-web-games",
+   "category": "game-development",
+   "about": "Test a playable browser game end to end with deterministic fixtures and real browser evidence. Use for gameplay QA, regression testing, controls, accessibility, responsive/mobile testing, save flows, console checks, performance smoke tests, and release verific",
+   "path": "agent-skills/game-development/test-playable-web-games/SKILL.md",
+   "sha256": "4e22866b1eae238420d48de06ba1df11e70e033a02097575acde827a94d25f9a"
+  },
+  {
+   "name": "texture-3d-game-landscapes",
+   "category": "game-development",
+   "about": "Texture navigable 3D landscapes with grounded transitions between meadow, gravel, rock, water margins and snow. Use when terrain tiles repeat visibly, biome edges look painted on or shader and gameplay terrain drift apart.",
+   "path": "agent-skills/game-development/texture-3d-game-landscapes/SKILL.md",
+   "sha256": "3720a28cc77666614aa85d677730a5400f0450f6e2318029c496a37277acbbd5"
+  },
+  {
+   "name": "tune-enemy-ai",
+   "category": "game-development",
+   "about": "Build, debug, balance, or test combat enemy AI for playable action games. Use for aggro, target selection, navigation, spacing, attack choices, telegraphs, retreats, boss behavior, behavior-state machines, and deterministic AI regression tests.",
+   "path": "agent-skills/game-development/tune-enemy-ai/SKILL.md",
+   "sha256": "13bcd0294240d0520bb1e132871ffe6f1ab36ff7c00868483f2f3490dab4e360"
+  },
+  {
+   "name": "video-to-animations",
+   "category": "game-development",
+   "about": "Translate motion from a reference clip such as Muse Video 2 into a playable skeletal animation with timed contacts, follow-through, weapon sockets and trails. Use when rebuilding motion on a Three.js rig, retiming a combat clip to a game clock or diagnosing dr",
+   "path": "agent-skills/game-development/video-to-animations/SKILL.md",
+   "sha256": "4759251743b23ecbcc7b73cd4df44f9e5b749656ad760cbd472ce2d0e8d6416e"
+  },
+  {
+   "name": "illustration-bold-pop",
+   "category": "illustration",
+   "about": "Draws hand-authored SVG spot illustrations in a bold pop-geometric style for design and coding scenes. Identifying traits: a thick navy outline on every shape, solid navy extrusions that always step down-right, saturated flat fills (hot pink, lemon, aqua, viol",
+   "path": "agent-skills/illustration/illustration-bold-pop/SKILL.md",
+   "sha256": "41d760636f5942d732b35d68ace26f99d62a75ad1bfd3bbe0326ae723378f45d"
+  },
+  {
+   "name": "illustration-flat-with-black",
+   "category": "illustration",
+   "about": "Draws flat vector spot illustrations of tall, long-legged people doing design and coding things, with solid black as a main colour. Traits: no outlines on coloured fills; black as big solid shapes (hair, trousers, shoes, devices) and as thin detail lines; deni",
+   "path": "agent-skills/illustration/illustration-flat-with-black/SKILL.md",
+   "sha256": "54c2db5d334db277f9098dad911dade0dba2c87ab2c5e046655567dcf540d341"
+  },
+  {
+   "name": "illustration-flat",
+   "category": "illustration",
+   "about": "Draws flat vector illustrations as SVG cards (480x360): slim, long-limbed people acting out one design or coding moment with one hero prop. Identified by no outlines on big shapes, thin white fold strokes as the only shading, navy only for hair, sneakers and a",
+   "path": "agent-skills/illustration/illustration-flat/SKILL.md",
+   "sha256": "a9b06cd733a2e5f8429747f12816057377faf2ecbf55940ea23d213577c30744"
+  },
+  {
+   "name": "illustration-framed-panel",
+   "category": "illustration",
+   "about": "Draws original design-and-coding scenes as SVG cards (480x360) in a framed-panel cartoon style. Identifying traits are a soft pastel card with a periwinkle-violet panel framed in thin navy, outline-only clouds and a pale lavender floor band with dashes inside ",
+   "path": "agent-skills/illustration/illustration-framed-panel/SKILL.md",
+   "sha256": "b5333635a651587a9b4bdc8d75f82f2f510257bff280ad567248a3a30d502102"
+  },
+  {
+   "name": "illustration-grainy-gouache",
+   "category": "illustration",
+   "about": "Draws original cosy animal scenes as hand-authored SVG cards (480x360) in a grainy gouache, risograph-like style. Identifying traits are flat shapes with no outlines on a hot-pink card; soft 3-4 stop gradient shading on every rounded form, darker toward edges ",
+   "path": "agent-skills/illustration/illustration-grainy-gouache/SKILL.md",
+   "sha256": "a43ee40bd82072ad35424183577c3f823a9df7fc70250103e520627e8c91e168"
+  },
+  {
+   "name": "illustration-halftone-line",
+   "category": "illustration",
+   "about": "Draws hand-authored SVG spot illustrations in a halftone line style for design and coding scenes. Identifying traits are a confident black line with a slight hand wobble and contours left open, grey tones made only of fine halftone dots clipped to shapes, a fe",
+   "path": "agent-skills/illustration/illustration-halftone-line/SKILL.md",
+   "sha256": "d52117df7bbe3a0aab994d723cf3cec0e985f8440837b5010c6eddaae54281dd"
+  },
+  {
+   "name": "illustration-ink-sketch",
+   "category": "illustration",
+   "about": "Draws hand-inked cartoon critters and living objects as SVG cards (480x360), each acting out a coding or design idea. Identified by thick black brush-pen outlines that swell and taper and break into separate strokes, loose marker-and-watercolour fills that sli",
+   "path": "agent-skills/illustration/illustration-ink-sketch/SKILL.md",
+   "sha256": "92cf018068face3293e69be4e197d69b9e38125a3a50e0129fc53f2e3726a118"
+  },
+  {
+   "name": "illustration-isometric-mono",
+   "category": "illustration",
+   "about": "Draws true-isometric diorama illustrations of developer and design workspaces in one green ramp, generated as SVG with a bundled scene kit. Traits: one rounded off-white slab with a faceted bevelled edge; every face filled by the way it faces (top lightest, ri",
+   "path": "agent-skills/illustration/illustration-isometric-mono/SKILL.md",
+   "sha256": "7def7bca69443aef2ce31ab5942f0953bd9a08d5528249adb8fe1ce4592ca3e2"
+  },
+  {
+   "name": "illustration-isometric-v2",
+   "category": "illustration",
+   "about": "Draw original isometric technical cutaways of real mechanisms for articles, documentation and product explainers. Use precise fine lines, opaque shaded parts and a single working control tied to a physical quantity.",
+   "path": "agent-skills/illustration/illustration-isometric-v2/SKILL.md",
+   "sha256": "08d0b988abd86c5737dffbbdc8f5728001bee62b1d7c32bc48bc706ad0e52a17"
+  },
+  {
+   "name": "illustration-line-interior",
+   "category": "illustration",
+   "about": "Draws original hand-written SVG spot scenes in the Line interior style, wide airy rooms or terraces where slim, realistic people do design and coding work. A thin uniform indigo outline (1.4 px at 480 wide) runs around mostly white fills. Sparse flat accents (",
+   "path": "agent-skills/illustration/illustration-line-interior/SKILL.md",
+   "sha256": "0bfcfd52341d464c606f3fc7e57db5b66e90c980b14b2ae49453e56cda922db2"
+  },
+  {
+   "name": "illustration-one-line",
+   "category": "illustration",
+   "about": "Draws original hand-written SVG spot illustrations in the One-line style, joyful action figures doing design and coding work. One continuous uniform black line (2.3 px at 480 wide) loops and doubles back to draw the whole figure. Flat coral, periwinkle and whi",
+   "path": "agent-skills/illustration/illustration-one-line/SKILL.md",
+   "sha256": "7e18cbbb8969d533dd4c00534b26bb59ca12800fe70e518fc02987a2cdf87b4a"
+  },
+  {
+   "name": "illustration-outlined-cartoon",
+   "category": "illustration",
+   "about": "Draws original hand-authored SVG spot illustrations in an outlined cartoon style for design and coding subjects. Identifying traits: a warm near-black ink outline on every flat fill in three weights (2.5 / 2 / 1.5 px), tapered ink slivers for folds, brows and ",
+   "path": "agent-skills/illustration/illustration-outlined-cartoon/SKILL.md",
+   "sha256": "2bfa28fdf6456316aa5bb4d161234251e233855ae35b698de5ee439a034edd2e"
+  },
+  {
+   "name": "illustration-teal-spot",
+   "category": "illustration",
+   "about": "Draws original spot illustrations of one hero object as SVG cards (480x360) in a teal-on-white style. Identifying traits are a single object in a fixed oblique 3/4 view showing top, front and right faces; white main faces with teal only on side faces and accen",
+   "path": "agent-skills/illustration/illustration-teal-spot/SKILL.md",
+   "sha256": "48439cffdd64dad656e4647b7021cdac0444aa034cf528d92c7dd1eba0b9ca1e"
+  },
+  {
+   "name": "illustration-two-colour-brush",
+   "category": "illustration",
+   "about": "Draws original design and coding scenes as hand-authored SVG cards (480x360) in a two-colour brush-marker style. Identifying traits: thick wobbly black marker lines with blobby ends, built as filled ribbons; one second ink, mint green, in flat blocks that slip",
+   "path": "agent-skills/illustration/illustration-two-colour-brush/SKILL.md",
+   "sha256": "3470f6dd5ac5cd090b8e10a7ae12f418f57173c0064c267c3c9e34823a99fe45"
+  },
+  {
+   "name": "illustration-vintage-emblem",
+   "category": "illustration",
+   "about": "Draws original hand-authored SVG badge illustrations in a vintage emblem style for design and coding subjects. Identifying traits: a seven-colour screen-print palette (green-black ink, cream, terracotta, sand, tan, pale, a touch of teal) with no gradients; one",
+   "path": "agent-skills/illustration/illustration-vintage-emblem/SKILL.md",
+   "sha256": "1f470fd5edbd99e464d3a586003f766b5d4f0ce9287693444bf614038f9fa627"
+  },
+  {
+   "name": "3d-realism-with-dream-loop",
+   "category": "mac-development",
+   "about": "Raise a three.js scene toward a realism target with a scored loop, the way Andon's 3D home was pushed toward \"8 out of 10 in terms of quality and realism\". Covers a scorecard out of 10 per part, a target picture per part, rounds with before and after screensho",
+   "path": "agent-skills/mac-development/3d-realism-with-dream-loop/SKILL.md",
+   "sha256": "b5727052bbfec73847b5a88e9022684595c359636fbb8fdf181fea04d9baf942"
+  },
+  {
+   "name": "build-mac-app-with-threejs",
+   "category": "mac-development",
+   "about": "Build a native SwiftUI Mac app that hosts a three.js scene in a WKWebView, the way Andon (a Mac smart-home app that shows the whole home as a live 3D model) was built with Claude Code. Covers the Swift package layout (core library, app target, probe tool, test",
+   "path": "agent-skills/mac-development/build-mac-app-with-threejs/SKILL.md",
+   "sha256": "f7d3614258ff34640b9098eb7255037f99de5f53d3b7d6d53229a5cc35926a63"
+  },
+  {
+   "name": "reverse-engineer-devices-and-apps",
+   "category": "mac-development",
+   "about": "Find out how a real device or app talks before writing an integration for it, the way Andon wired a HomePod mini over AirPlay (pyatv in a small helper process) and a Philips Hue bridge (mDNS discovery, link-button pairing, a pinned certificate checked against ",
+   "path": "agent-skills/mac-development/reverse-engineer-devices-and-apps/SKILL.md",
+   "sha256": "5b655a9f05028482f4203fd849861cb4fdbf68dbafeb3e7068c831f21d81774c"
+  },
+  {
+   "name": "aura-asset-images",
+   "category": "media",
+   "about": "Use when you need high-quality stock-style images from Aura Assets (aura.build/assets) similar to Unsplash for design mockups and marketing: backgrounds, abstract wallpapers, architecture, portraits, and headshots. Includes a workflow for searching by tag on a",
+   "path": "agent-skills/media/aura-asset-images/SKILL.md",
+   "sha256": "c902c2b2b8182b4738c7e6a93d5a33fe62a495844c2e0b4a7b0152812b93cd76"
+  },
+  {
+   "name": "create-ai-avatar",
+   "category": "media",
+   "about": "Make an AI avatar of yourself that looks and sounds like you. A HeyGen digital twin trained on a couple of minutes of your own footage says lines you never recorded, in your own ElevenLabs voice, lip-synced from the audio, on the engine whose mouth moves most ",
+   "path": "agent-skills/media/create-ai-avatar/SKILL.md",
+   "sha256": "f23e52fae8f918725b101e22278379f4c95dd61563c181e670ce0a9694b15ba4"
+  },
+  {
+   "name": "digital-twin",
+   "category": "media",
+   "about": "Build a digital twin of yourself, meaning photoreal stills of you in your own real room, talking video clips of you, and lines in your own cloned voice, that people who know you accept as you. It's a proven workflow (160+ numbered stills over two dozen rounds,",
+   "path": "agent-skills/media/digital-twin/SKILL.md",
+   "sha256": "af3728a63542a1a580f7b5598a00b7ae7d2a6cba8b5f133007cd99bc9f5f7658"
+  },
+  {
+   "name": "html-explainer-video",
+   "category": "media",
+   "about": "Turn a product, a feature or an idea into a finished one-minute explainer video in any look: a script (hook, benefit, quick tutorial, try it), a voice whose words are the clock, HTML scenes drawn from that one clock and rendered frame by frame at 2×, and an ed",
+   "path": "agent-skills/media/html-explainer-video/SKILL.md",
+   "sha256": "19520ea21b06b7039e44e97832b26fe1fdf0c799a119c55f622e333d9d2c584a"
+  },
+  {
+   "name": "html-reel",
+   "category": "media",
+   "about": "Turn a tweet, a video, a YouTube video or a landing page into a 9:16 reel (Instagram Reels, TikTok, Shorts) that says what the source says and looks like it, with every cut on a word. Read the source (its words, its media, its measured fonts and colours), pick",
+   "path": "agent-skills/media/html-reel/SKILL.md",
+   "sha256": "b97430d803cf5b10bb2aac4bc1dd9bb81f1c1fadeb6dd2f395d8484ef3073c05"
+  },
+  {
+   "name": "unsplash-asset-images",
+   "category": "media",
+   "about": "Use when you need to pick high-quality Unsplash images for product/design assets (avatars, headshots, portraits, large website backgrounds, and abstract wallpapers) and output real Unsplash URLs plus practical instructions for producing the right resolutions a",
+   "path": "agent-skills/media/unsplash-asset-images/SKILL.md",
+   "sha256": "cd057d9a7dcaf2de444aec22c1f3277392aab85b9a296beabc20ba3a7b48950c"
+  },
+  {
+   "name": "url-to-motion-design",
+   "category": "media",
+   "about": "Turn a launch film, product video or post at a URL (an X or Twitter post, YouTube, Vimeo, a direct video link) into Fil HTML motion scenes. Captures the film's best 5 to 10 distinct motion-graphics shots as screenshots and clips, rebuilds each as an original F",
+   "path": "agent-skills/media/url-to-motion-design/SKILL.md",
+   "sha256": "c77dcb0833d9db5bf5cace4ee080141abede87e686f21526c379efce9b6a604f"
+  },
+  {
+   "name": "animate-chrome-wordmarks",
+   "category": "procedural-film",
+   "about": "Animate a retro liquid-chrome logo or game trailer end card with shaders. Use when a supplied transparent wordmark should grow from beads of metal, resolve into its exact lettering and hold for a readable finish.",
+   "path": "agent-skills/procedural-film/animate-chrome-wordmarks/SKILL.md",
+   "sha256": "f326bd07c0660297a2ef98182ee99df17ea3e71d079f72fbba5b0fc112cccb2e"
+  },
+  {
+   "name": "animate-human-and-robot-hands",
+   "category": "procedural-film",
+   "about": "Rig and repair believable first-person human, gloved and mechanical hand performances. Use for grip contact, thumb opposition, excess finger length and wrist-to-cuff continuity.",
+   "path": "agent-skills/procedural-film/animate-human-and-robot-hands/SKILL.md",
+   "sha256": "939cbd321c97da3ccd7f0d90c2911ddcb04354108f61c8a06d8143899b40ae17"
+  },
+  {
+   "name": "block-first-person-camera-motion",
+   "category": "procedural-film",
+   "about": "Animate a first-person Three.js camera for motivated head turns, tabletop push-ins and precise landings. Use when the virtual camera drifts, floats or loses the action.",
+   "path": "agent-skills/procedural-film/block-first-person-camera-motion/SKILL.md",
+   "sha256": "cb5a1421d72986148c5571b334e4a727b256add15275f77ac8ffdfd7e9c92729"
+  },
+  {
+   "name": "design-motion-for-shot-transitions",
+   "category": "procedural-film",
+   "about": "Design motion graphics and shot transitions driven by a prop, reflection, silhouette or gesture. Use for match cuts, directional blur and chromatic aberration in an edited film.",
+   "path": "agent-skills/procedural-film/design-motion-for-shot-transitions/SKILL.md",
+   "sha256": "142e561398721d0e2b5a634a5fee8fc171cafe43983367c656bdde0da8018716"
+  },
+  {
+   "name": "design-spatial-ar-readouts",
+   "category": "procedural-film",
+   "about": "Design augmented-reality typography, measurement brackets, reticles and status shapes for moving first-person footage. Use when a label needs to track a real object and remain legible.",
+   "path": "agent-skills/procedural-film/design-spatial-ar-readouts/SKILL.md",
+   "sha256": "64396de97f76fb9c288ee0b545824908bc12b2345bfb94778d4ff73639e05ef7"
+  },
+  {
+   "name": "direct-procedural-short-films",
+   "category": "procedural-film",
+   "about": "Plan and edit a code-rendered 3D short around character intent, visual motifs, shot order and sound. Use when individually convincing shots need to tell one story.",
+   "path": "agent-skills/procedural-film/direct-procedural-short-films/SKILL.md",
+   "sha256": "5242fe87fd5e593b64b000ece980b9646b3c38a5d92f2cb6190cd992430dd423"
+  },
+  {
+   "name": "light-photorealistic-threejs-sets",
+   "category": "procedural-film",
+   "about": "Bring a Three.js film set toward photographic realism through scale, geometry, material wear, grounding and lighting. Use when props or background surfaces look synthetic in the final camera.",
+   "path": "agent-skills/procedural-film/light-photorealistic-threejs-sets/SKILL.md",
+   "sha256": "65dcc06c09fefe1cd46d070e59efeb304c80bb25412cf45731fa4d2adfbb6199"
+  },
+  {
+   "name": "project-surface-dot-grids",
+   "category": "procedural-film",
+   "about": "Create perspective-correct dotted scans on windows, walls and floors in Three.js or tracked footage. Use for an AR reveal that stays attached to the environment during camera motion.",
+   "path": "agent-skills/procedural-film/project-surface-dot-grids/SKILL.md",
+   "sha256": "766924eeebd99d74483a4840a7a135befc8b93e46e7281948e7ca821031aee81"
+  },
+  {
+   "name": "render-eyewear-and-lens-distortion",
+   "category": "procedural-film",
+   "about": "Build and animate first-person spectacles, refractive glass and peripheral vision effects. Use when putting on glasses should visibly change the view through the lenses.",
+   "path": "agent-skills/procedural-film/render-eyewear-and-lens-distortion/SKILL.md",
+   "sha256": "58086d0c58b14e3b33c1b64995b0336a08714e3c49338adbf4e060f856fd6dfe"
+  },
+  {
+   "name": "audit-ai-design-slop",
+   "category": "ui",
+   "about": "Audit websites, apps, screenshots, mockups, and design code for harmful AI-design clichés, generic generated defaults, and established UI defects. Use when the user wants evidence-backed design feedback, an anti-slop review, or a removal-first cleanup plan wit",
+   "path": "agent-skills/ui/audit-ai-design-slop/SKILL.md",
+   "sha256": "91e1e68e624d911fd66f672db5930484c6d024ba1834bb837acc3af4e14601ca"
+  },
+  {
+   "name": "black-liquid-glass",
+   "category": "ui",
+   "about": "Build near-black, scene-refracting buttons and popovers over a live WebGL hero. Use for white-label glass controls with locally lit borders and viscous ink that collects, merges and drips from their rims.",
+   "path": "agent-skills/ui/black-liquid-glass/SKILL.md",
+   "sha256": "3158cb3739e62f4df47ad6837064b9da44f55972cf4f6b97723b25d71cd73641"
+  },
+  {
+   "name": "design-first-ui-prompting",
+   "category": "ui",
+   "about": "Use when you need design-first, spec-driven, skimmable prompts for UI generation. Covers prompt structure, constraints, variations, typography/spacing rules, and iteration workflow for consistent UI outputs.",
+   "path": "agent-skills/ui/design-first-ui-prompting/SKILL.md",
+   "sha256": "5e3d4db0eb0ea983f2bedb90f28f358901c292388a7889e2f66ac133ceff743c"
+  },
+  {
+   "name": "moss-glass-controls",
+   "category": "ui",
+   "about": "Build Sylva-style dark glass action pills and woodland cards with an inset rim, pale icon well and a gradient that travels around the edge on hover.",
+   "path": "agent-skills/ui/moss-glass-controls/SKILL.md",
+   "sha256": "2a2868fc77fa31a87b4e6ae518f0b9694377f48a7704487c33226da46893472e"
+  },
+  {
+   "name": "no-ai-design-slop",
+   "category": "ui",
+   "about": "Prevent and remove generic AI-generated design defaults, incoherent visual choices, and established UI defects while creating, revising, or reviewing websites, apps, screenshots, mockups, and design code. Use as a passive quality gate during UI work or for an ",
+   "path": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+   "sha256": "a433154b01f99eed1f0c0744cee557451c898253dd7abc5f1921f234ff592998"
+  },
+  {
+   "name": "refract-liquid-glass",
+   "category": "ui",
+   "about": "Build sharp, draggable liquid-glass panels that bend a live backdrop through a rounded glass lip. Use for scene-aware refraction, responsive rim reflections, and elastic panel motion.",
+   "path": "agent-skills/ui/refract-liquid-glass/SKILL.md",
+   "sha256": "2c777f541d1701a2a76b8ab0381ec99a9ebceed890b5f2007a105c766dca03db"
+  },
+  {
+   "name": "segmented-field-menu",
+   "category": "ui",
+   "about": "Create an inset upper-right navigation dock with compact icon-and-label segments, a pale selected segment and a matching footer dock for an editorial landing page.",
+   "path": "agent-skills/ui/segmented-field-menu/SKILL.md",
+   "sha256": "db85e63cc392f1264cea7a20894c5109ba7fe00d5725f12d8d9ae14b2ba9bb46"
+  },
+  {
+   "name": "shade-glass-button-press",
+   "category": "ui",
+   "about": "Add fingertip-local press deformation and a refractive release wave to a glass button. Use for taps, held presses, rim shimmer, and synchronized icon or text response.",
+   "path": "agent-skills/ui/shade-glass-button-press/SKILL.md",
+   "sha256": "6d8ef10b87b76dd4c8341fe98f3fd7557258a5bf08c504abde3825c458f909cb"
+  },
+  {
+   "name": "slipstream-captions",
+   "category": "ui",
+   "about": "Recreate the Slipstream cyberpunk caption UI for video lower thirds, Blender breakdowns, or compact web annotations. Use for JetBrains Mono captions with an acid-yellow section label, clipped dark plate, subtle wear, and a short typewriter reveal.",
+   "path": "agent-skills/ui/slipstream-captions/SKILL.md",
+   "sha256": "8eff051c628e2709b5d5374f1c983a82456a4302eee9b63b92540618289cde75"
+  },
+  {
+   "name": "genjutsu-scene",
+   "category": "video-editing",
+   "about": "Make a scene of Meng To himself inside any world, saying his line with his own face, voice and mouth, from his HeyGen Avatar 6 twin to Genjutsu. The world comes from the video's own footage (a game capture), a three.js 3D scene or a Blender scene, in its costu",
+   "path": "agent-skills/video-editing/genjutsu-scene/SKILL.md",
+   "sha256": "5e233c5a28647074368be4b69fe831b3b800e37dad126207e09ec4b8cfe7df16"
+  },
+  {
+   "name": "landing-page-to-tutorial",
+   "category": "video-editing",
+   "about": "Run the whole chain for a long YouTube tutorial (15 to 25 minutes) that starts by designing and building landing pages with a coding model and ends with the released video, its free pack, a short and the posts. It begins by asking the setup questions (length, ",
+   "path": "agent-skills/video-editing/landing-page-to-tutorial/SKILL.md",
+   "sha256": "598dfb88f497456a28e342a7f12b8a0f4828093b7b08d88a309232bf5001c87d"
+  },
+  {
+   "name": "long-video-to-short",
+   "category": "video-editing",
+   "about": "Turn a finished long video (a tutorial, a making-of, a first impression) into a 60-second 9:16 short for Instagram Reels, YouTube Shorts and TikTok, at 1080 × 1920, 60 fps and under 30 MB, with you on camera as your HeyGen Avatar 6 twin. Script the useful part",
+   "path": "agent-skills/video-editing/long-video-to-short/SKILL.md",
+   "sha256": "a1551ca96276f904068408f395ccf261e1dcb195c5094f73566f70d4fdb9780c"
+  },
+  {
+   "name": "making-of-film",
+   "category": "video-editing",
+   "about": "Make Meng To's 4–5 minute \"how I made X\" YouTube film from a finished project or a brief, as the Greymourn Castle tutorial was made (Nov 2026) and as he ruled after it (19–23 Nov). A demo, not a presentation, with the exact real UI and real pages full frame fo",
+   "path": "agent-skills/video-editing/making-of-film/SKILL.md",
+   "sha256": "79cc58d78ee0753f0540a8564271c7bcc0f311d8f21150a9429723ad0bcfa32d"
+  },
+  {
+   "name": "plan-youtube-tutorial",
+   "category": "video-editing",
+   "about": "Plan or update a hands-on YouTube tutorial in Tutorial.MD from the real project, its first prompts, audience questions and analytics. Use for a roughly 30-minute build breakdown with five chapters, Codex demos, source-backed skills, three-screen collages, pres",
+   "path": "agent-skills/video-editing/plan-youtube-tutorial/SKILL.md",
+   "sha256": "d0c950cf361612359f90c5c57a601c16754c942b0fb1ba23d21af4c178a0827b"
+  },
+  {
+   "name": "project-to-tutorial-film",
+   "category": "video-editing",
+   "about": "Turn a finished project (a landing page, game, app, 3D piece, plugin or any demo) and its history of prompts, commits, images, video, 3D files and code into a detailed 20 to 30 minute 4K60 YouTube tutorial, in the style of Meng To's Saltmere film and the proje",
+   "path": "agent-skills/video-editing/project-to-tutorial-film/SKILL.md",
+   "sha256": "bd40583f1fc3d15518149d74396b838d2b2906790737670a4ab22eaa470d70af"
+  },
+  {
+   "name": "review-video-scenes",
+   "category": "video-editing",
+   "about": "Use for video editing QA, rough cuts, tutorials and shot reviews. Find filler, AI slop, invented claims, accent drift, low-res footage, excess zoom, visual overlap, poor 3D work and misleading demos. List timecoded fixes for approval before changing existing s",
+   "path": "agent-skills/video-editing/review-video-scenes/SKILL.md",
+   "sha256": "3e7975db1f64b98b15f07a48ca3d0b4dff2ebf639d6342beda4de83446d9ff91"
+  },
+  {
+   "name": "room-short-9x16",
+   "category": "video-editing",
+   "about": "Make a 60-second 9:16 short from a finished long video, set in the creator's own 3D room. About 60% is the product demo playing on their real devices, rendered in Blender on a rented GPU (RunPod, Cycles), and about 40% is them on camera, generated with Seedanc",
+   "path": "agent-skills/video-editing/room-short-9x16/SKILL.md",
+   "sha256": "e82d1eecb604b9146906f9c0a9fe7e84c5f03b63ae2925e0458e41c64aa44fe8"
+  },
+  {
+   "name": "short-release",
+   "category": "video-editing",
+   "about": "Release a finished 9:16 short on Instagram, YouTube Shorts and TikTok and close the release out. One Fil post node with a variant per platform, the Instagram comment-keyword Auto-DM set ahead, the Short's Related video pointed at the full video, TikTok posted ",
+   "path": "agent-skills/video-editing/short-release/SKILL.md",
+   "sha256": "4904c5dbff44f7cae45dffb98676d8d6e23f51f074a103f690211d58c5786cb0"
+  },
+  {
+   "name": "short-twin-camera",
+   "category": "video-editing",
+   "about": "Recut a finished vertical short with the creator’s trained HeyGen Avatar 6 twin below the demo. Use when replacing on-camera scenes, choosing a half, third or full camera layout, or preparing separate Instagram and Shorts/TikTok endings. Covers the script, lay",
+   "path": "agent-skills/video-editing/short-twin-camera/SKILL.md",
+   "sha256": "5daed879c7ed979311d60ae4644119b051594e6f731492f32005e55f9e2e8806"
+  },
+  {
+   "name": "sponsored-tutorial-film",
+   "category": "video-editing",
+   "about": "Make a long-form sponsored YouTube tutorial (20 to 30 minutes, 4K60) the way Meng To made one for a sponsor. The film is HTML drawn from one clock, his cloned voice's word times. It shows the real app, real captures, an exact Claude Code window typing his real",
+   "path": "agent-skills/video-editing/sponsored-tutorial-film/SKILL.md",
+   "sha256": "31f9319231e639ec5adf20ff02d202cea26da742b6cf369ed6239fe9da66edfd"
+  },
+  {
+   "name": "techniques-short",
+   "category": "video-editing",
+   "about": "Make a 9:16 \"how I made this\" short that shares the techniques behind something you built (a landing page, an app, a 3D scene, a film, a tutorial's project) for Instagram Reels, YouTube Shorts and TikTok, linking to the full video. The result on camera as the ",
+   "path": "agent-skills/video-editing/techniques-short/SKILL.md",
+   "sha256": "361f9b2fa0f06e9d7be68d90078c83f7630aca56dfba3af256d67907dc813a23"
+  },
+  {
+   "name": "tiktok-post",
+   "category": "video-editing",
+   "about": "Post or schedule a video on TikTok through TikTok Studio on the web, in the built-in browser pane, so it goes out public with its caption, the AI-generated label and the right settings. Use this for every TikTok post while TikTok has not approved Fil's app, be",
+   "path": "agent-skills/video-editing/tiktok-post/SKILL.md",
+   "sha256": "2a500db47f92b06c36557f82f6d55735b45dd4b2ff5695c09555e222174d525c"
+  },
+  {
+   "name": "weekly-project-roundup",
+   "category": "video-editing",
+   "about": "Turn four projects from the past week into a single social post and a 2×2 demo video. Use the original launch posts to write URL-first descriptions and assemble existing recordings into a 4K60 grid, or capture a missing demo.",
+   "path": "agent-skills/video-editing/weekly-project-roundup/SKILL.md",
+   "sha256": "d502a888935f4f56b04317dcc1ed9e07a102085d6abaf5fcdca60601b72f26e2"
+  },
+  {
+   "name": "add-mouse-driven-orbit",
+   "category": "web-design",
+   "about": "Add restrained mouse-driven orbit and parallax depth to a Three.js hero by damping one pointer target and splitting it across camera translation, look-at, and small object rotations. Use for passive cinematic 3D heroes, pointer-responsive scenes, organic model",
+   "path": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+   "sha256": "1f470eb9a8086d1083d20d9c8bc3558ad9d6e4207d9e5bedb3560d7ddac494d7"
+  },
+  {
+   "name": "add-shader-cursor-trail",
+   "category": "web-design",
+   "about": "Add the Shaders WebGPU mouse effect used for the Tidal Commons hero: a white twinkling halftone cursor trail driven by ChromaFlow, masked through a DotGrid, finished with chromatic ripples and film grain, and protected by static, touch, accessibility, SSR, and",
+   "path": "agent-skills/web-design/add-shader-cursor-trail/SKILL.md",
+   "sha256": "b2d32575e2a433145200c3f466d46aa4692f726efbfe32db39c0524caa7e107d"
+  },
+  {
+   "name": "agency-grid-layout-minimal",
+   "category": "web-design",
+   "about": "Create a minimal agency design system with a disciplined editorial grid, oversized typography, quiet uppercase utility labels, restrained image blocks, and subtle structural detail.",
+   "path": "agent-skills/web-design/agency-grid-layout-minimal/SKILL.md",
+   "sha256": "1787eba87fef34cf72219d0016de89910e19e383f6b01d250a11e9490a93018e"
+  },
+  {
+   "name": "align-diagonal-guides",
+   "category": "web-design",
+   "about": "Align vertical guide lines to responsive content edges. Join them with mirrored SVG diagonals, precisely centered outline squares and unobtrusive line entrances.",
+   "path": "agent-skills/web-design/align-diagonal-guides/SKILL.md",
+   "sha256": "45352eb497c8de4324e1186dd832cc944a018de83ff571d1321d68edfba28cdf"
+  },
+  {
+   "name": "ambient-section-particles",
+   "category": "web-design",
+   "about": "Add a restrained particle atmosphere inside one section with configurable shapes, density, gravity, wind, sway, rotation, recycling or settling, pointer disturbance, visibility pausing, responsive limits, and reduced-motion fallbacks. Use for petals, leaves, s",
+   "path": "agent-skills/web-design/ambient-section-particles/SKILL.md",
+   "sha256": "b6fcbde40049c0bae9a8b0e5a9249717b828bb7d64b816fd4ac1d29c5318bb48"
+  },
+  {
+   "name": "animate-ink-landscapes",
+   "category": "web-design",
+   "about": "Reveal a landscape drawing in irregular brush passes on scroll, then settle into the finished wash. Use for illustrated hero and footer backgrounds.",
+   "path": "agent-skills/web-design/animate-ink-landscapes/SKILL.md",
+   "sha256": "3329d8e7d467cffa835c203665324a7823587708a071a9e75083ab2ad0c17f48"
+  },
+  {
+   "name": "animation-on-scroll",
+   "category": "web-design",
+   "about": "Create an on-scroll animation trigger using IntersectionObserver with Tailwind-friendly animation classes and keyframes. Use when asked for scroll-reveal, animate-on-scroll, or sequencing element animations when they enter the viewport.",
+   "path": "agent-skills/web-design/animation-on-scroll/SKILL.md",
+   "sha256": "4c9c795a9d5d8f7baf0b141394ebc0a4fd30e22234b37ff63fbf38e7cceefadf"
+  },
+  {
+   "name": "animation-systems",
+   "category": "web-design",
+   "about": "Use when designing or implementing product-grade web motion like Stripe, Linear, Apple, and Vercel. Covers motion principles, easing/duration defaults, choreography patterns, scroll/hover interactions, performance, accessibility (reduced motion), and implement",
+   "path": "agent-skills/web-design/animation-systems/SKILL.md",
+   "sha256": "ae1e51b8eede6f4d05fda5388f61bbc1d29ea88b7a5d7a488c3ecfed5f18e262"
+  },
+  {
+   "name": "atmosphere-background",
+   "category": "web-design",
+   "about": "Create a dark atmospheric background with drifting vertical light folds, screen-blended glow, and a concentrated luminous corner or lower-edge bloom.",
+   "path": "agent-skills/web-design/atmosphere-background/SKILL.md",
+   "sha256": "ded4a155cf5676f2aab3f1873634e08766ad31aa6ae1107e5a29c114dc1cf213"
+  },
+  {
+   "name": "background-grid-webgl",
+   "category": "web-design",
+   "about": "Create a perspective WebGL background grid with fading lines, subtle particle haze, slow forward drift, and gentle camera parallax.",
+   "path": "agent-skills/web-design/background-grid-webgl/SKILL.md",
+   "sha256": "07c155855b67a96cbb4d51d82696fe9550c2670a13a30fb6b71506d5c0685457"
+  },
+  {
+   "name": "beam-glow-states",
+   "category": "web-design",
+   "about": "Create React loading, processing, selected, current, focus, and pressed states with the border-beam package's animated edge glow. Use when a card, button, input, tab, option, task panel, or agent surface needs a restrained traveling or breathing beam; includes",
+   "path": "agent-skills/web-design/beam-glow-states/SKILL.md",
+   "sha256": "64f45d22ad8288e2716fddc4375df9f34e9655a26e3cbb3d1ed6da3fd25d3f49",
+   "median": true
+  },
+  {
+   "name": "beautiful-shadows",
+   "category": "web-design",
+   "about": "Apply exact Tailwind arbitrary shadow utilities for polished, layered neutral elevation. Use when compact cards, controls, panels, popovers, hero media, feature callouts, or modal-like containers need refined shadows without default Tailwind shadow scales or c",
+   "path": "agent-skills/web-design/beautiful-shadows/SKILL.md",
+   "sha256": "10b6cc0964919118218ffe0845e4a00954f39788d89d4ec29827d100f254e135"
+  },
+  {
+   "name": "blue-cloudy-clean-modern",
+   "category": "web-design",
+   "about": "Create a clean modern design system with a luminous blue sky atmosphere, soft drifting cloud light, minimal white framing, and serene premium typography.",
+   "path": "agent-skills/web-design/blue-cloudy-clean-modern/SKILL.md",
+   "sha256": "212618080012349f13e1c8819048e62e9c6193b8b2d2a5e33d219ce487c5e305"
+  },
+  {
+   "name": "blue-laser-clean-glass-layout",
+   "category": "web-design",
+   "about": "Create a clean dark glass layout system with a thin blue laser atmosphere, frosted premium shells, and polished dashboard structure.",
+   "path": "agent-skills/web-design/blue-laser-clean-glass-layout/SKILL.md",
+   "sha256": "63cbabae394a24c1b8c4cc98dafc3bfe8c045652b20713f8a3d8edc1061530e0",
+   "median": true
+  },
+  {
+   "name": "book-serif-index",
+   "category": "web-design",
+   "about": "Create an archival book-reader design system with serif-led pages, mono index navigation, aged paper surfaces, margin notes, and a premium catalog frame.",
+   "path": "agent-skills/web-design/book-serif-index/SKILL.md",
+   "sha256": "d53a95a47bb0fc7b047445a15e59a2b4bb126d6c8d9caac163378b19bf3948be"
+  },
+  {
+   "name": "bright-green-tech-system-webgl",
+   "category": "web-design",
+   "about": "Create a bright-green technical design system with structured split layouts, hard-framed dark surfaces, mono utility labels, and a prominent WebGL visualization zone.",
+   "path": "agent-skills/web-design/bright-green-tech-system-webgl/SKILL.md",
+   "sha256": "ba4cf84328189502dbd9c95f42bba68346d303f9b3f41cbc6c922f52fdec2fbf",
+   "median": true
+  },
+  {
+   "name": "build-awwwards-quality-sites",
+   "category": "web-design",
+   "about": "Art-direct and implement distinctive, motion-rich marketing, editorial, portfolio, and landing websites with original reference-inspired imagery, standout heroes, GSAP choreography, one smooth-scroll engine, optional Three.js shaders, honest icon and logo sour",
+   "path": "agent-skills/web-design/build-awwwards-quality-sites/SKILL.md",
+   "sha256": "1568e003d112e72df0ea2ec925829a5039b762c27174e063c192d7ccf7f4f9e6"
+  },
+  {
+   "name": "build-interactive-particle-trail",
+   "category": "web-design",
+   "about": "Build a cursor or touch particle interaction that emits by distance along the traveled segment into a recycled GPU point pool, with optional keyboard-triggered bursts. Use for interactive particle trails, pollen lifted from a surface, dust disturbed by a point",
+   "path": "agent-skills/web-design/build-interactive-particle-trail/SKILL.md",
+   "sha256": "53d32efbd2e9d6dc20ccb877d324124aa8e8481967e4404685718afc67aa4b9e"
+  },
+  {
+   "name": "build-threejs-scroll-worlds",
+   "category": "web-design",
+   "about": "Build rich, scroll-controlled real-time Three.js experiences as one persistent 3D world whose camera, lighting, atmosphere, materials, objects, DOM story, and interactions evolve across authored chapters. Use for 3D scrollytelling, scroll-driven WebGL worlds, ",
+   "path": "agent-skills/web-design/build-threejs-scroll-worlds/SKILL.md",
+   "sha256": "bb36c79ff435045f57a7f3ec3f50c27d37087c2e5a5ab1b17b6ba219d3f2c091"
+  },
+  {
+   "name": "build-wireframe-scan-reveal",
+   "category": "web-design",
+   "about": "Reveal Three.js geometry with an expanding world-space scan whose wire cage leads the solid surface, then burns away. Use for wireframe scanning, radial mesh reveals, survey pulses, holographic assembly, topology intros, and 3D model entrances where a plain op",
+   "path": "agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md",
+   "sha256": "daaa8ef15435580ae7934fb1c9d8797d2d71038b90be707e3edd49e9c8c1cb54"
+  },
+  {
+   "name": "cinematic-gsap-lenis-motion-system",
+   "category": "web-design",
+   "about": "Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis. Use for luxury editorial websites, creative studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states",
+   "path": "agent-skills/web-design/cinematic-gsap-lenis-motion-system/SKILL.md",
+   "sha256": "7b8f5745f34ef4ba507e19fabd6acf9cd3b8d70efda81746d0f4090af0f84e06"
+  },
+  {
+   "name": "cinematic-scroll-storytelling",
+   "category": "web-design",
+   "about": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card stacks, parallax backgrounds, scroll-scrubbed transitions, footer reveals, and immersive preloaders. Us",
+   "path": "agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md",
+   "sha256": "3e203d1a38917004396f07b5887418e9e13dc832506754f5a4ad6303525b1572"
+  },
+  {
+   "name": "clean-minimal-beige-light-mode",
+   "category": "web-design",
+   "about": "Create a clean minimal beige light-mode design system with warm neutral shells, quiet process grids, restrained accent color, and elegant low-contrast structure.",
+   "path": "agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md",
+   "sha256": "675e5d268ae36ae4aa59ff06cdaf19f67169defedc7a2cf5e7ca03a8f3eadb05",
+   "median": true
+  },
+  {
+   "name": "cobejs",
+   "category": "web-design",
+   "about": "Use when adding a lightweight interactive globe with cobe (canvas setup, markers, interaction, performance, integration with React/Next.js).",
+   "path": "agent-skills/web-design/cobejs/SKILL.md",
+   "sha256": "4f050b7495a5b19d05fb89736c6c61df4feacab07f23aae20cf8a8a79a53bbef"
+  },
+  {
+   "name": "company-logos",
+   "category": "web-design",
+   "about": "Use Iconify Simple Icons logos (64x64) instead of text logos.",
+   "path": "agent-skills/web-design/company-logos/SKILL.md",
+   "sha256": "d089dd870e8f4012acc3bc1bf55855346a7e39fa4e975868f6ed2d495eb82729"
+  },
+  {
+   "name": "compose-a-woodland-landing-page",
+   "category": "web-design",
+   "about": "Compose a Sylva-style botanical landing page as a six-chapter field guide, alternating light editorial spreads, dark participation cards and live woodland views.",
+   "path": "agent-skills/web-design/compose-a-woodland-landing-page/SKILL.md",
+   "sha256": "47584864c684129a50ea641216bf3e716ad9ac6254173e176327f2ab6ef38062"
+  },
+  {
+   "name": "container-lines",
+   "category": "web-design",
+   "about": "Add vertical container-size guide lines with mini corner squares for precise, structured web layouts. Use when asked for container lines, measured layout guides, vertical boundary lines, editorial grid markers, or small corner-square frame details.",
+   "path": "agent-skills/web-design/container-lines/SKILL.md",
+   "sha256": "b2eb19356c14c034d8e077452ede319835b841b7aa046ec3cd0a4460cc7911b6"
+  },
+  {
+   "name": "corner-diagonals",
+   "category": "web-design",
+   "about": "Apply diagonal-cut corners and chamfered edges to buttons, cards, panels, and container shells. Use when a design needs precise geometric framing, sci-fi UI surfaces, clipped-corner controls, or engineered sharp containers instead of rounded pills or plain rec",
+   "path": "agent-skills/web-design/corner-diagonals/SKILL.md",
+   "sha256": "ffb61cc0a8fae762d6ff59e526aa26e7b18349ae040f125502811b63c289a310"
+  },
+  {
+   "name": "corner-lasers",
+   "category": "web-design",
+   "about": "Create a corner-anchored laser composition with thin beams, a bright emitter node, bloom, and atmospheric glow or fog.",
+   "path": "agent-skills/web-design/corner-lasers/SKILL.md",
+   "sha256": "7a6766480ca8f5aa98d7f8dd92ccd378c8b32db139cb5ef0f3fd1c9930aee565",
+   "median": true
+  },
+  {
+   "name": "create-photo-grid-ripples",
+   "category": "web-design",
+   "about": "Give a flat photograph a 3D appearance using a depth-warped triangular grid, hover highlights and a click or tap that scatters dots and refracts the photograph. Use for image interactions without a 3D model.",
+   "path": "agent-skills/web-design/create-photo-grid-ripples/SKILL.md",
+   "sha256": "e77970d6902396208d0d7d2020ca545429cb542ef32782195da4844aa9522387"
+  },
+  {
+   "name": "css-alpha-masking",
+   "category": "web-design",
+   "about": "Apply CSS alpha masking with linear-gradient for horizontal or vertical edge fades (mask-image and -webkit-mask-image). Use when asked for alpha masks, fade edges, or CSS mask gradients.",
+   "path": "agent-skills/web-design/css-alpha-masking/SKILL.md",
+   "sha256": "049241d4c086b0f95af2ab68857435f604fee07e5744a856b385e3c212a638e1"
+  },
+  {
+   "name": "css-border-gradient",
+   "category": "web-design",
+   "about": "Apply subtle gradient-border treatments for premium web surfaces. Use when cards, pricing panels, nav bars, modals, buttons, or hero surfaces need a refined edge highlight without a loud glow.",
+   "path": "agent-skills/web-design/css-border-gradient/SKILL.md",
+   "sha256": "6c5e1924a7ec55044aca52801cd30efb06cb922fa47e4c4b85d16b39471c922a",
+   "median": true
+  },
+  {
+   "name": "dark-blue-contrasting-clean",
+   "category": "web-design",
+   "about": "Create a dark-blue clean design system with strong contrast, cobalt gradient feature blocks, crisp framed structure, and restrained premium glow.",
+   "path": "agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md",
+   "sha256": "d92603c74fc0835e1ca4ed1c8b367ea453e67c5f4c990e60d3e2c3178c341aeb",
+   "median": true
+  },
+  {
+   "name": "dark-glass-clean-layout",
+   "category": "web-design",
+   "about": "Create a dark glass layout system with frosted premium shells, clean multi-column workspace structure, floating data cards, and restrained atmospheric depth.",
+   "path": "agent-skills/web-design/dark-glass-clean-layout/SKILL.md",
+   "sha256": "e51661080ce76a5386f2490406c95d5ad8e50f0d44ef55b0d972fb87a0baa560",
+   "median": true
+  },
+  {
+   "name": "design-neoclassical-pages",
+   "category": "web-design",
+   "about": "Translate painted and engraved references into responsive neoclassical landing pages with paper surfaces, editorial type and working HTML controls.",
+   "path": "agent-skills/web-design/design-neoclassical-pages/SKILL.md",
+   "sha256": "659b8c548308a6392bc268c8455ed5c004c419d6c5170085180cb2ff3d483a57"
+  },
+  {
+   "name": "dither-ascii-ink-hover",
+   "category": "web-design",
+   "about": "Reveal warm dither dots and ASCII marks beneath the pointer on an illustration using intersecting CSS masks. Use for a printed, holographic inspection effect with a one-pass scan.",
+   "path": "agent-skills/web-design/dither-ascii-ink-hover/SKILL.md",
+   "sha256": "102c021b755de5d3da3f9883e36c088540c9982c4d35c49bd7eb1acf499b4781"
+  },
+  {
+   "name": "dither-background",
+   "category": "web-design",
+   "about": "Create a dark monochrome procedural background with enlarged square pixels and visible Bayer-style ordered dithering. Use when a page needs an atmospheric near-black dither field, broad organic waves or cloud masses, and restrained gray-white highlights behind",
+   "path": "agent-skills/web-design/dither-background/SKILL.md",
+   "sha256": "aa6520dc7dcb8dc3dc9a382a4363b57cad01a6745fbc05ce609539d38663c40b"
+  },
+  {
+   "name": "dither-laser-dark-mode",
+   "category": "web-design",
+   "about": "Create a dark premium design system that combines near-black surfaces, subtle ordered-dither texture, and a thin accent-colored laser atmosphere.",
+   "path": "agent-skills/web-design/dither-laser-dark-mode/SKILL.md",
+   "sha256": "afbf1b3161ea8c5b92f69fef0abdeb299f128aaa055730998cae32d1896d7e57",
+   "median": true
+  },
+  {
+   "name": "documentary-brutalist-agency",
+   "category": "web-design",
+   "about": "Create or redesign creative agency, production studio, architecture, culture, and portfolio websites with billboard typography, hard black-and-white chapters, exposed grids, documentary imagery, irregular collages, restrained parallax, brutalist navigation, an",
+   "path": "agent-skills/web-design/documentary-brutalist-agency/SKILL.md",
+   "sha256": "0659ce40f776437f419ed66506e318c38ac8003bb735cfaff12664899dfa903b"
+  },
+  {
+   "name": "editorial-portfolio-chapters",
+   "category": "web-design",
+   "about": "Create or redesign creative-studio, agency, photographer, artist, and portfolio websites where project work leads the story. Use for dark editorial shells, full-bleed campaign media, color-coded case-study chapters, oversized service typography, restrained pro",
+   "path": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+   "sha256": "763b2eb851228aee7af65914b2f45f062677e03a17f8d2dd50441bdd733b5d8e"
+  },
+  {
+   "name": "editorial-service-booking",
+   "category": "web-design",
+   "about": "Create or redesign appointment-based service websites for salons, barbers, spas, wellness studios, clinics, and hospitality brands. Use for warm editorial layouts, serif-led identity, documentary portrait crops, calm treatment selectors, location-aware booking",
+   "path": "agent-skills/web-design/editorial-service-booking/SKILL.md",
+   "sha256": "a02695cff83e0c419f17a9ace237ac543f677a75e3242c51ce9f16c801eccbd2"
+  },
+  {
+   "name": "editorial-tech",
+   "category": "web-design",
+   "about": "Blend editorial magazine composition with precision product-tech detailing using asymmetrical grids, cinematic media bands, mono utility labels, and restrained accent color.",
+   "path": "agent-skills/web-design/editorial-tech/SKILL.md",
+   "sha256": "9f032de321c81b2e7ae7fa451d6b3c7bdb7dfbf082ff735e5af4868e3a0b9300"
+  },
+  {
+   "name": "falling-leaves",
+   "category": "web-design",
+   "about": "Build falling leaves that read as leaves, with each one tumbling on its own axis so it presents a face, thins to an edge, and opens out again, and with its sideways slip driven by that same tumble. Covers the 2-D canvas build and the instanced-3-D variant, whe",
+   "path": "agent-skills/web-design/falling-leaves/SKILL.md",
+   "sha256": "8776f677ccb9e5a18d7950cffe960b32f1c1e1c9aff1c2be0868316a1f1c7ace"
+  },
+  {
+   "name": "fire-paper-loader",
+   "category": "web-design",
+   "about": "Build a burning-paper ring loader whose GLSL flame is drawn by a Worker on an OffscreenCanvas started from the head, so a main thread blocked by the page build cannot freeze it, with a progress count, an even-paced run into the hand-off, and a clean fade to th",
+   "path": "agent-skills/web-design/fire-paper-loader/SKILL.md",
+   "sha256": "d8ff1f0e60ea73f1a98e3c4991e1a3ffa9484e989fb175c2410058dfdc93d30b"
+  },
+  {
+   "name": "fold-origami-lettering",
+   "category": "web-design",
+   "about": "Turn a supplied hero title into folded-paper lettering and animate selected facets around real creases. Use for a custom origami wordmark, a single accent fold, or a paper title that travels with a 3D emblem.",
+   "path": "agent-skills/web-design/fold-origami-lettering/SKILL.md",
+   "sha256": "57e11b580c68ee1d7d03a4b0959dd23c9ea66eb12ddbd63fb0fd33f58ff31e06"
+  },
+  {
+   "name": "framed-grid-layout",
+   "category": "web-design",
+   "about": "Create minimal framed grid layouts with thin visible boundary lines, L-shaped corner brackets, subtle diagonal line texture, and strict section alignment. Use when asked for clean, neutral, precise, structured, editorial, technical, or guide-border web layouts",
+   "path": "agent-skills/web-design/framed-grid-layout/SKILL.md",
+   "sha256": "0888e311ada1a4d8967a26a3650b5a521cce54bb2aad627f6c32ff12b3b03da9"
+  },
+  {
+   "name": "framed-tech-dark-border-gradient",
+   "category": "web-design",
+   "about": "Create a framed dark technical design system with border-gradient shells, asymmetrical grid panels, mono utility labeling, and restrained monochrome atmosphere.",
+   "path": "agent-skills/web-design/framed-tech-dark-border-gradient/SKILL.md",
+   "sha256": "ab553a6dceadfc4b391d4e3927a64b9c408eb60f41468d02d0d153902295c154",
+   "median": true
+  },
+  {
+   "name": "funky-purple-container-tech",
+   "category": "web-design",
+   "about": "Create a dark container-led technical design system with fuchsia-purple accents, layered rounded shells, crisp frame lines, and playful futuristic focal objects.",
+   "path": "agent-skills/web-design/funky-purple-container-tech/SKILL.md",
+   "sha256": "101e990d553e0cb13c6aeb485865e706e5fa7456a105a039f2439554b0a31dae",
+   "median": true
+  },
+  {
+   "name": "generate-ledger-logo-register",
+   "category": "web-design",
+   "about": "Generate a family of original fictional wordmarks on a Seedream contact sheet, extract transparent assets, and present them as a partner or studio logo register.",
+   "path": "agent-skills/web-design/generate-ledger-logo-register/SKILL.md",
+   "sha256": "b0d1121ad9cea6c6a23d4a2dbf2ddaf773a2fb4df83c514d33b14b0557457269"
+  },
+  {
+   "name": "glass-dark-mode-clock",
+   "category": "web-design",
+   "about": "Create a dark glass design system with frosted shells, soft beam grids, circular clock-like calibration dials, and precise sci-fi instrument framing.",
+   "path": "agent-skills/web-design/glass-dark-mode-clock/SKILL.md",
+   "sha256": "7be1a8d076cd1e940f33ae6a6f5b9aaaa91c1078c15b511623a38da30b3397ce",
+   "median": true
+  },
+  {
+   "name": "glass-dark-ui",
+   "category": "web-design",
+   "about": "Build dark-mode glassmorphism interfaces with readable contrast, frosted surfaces, and gradient borders using a pseudo-element mask. Use when asked for glass cards, frosted dark hero sections, blur panels, or dark UI systems with gradient/glow borders.",
+   "path": "agent-skills/web-design/glass-dark-ui/SKILL.md",
+   "sha256": "ff607716e434e6aecb53e738122d28cd149034f51ff35c4e3bf4690d7b69c9d3",
+   "median": true
+  },
+  {
+   "name": "globe-gl",
+   "category": "web-design",
+   "about": "Use when implementing globe.gl (Globe.GL) for 3D globe data visualization with WebGL/ThreeJS, including setup, data layers (points, arcs, polygons, labels), and integration patterns in plain HTML or React.",
+   "path": "agent-skills/web-design/globe-gl/SKILL.md",
+   "sha256": "e2739e1f035f78aba3268ff2ce2a5b0b13fa33422781071f94c22e87a58de912"
+  },
+  {
+   "name": "globe-particles",
+   "category": "web-design",
+   "about": "Create a globe-like 3D particle visualization with a dense luminous spherical core and thinner orbital ring or flattened disc. Use when a design needs a premium planetary, orbital, synthesized data-globe effect rendered with real WebGL/Three.js particles, not ",
+   "path": "agent-skills/web-design/globe-particles/SKILL.md",
+   "sha256": "b29b372a1790954ea97746dc1ca62d82cc605c00ba4b88d95c3a1f0dcba4e171"
+  },
+  {
+   "name": "gooey-blob-system",
+   "category": "web-design",
+   "about": "Create a gooey blob system using SVG filters where multiple shapes merge into a single fluid form. Use overlapping circles combined with a Gaussian blur and color matrix filter to produce a continuous, organic mass. The forms should visually fuse and separate ",
+   "path": "agent-skills/web-design/gooey-blob-system/SKILL.md",
+   "sha256": "48cef691946621cb90b0891a19b9bf9076fddfe54961847f78223515475894bd",
+   "median": true
+  },
+  {
+   "name": "gradient-border-flashlight",
+   "category": "web-design",
+   "about": "Add a pointer-driven flashlight across card groups that lights both the surface and the nearest segment of each gradient border, including adjacent cards across gutters. Use for subtle page-wide hover interactions.",
+   "path": "agent-skills/web-design/gradient-border-flashlight/SKILL.md",
+   "sha256": "2801d9b2415acc410838d88b386b97934ce4298a43625843339188b2fa0f4f68",
+   "median": true
+  },
+  {
+   "name": "gsap-scrolltrigger-storytelling",
+   "category": "web-design",
+   "about": "Build cinematic sticky product storytelling with GSAP ScrollTrigger, progressive UI reveals, scroll-synced animation, smooth interpolation, and immersive section transitions.",
+   "path": "agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md",
+   "sha256": "c388738853064f4bbb4293b910efc0fb82f957298a49c94214c2522b138ae939"
+  },
+  {
+   "name": "gsap",
+   "category": "web-design",
+   "about": "Use when you need to add or debug professional web animations with GSAP (timelines, ScrollTrigger, stagger, transforms) in HTML/CSS/JS/React. Includes patterns for smooth motion, performance, and common pitfalls.",
+   "path": "agent-skills/web-design/gsap/SKILL.md",
+   "sha256": "eb9a0a84f0747fa19ce693cf776328945aebee1205ddc42c518c133c2ab6cb42"
+  },
+  {
+   "name": "high-contrast-skeuomorphic-clean",
+   "category": "web-design",
+   "about": "Create a high-contrast clean skeuomorphic design system with molded dark surfaces, crisp light separation, tactile inset depth, and restrained signal accents.",
+   "path": "agent-skills/web-design/high-contrast-skeuomorphic-clean/SKILL.md",
+   "sha256": "6381a8257a1a42df490a12ce0902fb7b70acd50c8d231e86aaaed29d33fdee81"
+  },
+  {
+   "name": "horizontal-scroll-scenes",
+   "category": "web-design",
+   "about": "Build scene-by-scene chapters that advance left to right on one fixed stage while the user scrolls vertically, with native scroll as the only input. One pure function turns scrollY into scene, dwell and move, so forward, reverse, scrollbar drags, fast skips an",
+   "path": "agent-skills/web-design/horizontal-scroll-scenes/SKILL.md",
+   "sha256": "5b9c76db937e4286a569286cf0295e3b2c4e92cc9aad1b8d03439346bf615a40"
+  },
+  {
+   "name": "html-demo",
+   "category": "web-design",
+   "about": "Show an app working on a web page by drawing it live in HTML instead of recording it. A Mac-style window plays the app step by step, and every frame is a pure function of one clock, View(t), drawn on a fixed 1200 × 750 stage that one CSS scale fits to any widt",
+   "path": "agent-skills/web-design/html-demo/SKILL.md",
+   "sha256": "e0c8a5e1cd371be0cd499118cd8de8419ad43709a5e502897f7a44b877f3f276"
+  },
+  {
+   "name": "image-first-grid-layout",
+   "category": "web-design",
+   "about": "Create an image-led grid design system with full-bleed photography, structural guide lines, anchored content blocks, and restrained technical overlays.",
+   "path": "agent-skills/web-design/image-first-grid-layout/SKILL.md",
+   "sha256": "76aa7e263f9c5b81920622c6c9e175a09eef10bf3d8c11a7d3edf5c95fe58abf"
+  },
+  {
+   "name": "image-to-code",
+   "category": "web-design",
+   "about": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, se",
+   "path": "agent-skills/web-design/image-to-code/SKILL.md",
+   "sha256": "4c060a8064a8b13380bc2ef3d6e6a1d0b1e316aa093cd9807d0ce9e4eeb037fa"
+  },
+  {
+   "name": "ink-brush-heading",
+   "category": "web-design",
+   "about": "Create authentic hand-painted dry-brush ink and calligraphy headings for websites, combining bespoke generated horsehair brush artwork optically extracted into zero-halo transparent WebP/PNG assets with accessible HTML markup and cohesive brush/editorial typog",
+   "path": "agent-skills/web-design/ink-brush-heading/SKILL.md",
+   "sha256": "08b1bf41bb8e452af8d62887ddd31c622c0a460f928cbb4175b83a05848ed3da"
+  },
+  {
+   "name": "landing-page",
+   "category": "web-design",
+   "about": "Use when designing or rewriting a high-converting landing page (single-offer page) for SaaS/apps/services. Covers structure, layout patterns, conversion strategies, copywriting, SEO/AEO, and common pitfalls.",
+   "path": "agent-skills/web-design/landing-page/SKILL.md",
+   "sha256": "6ad9965bc6b8f682340998ddd17c7700f5529ae40603d47c3b4610892c459cad"
+  },
+  {
+   "name": "light-mode-paper-technical",
+   "category": "web-design",
+   "about": "Create a light-mode technical design system with warm paper surfaces, dark outer framing, subtle diagonal texture, precise bracketed geometry, and restrained accent signals.",
+   "path": "agent-skills/web-design/light-mode-paper-technical/SKILL.md",
+   "sha256": "f09d5b7cb8263b19d0aecc2e305a4d5f249a71187004860b8ff72272026a3f31"
+  },
+  {
+   "name": "light-threejs-backgrounds",
+   "category": "web-design",
+   "about": "Build a real Three.js background with directional light, atmospheric depth and restrained pointer parallax while keeping live foreground headings and controls readable. Use for cinematic landing page backgrounds.",
+   "path": "agent-skills/web-design/light-threejs-backgrounds/SKILL.md",
+   "sha256": "4863c8fc0484138e90111fa18945c50f1b2c8bd62b0e042c984d8bc1006c1839"
+  },
+  {
+   "name": "liquid-metal-border",
+   "category": "web-design",
+   "about": "Add and tune animated liquid-metal WebGL borders with the React `metal-fx` package. Use when buttons, icon controls, chips, tabs, cards, or selected surfaces need a metallic active, selected, hover, focus, or premium border; when implementing the MetalFx compo",
+   "path": "agent-skills/web-design/liquid-metal-border/SKILL.md",
+   "sha256": "2dfe245bebc1d87a74030cf361480300785c86022b696eacdd0fcc8316875bec"
+  },
+  {
+   "name": "marquee-loop",
+   "category": "web-design",
+   "about": "Apply seamless infinite marquee loops using duplicated items.",
+   "path": "agent-skills/web-design/marquee-loop/SKILL.md",
+   "sha256": "53f705e5f245f414d4e88b88e5f997b3201d8f782d407a2f2b5794e7b2aea8ed"
+  },
+  {
+   "name": "masked-reveal",
+   "category": "web-design",
+   "about": "Create masked staggered word reveals on scroll with GSAP ScrollTrigger. Use when headings, hero copy, section titles, or editorial text should reveal word-by-word through an overflow mask as they enter the viewport.",
+   "path": "agent-skills/web-design/masked-reveal/SKILL.md",
+   "sha256": "a3e4fb96f6092ac382530db24fdd15da559e959c5b7e02d0503918c1358dcf03"
+  },
+  {
+   "name": "matterjs",
+   "category": "web-design",
+   "about": "Use when implementing 2D physics interactions with Matter.js, including Engine/World setup, Render/Runner configuration, adding bodies and constraints, and scroll/interaction-friendly canvas scenes.",
+   "path": "agent-skills/web-design/matterjs/SKILL.md",
+   "sha256": "eeb1d2f6521e337dd5a5f0743ba00c00dd81f6e22b22a6f26c5d77fc44f16be4"
+  },
+  {
+   "name": "mesh-gradient-dark-blue-clean",
+   "category": "web-design",
+   "about": "Create a futuristic, premium, clean dark-blue mesh-gradient design system across background rendering, hero shell, navigation, floating nodes, framed sections, CTAs, and motion. Use when the interface needs a near-black navy foundation, procedural blue mesh at",
+   "path": "agent-skills/web-design/mesh-gradient-dark-blue-clean/SKILL.md",
+   "sha256": "4c91c0ba4ccd73389f6bd0fc15b5065dc6c64866ee829249f98fb669c152ce33",
+   "median": true
+  },
+  {
+   "name": "neoclassical-ledger-ui",
+   "category": "web-design",
+   "about": "Design parchment editorial interfaces with neoclassical object paintings, ledger typography and printed rules. Use for art-directed portfolios, finance showcases, or studio case studies.",
+   "path": "agent-skills/web-design/neoclassical-ledger-ui/SKILL.md",
+   "sha256": "7c76a9b81e1ba3771076eb0c528ac1caee0633ed4b1bfa54144f05ae30201ee5"
+  },
+  {
+   "name": "nested-container-clean-agency",
+   "category": "web-design",
+   "about": "Create a clean agency design system built from nested containers, with an outer editorial shell, inset dark feature blocks, rounded premium cards, and restrained accent color.",
+   "path": "agent-skills/web-design/nested-container-clean-agency/SKILL.md",
+   "sha256": "99a761f4c95316a649b54782bbb23666882c98ec2eddce393f86a5601c270e23"
+  },
+  {
+   "name": "nested-container-frames",
+   "category": "web-design",
+   "about": "Create a container-in-container layout system using nested frames. Use an outer centered container with visible vertical boundary lines and corner markers. Inside, place inner containers inset from the edges, each with its own background and rounded frame. Tec",
+   "path": "agent-skills/web-design/nested-container-frames/SKILL.md",
+   "sha256": "02fde1df60f9d13015a4a25a2d935831da78f665c263b5d166117e1889c151b0"
+  },
+  {
+   "name": "number-details",
+   "category": "web-design",
+   "about": "Add decorative 01, 02, 03 numeric detail markers.",
+   "path": "agent-skills/web-design/number-details/SKILL.md",
+   "sha256": "bd526d953244b8f05a578892640a86e550d062094866e4d9958b538313ef271a"
+  },
+  {
+   "name": "operational-enterprise-ai",
+   "category": "web-design",
+   "about": "Create or redesign enterprise AI, automation, security, and operations product pages that explain system boundaries, approvals, auditability, exceptions, and rollback. Use for dark cinematic heroes, hairline grids, metric pauses, expandable solution rows, case",
+   "path": "agent-skills/web-design/operational-enterprise-ai/SKILL.md",
+   "sha256": "fbbf4387d16cfb23c95eec0caacb4f204e51ad9fcc2bf2c9e9db9dd451fec566"
+  },
+  {
+   "name": "orange-clean-paper-saas",
+   "category": "web-design",
+   "about": "Create a clean paper-toned SaaS design system with warm neutrals, orange accent signals, rounded premium forms, and polished product illustration surfaces.",
+   "path": "agent-skills/web-design/orange-clean-paper-saas/SKILL.md",
+   "sha256": "4f532470971c92edd7407dfba5ec6656e0377c213903bd68bd82281b7ea39788",
+   "median": true
+  },
+  {
+   "name": "paint-ink-on-scroll",
+   "category": "web-design",
+   "about": "Animate a transparent background drawing as it first enters the viewport. Use a subject-specific brush path, irregular bristles and wet-to-dry ink for maps, architecture and illustrations on scroll.",
+   "path": "agent-skills/web-design/paint-ink-on-scroll/SKILL.md",
+   "sha256": "1a4e466735dbd427420e83550312fabb71601ba245d1ded6fd0dd7cf1fdb7ce1"
+  },
+  {
+   "name": "painted-product-showcase",
+   "category": "web-design",
+   "about": "Build interactive HTML product demos over expansive painted landscapes, with translucent neutral panels, sample data, and stateful charts, invoices or budgets.",
+   "path": "agent-skills/web-design/painted-product-showcase/SKILL.md",
+   "sha256": "40b18578379827bd570bfbb99a8781f1ffbdc23607616833dd6021405a6001c0"
+  },
+  {
+   "name": "paper-cinder-transition",
+   "category": "web-design",
+   "about": "Change between pages, chapters or scenes with a paper-burn transition, a ragged ember line that sweeps across the frame, chars the old page ahead of it and reveals the next scene live behind it, written as one WebGL composite pass over a frozen frame and a sci",
+   "path": "agent-skills/web-design/paper-cinder-transition/SKILL.md",
+   "sha256": "690c85e4b5e2e858960d901a974d5fe7edbe60e8ffbb28a30def63d479fbeb0d"
+  },
+  {
+   "name": "pointer-trail-emitter",
+   "category": "web-design",
+   "about": "Build a cursor trail whose spacing stays constant at any hand speed, by emitting motes per unit of distance travelled rather than on a timer, so a flick draws the same continuous ribbon as a crawl instead of breaking into scattered dots. Covers sub-segment pla",
+   "path": "agent-skills/web-design/pointer-trail-emitter/SKILL.md",
+   "sha256": "2cca505af09e4f34a96e1dd08b1d9bc1caca467dba3debfe62fce4756b2f2964"
+  },
+  {
+   "name": "pollen-pointer-trail",
+   "category": "web-design",
+   "about": "Emit a sparse, distance-spaced trail of airborne pollen from the pointer over a woodland scene, with depth drift, short lives and bounded particles.",
+   "path": "agent-skills/web-design/pollen-pointer-trail/SKILL.md",
+   "sha256": "12bd26b7c5a1655557a29f94332f380b23425d2b9a75e44a1cdf6cf993a05985"
+  },
+  {
+   "name": "pricing-page",
+   "category": "web-design",
+   "about": "Use when designing or rewriting a high-converting SaaS pricing page (structure, plan design, copywriting, SEO/AEO, FAQs, layout patterns, experiments). Includes checklists, templates, and common pitfalls.",
+   "path": "agent-skills/web-design/pricing-page/SKILL.md",
+   "sha256": "9b3af6174e379042ea1579f5d62b6fb0030fe6298d35b417488ac1e5ef8159db"
+  },
+  {
+   "name": "product-proof-saas",
+   "category": "web-design",
+   "about": "Create or redesign SaaS and AI product landing pages where a real workflow, interface, or deterministic demo is the central proof. Use for pale atmospheric shells, product UI in the hero, prompt-to-output stories, audience tabs, compact feature modules, honest",
+   "path": "agent-skills/web-design/product-proof-saas/SKILL.md",
+   "sha256": "eb033e97a506e6a1155c98c861efc4bc99aa0f1afd33d99105d091f3e4b3d801"
+  },
+  {
+   "name": "progressive-blur",
+   "category": "web-design",
+   "about": "Create a layered CSS progressive blur (top or bottom) using multiple backdrop-filter masks for depth and softness. Use when asked for “progressive blur”, “gradient blur overlay”, or stepped blur masks that fade from an edge of the viewport.",
+   "path": "agent-skills/web-design/progressive-blur/SKILL.md",
+   "sha256": "202004db5ff37fb8add044cf00288d984c9a680c2fb07e4bb2dacc3df90ac2a1"
+  },
+  {
+   "name": "project-scan-ui",
+   "category": "web-design",
+   "about": "Animate a laser-like optical scan from a Three.js subject into a glass UI, with a shared reveal edge, directional motion blur, timed words and rules, and a usable held state.",
+   "path": "agent-skills/web-design/project-scan-ui/SKILL.md",
+   "sha256": "e7cfaa6842576b0a0b7cb3b354978139aaeb0e3d3d9ec266500a2373dcc858a3"
+  },
+  {
+   "name": "rain-on-controls",
+   "category": "web-design",
+   "about": "Make rain visibly hit buttons, pills and navigation, gather on curved edges and release as moving drops. Use for contact with UI geometry, including opaque controls.",
+   "path": "agent-skills/web-design/rain-on-controls/SKILL.md",
+   "sha256": "75915e762fa2ae86f4dd2154e5357371a81cc2c301a62e2b4b82355e4c39ee14"
+  },
+  {
+   "name": "refract-rain-glass",
+   "category": "web-design",
+   "about": "Build liquid glass buttons and panels over a moving scene with wet edges, chromatic refraction, press response and legible HTML labels. Use when the glass must distort real background detail.",
+   "path": "agent-skills/web-design/refract-rain-glass/SKILL.md",
+   "sha256": "87b577439e2d53a1a68ac4df98e510bff5524d2589b7f8d6fe553e4060e11dd8"
+  },
+  {
+   "name": "relight-windblown-portraits",
+   "category": "web-design",
+   "about": "Create a portrait with Seedream 5.5, isolate a true transparent PNG, relight it on pointer movement and animate windblown strands with anchored roots. Use for interactive photo heroes and still character art.",
+   "path": "agent-skills/web-design/relight-windblown-portraits/SKILL.md",
+   "sha256": "dc87f938c335cef5680d1ede573c5c03891b87283b568259d5eaa4258d8c2f48"
+  },
+  {
+   "name": "render-depth-snow",
+   "category": "web-design",
+   "about": "Build small, windblown Three.js snow with optical depth, irregular translucent ice, bokeh and shutter trails. Use for snowfall that looks flat, oversized, round or streaky.",
+   "path": "agent-skills/web-design/render-depth-snow/SKILL.md",
+   "sha256": "13cc943d2da8082192956a9da689ea21cabf0595860c5cc6142aece05255de8d"
+  },
+  {
+   "name": "reveal-hover-effect",
+   "category": "web-design",
+   "about": "Build cursor-following spotlight reveals that expose a second aligned image through a soft radial mask. Use for hover-to-color, before-and-after, x-ray, material, texture, product-detail, and illustrated hero effects where a desaturated or embossed base image ",
+   "path": "agent-skills/web-design/reveal-hover-effect/SKILL.md",
+   "sha256": "08650ccaa54b30d3d58dbdae4dfb4dab2ef1820a16a2e4c8973428be977debd8"
+  },
+  {
+   "name": "reveal-ink-on-hover",
+   "category": "web-design",
+   "about": "Build a local ink-proof reveal under the pointer on a painting or transparent cutout, with aligned artwork, soft brush edges, touch interaction and a keyboard alternative.",
+   "path": "agent-skills/web-design/reveal-ink-on-hover/SKILL.md",
+   "sha256": "095c1f955b6fc8cb99957a57f6ce9b235ae8f615b62020978cd469f5291c6dda"
+  },
+  {
+   "name": "scroll-mesh-survey",
+   "category": "web-design",
+   "about": "Scrub a narrow topology scan across a visible 3D object and its companion editorial figures. Use when a scroll gesture should disclose surface structure in both directions.",
+   "path": "agent-skills/web-design/scroll-mesh-survey/SKILL.md",
+   "sha256": "2baf80523c346f70c7f45fba2079d7bffc49ea19133a7775a72b15d26b15901d"
+  },
+  {
+   "name": "scroll-progress-timeline",
+   "category": "web-design",
+   "about": "Turn any ordered process into a data-driven vertical or horizontal scroll story with a base line, progress fill, active step states, responsive collapse, semantic fallback, and reduced-motion behavior. Use for onboarding, checkout, roadmaps, recipes, case stud",
+   "path": "agent-skills/web-design/scroll-progress-timeline/SKILL.md",
+   "sha256": "9f8b01bd025609b33f14a9b77a012f5e1019fa17e646a3899723aa941d539403"
+  },
+  {
+   "name": "scroll-scrubbed-object-handoff",
+   "category": "web-design",
+   "about": "Choreograph a reversible scroll handoff between layered illustrations, transforming a held object into multiple moving pieces that land in a second scene.",
+   "path": "agent-skills/web-design/scroll-scrubbed-object-handoff/SKILL.md",
+   "sha256": "7a0f3c0ef1c4dff61e69b691423a08d25a91a7dd86c4bce798942afd8e19b3f3"
+  },
+  {
+   "name": "scroll-scrubbed-visual-sequence",
+   "category": "web-design",
+   "about": "Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM renderers. Use for hero transformations, product assembly, interface state walkthroughs, object rotatio",
+   "path": "agent-skills/web-design/scroll-scrubbed-visual-sequence/SKILL.md",
+   "sha256": "a98df66caf5861caf04ccd109dae86d45f7b4aa280540dac4827a7081630cd5a"
+  },
+  {
+   "name": "scroll-scrubbed-word-reveal",
+   "category": "web-design",
+   "about": "Reveal marked-up text word by word as scroll progress advances, while preserving semantic inline links, emphasis, responsive line wrapping, and reduced-motion readability. Use for headlines, quotes, manifestos, product statements, onboarding messages, or edito",
+   "path": "agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md",
+   "sha256": "40b48acaf16b5da6413b48d70f064c488c7bb33252bb934b743450f4f11b537e"
+  },
+  {
+   "name": "scroll-world-storytelling",
+   "category": "web-design",
+   "about": "Turn an article, case study, brand narrative, product journey, or long-form story into a cinematic scroll-driven landing page using one of three renderers: scrubbed video, a real-time Three.js world, or semantic HTML/SVG data and typography. Use when the user ",
+   "path": "agent-skills/web-design/scroll-world-storytelling/SKILL.md",
+   "sha256": "505caf90b92ac6d9e6aecda1d79df36adc96fe5cbeb8eaac5c45b6cdefee7eab"
+  },
+  {
+   "name": "shaders-cursor-ripples",
+   "category": "web-design",
+   "about": "Add cursor-following fluid WebGPU distortion over an existing image with the Shaders library's ImageTexture and CursorRipples components. Use when a hero, gallery, or media panel needs a water-ripple mouse effect; when replacing a drifting CSS spotlight or fla",
+   "path": "agent-skills/web-design/shaders-cursor-ripples/SKILL.md",
+   "sha256": "a5b7c4d290707f7fb1f59f8dd99aa1f3b8ae1b32b919da07a9b1c128ac2129bb"
+  },
+  {
+   "name": "skeuomorphic-ui",
+   "category": "web-design",
+   "about": "Create skeuomorphic web UI surfaces with layered gradients, stacked inner and outer shadows, reflective gradient borders, micro texture, and embossed text or icon details. Use when asked for pressed, carved, tactile, realistic, soft-plastic, soft-metal, or pre",
+   "path": "agent-skills/web-design/skeuomorphic-ui/SKILL.md",
+   "sha256": "2de1673864f136b05b10a17fcf987f39864f30a716250b98e09ce669525292e4"
+  },
+  {
+   "name": "solar-duotone-bold",
+   "category": "web-design",
+   "about": "Use Iconify Solar Duotone Bold icon style.",
+   "path": "agent-skills/web-design/solar-duotone-bold/SKILL.md",
+   "sha256": "fd99604acf317b21dea735558e3ac9ae98ab5751d4addbffe640bde79da41b51"
+  },
+  {
+   "name": "split-layout-technical",
+   "category": "web-design",
+   "about": "Create a technical split-screen design system with dual panels, fine frame lines, mono metadata, quiet editorial typography, and premium inset surfaces.",
+   "path": "agent-skills/web-design/split-layout-technical/SKILL.md",
+   "sha256": "ae8e02a4461773e0d4c04a3ef367cad1a7b6933565549d3296e4a0e54a8b1c0b"
+  },
+  {
+   "name": "staggered-word-reveal",
+   "category": "web-design",
+   "about": "Create subtle editorial word-by-word text reveal animations where each word fades and rises into place once it enters the viewport. Use for premium portfolio headlines, hero copy, section intros, and short marketing text that needs a cinematic staggered reveal",
+   "path": "agent-skills/web-design/staggered-word-reveal/SKILL.md",
+   "sha256": "79061529376810788b1d824e0f16a18c048d1c426d6909442888c9507ead08c9"
+  },
+  {
+   "name": "sylva-field-guide-layout",
+   "category": "web-design",
+   "about": "Lay out a botanical editorial UI with continuous vertical rules, sparse diagonal guides, large lightweight typography and aligned chapter labels and specimen captions.",
+   "path": "agent-skills/web-design/sylva-field-guide-layout/SKILL.md",
+   "sha256": "f49b08eee18d3fba658a549840b80a9010a61bf486e157904ec820593291acaa"
+  },
+  {
+   "name": "tailwindcss",
+   "category": "web-design",
+   "about": "Use when designing/implementing UI with Tailwind CSS (layout, typography, responsive, theming, component patterns). Includes quick recipes and conventions for clean, consistent web design.",
+   "path": "agent-skills/web-design/tailwindcss/SKILL.md",
+   "sha256": "90d2150c24c7453d3f75914791d5356c87606a7c1b933d3371a6120624720c4e"
+  },
+  {
+   "name": "tech-green-dark-mode-modern",
+   "category": "web-design",
+   "about": "Create a modern dark-mode technical design system with matte-black surfaces, emerald signal accents, mono system labeling, framed dashboard cards, and restrained glow.",
+   "path": "agent-skills/web-design/tech-green-dark-mode-modern/SKILL.md",
+   "sha256": "9c47f3929ebd3c3290b6d759f39a32a5ceada51f1a75404d90c391da862b9403",
+   "median": true
+  },
+  {
+   "name": "technical-wireframe-info-layout",
+   "category": "web-design",
+   "about": "Create a monochrome technical wireframe design system with exploded 3D structure, connector annotations, sparse information labels, and precise dark diagnostic framing.",
+   "path": "agent-skills/web-design/technical-wireframe-info-layout/SKILL.md",
+   "sha256": "1960e7805000cece8f3d5edd87d89232e31caa5d43a9000842bb29cad4de5597"
+  },
+  {
+   "name": "thinking-orbs",
+   "category": "web-design",
+   "about": "Add accessible animated AI loading and agent-status indicators with the React thinking-orbs library. Use when a chat, copilot, voice, search, generation, or tool-running interface needs a semantic working, searching, solving, listening, composing, or shaping s",
+   "path": "agent-skills/web-design/thinking-orbs/SKILL.md",
+   "sha256": "6c24fc7f6582d636e45394f5d27ee6360c5ac55b03775e6d939847aefe2d20d4",
+   "median": true
+  },
+  {
+   "name": "threejs-landscape",
+   "category": "web-design",
+   "about": "Build a live Three.js landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground coloured by slope and moisture rather than by texture, instanced GPU grass whose wind costs nothing on the CPU, scatt",
+   "path": "agent-skills/web-design/threejs-landscape/SKILL.md",
+   "sha256": "fa361bdf1008be41e9447ebe1e9e195a6d0ecc9a781a8e8c63ac25cdc7aedc86"
+  },
+  {
+   "name": "threejs-towers",
+   "category": "web-design",
+   "about": "Generate architecture procedurally in Three.js and film it assembling — a small geometry vocabulary that builds pagodas, castles, domes and spires from parameters instead of mesh files, hip roofs with flying eaves driven by a single profile function, and a cli",
+   "path": "agent-skills/web-design/threejs-towers/SKILL.md",
+   "sha256": "f184ccfbad0ce6ed6e00731decf2fa044109c2bcd40fc9793e4e2de3ee4bb0a7"
+  },
+  {
+   "name": "threejs-weather",
+   "category": "web-design",
+   "about": "Put weather into a Three.js scene that reads as weather — rain anchored inside the frustum, a storm that is the rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, snow that blows up into blizzards and kee",
+   "path": "agent-skills/web-design/threejs-weather/SKILL.md",
+   "sha256": "c87f93d7189459fda61cadad78fa938498c0612a106c6084746ee5784fb1d6bd"
+  },
+  {
+   "name": "threejs",
+   "category": "web-design",
+   "about": "Use when building or debugging interactive 3D scenes on the web with Three.js (scene/camera/renderer, lights/materials, GLTF loading, controls, performance). Helpful for designers shipping 3D UI moments.",
+   "path": "agent-skills/web-design/threejs/SKILL.md",
+   "sha256": "e6ebd6e0354b7d05fbfb87a63403b6c2a8c62450f86ff7a9316d55283d586813"
+  },
+  {
+   "name": "unicorn-studio",
+   "category": "web-design",
+   "about": "Use when embedding and customizing Unicorn Studio interactive animations on the web (embed, responsive sizing, performance, layering with UI, fallbacks).",
+   "path": "agent-skills/web-design/unicorn-studio/SKILL.md",
+   "sha256": "580b4ff727af5aa3d3909ee5e8cfe8e955949df597769a141b7548e8cd9f089c"
+  },
+  {
+   "name": "vantajs",
+   "category": "web-design",
+   "about": "Use when adding animated WebGL background effects with Vanta.js (setup, parameters, resizing, performance, integration in React/Next.js).",
+   "path": "agent-skills/web-design/vantajs/SKILL.md",
+   "sha256": "eeacf653ac518fccf3102d85cffb4002ecc2b0b8a4238757b2945a354b9afea0",
+   "median": true
+  },
+  {
+   "name": "webgl-3d-object",
+   "category": "web-design",
+   "about": "Create a real 3D WebGL object with geometric mesh depth, physically based material, directional and ambient lighting, perspective camera, subtle rotation, and floating motion. Use when a page needs a faceted 3D hero object or product-like visual with real ligh",
+   "path": "agent-skills/web-design/webgl-3d-object/SKILL.md",
+   "sha256": "8b4c8fca568309a6156389bb21b7077a27abe24213789d7f1b2c7d5ab79f3e45"
+  },
+  {
+   "name": "webgl-landing-steering",
+   "category": "web-design",
+   "about": "Use when creating or refining WebGL-heavy landing pages and you need to steer toward a specific visual outcome (premium, technical, playful, cinematic) while balancing conversion clarity, performance, and implementation complexity.",
+   "path": "agent-skills/web-design/webgl-landing-steering/SKILL.md",
+   "sha256": "a5310ca2912c1c5ae8eb38f14284e5876da88bdbb9ee8034838aafba462a5127"
+  },
+  {
+   "name": "webgl-laser",
+   "category": "web-design",
+   "about": "Create a fixed full-screen WebGL laser background effect with a thin white-hot vertical core, restrained brand-colored halo, and soft smoky fog around the beam. Use only for laser background effects, not full page layout, copy, generic hero scenes, particles, ",
+   "path": "agent-skills/web-design/webgl-laser/SKILL.md",
+   "sha256": "da5aef6c1b15ae0a98b545a5d51ac323c4614484e7faaa2346ec15d2b76dc21e",
+   "median": true
+  },
+  {
+   "name": "create-project-history",
+   "category": "workflow",
+   "about": "Create or update a project’s HISTORY.md from the original prompts, decisions, commits, tools, models, plugins, skills, music, voices, assets, open-source projects and URLs studied. Use to recover how a project was built, audit credits or prepare a sourced hand",
+   "path": "agent-skills/workflow/create-project-history/SKILL.md",
+   "sha256": "59dd4300ccfd09367b9661a4fb0dc1d9af631248c6eedf25bf3927e9041e5425"
+  },
+  {
+   "name": "release-threeui-demo",
+   "category": "workflow",
+   "about": "Release an interactive web project on ThreeUI with a direct HTML preview, a verified 4K60 MP4, open-source technique skills, and one Fil post with platform variants for X, Threads and LinkedIn.",
+   "path": "agent-skills/workflow/release-threeui-demo/SKILL.md",
+   "sha256": "7cbce7d180dc7c8cd18025d191ae35de15f59eb3e136aa08d0d7011ad93bd4a4"
+  },
+  {
+   "name": "workflow-progress-screenshots",
+   "category": "workflow",
+   "about": "Show the user real screenshots of the work as it progresses, without being asked. Capture the start, the key moment and the result of every visual change, send them as files with captions as soon as each is ready, and look at every image before sending it. Use",
+   "path": "agent-skills/workflow/workflow-progress-screenshots/SKILL.md",
+   "sha256": "31cee01b1e30508fe594b22832d1f717f42bafb17b4d6576904951fd543410f6"
+  },
+  {
+   "name": "workflow-score-to-target",
+   "category": "workflow",
+   "about": "Score work out of 10 against a clear rubric, then improve it round by round until every item reaches the target score the user named (for example \"get it to 8 out of 10\", \"bring everything under 6 up to 6+\"). Covers anchored rubrics, measurable criteria, indep",
+   "path": "agent-skills/workflow/workflow-score-to-target/SKILL.md",
+   "sha256": "a5c321c911d66f5e940cc7b4826be7866ef267b72d13bda688e8b6453eb080a9"
+  },
+  {
+   "name": "workflow-ship-change",
+   "category": "workflow",
+   "about": "Ship every change the way the user requires, with the guardrails. Take screenshots of the start, the key moment and the result; give the change its own changelog version with pictures; verify with tests; commit only your own files; merge with the latest main a",
+   "path": "agent-skills/workflow/workflow-ship-change/SKILL.md",
+   "sha256": "88de94f7919d69252b18bde500aa41547ee4c865c2e097f9b45730a9d9016b80"
+  },
+  {
+   "name": "workflow-threads-manager",
+   "category": "workflow",
+   "about": "Oversee the other Claude threads (sessions) working on the same project. Check what each is doing, confirm finished work is merged to main, has its changelog entry with screenshots, and is live, archive threads that are truly done, and restart or flag threads ",
+   "path": "agent-skills/workflow/workflow-threads-manager/SKILL.md",
+   "sha256": "9e7b4afa5a8130d59a383f12726866f2d9d3d95b1e9bc472e73744c99d5d135a"
+  }
+ ]
+}

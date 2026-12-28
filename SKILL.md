@@ -1,7 +1,7 @@
 ---
 name: no-slop-studio
 description: Use for ANY visual or aesthetic job (brand, logo, UI, web, poster, social post, reel, motion, image, 3D, packaging, merch) or to rewrite an art prompt. Runs a full human design studio: real refs, named directions, real type, free assets, Meshy + Blender 3D, scripted QA gates.
-version: 1.13.0
+version: 1.15.0
 ---
 
 # No-Slop Studio
@@ -139,6 +139,9 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    Every non-Latin string and every name goes to a native reader before it ships, logged
    (`references/localisation.md`). Fonts: OFL files
    can ship anywhere; Fontshare (ITF) fonts may be used but never committed to a public repo or handed off.
+   **Signature moment on a web or 3D page:** once the direction is locked, `studio.py technique find "<what moves, on
+   what surface>"` searches 310 worked recipes from MengTo/Skills (MIT, pinned); `technique get <name>` saves one.
+   One per page. Take the mechanism, not its demo's look, and skip it when the idea doesn't need one.
 7b. **Finish pass (senior designer).** Once the idea is locked, make the plain competent version of the same
    brief, the obvious clean answer a good generalist would ship (S: describe it concretely in `CRIT.md`; M/L: build
    it fast), and compare side by side at 100% and at 880/440 px. The piece must match or beat it on type, spacing
@@ -157,6 +160,9 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
    fix and rerun. A report older than the files is stale and does not count. Text on photos: `qa` also measures
    every HTML page and boxed shot against the real pixels behind the text (worst 10%, `text_contrast.py`); a FAIL
    blocks UI/banner/poster and the crit cannot override it (`references/finish-pass.md`, "Text on photos").
+   Pages are also used, not only photographed: `page_probe.py` scrolls to the end, tabs, hovers and turns on reduced
+   motion, and fails sideways scroll, text that never appears, missing focus rings and script errors. And
+   `originality.py` compares `out/` with the job's own refs: a picture reused from a look-only ref blocks the job.
 9. **Crit (creative director).** Score `references/critique.md` on pixels you viewed (`studio.py sheet` makes
    contact sheets of image sets and of video frames, so you can see motion). Give the specificity verdict first,
    then score with the anchors (what a 2, a 4 and a 5 look like). Append rounds to `CRIT.md`: 4+ on every line
@@ -255,6 +261,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/studio.py`: front door, `init`, `status` (loop checker), `qa` router, and every tool below
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
-  `video_qa`, `brand_check`, `refmatch`, `text_contrast` (text vs the real pixels behind it), `abtest` (blind A/B
+  `video_qa`, `brand_check`, `refmatch`, `text_contrast` (text vs the real pixels behind it),
+  `page_probe` (the page in use), `originality` (`out/` vs the job's refs), `techniques` (recipe search), `abtest` (blind A/B
   of two arms, both orders, judge splits flagged)
 - `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`

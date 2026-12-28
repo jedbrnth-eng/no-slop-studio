@@ -158,6 +158,8 @@ The gates are scripts, so they flag the same thing every time. A WARN asks for a
 
 - `qa_gate.py`: the "tasteful AI" cream-and-clay look, soft upscales, violet gradients, glow orbs, fake lettering in generated art, colours off the brand tokens
 - `text_contrast.py`: text measured against the worst 10% of the real pixels behind it
+- `page_probe.py`: uses the page like a visitor and catches sideways scroll, text that never appears, missing focus rings, script errors and motion that ignores reduced-motion
+- `originality.py`: a picture in `out/` reused from one of the job's own look-only references, even cropped, mirrored or recoloured ([how it was calibrated](docs/originality.md))
 - `fonts.py audit`: AI-default faces (Inter, Poppins, Montserrat) and fonts with unclear licences
 - `logo_check.py`: marks that turn to mush at 16 px or need colour to read
 - `readability.py`: text too small at GitHub's 880 px and a phone's 440 px
@@ -203,7 +205,7 @@ Four fictional brands, made end to end. Each folder holds the brief, refs, crit 
 ## Project
 
 - **Inside:** `SKILL.md` (the loop the agent follows), `references/` (33 craft files, including a 48-entry aesthetics atlas), `scripts/` (the tools), `templates/`, `house/`, `docs/`.
-- **Tests:** 508, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
+- **Tests:** 590, all offline; 2 skip when an optional tool (vtracer, skia-pathops) is missing. CI runs them on every push. `uv run --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with playwright==1.65.3 python -m pytest tests -q`
 - **Security:** [SECURITY.md](SECURITY.md). **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). **Changes:** [CHANGELOG.md](CHANGELOG.md).
-- **Credits:** the references distil ideas from open skills and resources, credited in each file, including Anthropic's `frontend-design`, pbakaus/impeccable, Nutlope/hallmark, tasteskill, ui-ux-pro-max, dominikmartn/hue, Meshy's MCP server and skill, Poly Haven, ambientCG and the open-access programmes of The Met, the Art Institute of Chicago and the Cleveland Museum of Art. The text is rewritten, not copied.
+- **Credits:** the references distil ideas from open skills and resources, credited in each file, including Anthropic's `frontend-design`, pbakaus/impeccable, MengTo/Skills (technique index and removal test), Moddingflow/better-design, Nutlope/hallmark, tasteskill, ui-ux-pro-max, dominikmartn/hue, Meshy's MCP server and skill, Poly Haven, ambientCG and the open-access programmes of The Met, the Art Institute of Chicago and the Cleveland Museum of Art. The text is rewritten, not copied.
 - **Licence:** code and docs are [MIT](LICENSE). Showcase images, fonts and reference photos keep their own licences; each showcase folder has a `CREDITS.md`.

@@ -28,5 +28,5 @@ jobs:
 
       - name: Run the suite
         run: >
-          uv run -q --with pytest --with pillow --with numpy --with pypdf --with cairosvg
+          uv run -q --with pytest --with pillow --with numpy --with pypdf --with cairosvg --with opencv-python-headless
           --with playwright==1.65.3 python -m pytest tests -q -p no:cacheprovider -rs

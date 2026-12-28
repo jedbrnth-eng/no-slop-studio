@@ -24,6 +24,11 @@ problem or polish type on a composition problem (claude-design's slop diagnostic
 3. Fix composition first; the others are often symptoms of it. Re-count after. Don't call it done while a
    composition tell is still there.
 
+**The removal test** (from MengTo/Skills, `audit-ai-design-slop`), for every element you doubt: name it, say what job
+it does (information, state, action, hierarchy, brand), then picture the screen without it. If nothing is lost,
+delete it and put nothing in its place. If something is lost, make the smallest fix inside the existing system. Why:
+the usual reaction to a slop tell is to swap one decoration for another, which leaves the count where it was.
+
 **How much to change** (unslop): many tells across colour, type and layout means a full rethink from
 `art-direction.md`. A few tells on a mostly designed piece means polish: fix only what the list found and keep the
 existing brand. No tells: say so, suggest at most three small refinements, and stop. Never change a good piece just
