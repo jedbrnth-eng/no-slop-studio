@@ -102,10 +102,52 @@ def test_a_page_cannot_read_secrets_or_leave_its_root(tmp_path):
     (root / ".env").write_text("KEY=1")
     (tmp_path / "secret.txt").write_text("s")
     (root / "link.txt").symlink_to(tmp_path / "secret.txt")
+    (root / "env.txt").symlink_to(root / ".env")
+    (root / "sub").mkdir()
+    (root / "sub" / ".env").write_text("KEY=2")
+    (root / "esc").mkdir()
+    (root / "esc" / "index.html").symlink_to(tmp_path / "secret.txt")
     assert pp.site_root(str(page)) == str(root.resolve())
     assert pp.local_file(str(page), str(root), "/index.html")
-    for bad in ("/.env", "/%2eenv", "/../secret.txt", "/%2e%2e/secret.txt", "/link.txt", "/nope.js"):
+    for bad in ("/.env", "/%2eenv", "/../secret.txt", "/%2e%2e/secret.txt", "/link.txt", "/env.txt", "/a%5c..%5c.env", "/sub%5c.env",
+                "/esc", "/esc/", "/nope.js"):
         assert pp.local_file(str(page), str(root), bad) is None, bad
+
+
+GOOD_PATTERNS = {
+    "accordion": "<div style='max-height:0;overflow:hidden'><p style='opacity:0'>Closed answer</p></div>",
+    "fade-carousel": "<div style='display:grid'><h2 style='grid-area:1/1'>First slide</h2>"
+                     "<h2 style='grid-area:1/1;opacity:0'>Second slide</h2></div>",
+    "skip-link": "<style>.s{position:absolute;left:-9999px}.s:focus{left:16px;outline:none}</style>"
+                 "<a class=s href=#m>Skip to content</a>",
+    "dashed-focus": "<style>button{border:2px solid}button:focus-visible{outline:none;border-style:dashed}</style>"
+                    "<button>Book a seat</button>",
+    "svg-focus": "<style>button:focus-visible{outline:none}button:focus-visible svg{fill:red}</style>"
+                 "<button aria-label=Star><svg width=20 height=20><circle r=9 cx=10 cy=10 /></svg></button>",
+    "hidden-spinner": "<i style='visibility:hidden;display:block;width:20px;animation:slide 1s infinite'>o</i>",
+    "inner-scroll": "<style>html,body{height:100%;overflow:hidden}nav{position:fixed;width:200px;height:100%}"
+                    "main{height:100%;overflow-y:auto;margin-left:200px}</style><nav>Menu</nav><main>"
+                    "<section></section><section></section><section></section><p id=z style='opacity:0'>Last card</p></main>"
+                    "<script>new IntersectionObserver(x=>x[0].isIntersecting&&(z.style.opacity=1)).observe(z)</script>",
+}
+
+
+@browser
+@pytest.mark.parametrize("name", sorted(GOOD_PATTERNS))
+def test_ordinary_patterns_do_not_fail(tmp_path, name):
+    rep, _ = _rules(tmp_path, HEAD + GOOD_PATTERNS[name])
+    assert rep["status"] == "PASS", rep["results"][0]["findings"]
+
+
+@browser
+def test_faults_that_hid_from_the_first_version(tmp_path):
+    smooth = "<style>html{scroll-behavior:smooth}</style>" + BROKEN["overflow"]
+    assert "overflow" in _rules(tmp_path, smooth)[1]
+    late = HEAD + ("<section></section><h2 id=z>Far below</h2><script>new IntersectionObserver(x=>x[0].isIntersecting&&"
+                   "(z.style.animation='slide 2s infinite')).observe(z)</script>")
+    assert "ignores-reduced-motion" in _rules(tmp_path, late)[1]
+    hero = HEAD + "<div style='position:relative;height:300px'><h1 style='position:absolute;opacity:0'>Lost title</h1></div>"
+    assert "stuck-hidden" in _rules(tmp_path, hero)[1]
 
 
 def test_usage_errors():
@@ -128,6 +170,9 @@ def test_studio_status_blocks_ui_jobs_only(tmp_path):
     rep.update(status="PASS", results=[{"findings": []}])
     (tmp_path / "qa" / "page_probe.json").write_text(json.dumps(rep))
     assert studio.probe_status(str(tmp_path), ui, outs)[0] == "PASS"
+    (tmp_path / "out" / "app.css").write_text("x")
+    os.utime(tmp_path / "out" / "app.css", (4e9, 4e9))
+    assert "stale" in studio.probe_status(str(tmp_path), ui, outs)[1]
     os.utime(tmp_path / "qa" / "page_probe.json", (1, 1))
     assert "stale" in studio.probe_status(str(tmp_path), ui, outs)[1]
 

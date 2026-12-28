@@ -26,7 +26,8 @@ WARN  small-target    a control under 24x24 CSS px on a phone width (links insid
 WARN  needs-js        most of the text is missing or hidden with JavaScript off
 
 Limits: canvas and requestAnimationFrame loops are counted in the notes, not judged. Menus, dialogs and
-aria-hidden parts are left out of stuck-hidden. A pass means none of these faults, not that the page is good.
+aria-hidden parts, collapsed panels, stacked slides and absolutely placed text other than an h1 are left out of
+stuck-hidden. A pass means none of these faults, not that the page is good.
 
 Writes <out>/page_probe.json (status PASS | FAIL). Exit 1 on any FAIL, 2 on a usage error or missing browser.
 Offscreen and long-session checks follow the method in MengTo/Skills optimize-web-animations; the
@@ -67,27 +68,46 @@ window.__nss = (() => {
     'left', 'top', 'right', 'bottom', 'backgroundPosition', 'backgroundPositionX', 'offsetDistance', 'marginLeft']
     .some(p => p in k)); } catch (_) { return false; } };
   const endless = () => document.getAnimations().filter(a => a.playState === 'running' && a.effect &&
-    a.effect.target && a.effect.getTiming().iterations === Infinity && opacity(a.effect.target) > .05);
+    a.effect.target && a.effect.getTiming().iterations === Infinity && opacity(a.effect.target) > .05 &&
+    getComputedStyle(a.effect.target).visibility === 'visible');
   const look = e => { const f = (n, p) => { const s = getComputedStyle(n, p);
       const ring = s.outlineStyle === 'none' || parseFloat(s.outlineWidth) === 0 ? '' : s.outlineStyle + s.outlineWidth + s.outlineColor;
-      return [ring, s.boxShadow, s.borderColor, s.borderWidth, s.backgroundColor, s.backgroundImage, s.backgroundSize,
+      return [ring, s.boxShadow, s.borderColor, s.borderWidth, s.borderStyle, s.height, s.left, s.top, s.right, s.bottom,
+        s.clip, s.clipPath, s.fill, s.stroke, s.backgroundColor, s.backgroundImage, s.backgroundSize,
         s.backgroundPosition, s.color, s.textDecorationLine, s.textDecorationColor, s.textUnderlineOffset, s.transform,
         s.translate, s.scale, s.opacity, s.filter, s.fontWeight, s.width, s.content].join('|'); };
     const kids = [...e.querySelectorAll('*')].slice(0, 12), near = e.parentElement ? [e.parentElement] : [];
     return [e, ...kids, ...near].map(n => f(n, null) + f(n, '::before') + f(n, '::after')).join('~'); };
-  return {label, opacity, texts, visible, outOfFlow, moves, endless, look};
+  // Closed on purpose: inside a collapsed panel, or a slide stacked with one that is showing.
+  const closed = e => { let top = e; for (let n = e; n && n !== document.body; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (/hidden|clip/.test(s.overflowX + s.overflowY) && (n.clientHeight <= 1 || n.clientWidth <= 1)) return true;
+      if (s.visibility !== 'visible' || parseFloat(s.opacity) <= .05) top = n; }
+    const a = top.getBoundingClientRect();
+    return !!top.parentElement && [...top.parentElement.children].some(k => { if (k === top || !visible(k)) return false;
+      const b = k.getBoundingClientRect(), w = Math.min(a.right, b.right) - Math.max(a.left, b.left),
+        h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      return w > 0 && h > 0 && w * h > .5 * a.width * a.height; }); };
+  const scroller = () => { const de = document.scrollingElement, canScroll = getComputedStyle(document.body).overflowY !== 'hidden'
+      && getComputedStyle(document.documentElement).overflowY !== 'hidden' && de.scrollHeight > innerHeight + 10;
+    if (canScroll) return de;
+    const area = e => e.clientWidth * e.clientHeight;
+    return [...document.querySelectorAll('body, body *')].filter(e => e.scrollHeight > e.clientHeight + 10 &&
+      /auto|scroll/.test(getComputedStyle(e).overflowY) && visible(e)).sort((x, y) => area(y) - area(x))[0] || de; };
+  return {closed, scroller, label, opacity, texts, visible, outOfFlow, moves, endless, look};
 })();
 """
 
 JS_OVERFLOW = r"""() => { const de = document.documentElement, vw = de.clientWidth;
-  const before = scrollX; scrollTo(10000, scrollY); const moved = scrollX; scrollTo(before, scrollY);
+  const before = scrollX; const go = x => scrollTo({left: x, top: scrollY, behavior: 'instant'});
+  go(10000); const moved = scrollX; go(before);
   if (moved < 2) return null;
   const wide = [...document.body.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > vw + 1)
     .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
   return {by: Math.round(moved), culprits: wide.slice(0, 3).map(__nss.label)}; }"""
 
 JS_HIDDEN = r"""() => __nss.texts().filter(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
-  return s.display !== 'none' && r.width > 1 && r.height > 1 && !__nss.outOfFlow(e) &&
+  return s.display !== 'none' && r.width > 1 && r.height > 1 && (e.closest('h1') || !__nss.outOfFlow(e)) && !__nss.closed(e) &&
     !e.closest('button,a,[role=button],[role=status],[role=alert],[aria-live]') &&  // a state waiting its turn
     (s.visibility !== 'visible' || __nss.opacity(e) <= .05); }).map(__nss.label)"""
 
@@ -111,7 +131,7 @@ JS_SMALL = r"""sel => [...document.querySelectorAll(sel)].filter(e => { if (!__n
 JS_TEXT = "() => __nss.texts().filter(__nss.visible).reduce((n, e) => n + [...e.childNodes]" \
           ".filter(c => c.nodeType === 3).reduce((m, c) => m + c.textContent.trim().length, 0), 0)"
 
-FREEZE = "*,*::before,*::after{transition:none!important;animation:none!important}"
+FREEZE = "html,body{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}"
 
 
 ORIGIN = "https://page.localhost"
@@ -122,7 +142,8 @@ def site_root(page):
     here = d = os.path.dirname(os.path.realpath(page))
     for _ in range(8):
         if os.path.exists(os.path.join(d, "job.json")) or os.path.exists(os.path.join(d, ".git")):
-            return d
+            hidden = any(part.startswith(".") for part in os.path.relpath(here, d).split(os.sep) if part != ".")
+            return here if hidden else d  # a page kept in .preview/ sees its own folder only
         if os.path.dirname(d) == d:
             break
         d = os.path.dirname(d)
@@ -132,16 +153,17 @@ def site_root(page):
 def local_file(page, root, url_path):
     """File for a request, or None. Built sites ask for /assets/x.js, so a path missing under root is retried
     from the page's folder. Dotfiles (.env, .git) and anything outside root are never handed to a page."""
-    rel = unquote(url_path).lstrip("/")
-    if any(part.startswith(".") for part in rel.split("/")):
-        return None
-    for base in (root, os.path.dirname(os.path.realpath(page))):
+    rel = unquote(url_path).replace("\\", "/").strip("/")
+    for base in (os.path.realpath(root), os.path.dirname(os.path.realpath(page))):
         try:
             p = safeio.confine(base, rel or "index.html")
-        except safeio.UnsafeError:
+            if os.path.isdir(p):
+                p = safeio.confine(p, "index.html")
+            p = safeio.confine(base, os.path.relpath(p, base))
+        except (safeio.UnsafeError, ValueError):
             continue
-        p = os.path.join(p, "index.html") if os.path.isdir(p) else p
-        if os.path.isfile(p):
+        # checked on the resolved path, so no spelling or symlink reaches a dotfile
+        if os.path.isfile(p) and not any(x.startswith(".") for x in os.path.relpath(p, base).split(os.sep)):
             return p
     return None
 
@@ -171,12 +193,15 @@ def finding(rule, items, fix):
 
 def scroll_through(pg):
     """Wheel down like a visitor: small steps, so IntersectionObserver and scroll reveals really fire."""
-    pg.mouse.move(5, 200)
+    x, y0 = pg.evaluate("(() => { const s = window.__nssS = __nss.scroller(); if (s === document.scrollingElement) "
+                        "return [innerWidth / 2, innerHeight / 2]; const r = s.getBoundingClientRect(); "
+                        "return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+    pg.mouse.move(x, y0)
     last, still = -1, 0
     for _ in range(400):
         pg.mouse.wheel(0, 350)
         pg.wait_for_timeout(45)
-        y = pg.evaluate("Math.round(scrollY)")
+        y = pg.evaluate("Math.round(__nssS.scrollTop)")
         still = still + 1 if y == last else 0
         last = y
         if still >= 6:  # a wheel tick can land late, so one repeat is not the end of the page
@@ -186,7 +211,7 @@ def scroll_through(pg):
 
 def probe_controls(pg, hover):
     """(controls with no visible focus, controls with no hover change). Styles are compared, nothing is clicked."""
-    pg.evaluate("scrollTo(0, 0)")
+    pg.evaluate("__nss.scroller().scrollTo({left: 0, top: 0, behavior: 'instant'})")
     pg.add_style_tag(content=FREEZE)
     pg.mouse.move(0, 0)
     handles = [h for h in pg.query_selector_all(CONTROLS)
@@ -261,7 +286,10 @@ def probe(browser, target, width, height=900):
     ctx, pg, url = page(reduced_motion="reduce")
     pg.goto(url, wait_until="load")
     pg.wait_for_timeout(400)
-    add("ignores-reduced-motion", pg.evaluate(JS_MOVING),
+    moving = pg.evaluate(JS_MOVING)
+    scroll_through(pg)  # an endless loop may only start once its section is reached
+    moving += pg.evaluate(JS_MOVING)
+    add("ignores-reduced-motion", moving,
         "Stop endless movement inside @media (prefers-reduced-motion: reduce).")
     ctx.close()
 

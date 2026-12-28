@@ -8,8 +8,8 @@ repos as references:
 
 | Test | Result |
 |---|---|
-| 400 random unrelated pairs | highest count: 6 points. None flagged |
-| 180 planted copies, 30 each: plain, recoloured, mirrored, cropped, graded, part covered by a box | 168 strong (93%), 172 flagged |
+| 400 random unrelated pairs | highest count: 5 points. None flagged |
+| 180 planted copies, 30 each: plain, recoloured, mirrored, cropped, graded, part covered by a box | 169 strong (94%), 172 flagged |
 
 The first version compared edges at fixed sizes. It called only about half of the planted copies strong, so it was
 replaced.

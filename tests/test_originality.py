@@ -70,6 +70,34 @@ def test_licence_decides_the_level(tmp_path, licence, want):
     assert og.run(job(tmp_path, placed(art(1)), licence))["pairs"][0]["level"] == want
 
 
+@pytest.mark.parametrize("lic", [
+    "All rights reserved by the owner", "Copyrighted, do not use without owner permission", "Not my own work",
+    "MIT Press, All Rights Reserved", "Not public domain", "CC BY 4.0, inspiration only", "CC BY 4.0 NonCommercial",
+    "CC BY 4.0 ShareAlike", "CC BY 4.0 NoDerivs", "unknown", "look only (V&A)"])
+def test_unclear_licences_never_read_as_permission(lic):
+    assert not og.reusable({"licence": lic})
+
+
+def test_kind_and_flag_beat_the_licence():
+    assert not og.reusable({"licence": "MIT", "kind": "look_only"})
+    assert not og.reusable({"licence": "CC0", "look_only": True})
+    assert og.reusable({"license": "CC0 (Met Open Access)", "look_only": "false"})
+
+
+def test_bad_files_are_reported_not_fatal(tmp_path):
+    j = job(tmp_path, art(2))
+    art(3).save(tmp_path / "secret.png")
+    (tmp_path / "out" / "broken.png").write_bytes(b"")
+    Image.new("RGB", (1, 2000)).save(tmp_path / "out" / "thin.png")
+    refs = [{"file": "a.png"}, {"file": "../secret.png"}, {"file": "gone.png"}, {"file": None}, {}]
+    (tmp_path / "refs" / "refs.json").write_text(json.dumps(refs))
+    rep = og.run(j)
+    assert rep["refs"] == 1 and len(rep["notes"]) == 3
+    assert not any(f.endswith("broken.png") for f in rep["files"])
+    (tmp_path / "refs" / "refs.json").write_text("{nope")
+    assert og.main([j]) == 2
+
+
 def test_nothing_to_compare_is_never_a_pass(tmp_path):
     (tmp_path / "out").mkdir()
     assert og.run(str(tmp_path))["status"] == "SKIP"
@@ -82,3 +110,16 @@ def test_studio_status(tmp_path):
     og.run(j)
     st, detail = studio.originality_status(j, outs)
     assert st == "FAIL" and "a.png" in detail
+
+
+def test_studio_status_cannot_be_slipped_past(tmp_path):
+    j = job(tmp_path, art(2))
+    og.run(j)
+    clean = os.path.join(j, "out", "poster.png")
+    assert studio.originality_status(j, [clean])[0] == "PASS"
+    late = tmp_path / "out" / "late.png"
+    art(1).save(late)
+    os.utime(late, (1, 1))  # copied in with an old date
+    assert studio.originality_status(j, [clean, str(late)]) == ("FAIL", "not compared: out/late.png")
+    os.utime(tmp_path / "refs" / "refs.json", (4e9, 4e9))
+    assert "stale" in studio.originality_status(j, [clean])[1]

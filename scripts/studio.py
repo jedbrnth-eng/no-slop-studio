@@ -837,7 +837,7 @@ def probe_pages(files, job):
     pages = [t for t in files if t.lower().endswith((".html", ".htm"))]
     if str(job.get("discipline") or "").lower() in PROBE_GATED:
         return pages
-    return [t for t in pages if re.search(r"<meta[^>]+name=[\"']?viewport", _read(t), re.I)]
+    return [t for t in pages if re.search(r"<meta[^>]+name\s*=\s*[\"']?viewport", _strip_comments(_read(t)), re.I)]
 
 
 def probe_status(d, job, outs):
@@ -851,8 +851,10 @@ def probe_status(d, job, outs):
     if not isinstance(rep, dict):
         return bad, f"no qa/page_probe.json for {len(pages)} page(s): studio.py qa {d}"
     detail = []
-    if any(os.path.getmtime(t) > os.path.getmtime(p) for t in pages):
-        detail.append("stale: a page changed after page_probe.json; rerun studio.py qa")
+    parts = [os.path.join(r, f) for t in pages for r, _, fs in os.walk(os.path.dirname(t)) for f in fs
+             if f.lower().endswith((".css", ".js", ".mjs"))]
+    if any(os.path.getmtime(t) > os.path.getmtime(p) for t in pages + parts):
+        detail.append("stale: a page, style or script changed after page_probe.json; rerun studio.py qa")
     unchecked = [t for t in pages if not any(_covers(f, t, d) for f in rep.get("files") or [])]
     if unchecked:
         detail.append("not probed: " + ", ".join(os.path.relpath(t, d) for t in unchecked[:3]))
@@ -869,19 +871,24 @@ def probe_status(d, job, outs):
 def originality_status(d, outs):
     """originality.py: an output that reuses a ref we may only learn from is blocked on every discipline."""
     imgs = [o for o in outs if os.path.splitext(o)[1].lower() in IMG]
-    p = os.path.join(d, "qa", "originality.json")
-    rep = _load_json(p, None)
-    if not imgs or not _load_json(os.path.join(d, "refs", "refs.json"), []):
-        return "SKIP", "no output images or no refs to compare"
+    p, refs_p = os.path.join(d, "qa", "originality.json"), os.path.join(d, "refs", "refs.json")
+    rep, refs = _load_json(p, None), _load_json(refs_p, [])
+    refs = [r for r in refs if isinstance(r, dict) and str(r.get("kind") or "").lower() != "synthetic"
+            and os.path.splitext(str(r.get("file") or ""))[1].lower() in IMG] if isinstance(refs, list) else []
+    if not imgs or not refs:
+        return "SKIP", "no output images or no real ref images to compare"
     if not isinstance(rep, dict):
         return "WARN", f"not compared with the refs: studio.py qa {d}"
     hits = [x for x in rep.get("pairs") or [] if x.get("level") == "FAIL"]
     if hits:
         return "FAIL", "; ".join(f"{os.path.basename(x['file'])} reuses {x['ref']}" for x in hits[:3])
-    if any(os.path.getmtime(o) > os.path.getmtime(p) for o in imgs):
-        return "WARN", "stale: an image changed after originality.json; rerun studio.py qa"
+    if any(os.path.getmtime(o) > os.path.getmtime(p) for o in [*imgs, refs_p]):
+        return "FAIL", "stale: an image or refs.json changed after originality.json; rerun studio.py qa"
+    unchecked = [o for o in imgs if not any(_covers(f, o, d) for f in rep.get("files") or [])]
+    if unchecked:
+        return "FAIL", "not compared: " + ", ".join(os.path.relpath(o, d) for o in unchecked[:3])
     if rep.get("status") != "PASS":
-        return "WARN", f"status {rep.get('status')}: nothing compared"
+        return "FAIL", f"status {rep.get('status')}: nothing compared"
     n = len(rep.get("pairs") or [])
     return ("WARN", f"{n} pair(s) to look at in qa/originality.json") if n else \
         ("PASS", f"no reused picture against {rep.get('refs')} refs")
@@ -1133,12 +1140,14 @@ def split_qa_args(argv):
 
 
 def find_job(paths, explicit=None):
-    """The job folder (has job.json): --job, else a path or one of its two parents."""
+    """The job folder (has job.json): --job, else a path or a parent up to eight levels up."""
     cands = [explicit] if explicit else []
     for p in paths:
         ap = os.path.abspath(p)
         base = ap if os.path.isdir(ap) else os.path.dirname(ap)
-        cands += [base, os.path.dirname(base), os.path.dirname(os.path.dirname(base))]
+        for _ in range(9):
+            cands.append(base)
+            base = os.path.dirname(base)
     for c in cands:
         if c and os.path.exists(os.path.join(c, "job.json")):
             return c
@@ -1328,7 +1337,8 @@ def cmd_qa(argv):
     if pages:
         print(f"== page probe: scroll, focus, hover, reduced motion ({len(pages)} pages)")
         probed = run_tool("probe", [*pages, "--out", out])
-        rc |= probed if str(job_j.get("discipline") or "").lower() in PROBE_GATED or probed == 2 else 0
+        other = job_d and str(job_j.get("discipline") or "").lower() not in PROBE_GATED
+        rc |= 0 if other and probed == 1 else probed
     if imgs and job_d and os.path.exists(os.path.join(job_d, "refs", "refs.json")):
         print("== originality: out/ against the job's own refs")
         rc |= run_tool("originality", [job_d, "--out", out])
@@ -1378,7 +1388,7 @@ def cmd_qa(argv):
         else:
             print(f"== print preflight skipped: {len(prints)} PDF/TIFF file(s) but job.json has no print_size "
                   "(add \"print_size\": \"210x297 mm\", optional \"bleed\" and \"process\")")
-    if not (imgs or vids or code or checked_print):
+    if not (imgs or vids or code or checked_print or tc):
         print("studio qa: nothing to check (no images, videos, style files or print files with a print_size)")
         return 2
     return 1 if rc else 0

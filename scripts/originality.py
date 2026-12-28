@@ -31,18 +31,27 @@ import sys
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import safeio  # noqa: E402
+
+UNREADABLE = (OSError, ValueError, SyntaxError, Image.DecompressionBombError)  # what Pillow raises on bad files
+
 IMG = (".png", ".jpg", ".jpeg", ".webp")
 SIDE = 1000                   # long side while matching
 STRONG, PARTIAL = 25, 12      # matched points that agree on one placement; calibrated, see docs/originality.md
 MIN_SPREAD = 0.02             # they must cover this share of the output, or it is one shared icon or word
-OPEN = re.compile(r"\b(cc0|public domain|pdm|cc[ -]by(?![ -]?(nc|nd|sa))|mit|apache|ofl|own|owned|owner)\b", re.I)
+# The licence field must START with an open licence. Free text such as "do not use without owner permission" or
+# "MIT Press" must never read as permission, and an unknown wording counts as look-only.
+OPEN = re.compile(r"\s*(cc0|public domain|pdm|no known restrictions|cc[ -]by|mit(?! press)|apache|(sil )?ofl|own(ed)?)\b", re.I)
+DENY = re.compile(r"look[- ]only|inspiration only|rights reserved|permission|\bnot\b|non[- ]?commercial|no[- ]?deriv|"
+                  r"share[- ]?alike|\bby[- ](nc|nd|sa)\b|[- ](nc|nd|sa)\b", re.I)
 
 
 def reusable(ref):
     lic = str(ref.get("licence") or ref.get("license") or "")
-    if ref.get("look_only") or re.search(r"look[- ]only|\b(nc|nd|sa)\b", lic, re.I):
-        return False
-    return bool(OPEN.search(lic))
+    kind = str(ref.get("kind") or "").lower().replace("_", "-")
+    flagged = str(ref.get("look_only") or "").strip().lower() not in ("", "false", "no", "0")
+    return bool(OPEN.match(lic)) and not (flagged or kind == "look-only" or DENY.search(lic))
 
 
 def features(im):
@@ -50,7 +59,7 @@ def features(im):
     import cv2
     g = np.asarray(im.convert("L"))
     k = SIDE / max(g.shape)
-    g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    g = cv2.resize(g, (max(1, round(g.shape[1] * k)), max(1, round(g.shape[0] * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
     g = cv2.createCLAHE(2.0, (8, 8)).apply(g)
     kp, desc = cv2.SIFT_create(nfeatures=2500).detectAndCompute(g, None)
     return np.float32([p.pt for p in kp]).reshape(-1, 2), desc, g.shape
@@ -107,35 +116,44 @@ def run(job, out=None):
     refs_p = os.path.join(job, "refs", "refs.json")
     refs = []
     if os.path.exists(refs_p):
-        with open(refs_p) as fh:
-            data = json.load(fh)
+        try:
+            with open(refs_p) as fh:
+                data = json.load(fh)
+        except ValueError as e:
+            raise ValueError(f"refs/refs.json is not valid JSON: {e}") from None
         refs = [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
-    refs = [r for r in refs if r.get("kind", "real") != "synthetic" and str(r.get("file", "")).lower().endswith(IMG)]
+    refs = [r for r in refs if str(r.get("kind") or "").lower() != "synthetic" and str(r.get("file", "")).lower().endswith(IMG)]
     outs = sorted(os.path.join(r, f) for r, _, fs in os.walk(os.path.join(job, "out")) for f in fs
                   if f.lower().endswith(IMG))
-    pairs, notes, loaded = [], [], []
+    pairs, notes, loaded, checked = [], [], [], []
     for r in refs:
-        p = os.path.join(job, "refs", r["file"])
         try:
-            loaded.append((r, load(p)))
-        except OSError:
+            loaded.append((r, load(safeio.confine(os.path.join(job, "refs"), r["file"]))))
+        except safeio.UnsafeError:
+            notes.append(f"ref outside refs/, ignored: {r['file']}")
+        except UNREADABLE:
             notes.append(f"ref not readable: {r['file']}")
     for o in outs:
-        of = features(load(o))
+        try:
+            of = features(load(o))
+        except UNREADABLE:
+            notes.append(f"output not readable, not compared: {o}")
+            continue
+        checked.append(o)
         for r, ri in loaded:
             points, spread, flip = compare(of, ri)
             if points < PARTIAL or spread < MIN_SPREAD:
                 continue
             strong, free = points >= STRONG, reusable(r)
-            pairs.append({"file": o, "ref": r["file"], "creator": r.get("creator"), "licence": r.get("licence"),
+            pairs.append({"file": o, "ref": r["file"], "creator": r.get("creator"), "licence": r.get("licence") or r.get("license"),
                           "points": points, "covers": round(spread, 3), "mirrored": flip,
                           "level": "FAIL" if strong and not free else "WARN",
                           "why": ("strong match; the licence allows reuse, so credit it and log it in provenance.json"
                                   if strong and free else "strong match with a ref we may only learn from"
                                   if strong else "partial match: look at both and decide")})
     pairs.sort(key=lambda p: -p["points"])
-    status = "SKIP" if not (outs and loaded) else "FAIL" if any(p["level"] == "FAIL" for p in pairs) else "PASS"
-    rep = {"tool": "originality", "status": status, "files": outs, "refs": len(loaded),
+    status = "SKIP" if not (checked and loaded) else "FAIL" if any(p["level"] == "FAIL" for p in pairs) else "PASS"
+    rep = {"tool": "originality", "status": status, "files": checked, "refs": len(loaded),
            "thresholds": {"strong": STRONG, "partial": PARTIAL}, "pairs": pairs, "notes": notes}
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "originality.json"), "w") as fh:
@@ -152,7 +170,11 @@ def main(argv=None):
     if not os.path.isdir(a.job):
         print(f"originality: no such job folder: {a.job}", file=sys.stderr)
         return 2
-    rep = run(a.job, a.out)
+    try:
+        rep = run(a.job, a.out)
+    except ValueError as e:
+        print(f"originality: {e}", file=sys.stderr)
+        return 2
     for p in rep["pairs"][:12]:
         print(f"  {p['level']} {os.path.basename(p['file'])} ~ {p['ref']} ({p['points']} points{', mirrored' if p['mirrored'] else ''}): "
               f"{p['why']}")
