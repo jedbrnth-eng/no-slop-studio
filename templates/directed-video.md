@@ -12,7 +12,7 @@ HARD REQUIREMENTS (the likeliest failures in this clip, each one checkable on a 
 3. <what must stay identical between the shots>.
 
 PICTURES
-@Image1 is <the person>: take the face, hair and outfit. Take nothing else, not the panels, backdrop or studio light.
+@Image1 is <the person>: take the face, hair and outfit (<the outfit in words>). Take nothing else, not the panels, backdrop or studio light.
 @Image2 is <the place>: take the room, its materials and its light. Take nothing else, the framing is ours.
 
 CAMERA: <who holds it, where they stand, height, lens in mm>. <handheld and breathing / locked off>. <moves, or none>.

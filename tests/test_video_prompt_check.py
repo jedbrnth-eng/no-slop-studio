@@ -238,3 +238,35 @@ def test_times_only_on_the_beats(one, two, bad):
 def test_lookalike_words_do_not_count_as_the_reference(text):
     prompt = GOOD.replace("@Image2 is the kitchen: take the room and its daylight only, not the framing.", text + " Daylight.")
     assert "refs" in rules(prompt, "FAIL", refs=2)
+
+
+@pytest.mark.parametrize("label", ["Framing: close.", "Mechanism: left hand.", "Camera: still.", "Wrong if: a sink shows.",
+                                   "Beats:", "Action:", "Sound: hiss."])
+def test_labels_inside_a_shot_keep_its_beats(label):
+    shot = "SHOT 2 (4-10 s). Close on the spout.\n"
+    bad, good = with_beats("4-7 s", "6-12 s"), with_beats("4-7 s", "7-10 s")
+    assert "beats" in rules(bad.replace(shot, shot + label + "\n"), "FAIL", refs=2, seconds=10)
+    assert vpc.check(good.replace(shot, shot + label + "\n"), refs=2, seconds=10) == []
+
+
+@pytest.mark.parametrize("label", ["SOUND (no music):", "Sound:", "## Sound", "AUDIO: real only."])
+@pytest.mark.parametrize("cue", ["- Shot 1 (0-4 s): hum.\n- Shot 2 (4-10 s): steam.", "Shot 1 (0-2 s): hum.\nShot 2 (5-6 s): hiss.",
+                                 "0-4 s: hum.\n4-10 s: steam."])
+def test_sound_cues_after_the_shots(label, cue):
+    text = with_beats("4-7 s", "7-10 s").replace("Last frame:", f"{label}\n{cue}\nLast frame:")
+    assert vpc.check(text, refs=2, seconds=10) == []
+
+
+def test_rule_with_part_of_a_shot_before_the_shots():
+    text = GOOD.replace("SHOT 1 (0-4 s)", "- Shot 1 (0-2 s): hands stay on the lid.\nSHOT 1 (0-4 s)")
+    assert vpc.check(text, refs=2, seconds=10) == []
+
+
+def test_sections_between_shots_do_not_hide_the_next_shot():
+    text = GOOD.replace("SHOT 2 (4-10 s)", "SOUND: hum.\nSHOT 2 (5-10 s)")
+    assert "timing" in rules(text, "FAIL", refs=2, seconds=10)
+
+
+def test_shots_numbered_out_of_order_in_time_fail():
+    text = GOOD.replace("SHOT 1 (0-4 s)", "SHOT 1 (6-10 s)").replace("SHOT 2 (4-10 s)", "SHOT 2 (0-6 s)")
+    assert "timing" in rules(text, "FAIL", refs=2, seconds=10)

@@ -37,7 +37,9 @@ UNIT = r"(?:seconds?|secs?|s)\b"
 RANGE = re.compile(NUM + r"\s*(?:" + UNIT + r")?\s*(?:-|–|—|to)\s*" + NUM + r"\s*" + UNIT, re.I)
 # A heading is "SHOT 2" followed by punctuation, a time or nothing. "- Shot 2 holds wide" is a sentence about it.
 SHOT = re.compile(r"^[\s=#*\[(\-\u2022]*shot\s+(\d+)\s*(?=$|[:.(\[*=\u2014\u2013\-\]]|\d)(.*)$", re.I)
-SECTION = re.compile(r"^[^\w\n]*[A-Za-z][\w '/&-]{0,40}:")     # "SOUND:", "LAST FRAME: ..." closes the shot above it
+# Clip-level sections end the shot above them. "Framing:" or "Sound: hiss" inside a shot does not.
+SECTION = re.compile(r"^[^\w\n]*(sounds?|audio|sfx|music|light(?:ing)?|camera|performance|acting|style|pictures?|references?|"
+                     r"(?:last|final) frame|hard requirements?|locks?|negatives?(?: prompt)?|continuity)\b([^:\n]{0,60}):?(.*)$", re.I)
 BULLET = re.compile(r"^[\s\-*#(\[\u2022]*(?:\d{1,2}[.)]\s+)?[\s(\[*]*")
 LENGTH = re.compile(r"(\b(?:at|in|after|from|by|until)\s+(?:(?:her|his|their|the)\s+)?)?\b" + NUM + r"([\s-]*)(seconds?|secs?|s)\b", re.I)
 TAG = re.compile(r"@image\s*(\d+)|<<<\s*image_(\d+)\s*>>>", re.I)
@@ -96,12 +98,16 @@ def heading_range(rest):
 def timeline(text):
     """[{n, start, end, beats}]; start is None for a shot with no time anywhere. Beats are lines opening with a range.
     With no shot headings at all, those lines are the timeline themselves."""
-    shots, loose, current = [], [], None
+    shots, loose, current, in_section = [], [], None, False
     for line in text.splitlines():
         m = SHOT.match(line)
         if m:
+            if in_section and any(x["n"] == int(m.group(1)) for x in shots):
+                continue                                    # "Shot 1 (0-2 s): hiss" listed under SOUND
+            in_section = False
             r = heading_range(m.group(2))
-            current = {"n": int(m.group(1)), "start": float(r.group(1)) if r else None,
+            current = {"bullet": line.lstrip()[:1] in "-\u2022" or line.lstrip().startswith("* "),
+                       "n": int(m.group(1)), "start": float(r.group(1)) if r else None,
                        "end": float(r.group(2)) if r else None, "beats": []}
             shots.append(current)
             continue
@@ -112,25 +118,30 @@ def timeline(text):
                 current["beats"].append(beat)
             elif not shots:
                 loose.append(beat)
-        elif SECTION.match(line):
-            current = None
+        elif closes_shot(line):
+            current, in_section = None, True
     if not shots:
         return [{"n": i, "start": a, "end": b, "beats": []} for i, (a, b) in enumerate(loose, 1)]
     return infer_times(drop_mentions(shots))
 
 
+def closes_shot(line):
+    """A clip-level label in capitals, as a markdown heading, or alone on its line."""
+    m = SECTION.match(line)
+    return bool(m) and (m.group(1).isupper() or line.lstrip().startswith("#") or not m.group(3).strip(" *"))
+
+
 def drop_mentions(shots):
-    """A rule such as '- Shot 1: same apron' looks like a heading. The entry that carries the times is the real one."""
+    """A rule such as '- Shot 1: same apron' looks like a heading. Of several entries for one shot, keep the real one:
+    not a bullet if there is a plain heading, then the one that carries times."""
     out = []
-    for i, x in enumerate(shots):
-        others = [y for j, y in enumerate(shots) if j != i and y["n"] == x["n"]]
-        bare = x["start"] is None and not x["beats"]
-        if bare and any(y["start"] is not None or y["beats"] for y in others):
-            continue
-        if not x["beats"] and any((y["start"], y["end"]) == (x["start"], x["end"]) for y in shots[i + 1:] if y["n"] == x["n"]):
-            continue
-        out.append(x)
-    return out
+    for x in shots:
+        same = [y for y in shots if y["n"] == x["n"]]
+        plain = [y for y in same if not y["bullet"]] or same
+        timed = [y for y in plain if y["start"] is not None or y["beats"]] or plain
+        if any(y is x for y in timed) and not any((y["n"], y["start"], y["end"]) == (x["n"], x["start"], x["end"]) for y in out):
+            out.append(x)
+    return sorted(out, key=lambda y: y["n"])
 
 
 def infer_times(shots):
