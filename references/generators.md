@@ -128,11 +128,12 @@ Free ZeroGPU Spaces cover FLUX.1-schnell and dev, FLUX.1-Kontext (edits), Z-Imag
 |---|---|---|---|---|
 | Gemini Omni Flash `gemini-omni-1.2-flash` | Gemini API (paid only), Gemini app | ~$0.07/s at 720p ($0.70 per 10 s), $0.023/s at 360p, $0.104/s for 1080p upsampled | up to 15 s with native audio; keyframes, extension, character consistency | the face filter (above); drifts likeness after a location change; ignores Portrait sometimes, so ffprobe every clip |
 | Seedance 2.0 fast / 2.5 | fal, BytePlus/Lumina | $0.2419/s at 720p (2.0 fast on fal) | accepts real faces, first/last frame, reference-to-video | brand names trigger a risk refusal; watermark on some front-ends |
+| Seedance 2.6, 2.6 flash | Lumina CLI, Higgsfield | Lumina, no video input (CLI schema, 2027-01-01): full 49 credits/s at 720p, 121 at 1080p, 194 at 4K; flash 10 at 480p, 20 at 720p, 41 at 1080p | several timed shots in one clip, steady likeness from sheets, native audio | prompt limit 15,000 characters on Lumina; no 480p on the full model, so draft on flash |
 | Kling v3 Pro | fal | $0.112/s audio off, $0.168/s audio on | strong motion and physics | price adds up fast on rerolls |
 | LTX image-to-video | HF ZeroGPU Space | free daily quota | real still -> moving clip with audio, about 22 s per clip | width and height must divide by 64; artefacts in the last 0.5-1 s, so trim the tail |
 | Wan 2.2, HunyuanVideo, LTX open weights | local or rented GPU via ComfyUI | GPU hourly | no per-second cost, full control | 16-24 GB of VRAM quantized; destroy the instance when done |
 
-Rules: image-to-video from a real frame beats text-to-video for anything that must look like the real product. Text-to-video is for atmosphere and B-roll only, never an app screen or a real person's face. One action per clip, and every prop must already be in the start frame. Review contact sheets before cutting: `sheet.py --fps 8` for a single AI clip or any range of 30 s or less, `--fps 1` for a whole reel. Prompt rules live in `prompt-craft.md` section 3. If installed, `social-reel-production` and `colab-video-factory` carry the full playbooks.
+Rules: image-to-video from a real frame beats text-to-video for anything that must look like the real product. Text-to-video is for atmosphere and B-roll only, never an app screen or a real person's face. One action per clip (on Seedance 2.5/2.6 with timed shots: one event per beat, `directed-video.md` §2), and every prop must already be in the start frame. Review contact sheets before cutting: `sheet.py --fps 8` for a single AI clip or any range of 30 s or less, `--fps 1` for a whole reel. Prompt rules live in `prompt-craft.md` section 3. If installed, `social-reel-production` and `colab-video-factory` carry the full playbooks.
 
 ## 4. 3D
 
@@ -163,7 +164,7 @@ Rules: image-to-video from a real frame beats text-to-video for anything that mu
 ## 7. Consistency techniques
 
 - **Style lock with a reference image first.** Generate or pick one hero frame, approve it, then pass it as image 1 ("style reference only") on every later call. Text-only style descriptions drift by frame 3.
-- **Character sheet before scenes.** One full-body front, 3/4 and profile sheet on plain grey, approved first, then used as the character ref everywhere. List the visible traits (hair part, brows, build, outfit) in words as well, and add "do not slim or idealise".
+- **Character sheet before scenes.** One full-body front, 3/4 and profile sheet on plain grey, approved first, then used as the character ref everywhere. List the visible traits (hair part, brows, build, outfit) in words while making the sheet, and add "do not slim or idealise". In shot prompts, point at the approved sheet for the face and describe only the outfit (`directed-video.md` §2).
 - **Edit chains instead of rerolls.** In Nano Banana or GPT Image, edit the accepted image with "keep everything exactly the same, change only: 1... 2... 3...". Batch every pending tweak into one edit. A reroll throws away what the owner already approved.
 - **Identity vs style labels.** "IDENTITY ONLY from images 2-4: don't copy their photo style or background." Without it the strongest image's style wins.
 - **Never attach a stand-in person.** A generated or stock face in a storyboard frame gets copied over the real subject.

@@ -44,6 +44,8 @@
   uv run scripts/studio.py probe page.html              use the page like a visitor: scroll, focus, reduced motion
   uv run scripts/studio.py originality <job>            did out/ reuse a picture from the job's own refs?
   uv run scripts/studio.py technique find "..."         a worked recipe for the signature moment (MengTo/Skills)
+  uv run scripts/studio.py promptcheck p.txt --refs 2 --seconds 10   read a video prompt before it costs credits
+  uv run scripts/studio.py outliers scan <account url>  videos that beat their own account's median  (outliers.py)
   uv run scripts/studio.py contrast ...                text vs the real pixels behind it, worst 10% (text_contrast.py)
   uv run scripts/studio.py device ...                  screenshot into a device photo (corners/auto) (device_shot.py)
   uv run scripts/studio.py deck ...                    HTML slides -> JPGs + PDF, one Chromium (deck.py)
@@ -77,6 +79,7 @@ TOOLS = {
     "read": "readability.py", "device": "device_shot.py", "deck": "deck.py", "brake": "load_brake.py",
     "abtest": "abtest.py", "contrast": "text_contrast.py",
     "probe": "page_probe.py", "originality": "originality.py", "technique": "techniques.py",
+    "promptcheck": "video_prompt_check.py", "outliers": "outliers.py",
 }
 
 IMG = {".png", ".jpg", ".jpeg", ".webp"}

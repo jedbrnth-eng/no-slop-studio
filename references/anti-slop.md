@@ -168,6 +168,8 @@ crop is deliberate (something leaves the frame on purpose); one colour does the 
 | Product tiny in frame, label turned away, or a different size in every shot | Product scale rules (`motion-and-reels.md` §6b) |
 | Loop seam that jumps (position, angle, light or sound doesn't match) | Plan the last frame first; match the six seam points |
 | Long end card with logo and socials | 1-2 s mark at most, or loop straight to frame 0 |
+| AI clip with a smooth drifting push nobody is holding | Name the operator, the height and the lens; the move starts late and settles, or the camera stays put (`directed-video.md` §3) |
+| Big things that float like toys; a whole house with no strain | Size in metres, slow start, something creaks or falls off |
 | AI clip with warping hands, melting props, garbled signage | 8 fps QA; regenerate or cut; real footage for anything that matters |
 
 **Pro tells (motion):** the hook is a question with a payoff timestamp; the cut that breaks the music's grid does
@@ -198,6 +200,8 @@ the real object; grain and highlight roll-off like a real camera. Detail: `3d-pi
 | Fake or misspelled lettering, pseudo-logos, warped hands, melted jewellery, extra teeth | Regenerate, edit only that region, or crop and composite; words either OCR-verified letter for letter or set in real type later |
 | Plastic skin, airbrushed symmetric faces, the "AI stare", lifeless eyes | Real photos of the subject; or film stock, grain, natural skin texture, off-axis gaze |
 | Lighting too uniform, the "Disney" polish; shadows that disagree with the light | Name one light source, its direction and time of day; check every shadow points away from it |
+| Face brighter and cleaner than the wall beside it | Only light that is in the place; the person gets no light of their own |
+| Objects set out at even distances, like a shop display | Uneven gaps, overlaps, one thing out of place for a reason |
 | Noise absent, or uniform digital noise everywhere | Real grain matched to the stated stock or sensor; or shoot it |
 | Orange-and-teal grade on everything | Grade toward the brand palette from a ref |
 | Heavy bokeh hiding a weak composition | A real place with depth designed on purpose |
