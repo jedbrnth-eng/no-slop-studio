@@ -51,6 +51,10 @@ Rules:
   category, a different medium or era). S/XS jobs need >= 3 works.
 - **Renowned beats viral.** An award, a jury, a respected publication or studio, or sustained peer praise counts.
   A big view count alone doesn't: virality rewards things other than craft.
+- **For reels, add outliers.** Renowned work teaches craft; it doesn't show what a small account can reach.
+  `studio.py outliers scan <account>` ranks videos against their own account's median. Collect 20-30 and write the
+  mechanic of each in one line, then look for what repeats. Keep them in their own list: they don't count toward
+  Best work.
 - **Look-only.** Renowned work is almost always copyrighted: study it, link it, never sample it or put it on a public
   board (`boards.md`, "Look-only inspo"; `style-from-reference.md`).
 - Can't reach a site (wall, login)? Say so and use the next source; never invent a work, an award or a link.

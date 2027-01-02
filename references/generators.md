@@ -128,6 +128,7 @@ Free ZeroGPU Spaces cover FLUX.1-schnell and dev, FLUX.1-Kontext (edits), Z-Imag
 |---|---|---|---|---|
 | Gemini Omni Flash `gemini-omni-1.2-flash` | Gemini API (paid only), Gemini app | ~$0.07/s at 720p ($0.70 per 10 s), $0.023/s at 360p, $0.104/s for 1080p upsampled | up to 15 s with native audio; keyframes, extension, character consistency | the face filter (above); drifts likeness after a location change; ignores Portrait sometimes, so ffprobe every clip |
 | Seedance 2.0 fast / 2.5 | fal, BytePlus/Lumina | $0.2419/s at 720p (2.0 fast on fal) | accepts real faces, first/last frame, reference-to-video | brand names trigger a risk refusal; watermark on some front-ends |
+| Seedance 2.6 (and 2.6 flash) | Lumina CLI, Higgsfield | Lumina: 49 credits/s at 720p, 121 at 1080p, 194 at 4K without a video input (CLI schema, 2027-01-01) | several timed shots in one clip, steady likeness from sheets, native audio | prompt limit 15,000 characters on Lumina; no 480p on the full model, so draft on flash |
 | Kling v3 Pro | fal | $0.112/s audio off, $0.168/s audio on | strong motion and physics | price adds up fast on rerolls |
 | LTX image-to-video | HF ZeroGPU Space | free daily quota | real still -> moving clip with audio, about 22 s per clip | width and height must divide by 64; artefacts in the last 0.5-1 s, so trim the tail |
 | Wan 2.2, HunyuanVideo, LTX open weights | local or rented GPU via ComfyUI | GPU hourly | no per-second cost, full control | 16-24 GB of VRAM quantized; destroy the instance when done |

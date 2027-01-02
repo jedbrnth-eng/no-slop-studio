@@ -2,6 +2,15 @@
 
 All notable changes, newest first. Built from the git history; numbers in brackets are pull requests.
 
+## v1.16 · 2027-01-01
+
+- `references/directed-video.md` and its template: a brief for AI clips with a cast, how to fix one fault without
+  losing the rest, and cutting one scene from several takes. Method learned from kaye.creatives, rewritten.
+- `video_prompt_check.py` (`studio.py promptcheck`): fails a video prompt with broken shot times, a reference with no
+  job, or too many characters for the provider, before it costs credits.
+- `outliers.py` (`studio.py outliers`): ranks videos against their own account's median.
+- `anti-slop.md`: four new tells for generated video and photos.
+
 ## v1.15 · 2026-12-28
 
 - `page_probe.py`: opens each page and uses it (slow scroll, keyboard focus, hover, reduced motion, JavaScript off).

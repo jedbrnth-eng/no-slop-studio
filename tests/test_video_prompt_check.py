@@ -1,0 +1,129 @@
+"""video_prompt_check: each rule has a prompt that trips it and one that doesn't."""
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import video_prompt_check as vpc  # noqa: E402
+
+GOOD = """9:16, 10 seconds, two shots joined by one hard cut. No music: real sounds only.
+Hard requirements: 1. Exactly one kettle. 2. The lid stays on.
+@Image1 is the cook: take the face and the apron, nothing else.
+@Image2 is the kitchen: take the room and its daylight only, not the framing.
+Camera: handheld by someone standing at the door.
+SHOT 1 (0-4 s). Wide. The cook lifts the kettle.
+SHOT 2 (4-10 s). Close on the spout. Steam starts at 6 s.
+Last frame: the spout dead centre, steam still rising.
+Negative: no second person, no text.
+"""
+
+
+def rules(text, level=None, **kw):
+    return {r for l, r, _ in vpc.check(text, **kw) if level in (None, l)}
+
+
+def test_complete_brief_is_clean():
+    assert vpc.check(GOOD, refs=2, seconds=10) == []
+
+
+def test_template_parses_and_only_lacks_content():
+    text = vpc.load(os.path.join(ROOT, "templates", "directed-video.md"))
+    assert len(vpc.shots_of(text)) == 2
+    assert rules(text, "FAIL", refs=2, seconds=10) == set()
+
+
+@pytest.mark.parametrize("old,new", [
+    ("SHOT 2 (4-10 s)", "SHOT 2 (5-10 s)"),      # gap
+    ("SHOT 2 (4-10 s)", "SHOT 2 (3-10 s)"),      # overlap
+    ("SHOT 2 (4-10 s)", "SHOT 2 (4-9 s)"),       # short of the clip length
+    ("SHOT 2 (4-10 s)", "SHOT 2 (4-2 s)"),       # backwards
+    ("SHOT 1 (0-4 s)", "SHOT 1 (1-4 s)"),        # does not start at zero
+])
+def test_bad_timing_fails(old, new):
+    assert "timing" in rules(GOOD.replace(old, new), "FAIL", refs=2)
+
+
+@pytest.mark.parametrize("heading", ["SHOT 2 (4-10 s)", "=== SHOT 2 \u2014 4.0 to 10.0s \u2014 CLOSE ===", "## Shot 2: 4\u201310 sec"])
+def test_heading_styles(heading):
+    text = GOOD.replace("SHOT 2 (4-10 s)", heading)
+    assert vpc.shots_of(text) == [(1, 0.0, 4.0), (2, 4.0, 10.0)]
+
+
+def test_timeline_without_shot_headings_is_checked():
+    text = "One continuous shot, 10 seconds.\n0-4s: she sits.\n6-10s: she stands."
+    assert "timing" in rules(text, "FAIL")
+    assert "timing" not in rules(text.replace("6-10s", "4-10s"), "FAIL")
+
+
+def test_range_in_prose_is_not_a_shot_time():
+    text = GOOD.replace("Wide. The cook", "Wide. " + "x" * 70 + " between 2-3 s the cook")
+    assert vpc.shots_of(text)[0] == (1, 0.0, 4.0)
+
+
+def test_refs():
+    assert "refs" in rules(GOOD, "FAIL", refs=3)       # third picture has no job
+    assert "refs" in rules(GOOD, "FAIL", refs=1)       # second picture isn't attached
+    assert "refs" not in rules(GOOD)                   # unknown count: can't judge
+    assert "refs" in rules("A cat walks.", "FAIL", refs=1)
+    assert "ref-role" in rules(GOOD.replace("take the face and the apron, nothing else", "the cook"), refs=2)
+    assert vpc.TAG.findall("@Image 1 and <<<image_2>>>") == ["1", "2"]
+
+
+def test_length_limit():
+    long = GOOD + "x" * 15000
+    assert "length" in rules(long, "FAIL", refs=2)
+    assert "length" not in rules(long, refs=2, limit=0)
+    edge = GOOD + "x" * (15000 - len(GOOD))
+    assert "length" not in rules(edge, refs=2)
+
+
+@pytest.mark.parametrize("line,rule", [
+    ("Camera: handheld by someone standing at the door.\n", "camera"),
+    ("Last frame: the spout dead centre, steam still rising.\n", "ending"),
+    ("Hard requirements: 1. Exactly one kettle. 2. The lid stays on.\n", "hard-rules"),
+])
+def test_missing_line_warns(line, rule):
+    assert rule in rules(GOOD.replace(line, ""), "WARN", refs=2)
+
+
+def test_sound_light_and_cuts_warn():
+    assert "sound" in rules(GOOD.replace(" No music: real sounds only.", ""), refs=2)
+    assert "light" in rules(GOOD.replace("daylight", "shape"), refs=2)
+    assert "cuts" in rules(GOOD.replace("two shots joined by one hard cut", "two shots"), refs=2)
+
+
+def test_ban_list_neither_satisfies_nor_trips():
+    bans = "Negative: no fisheye, no Nike logo, no tripod.\n- no dust motes\n"
+    text = GOOD.replace("Negative: no second person, no text.\n", bans)
+    assert vpc.check(text, refs=2) == []
+    assert "camera" in rules(text.replace("Camera: handheld by someone standing at the door.\n", ""), refs=2)
+
+
+def test_ban_list_in_the_middle_keeps_what_follows():
+    text = GOOD.replace("Negative: no second person, no text.\n", "")
+    text = text.replace("Camera:", "Negative: no text.\nCamera:")
+    assert vpc.check(text, refs=2) == []
+
+
+def test_brands_and_traps():
+    bad = GOOD.replace("handheld", "GoPro fisheye handheld")
+    assert {"brands", "trap-word"} <= rules(bad, "WARN", refs=2)
+    assert "brands" not in rules(GOOD.replace("kettle", "canonical kettle"), refs=2)
+
+
+def test_cli(tmp_path):
+    good, bad, md = tmp_path / "a.txt", tmp_path / "b.txt", tmp_path / "c.md"
+    good.write_text(GOOD)
+    bad.write_text(GOOD.replace("(4-10 s)", "(5-10 s)"))
+    md.write_text("# notes, 99 seconds\n```text\n" + GOOD + "```\n")
+    out = tmp_path / "qa" / "r.json"
+    assert vpc.main([str(good), str(md), "--refs", "2", "--json", str(out)]) == 0
+    assert {v["status"] for v in json.loads(out.read_text()).values()} == {"PASS"}
+    assert vpc.main([str(good), str(bad), "--refs", "2"]) == 1
+    assert vpc.main([str(tmp_path / "none.txt")]) == 2
+    empty = tmp_path / "e.txt"
+    empty.write_text("  ")
+    assert vpc.main([str(empty)]) == 1

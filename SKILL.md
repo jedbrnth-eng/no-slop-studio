@@ -1,7 +1,7 @@
 ---
 name: no-slop-studio
 description: Use for ANY visual or aesthetic job (brand, logo, UI, web, poster, social post, reel, motion, image, 3D, packaging, merch) or to rewrite an art prompt. Runs a full human design studio: real refs, named directions, real type, free assets, Meshy + Blender 3D, scripted QA gates.
-version: 1.15.0
+version: 1.16.0
 ---
 
 # No-Slop Studio
@@ -198,6 +198,7 @@ wants 1 filled direction for S, 2 for M, and 3 plus a competitor teardown (`TEAR
 | UI, web, app | `ui-craft.md`, `type-library.md` | code in the real framework, `palette.py`, `refmatch.py`, `fonts.py audit` | `qa_gate.py --ui` on screenshots at 360/390/768/1440, every state, WCAG |
 | Poster, cover, thumbnail, social post | `art-direction.md`, `aesthetics-atlas.md`, `type-library.md`, `motion-and-reels.md` (feed specs) | real photo, 3D render or `gen_image.py`, then `typeset.py` | `qa_gate.py --display`, safe zones, frame-0 read |
 | Reel, short video, motion graphics, ad | `motion-and-reels.md` (§6b hook, pacing, beat, product scale), `music-sourcing.md`, `sound.md` | code-rendered motion, ffmpeg, AI clips as B-roll | `video_qa.py` (specs, loudness, borders, freezes), `sheet.py` frames |
+| AI film, story clip with a cast | `directed-video.md`, `templates/directed-video.md` | cast sheets, then place stills, then clips; `outliers.py` for the mechanic | `studio.py promptcheck` before any paid run, 8 fps sheet of every take |
 | Photo and generated imagery | `generators.md`, `prompt-craft.md` | `gen_image.py` (provenance always) | `qa_gate.py --generated` (fake lettering FAILs), 100% crop, native resolution |
 | 3D hero, mascot, props, scenes | `3d-pipeline.md` (§7b product craft), `free-assets.md` | `assets.py`, Meshy community, `meshy.py` (spend-gated), `blender_render.py` | clay pass, face close-up, polycount, real light |
 | Packaging, print, merch | `print-and-merch.md`, `brand-craft.md` | `mockup.py` (real blank photo, then CC0 photo, then a Blender render), `typeset.py` | `print_check.py` (ppi at size, bleed, ink, gamut, thin lines), `qa_gate.py --sold` (provenance), a physical proof |
@@ -255,6 +256,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `references/prompt-craft.md`, `references/generators.md`: briefs, shot-list prompts, model routing, consistency, provenance
 - `references/ui-craft.md`, `references/type-library.md`: UI and web craft, slop fonts, licence-clean type, pairings
 - `references/motion-and-reels.md`, `references/sound.md`: social, reels, motion grammar, specs, sound and loudness
+- `references/directed-video.md`: AI clips that look filmed: cast sheets, the brief, fixing one thing, cutting from several takes
 - `references/3d-pipeline.md`, `references/free-assets.md`: Meshy, Blender, look-dev, free licence-clean sources
 - `references/print-and-merch.md`: print processes, colour, files, dielines, apparel placement, mockups, proofing
 - `references/disciplines.md`, `references/studio-scale.md`
@@ -262,6 +264,7 @@ different model family, and the lead reruns the gate and views the contact sheet
 - `scripts/`: `doctor`, `ref_search`, `make_board`, `gen_image`, `provenance`, `fonts`, `typeset`, `palette`, `logo_check`,
   `vectorize`, `assets`, `meshy`, `blender_render`, `mockup`, `print_check`, `sheet`, `qa_gate` (+ `slop_signals`),
   `video_qa`, `brand_check`, `refmatch`, `text_contrast` (text vs the real pixels behind it),
-  `page_probe` (the page in use), `originality` (`out/` vs the job's refs), `techniques` (recipe search), `abtest` (blind A/B
+  `page_probe` (the page in use), `originality` (`out/` vs the job's refs), `techniques` (recipe search),
+  `video_prompt_check` (a video prompt before it costs credits), `outliers` (videos that beat their own account), `abtest` (blind A/B
   of two arms, both orders, judge splits flagged)
 - `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`

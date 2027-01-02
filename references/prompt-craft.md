@@ -46,6 +46,8 @@ Rules:
 - Ask for no on-screen text. Add titles and captions in the edit, with designed type.
 - Every graphic is tied to a word or a beat. Nothing sits on a face. Use one style pack for the whole edit.
 
+- A cast, a story or more than one clip: use `directed-video.md` and its template, and run `studio.py promptcheck`.
+
 ## 4. 3D prompts
 
 - Check existing asset libraries first (Sketchfab, Poly Haven, Kenney, Quixel, community model libraries).

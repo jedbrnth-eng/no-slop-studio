@@ -294,7 +294,7 @@ Frame-by-frame rendering rules (any code route):
 Generators are B-roll machines. They make atmosphere, animate real stills and fill shots you can't film. They do not make the product, the UI, the type or the face of a real person who hasn't consented.
 
 **Prompt rules** (see `references/prompt-craft.md` section 3 for the shot-list format):
-1. **One shot per prompt.** Subject, one action, camera move with speed, lens, light, duration, and how the shot ends. Multi-shot prompts blend into mush.
+1. **One shot per prompt** is the default. Subject, one action, camera move with speed, lens, light, duration, and how the shot ends. Most models blend several shots into mush. Exception: Seedance 2.5/2.6 with the cut times in the header and a time range per shot. Anything with a cast or more than one clip uses the full brief in `directed-video.md`, checked with `studio.py promptcheck` before it is paid for.
 2. **Keyframe first.** Make or pick the start frame as a still (cheap), lock composition, character and props on it, then animate it. The video copies the keyframe, including its mistakes, so fix them there.
 3. **Every prop in the start frame.** Props invented mid-clip pop in from the edge, duplicate or float.
 4. **One action per clip.** "Drops in" is one clip; "carves" is the next. Multi-action clips teleport the subject and pass it through geometry.
@@ -307,7 +307,7 @@ Generators are B-roll machines. They make atmosphere, animate real stills and fi
 
 **Character consistency.** Feed 2-3 clean reference photos (front, profile, 3/4) and list the visible features; when one feature is wrong, edit the best keyframe ("change ONLY the hair") rather than rerolling. After a location change, restate where every character is.
 
-**QA every clip at 8 fps.** `sheet.py clip.mp4 --fps 8` and list every defect with its timestamp before calling it clean: warped hands, limbs through objects, morphing faces, props appearing, text-like smears, physics breaks, watermark or badge corners. Artefacts cluster in the last 0.5-1 s, so trim tails. Regenerate the weakest shot, not the whole set.
+**QA every clip at 8 fps.** `sheet.py clip.mp4 --fps 8` and list every defect with its timestamp before calling it clean: warped hands, limbs through objects, morphing faces, props appearing, text-like smears, physics breaks, watermark or badge corners. Artefacts cluster in the last 0.5-1 s, so trim tails. Regenerate the weakest shot, not the whole set, and first try to cut around it with the good seconds of another take (`directed-video.md` §5).
 
 **Budget.** Several generators bill per second of output. Lock keyframes as images before spending video credits, estimate the run (shots x seconds x rate, plus one reroll for the weakest shot), and get the owner's yes before any paid run.
 
