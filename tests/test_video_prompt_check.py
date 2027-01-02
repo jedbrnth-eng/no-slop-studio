@@ -1,4 +1,5 @@
 """video_prompt_check: each rule has a prompt that trips it and one that doesn't."""
+import itertools
 import json
 import os
 import sys
@@ -270,3 +271,34 @@ def test_sections_between_shots_do_not_hide_the_next_shot():
 def test_shots_numbered_out_of_order_in_time_fail():
     text = GOOD.replace("SHOT 1 (0-4 s)", "SHOT 1 (6-10 s)").replace("SHOT 2 (4-10 s)", "SHOT 2 (0-6 s)")
     assert "timing" in rules(text, "FAIL", refs=2, seconds=10)
+
+
+HEADINGS = ["SHOT {n} ({a}-{b} s). Close.", "## Shot {n}: {a}\u2013{b} sec", "[SHOT {n}: {a}-{b} s]",
+            "**SHOT {n}** \u2014 {a} to {b} seconds", "- SHOT {n} ({a}-{b} s). Close.", "=== SHOT {n} \u2014 CLOSE ({a}-{b} s) ==="]
+RULE_LINES = ["", "- Shot 1: same apron as shot 2.", "- Shot 2 (4-10 s): steam must show.", "* Shot 1, Shot 2 match."]
+INSIDE = ["", "Camera stays locked on her hands.", "Light catches the lid.", "Framing: tight.", "CAMERA: macro, locked off.",
+          "Sound: hiss.", "Beats:"]
+CUES = ["SOUND: steam only, no music.", "SOUND (no music):\n- Shot 1 (0-4 s): hum.\n- Shot 2 (4-10 s): hiss.",
+        "Performance: small.\nSound: no music.\n0-4 s: hum.\n4-10 s: hiss.", "## Sound\n0-4 s: hum.\n4-10 s: no music."]
+BEATS = ["{a}-{b} s: steam.", "- {a}-{b} s: steam.", "1. {a}-{b} s: steam."]
+FAULTS = {"none": ((0, 4), (4, 10), (4, 7), (7, 10)), "gap": ((0, 4), (5, 10), (5, 7), (7, 10)),
+          "overlap": ((0, 4), (3, 10), (3, 7), (7, 10)), "short": ((0, 4), (4, 9), (4, 7), (7, 9)),
+          "beat past the end": ((0, 4), (4, 10), (4, 7), (7, 12)), "beat overlap": ((0, 4), (4, 10), (4, 7), (6, 10))}
+
+
+def test_every_layout_with_every_fault():
+    """Layouts a template user mixes freely. Single examples kept missing combinations."""
+    wrong = []
+    for head, rule, inside, cue, beat in itertools.product(HEADINGS, RULE_LINES, INSIDE, CUES, BEATS):
+        for fault, (one, two, b1, b2) in FAULTS.items():
+            text = "\n".join(x for x in (
+                "9:16, 10 seconds, two shots joined by one hard cut at 4 s.", "HARD REQUIREMENTS", "1. Exactly one kettle.", rule,
+                "PICTURES", "@Image1 is the cook: take the face, nothing else.", "CAMERA: handheld from the door.",
+                "LIGHT: daylight from the window.", head.format(n=1, a=one[0], b=one[1]), "She lifts the lid.",
+                head.format(n=2, a=two[0], b=two[1]), inside, beat.format(a=b1[0], b=b1[1]), beat.format(a=b2[0], b=b2[1]),
+                cue, "LAST FRAME: the spout, centred.", "Negative: no text.") if x)
+            found = vpc.check(text, refs=1, seconds=10)
+            failed = any(level == "FAIL" for level, _, _ in found)
+            if failed != (fault != "none"):
+                wrong.append((fault, head, rule, inside, cue, beat, found))
+    assert not wrong, f"{len(wrong)} wrong, first: {wrong[0]}"
