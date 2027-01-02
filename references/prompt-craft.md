@@ -41,7 +41,7 @@ Rules:
 
 ## 3. Video and motion prompts
 
-- One shot per prompt: subject, action, camera move (dolly, orbit or handheld, with speed), lens, light, duration, and how the shot ends.
+- One shot per prompt by default (timed multi-shot briefs: `directed-video.md`): subject, action, camera move (dolly, orbit or handheld, with speed), lens, light, duration, and how the shot ends.
 - Describe the motion beats with timings ("0-1 s hold, 1-2.5 s slow push, 2.5 s cut on the hand").
 - Ask for no on-screen text. Add titles and captions in the edit, with designed type.
 - Every graphic is tied to a word or a beat. Nothing sits on a face. Use one style pack for the whole edit.

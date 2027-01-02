@@ -267,4 +267,4 @@ different model family, and the lead reruns the gate and views the contact sheet
   `page_probe` (the page in use), `originality` (`out/` vs the job's refs), `techniques` (recipe search),
   `video_prompt_check` (a video prompt before it costs credits), `outliers` (videos that beat their own account), `abtest` (blind A/B
   of two arms, both orders, judge splits flagged)
-- `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief; `house/HOUSE.example.md`
+- `templates/`: research (RESEARCH.md), brief, brand book, refs.json, COMMON brief, directed video prompt; `house/HOUSE.example.md`

@@ -3,6 +3,8 @@ import json
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import outliers as o  # noqa: E402
 
@@ -64,3 +66,56 @@ def test_only_links_reach_yt_dlp(monkeypatch):
     monkeypatch.setattr(o.shutil, "which", lambda n: "/x")
     monkeypatch.setattr(o.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError("ran")))
     assert o.main(["scan", "--", "--exec=ls"]) == 1
+
+
+def test_odd_records_do_not_crash_or_count():
+    odd = [None, "x", {"account": ["@a"], "views": 5}, {"account": "a", "views": float("inf"), "url": "i"},
+           {"account": "a", "views": True, "url": "t"}, {"account": "a", "views": "900", "url": "s"}]
+    hits, _ = o.rank(posts("a", [100] * 9 + [5000], followers="500") + odd, 5)
+    assert len(hits) == 1 and "views_per_follower" not in hits[0]
+    for bad in (True, -100, float("nan")):
+        assert o.clean(posts("a", [1], followers=bad))[0]["followers"] is None
+
+
+def test_repeated_link_counts_once():
+    p = posts("a", [100] * 9 + [5000])
+    hits, _ = o.rank(p + [dict(p[-1]) for _ in range(9)], 5)
+    assert [h["ratio"] for h in hits] == [50.0]
+
+
+def test_number_title_prints(tmp_path, capsys):
+    p = posts("a", [100] * 9 + [5000])
+    p[-1]["title"] = 12345
+    f = tmp_path / "p.json"
+    f.write_text(json.dumps(p))
+    assert o.main(["rank", str(f)]) == 0 and "12345" in capsys.readouterr().out
+
+
+def test_mixed_playlist_keeps_creators_apart():
+    data = {"uploader_id": "@curator", "entries": [{"url": str(i), "view_count": 100, "channel": "small"} for i in range(9)]
+            + [{"url": "b", "view_count": 50000, "channel": "big"}]}
+    hits, skipped = o.rank(o.posts_from_listing(data, "u"), 5)
+    assert hits == [] and set(skipped) == {"big"}
+
+
+def test_channel_tabs_are_flattened():
+    data = {"uploader_id": "@a", "entries": [{"title": "Videos", "entries": [{"url": "1", "view_count": 5}]},
+                                             {"title": "Shorts", "entries": [{"url": "2", "view_count": 6}]}, "junk", None]}
+    assert [p["views"] for p in o.posts_from_listing(data, "u")] == [5, 6]
+    assert o.posts_from_listing({"entries": 42}, "u") == []
+
+
+@pytest.mark.parametrize("out", ['["a"]', "null", "", "42", "not json"])
+def test_unusable_listing_is_an_error_not_a_crash(monkeypatch, out):
+    class R:
+        stdout, stderr = out, "ERROR: nope"
+    monkeypatch.setattr(o.subprocess, "run", lambda *a, **k: R())
+    with pytest.raises(ValueError):
+        o.listing("HTTPS://x", 5)
+
+
+def test_details_skips_null_lines(monkeypatch):
+    class R:
+        stdout, stderr = 'null\n{"view_count": 4}\nbroken', ""
+    monkeypatch.setattr(o.subprocess, "run", lambda *a, **k: R())
+    assert o.details("https://x", 2) == [{"view_count": 4}]

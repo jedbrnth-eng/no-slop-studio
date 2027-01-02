@@ -25,13 +25,17 @@ def rules(text, level=None, **kw):
     return {r for l, r, _ in vpc.check(text, **kw) if level in (None, l)}
 
 
+def times(text):
+    return [(x["n"], x["start"], x["end"]) for x in vpc.timeline(text)]
+
+
 def test_complete_brief_is_clean():
     assert vpc.check(GOOD, refs=2, seconds=10) == []
 
 
 def test_template_parses_and_only_lacks_content():
     text = vpc.load(os.path.join(ROOT, "templates", "directed-video.md"))
-    assert len(vpc.shots_of(text)) == 2
+    assert len(vpc.timeline(text)) == 2
     assert rules(text, "FAIL", refs=2, seconds=10) == set()
 
 
@@ -46,10 +50,12 @@ def test_bad_timing_fails(old, new):
     assert "timing" in rules(GOOD.replace(old, new), "FAIL", refs=2)
 
 
-@pytest.mark.parametrize("heading", ["SHOT 2 (4-10 s)", "=== SHOT 2 \u2014 4.0 to 10.0s \u2014 CLOSE ===", "## Shot 2: 4\u201310 sec"])
+@pytest.mark.parametrize("heading", ["SHOT 2 (4-10 s)", "=== SHOT 2 \u2014 4.0 to 10.0s \u2014 CLOSE ===", "## Shot 2: 4\u201310 sec",
+                                     "[SHOT 2: 4-10 s]", "**SHOT 2** (4-10 secs)", "SHOT 2 (4-10 second)",
+                                     "SHOT 2 \u2014 " + "a long description of the frame " * 3 + "(4-10 s)"])
 def test_heading_styles(heading):
     text = GOOD.replace("SHOT 2 (4-10 s)", heading)
-    assert vpc.shots_of(text) == [(1, 0.0, 4.0), (2, 4.0, 10.0)]
+    assert times(text) == [(1, 0.0, 4.0), (2, 4.0, 10.0)]
 
 
 def test_timeline_without_shot_headings_is_checked():
@@ -60,7 +66,7 @@ def test_timeline_without_shot_headings_is_checked():
 
 def test_range_in_prose_is_not_a_shot_time():
     text = GOOD.replace("Wide. The cook", "Wide. " + "x" * 70 + " between 2-3 s the cook")
-    assert vpc.shots_of(text)[0] == (1, 0.0, 4.0)
+    assert times(text)[0] == (1, 0.0, 4.0)
 
 
 def test_refs():
@@ -69,7 +75,7 @@ def test_refs():
     assert "refs" not in rules(GOOD)                   # unknown count: can't judge
     assert "refs" in rules("A cat walks.", "FAIL", refs=1)
     assert "ref-role" in rules(GOOD.replace("take the face and the apron, nothing else", "the cook"), refs=2)
-    assert vpc.TAG.findall("@Image 1 and <<<image_2>>>") == ["1", "2"]
+    assert vpc.tags("@Image 1 and <<<image_2>>> and <<<image_3") == {1, 2}
 
 
 def test_length_limit():
@@ -127,3 +133,63 @@ def test_cli(tmp_path):
     empty = tmp_path / "e.txt"
     empty.write_text("  ")
     assert vpc.main([str(empty)]) == 1
+
+
+def test_shot_without_a_time_fails():
+    assert "timing" in rules(GOOD.replace("SHOT 2 (4-10 s).", "SHOT 2.").replace("SHOT 1 (0-4 s)", "SHOT 1 (0-10 s)"), "FAIL", refs=2)
+
+
+def test_sentence_about_a_shot_is_not_a_heading():
+    for line in ("- Shot 1 holds wide for 0-4 s without panning.\n", "Shot 1 stays wide for 0-4 s.\n"):
+        assert vpc.check(GOOD.replace("SHOT 1 (0-4 s)", line + "SHOT 1 (0-4 s)"), refs=2, seconds=10) == []
+
+
+def with_beats(*beats):
+    return GOOD.replace("SHOT 2 (4-10 s). Close on the spout. Steam starts at 6 s.\n",
+                        "SHOT 2 (4-10 s). Close on the spout.\n" + "".join(f"{b}: steam.\n" for b in beats))
+
+
+@pytest.mark.parametrize("beats,level", [
+    (("4-7 s", "7-10 s"), None),          # counted from the clip's start
+    (("0-3 s", "3-6 s"), None),           # counted from the shot's start
+    (("4-7 s", "7-12 s"), "FAIL"),        # past the end
+    (("4-7 s", "6-10 s"), "FAIL"),        # overlap
+    (("4-3 s",), "FAIL"),                 # backwards
+    (("4-6 s", "7-10 s"), "WARN"),        # a second nobody described
+])
+def test_beats_inside_a_shot(beats, level):
+    found = {l for l, r, _ in vpc.check(with_beats(*beats), refs=2) if r == "beats"}
+    assert found == ({level} if level else set())
+
+
+@pytest.mark.parametrize("first", [
+    "9:16, a 1990s kitchen, 10 seconds, two shots joined by one hard cut. No music.",
+    "A cook in her 30s. 10 seconds, two shots joined by one hard cut. No music.",
+    "Two shots joined by one hard cut at 4 s, 10 seconds total. No music.",
+    "Two shots joined by one hard cut after 4 seconds, 10s. No music.",
+])
+def test_other_numbers_in_the_header_are_not_the_length(first):
+    assert "timing" not in rules(first + "\n" + GOOD.split("\n", 1)[1], refs=2)
+
+
+def test_stated_length_that_disagrees_fails():
+    assert "timing" in rules(GOOD.replace("10 seconds", "15 seconds"), "FAIL", refs=2)
+    assert "length-unknown" in rules(GOOD.replace("10 seconds, ", "a 1990s look, "), "WARN", refs=2)
+
+
+def test_untagged_picture_warns_and_broken_tag_fails():
+    assert rules(GOOD.replace("@Image2", "Image 2"), refs=2) == {"tag"}
+    assert "refs" in rules(GOOD.replace("@Image2", "<<<image_2"), "FAIL", refs=2)
+
+
+def test_ban_list_as_prose_and_negative_space():
+    text = GOOD.replace("Negative: no second person, no text.\n", "Negative:\nDo not add a GoPro angle,\nnever a fisheye.\n")
+    assert vpc.check(text, refs=2) == []
+    kept = GOOD.replace("Camera: handheld", "Negative space on the left. Camera: handheld")
+    assert vpc.check(kept, refs=2) == []
+
+
+def test_longest_block_in_markdown_is_the_prompt(tmp_path):
+    p = tmp_path / "a.md"
+    p.write_text("```yaml\nmodel: x\n```\n\n```text\n" + GOOD + "```\n")
+    assert vpc.load(str(p)) == GOOD.strip()

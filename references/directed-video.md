@@ -17,7 +17,7 @@ yet run a paid clip with this form: treat it as a strong starting method and log
    and the acting are right.
 4. **Cut from the best parts of several takes** (section 5) before paying for another.
 
-**Cast sheet:** one image, three panels on plain grey: face front, full body head to shoe, strict profile. Same light
+**Cast sheet:** one image, three panels on plain grey: face front, full body head to shoe, strict profile (add a 3/4 view if the camera moves around them). Same light
 and outfit in all three. Swap the profile for a back view when most shots follow the person. State height and age, or
 they drift between sheets. If one panel's face is off, cover that panel: the model can't tell which face is right.
 **Place still:** empty of people, camera position stated, objects listed wall by wall and "nothing else", a clear patch
@@ -40,9 +40,9 @@ still into the second and take only that thing.
 | Last frame | exactly what it shows and where the subject sits | the next cut has nothing to match |
 | Negative | this clip's specific failures | a stock list that costs length and fixes nothing |
 
-- **Faces come from the picture, clothes from words.** Describing a face the reference already shows makes the two
-  fight. Describe the outfit, because it has to stay the same. (Building the sheet from selfies is the exception:
-  there, listing real features helps.)
+- **Faces come from the picture, clothes from words.** List the real features once, while building or repairing the
+  sheet. In the shot prompt write "the exact face and hair from @Image1" and stop: a second description competes with
+  the picture. Describe the outfit every time, because it has to stay the same.
 - **Write what the lens sees, not what the plot says.** Not "the house flies up" but "the view sinks past the window
   frame".
 - **Give big things weight:** size in metres, what strains, what falls off, how slowly it starts.
