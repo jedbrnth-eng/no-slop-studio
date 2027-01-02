@@ -51,7 +51,7 @@ def test_bad_timing_fails(old, new):
 
 
 @pytest.mark.parametrize("heading", ["SHOT 2 (4-10 s)", "=== SHOT 2 \u2014 4.0 to 10.0s \u2014 CLOSE ===", "## Shot 2: 4\u201310 sec",
-                                     "[SHOT 2: 4-10 s]", "**SHOT 2** (4-10 secs)", "SHOT 2 (4-10 second)",
+                                     "[SHOT 2: 4-10 s]", "- SHOT 2 (4-10 s)", "**SHOT 2** (4-10 secs)", "SHOT 2 (4-10 second)",
                                      "SHOT 2 \u2014 " + "a long description of the frame " * 3 + "(4-10 s)"])
 def test_heading_styles(heading):
     text = GOOD.replace("SHOT 2 (4-10 s)", heading)
@@ -167,6 +167,7 @@ def test_beats_inside_a_shot(beats, level):
     "A cook in her 30s. 10 seconds, two shots joined by one hard cut. No music.",
     "Two shots joined by one hard cut at 4 s, 10 seconds total. No music.",
     "Two shots joined by one hard cut after 4 seconds, 10s. No music.",
+    "Two shots joined by one hard cut: a 4-second wide and a 6-second close-up. No music.",
 ])
 def test_other_numbers_in_the_header_are_not_the_length(first):
     assert "timing" not in rules(first + "\n" + GOOD.split("\n", 1)[1], refs=2)
@@ -193,3 +194,47 @@ def test_longest_block_in_markdown_is_the_prompt(tmp_path):
     p = tmp_path / "a.md"
     p.write_text("```yaml\nmodel: x\n```\n\n```text\n" + GOOD + "```\n")
     assert vpc.load(str(p)) == GOOD.strip()
+
+
+def test_several_lengths_ask_for_seconds_instead_of_guessing():
+    text = GOOD.replace("10 seconds", "10 seconds, a 4 second hold")
+    assert rules(text, refs=2) == {"length-unknown"}
+    assert vpc.check(text, refs=2, seconds=10) == []
+    assert "timing" in rules(text, "FAIL", refs=2, seconds=4)
+
+
+@pytest.mark.parametrize("rule", ["* Shot 1, Shot 2 keep the same apron.", "- Shot 1: same apron as shot 2.",
+                                  "- Shot 2 (4-10 s): steam must show."])
+def test_rules_that_name_a_shot_are_not_extra_shots(rule):
+    assert vpc.check(GOOD.replace("SHOT 1 (0-4 s)", rule + "\nSHOT 1 (0-4 s)"), refs=2, seconds=10) == []
+
+
+def test_timed_sound_cues_do_not_belong_to_the_last_shot():
+    text = GOOD.replace("Last frame:", "SOUND:\n0-4 s: hum.\n4-10 s: steam.\nLast frame:")
+    assert vpc.check(text, refs=2, seconds=10) == []
+
+
+def test_numbered_beats_are_read():
+    assert "beats" in rules(with_beats("1. 4-7 s", "2. 6-12 s"), "FAIL", refs=2)
+    assert vpc.check(with_beats("1. 4-7 s", "2. 7-10 s"), refs=2) == []
+
+
+def untimed(one, two):
+    head, tail = GOOD.split("SHOT 1")[0], "Last frame" + GOOD.split("Last frame")[1]
+    return head + "SHOT 1. Wide.\n" + one + "\nSHOT 2. Close.\n" + two + "\n" + tail
+
+
+@pytest.mark.parametrize("one,two,bad", [
+    ("0-2 s: a.\n2-4 s: b.", "4-10 s: c.", False),
+    ("0-4 s: a.", "0-6 s: c.", False),                    # each shot on its own clock
+    ("0-2 s: a.\n5-3 s: b.", "6-15 s: c.", True),
+    ("0-4 s: a.", "6-10 s: c.", True),
+])
+def test_times_only_on_the_beats(one, two, bad):
+    assert bool(rules(untimed(one, two), "FAIL", refs=2, seconds=10)) == bad
+
+
+@pytest.mark.parametrize("text", ["A small photo 2 inches wide hangs there.", "<<<image 2 is the kitchen."])
+def test_lookalike_words_do_not_count_as_the_reference(text):
+    prompt = GOOD.replace("@Image2 is the kitchen: take the room and its daylight only, not the framing.", text + " Daylight.")
+    assert "refs" in rules(prompt, "FAIL", refs=2)

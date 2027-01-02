@@ -18,6 +18,7 @@ FAIL  an attached reference is never mentioned, or the prompt calls a picture th
 WARN  a reference has no limit on what to take from it; camera, light, sound or the last frame is left open;
       several shots with no word on the cuts; no short list of hard requirements; brand names; known trap words
 
+It fails only what it can read for certain and warns when the text is ambiguous. Always pass --refs and --seconds.
 It reads structure, not taste: a PASS says the brief is complete, not that the idea is good or the take will be.
 Tags it understands: @Image1, @Image 1, <<<image_1>>>. In a .md file the longest ``` block is the prompt.
 Exit 1 on FAIL, 2 on a usage error, else 0.
@@ -35,10 +36,13 @@ NUM = r"(\d+(?:\.\d+)?)"
 UNIT = r"(?:seconds?|secs?|s)\b"
 RANGE = re.compile(NUM + r"\s*(?:" + UNIT + r")?\s*(?:-|–|—|to)\s*" + NUM + r"\s*" + UNIT, re.I)
 # A heading is "SHOT 2" followed by punctuation, a time or nothing. "- Shot 2 holds wide" is a sentence about it.
-SHOT = re.compile(r"^[\s=#*\[(]*shot\s+(\d+)\s*(?=$|[:.,(\[*=\u2014\u2013\-\]]|\d)(.*)$", re.I)
+SHOT = re.compile(r"^[\s=#*\[(\-\u2022]*shot\s+(\d+)\s*(?=$|[:.(\[*=\u2014\u2013\-\]]|\d)(.*)$", re.I)
+SECTION = re.compile(r"^[^\w\n]*[A-Za-z][\w '/&-]{0,40}:")     # "SOUND:", "LAST FRAME: ..." closes the shot above it
+BULLET = re.compile(r"^[\s\-*#(\[\u2022]*(?:\d{1,2}[.)]\s+)?[\s(\[*]*")
 LENGTH = re.compile(r"(\b(?:at|in|after|from|by|until)\s+(?:(?:her|his|their|the)\s+)?)?\b" + NUM + r"([\s-]*)(seconds?|secs?|s)\b", re.I)
 TAG = re.compile(r"@image\s*(\d+)|<<<\s*image_(\d+)\s*>>>", re.I)
-UNTAGGED = re.compile(r"(?<![@\w])(?:image|picture|photo)\s*(\d+)\b", re.I)
+# Only a line that introduces the picture counts: "a photo 2 inches wide" is not a reference.
+UNTAGGED = re.compile(r"(?im)^[\s\-*\u2022]*(?:image|picture|photo)\s*(\d+)\s*(?:\*\*)?\s*(?::|=|\u2014|is\b|shows\b)")
 
 LIMITS_REF = re.compile(r"nothing else|\bonly\b|\bignore\b|do not (?:take|copy)|don't (?:take|copy)|"
                         r"not (?:its|the) (?:framing|pose|backdrop|background|light)", re.I)
@@ -90,32 +94,62 @@ def heading_range(rest):
 
 
 def timeline(text):
-    """[{n, start, end, beats}]; start is None for a shot heading with no time. Beats are lines that open with a range.
+    """[{n, start, end, beats}]; start is None for a shot with no time anywhere. Beats are lines opening with a range.
     With no shot headings at all, those lines are the timeline themselves."""
-    shots, loose = [], []
+    shots, loose, current = [], [], None
     for line in text.splitlines():
         m = SHOT.match(line)
         if m:
             r = heading_range(m.group(2))
-            shots.append({"n": int(m.group(1)), "start": float(r.group(1)) if r else None,
-                          "end": float(r.group(2)) if r else None, "beats": []})
+            current = {"n": int(m.group(1)), "start": float(r.group(1)) if r else None,
+                       "end": float(r.group(2)) if r else None, "beats": []}
+            shots.append(current)
             continue
-        r = RANGE.match(line.lstrip(" \t-*#([\u2022"))
+        r = RANGE.match(BULLET.sub("", line, count=1))
         if r:
-            (shots[-1]["beats"] if shots else loose).append((float(r.group(1)), float(r.group(2))))
-    return shots or [{"n": i, "start": a, "end": b, "beats": []} for i, (a, b) in enumerate(loose, 1)]
+            beat = (float(r.group(1)), float(r.group(2)))
+            if current:
+                current["beats"].append(beat)
+            elif not shots:
+                loose.append(beat)
+        elif SECTION.match(line):
+            current = None
+    if not shots:
+        return [{"n": i, "start": a, "end": b, "beats": []} for i, (a, b) in enumerate(loose, 1)]
+    return infer_times(drop_mentions(shots))
+
+
+def drop_mentions(shots):
+    """A rule such as '- Shot 1: same apron' looks like a heading. The entry that carries the times is the real one."""
+    out = []
+    for i, x in enumerate(shots):
+        others = [y for j, y in enumerate(shots) if j != i and y["n"] == x["n"]]
+        bare = x["start"] is None and not x["beats"]
+        if bare and any(y["start"] is not None or y["beats"] for y in others):
+            continue
+        if not x["beats"] and any((y["start"], y["end"]) == (x["start"], x["end"]) for y in shots[i + 1:] if y["n"] == x["n"]):
+            continue
+        out.append(x)
+    return out
+
+
+def infer_times(shots):
+    """Headings without times whose beats have them: take each shot's span from its beats."""
+    if any(x["start"] is not None for x in shots) or not all(x["beats"] for x in shots):
+        return shots
+    own_clock = len(shots) > 1 and all(x["beats"][0][0] == 0 for x in shots)
+    offset = 0.0
+    for x in shots:
+        first, last = x["beats"][0][0], max(b for _, b in x["beats"])
+        x["start"], x["end"] = (offset, offset + last) if own_clock else (first, last)
+        offset = x["end"]
+    return shots
 
 
 def stated_lengths(text):
-    """(clear, possible) clip lengths from the first lines. '1990s', 'in her 30s' and 'cut at 4 s' are not lengths."""
+    """Every length the first lines could mean. '1990s', 'in her 30s' and 'cut at 4 s' are left out."""
     head = RANGE.sub(" ", "\n".join(text.splitlines()[:3]))
-    clear, possible = set(), set()
-    for before, num, gap, unit in LENGTH.findall(head):
-        v = float(num)
-        if before or v > 600 or v <= 0:
-            continue
-        (clear if unit.lower() != "s" else possible).add(v)
-    return clear, possible
+    return {float(num) for before, num, _, _ in LENGTH.findall(head) if not before and 0 < float(num) <= 600}
 
 
 def beat_faults(shot):
@@ -149,7 +183,7 @@ def check(text, refs=None, seconds=None, limit=LIMIT):
         f.append(("FAIL", "length", f"{len(text)} characters, the limit is {limit}: cut the repeats first"))
 
     shots = timeline(body)
-    clear, possible = stated_lengths(text)
+    lengths = {float(seconds)} if seconds is not None else stated_lengths(text)
     if any(x["start"] is not None for x in shots):
         prev = 0.0
         for x in shots:
@@ -165,18 +199,17 @@ def check(text, refs=None, seconds=None, limit=LIMIT):
             if abs(a - prev) > EPS:
                 f.append(("FAIL", "timing", f"shot {n} starts at {a:g} s but the one before ends at {prev:g} s"))
             prev = b
-        lengths = {seconds} if seconds is not None else clear | possible
-        if lengths and not any(abs(prev - v) <= EPS for v in lengths):
-            level = "FAIL" if seconds is not None or clear else "WARN"
-            f.append((level, "timing", f"the shots end at {prev:g} s, the clip is {min(clear or lengths):g} s"))
+        if len(lengths) == 1 and abs(prev - min(lengths)) > EPS:
+            f.append(("FAIL", "timing", f"the shots end at {prev:g} s, the clip is {min(lengths):g} s"))
     elif not RANGE.search(body):
         f.append(("WARN", "timing", "no timed beats: say what happens in which seconds"))
     else:
         f.append(("WARN", "timing", "times are mentioned but no shot or line opens with one, so they can't be checked"))
     if sum(1 for line in body.splitlines() if SHOT.match(line)) > 1 and not CUTS.search(body):
         f.append(("WARN", "cuts", "several shots, but nothing says they are joined by cuts: models merge them"))
-    if seconds is None and not clear and not possible:
-        f.append(("WARN", "length-unknown", "clip length not stated: pass --seconds or write it in the first line"))
+    if len(lengths) != 1:
+        why = "several lengths in the first lines" if lengths else "clip length not stated"
+        f.append(("WARN", "length-unknown", why + ": pass --seconds so the ending can be checked"))
 
     used = tags(body)
     loose = {int(n) for n in UNTAGGED.findall(body)} - used

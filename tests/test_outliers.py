@@ -119,3 +119,17 @@ def test_details_skips_null_lines(monkeypatch):
         stdout, stderr = 'null\n{"view_count": 4}\nbroken', ""
     monkeypatch.setattr(o.subprocess, "run", lambda *a, **k: R())
     assert o.details("https://x", 2) == [{"view_count": 4}]
+
+
+@pytest.mark.parametrize("views", [(None, 0), (0, None)])
+def test_repeated_link_keeps_a_real_zero(views):
+    assert [p["views"] for p in o.clean([{"account": "a", "url": "u", "views": v} for v in views])] == [0]
+
+
+def test_followers_are_not_borrowed_from_the_playlist_owner():
+    data = {"uploader_id": "@big", "channel_follower_count": 9, "entries": [{"url": "1", "uploader_id": "@small"}, {"url": "2"}]}
+    assert [p["followers"] for p in o.posts_from_listing(data, "u")] == [None, 9]
+
+
+def test_absurd_counts_are_dropped():
+    assert o.number(1e308) is None and o.number(1e13) is None and o.number(12.0) == 12

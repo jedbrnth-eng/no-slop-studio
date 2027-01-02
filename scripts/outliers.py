@@ -33,8 +33,9 @@ DETAIL_CAP = 30   # videos opened one by one when a listing shows no views
 
 
 def number(v):
-    """A finite number above or equal to zero, else None. Text, booleans and infinity are not view counts."""
-    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0 else None
+    """A whole count from 0 up, else None. Text, booleans, infinity and absurd sizes are not view counts."""
+    ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and 0 <= v < 1e13
+    return int(v) if ok else None
 
 
 def clean(posts):
@@ -48,7 +49,8 @@ def clean(posts):
              "views": number(p.get("views")), "followers": number(p.get("followers")) or None}
         key = (q["account"], q["url"])
         if q["url"] and key in seen:
-            if (q["views"] or 0) > (seen[key]["views"] or 0):
+            old = seen[key]["views"]
+            if q["views"] is not None and (old is None or q["views"] > old):
                 seen[key].update(q)
             continue
         seen[key] = q
@@ -100,9 +102,13 @@ def videos(data):
 
 def posts_from_listing(data, url):
     """A playlist can mix creators, so each video belongs to its own uploader when the listing names one."""
+    def followers(e):
+        same = not owner(e) or owner(e) == owner(data)     # never lend the playlist owner's followers to someone else
+        return e.get("channel_follower_count") or (data.get("channel_follower_count") if same else None)
+
     return [{"account": owner(e) or owner(data) or url, "url": e.get("webpage_url") or e.get("url"),
              "title": e.get("title"), "views": e.get("view_count"),
-             "followers": e.get("channel_follower_count") or data.get("channel_follower_count")}
+             "followers": followers(e)}
             for e in videos(data)]
 
 
@@ -140,7 +146,7 @@ def listing(url, limit):
     if found and not any(number(e.get("view_count")) is not None for e in found):
         rows = details(url, min(limit, DETAIL_CAP))    # YouTube Shorts tabs list no views
         if rows:
-            data = {**rows[0], **{k: v for k, v in data.items() if v is not None}, "entries": rows}
+            data = {**data, "entries": rows}
     return data
 
 
